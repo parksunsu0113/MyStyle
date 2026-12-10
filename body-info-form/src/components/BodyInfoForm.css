@@ -66,7 +66,7 @@
 /* 에러 메시지 */
 .body-form__error { margin: 0; color: #ef4444; font-size: 13px; }
 
-/* "다음" 버튼. 입력이 유효하지 않으면 disabled(회색) */
+/* "저장" 버튼. 입력이 유효하지 않으면 disabled(회색) */
 .body-form__submit {
   height: 52px; border: 0; border-radius: 10px; margin-top: 8px;
   background: #3b82f6; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer;

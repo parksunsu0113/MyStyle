@@ -37,10 +37,18 @@ export const GENDERS = [
  * 체형 슬라이더(어깨넓이, 하체 굵기) 설정.
  * 데이터 값은 0~100이고 "클수록 넓다/두껍다"는 뜻.
  * 화면 슬라이더는 스케치대로 왼쪽이 넓음/두꺼움이라서, 폼에서 (100 - 값)으로 뒤집어 표시한다.
+ * measure / measureLabel: 슬라이더 오른쪽 위에 보여 줄 cm 값의 데이터 이름과 문구
+ *   (cm 값은 utils/bodySize.js의 measureShape()로 계산 — 그림과 같은 기준)
  */
 export const SHAPE_SLIDERS = [
-  { name: 'shoulder', label: '어깨넓이', leftText: '넓습니다!', rightText: '좁습니다..' },
-  { name: 'lowerBody', label: '하체 굵기', leftText: '두껍습니다..', rightText: '얇습니다!!' },
+  {
+    name: 'shoulder', label: '어깨넓이', leftText: '넓습니다!', rightText: '좁습니다..',
+    measure: 'shoulderWidth', measureLabel: '어깨너비',
+  },
+  {
+    name: 'lowerBody', label: '하체 굵기', leftText: '두껍습니다..', rightText: '얇습니다!!',
+    measure: 'thigh', measureLabel: '허벅지둘레',
+  },
 ];
 
 /** 슬라이더 기본값 (보통 체형) */

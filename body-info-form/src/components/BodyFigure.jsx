@@ -29,7 +29,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { DEFAULT_SHAPE } from '../constants/body';
-import { clamp, estimateGirth, lerp, resolveBody } from '../utils/bodySize';
+import { bmiToFat, clamp, estimateGirth, lerp, resolveBody } from '../utils/bodySize';
 import './BodyFigure.css';
 
 const CX = 120; // 몸 중심선 x 좌표
@@ -313,7 +313,7 @@ export default function BodyFigure({
   const target = useMemo(
     () => ({
       f: gender === 'female' ? 1 : gender === 'male' ? 0 : 0.5,
-      fat: clamp(1 + (bmi - 21) * 0.045, 0.75, 1.6), // BMI 21 = 1.0
+      fat: bmiToFat(bmi), // BMI 21 = 1.0 (utils/bodySize.js)
       sh: shoulder / 100,
       lo: lowerBody / 100,
       cr,

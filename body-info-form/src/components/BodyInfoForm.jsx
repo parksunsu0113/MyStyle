@@ -5,7 +5,7 @@
  * [프로젝트] MyStyle (미림마이스터고 1-4 협업 프로젝트)
  * [역할]     사용자의 신체 정보를 입력받아 검증한다.
  *            - 입력이 바뀔 때마다 onChange로 현재 값을 알려준다 → 옆의 체형 그림(BodyFigure)이 실시간으로 변함
- *            - "다음" 버튼을 누르면 onSubmit으로 최종 값을 넘긴다 → 이후 단계(스타일 추천 등)의 입력값
+ *            - "저장" 버튼을 누르면 onSubmit으로 최종 값을 넘긴다 → 이후 단계(스타일 추천 등)의 입력값
  *
  * [사용 예]
  *   <BodyInfoForm
@@ -21,6 +21,8 @@
  *     gender: 'male' | 'female' | '',
  *     shoulder: number,         // 0~100, 클수록 어깨가 넓음
  *     lowerBody: number,        // 0~100, 클수록 하체가 두꺼움
+ *     shoulderWidth: number,    // 어깨너비 cm (shoulder 슬라이더로 계산한 값)
+ *     thigh: number,            // 허벅지둘레 cm (lowerBody 슬라이더로 계산한 값)
  *     chest: number,            // 가슴둘레 cm (직접 안 정하면 키·몸무게로 추정한 값)
  *     waist: number,            // 허리둘레 cm (위와 같음)
  *   }
@@ -38,7 +40,7 @@
  */
 import { useEffect, useState } from 'react';
 import { DEFAULT_SHAPE, GENDERS, GIRTH_SLIDERS, LIMITS, SHAPE_SLIDERS } from '../constants/body';
-import { estimateGirth } from '../utils/bodySize';
+import { estimateGirth, measureShape } from '../utils/bodySize';
 import './BodyInfoForm.css';
 
 /** 키·몸무게 입력칸 정보 (같은 구조라 배열로 반복 렌더링) */
@@ -75,6 +77,7 @@ function validate({ height, weight, gender }) {
 /**
  * form state(문자열 포함) → 바깥으로 넘길 데이터(숫자)로 변환. 빈 칸은 null.
  * 둘레(chest, waist)는 직접 정하지 않았으면(null) 키·몸무게로 추정한 값을 넣는다.
+ * 어깨너비·허벅지둘레(cm)는 슬라이더 값(0~100)과 키·몸무게로 계산해서 같이 넣는다.
  */
 function toData(form) {
   const base = {
@@ -85,13 +88,13 @@ function toData(form) {
     lowerBody: form.lowerBody,
   };
   const est = estimateGirth(base);
-  return { ...base, chest: form.chest ?? est.chest, waist: form.waist ?? est.waist };
+  return { ...base, ...measureShape(base), chest: form.chest ?? est.chest, waist: form.waist ?? est.waist };
 }
 
 /**
  * @param {object}   props
  * @param {(data) => void} [props.onChange]  입력이 바뀔 때마다 호출 (체형 그림 실시간 반영용)
- * @param {(data) => void} [props.onSubmit]  모든 값이 유효할 때 "다음" 버튼을 누르면 호출
+ * @param {(data) => void} [props.onSubmit]  모든 값이 유효할 때 "저장" 버튼을 누르면 호출
  * @param {object}   [props.initialValues]   처음 화면에 채워 둘 값. 생략 가능.
  */
 export default function BodyInfoForm({ onChange, onSubmit, initialValues = {} }) {
@@ -202,10 +205,17 @@ export default function BodyInfoForm({ onChange, onSubmit, initialValues = {} })
       ))}
 
       {/* ── 체형 슬라이더(어깨넓이, 하체 굵기) ──
-          스케치대로 왼쪽 = 넓음/두꺼움 이라서, 슬라이더 값은 (100 - 데이터 값)으로 뒤집어서 씀 */}
-      {SHAPE_SLIDERS.map(({ name, label, leftText, rightText }) => (
+          스케치대로 왼쪽 = 넓음/두꺼움 이라서, 슬라이더 값은 (100 - 데이터 값)으로 뒤집어서 씀.
+          오른쪽 위에는 지금 슬라이더 위치를 cm로 바꾼 값(어깨너비, 허벅지둘레)을 보여 줌 */}
+      {SHAPE_SLIDERS.map(({ name, label, leftText, rightText, measure, measureLabel }) => (
         <div className="body-form__slider-box" key={name}>
-          <label className="body-form__label" htmlFor={name}>{label}</label>
+          <div className="body-form__girth-head">
+            <label className="body-form__label" htmlFor={name}>{label}</label>
+            <span className="body-form__girth-value">
+              <span className="body-form__girth-label">{measureLabel}</span>
+              {data[measure]}cm
+            </span>
+          </div>
           <input
             id={name}
             className="body-form__range"
@@ -265,7 +275,7 @@ export default function BodyInfoForm({ onChange, onSubmit, initialValues = {} })
 
       {/* 모든 값이 유효해야 활성화 */}
       <button type="submit" className="body-form__submit" disabled={!isValid}>
-        다음
+        저장
       </button>
     </form>
   );
