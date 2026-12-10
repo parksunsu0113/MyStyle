@@ -46,7 +46,7 @@ npm run lint
 | `src/App.jsx` | 최상위. 왼쪽 그림 / 오른쪽 폼 2단 배치. `preview`(입력 중 값)를 그림에, `result`(제출 값)는 **임시로 JSON `<pre>` 출력** (다음 화면 생기면 제거) |
 | `src/App.css` | 2단 레이아웃, 카드 스타일. 720px 이하에서 1단 |
 | `src/constants/body.js` | 공용 상수: `LIMITS`(키·몸무게·가슴·허리둘레 범위), `GENDERS`, `SHAPE_SLIDERS`(슬라이더 문구), `GIRTH_SLIDERS`, `DEFAULT_SHAPE`, `DEFAULT_HEIGHT` |
-| `src/utils/bodySize.js` | 폼·그림 공용 계산: `resolveBody()`(빈 키·몸무게 → 기본값, BMI), `estimateGirth()`(가슴·허리둘레 추정), `measureShape()`(어깨·하체 슬라이더 → 어깨너비·허벅지둘레 cm), `bmiToFat()`, `lerp`/`clamp`/`inRange` |
+| `src/utils/bodySize.js` | 폼·그림 공용 계산: `resolveBody()`(빈 키·몸무게 → 기본값, BMI), `estimateGirth()`(가슴·허리둘레 추정), `measureShape()`(어깨·하체 슬라이더 → 어깨너비·허벅지둘레 cm), `shapeCmRange()`(입력 가능한 cm 범위), `cmToShape()`(cm → 슬라이더 값 역계산), `bmiToFat()`, `lerp`/`clamp`/`inRange` |
 | `src/components/BodyInfoForm.jsx` | **입력 폼.** 성별·키·몸무게·어깨넓이·하체 굵기·가슴/허리둘레 입력, 검증, onChange/onSubmit |
 | `src/components/BodyInfoForm.css` | 폼 스타일 (BEM 클래스명) |
 | `src/components/BodyFigure.jsx` | **체형 그림.** 입력값으로 2D SVG 사람 실루엣을 그리고 부드럽게 변형 |
@@ -61,6 +61,7 @@ npm run lint
 → 어깨넓이 슬라이더(왼쪽 "넓습니다!" ↔ 오른쪽 "좁습니다..", 오른쪽 위에 "어깨너비 OOcm")
 → 하체 굵기 슬라이더(왼쪽 "두껍습니다.." ↔ 오른쪽 "얇습니다!!", 오른쪽 위에 "허벅지둘레 OOcm")
 → 둘레 박스(가슴둘레·허리둘레 슬라이더, 오른쪽에 cm 값) → [저장] 버튼.
+어깨너비·허벅지둘레·가슴둘레·허리둘레의 cm 숫자는 입력칸이라 직접 타이핑할 수도 있다 (슬라이더와 양방향 연동).
 사용자가 무엇이든 바꾸면 왼쪽 사람 체형이 바로 바뀐다.
 
 ### 6-2. 데이터 형식 (다른 팀원 기능과 연결할 때 이 형식을 기준으로)
@@ -97,6 +98,8 @@ npm run lint
 - `type="number"` 대신 `type="text"` + `inputMode="decimal"` → 모바일 숫자 키패드는 띄우면서 number input의 브라우저별 이상 동작을 피함.
 - 에러는 state가 아니라 매 렌더마다 `validate()`로 계산하는 파생 값.
 - 어깨너비·허벅지둘레(cm)는 따로 입력받지 않고 슬라이더(0~100) 값에서 계산한 파생 값. 그림의 어깨 폭(`lerp(0.82,1.18,sh)`)·다리 두께(`lerp(0.85,1.2,lo)`)와 같은 비율을 써서 숫자와 그림이 함께 움직임. 그림 식을 바꾸면 `measureShape()`도 같이 맞출 것.
+- cm 입력칸(`measureInput()`): 정수 3자리까지만 입력. 타이핑 중인 글자는 `drafts` state에 따로 두고, 범위 안의 값이 되는 순간 바로 반영(슬라이더·그림 이동). 포커스가 빠지거나 Enter면 `drafts`를 지우고 실제 값을 표시(범위 밖 값은 버려짐). 범위 밖이면 빨간 테두리 + "OO~OOcm 사이로 입력해 주세요." (입력 도중 자릿수가 모자랄 땐 에러를 안 띄움). Enter는 폼 제출을 막음.
+  - 어깨너비·허벅지둘레는 cm를 그대로 저장하지 않고 `cmToShape()`로 슬라이더 값(0~100)으로 바꿔 저장 → 나중에 키·몸무게를 바꾸면 cm도 같은 비율로 따라 바뀜. 입력 가능한 범위도 키·몸무게에 따라 달라짐(`shapeCmRange()`).
 - 가슴·허리둘레는 state에서 `null` = "아직 직접 안 정함". 이때는 `estimateGirth()` 추정값을 보여 주고("추정" 표시) 데이터로도 넘김. 슬라이더를 움직이면 그 값으로 고정되고 "자동" 버튼으로 다시 `null`로 되돌림. 그래서 키·몸무게를 바꾸면 직접 안 정한 둘레는 따라 바뀜.
 - 성별 라디오는 숨기고 `<label>`을 버튼처럼 스타일링 (접근성 위해 `opacity: 0` 사용, `display:none` 아님).
 
@@ -122,6 +125,7 @@ npm run lint
 - [x] 체형 그림 + 손·발·팔·골반 곡선 다듬기까지 GitHub `신선혜` 브랜치에 업로드
 - [x] 가슴둘레·허리둘레 슬라이더(cm, 키·몸무게로 자동 추정) + 그림 반영 (2026-12-11)
 - [x] 어깨너비·허벅지둘레 cm 표시, 버튼 이름 "다음" → "저장" (2026-12-11)
+- [x] 어깨너비·허벅지둘레·가슴둘레·허리둘레를 cm 입력칸으로 직접 입력 가능 (2026-12-11)
 
 ## 8. 다음 할 일 (후보)
 
