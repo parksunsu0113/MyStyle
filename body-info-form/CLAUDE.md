@@ -13,7 +13,8 @@
 
 ## 2. GitHub / 브랜치 규칙
 
-- 저장소: https://github.com/fressh1566/MyStyle
+- 저장소: https://github.com/parksunsu0113/MyStyle (팀 원본 저장소. 여기에 푸시할 것)
+  - ⚠️ `fressh1566/MyStyle`은 개인 **포크**라서 팀원에게 안 보임. 여기에 푸시하지 말 것.
 - **작업 브랜치: `신선혜`** (팀원마다 이름으로 된 개인 브랜치가 있음. main에 직접 push 하지 말 것)
 - 저장소 안에서 이 프로젝트는 **`body-info-form/` 하위 폴더**에 있음.
   (팀원들 브랜치를 나중에 main에 합칠 때 파일 충돌을 줄이려고 루트가 아닌 폴더로 둠)
