@@ -1,7 +1,7 @@
 # 작업 목록
 
 <!-- CONTROL:CENTER:START -->
-갱신: 2026-12-10T22:16:18+09:00
+갱신: 2026-12-10T22:22:10+09:00
 
 | ID | 우선순위 | 상태 | 작업 | 근거·조건 |
 | --- | --- | --- | --- | --- |
@@ -19,9 +19,9 @@
 | T12 | P1 | 완료 | 로컬 README 시각 검수와 링크·수치 검증 | docs/evidence/visual-review.json |
 | T13 | P1 | 완료 | 작업 전후 원격 SHA 안전 비교 | docs/evidence/remote-safety.json |
 | T14 | P1 | 완료 | 최종 보고와 AI 인계 문서 동기화 | docs/FINAL_REPORT.md |
-| T15 | P2 | 진행 | 사용자 승인 후 지정 브랜치 원격 반영 | docs/raw/PUBLISH_APPROVAL.md |
-| T16 | P2 | 대기 | 읽기 전용 상시 runner 연결 및 실제 예약 확인 | GitHub schedule은 기본 branch main 필요; main 변경 금지로 대기 |
-| T17 | P1 | 진행 | 지정 브랜치 GitHub Actions 실제 실행 검증 | .github/workflows/control-center.yml |
-| T18 | P1 | 진행 | 원본 GitHub README·SVG 게시 검증 | 게시 후 원본 페이지·원본 이미지 검증 예정 |
-| T19 | P1 | 진행 | 게시 후 main·팀원 SHA 불변 검증 | 게시 직전·직후 원격 목록 비교 예정 |
+| T15 | P2 | 완료 | 사용자 승인 후 지정 브랜치 원격 반영 | docs/evidence/github-actions.json, docs/evidence/github-publication.json |
+| T16 | P2 | 대기 | 09시·18시 KST 정시 실행 환경 연결 | 원본 기본 branch main 제약으로 차단; 외부 스케줄러 또는 별도 controller 필요 |
+| T17 | P1 | 완료 | 지정 브랜치 GitHub Actions 실제 실행 검증 | docs/evidence/github-actions.json, docs/evidence/github-publication.json |
+| T18 | P1 | 완료 | 원본 GitHub README·SVG 게시 검증 | docs/evidence/github-actions.json, docs/evidence/github-publication.json |
+| T19 | P1 | 완료 | 게시 후 main·팀원 SHA 불변 검증 | docs/evidence/github-actions.json, docs/evidence/github-publication.json |
 <!-- CONTROL:CENTER:END -->

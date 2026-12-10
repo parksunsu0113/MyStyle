@@ -1,81 +1,56 @@
-# MyStyle AI Control Center 최종 보고
+# MyStyle 원본 저장소 게시·자동화 검증 보고
 
-2026-12-10 KST. 로컬 구현과 검증을 완료했다. 원격 반영과 상시 runner 연결은 대기 상태다. GitHub의 현재 원격 README는 변경하지 않았다.
+확인 시각: 2026-12-10T22:20:36+09:00. 사용자 승인으로 원본 `parksunsu0113/MyStyle`의 `장경준선배`에 게시했다. 첫 게시 커밋은 `d508027194d91ece150edc1662d65bb2cc7ffd74`이며, 이 보고서는 해당 커밋의 실제 실행·게시 검증을 근거로 작성했다. 후속 기록 커밋은 이 검증 결과를 보존한다.
 
-## 구현 결과와 파일
+## 원본 저장소 및 변경 범위
 
-전체 구조는 [프로젝트 개요](PROJECT_SUMMARY.md)에 있다. 기존 파일 중 README.md만 교체했고 원문은 [archive/README.initial.md](archive/README.initial.md)에 보존했다. 생성 파일 전체 목록은 [파일 목록 원장](evidence/file-manifest.json)에 기록한다.
+- 원본 API에서 `fork=false`, `default_branch=main`, 현재 CLI 계정의 `push=true` 확인.
+- 정확한 원본 URL과 단일 refspec `HEAD:refs/heads/장경준선배`로 일반 push. 강제 옵션 없음.
+- 기존 초기 README와 이전 로컬 완료 보고서 보존. [초기 보고서](archive/FINAL_REPORT.local-2026-12-10.md), [원문](archive/FINAL_REPORT.local-2026-12-10.original.txt).
+- main·팀원 8개 SHA가 초기 `206709f2221b00d024949db2b7a4daf9500948bb`와 동일함을 게시 후 재확인.
+- Issue·PR·Merge·branch 삭제·기본 branch·Pages·저장소 정책 변경 없음.
+- [push 사전 확인](evidence/pre-push.json), [원격 안전 증빙](evidence/remote-safety.json), [전체 파일 목록](evidence/file-manifest.json).
 
-| 구성 | 생성·수정 파일 | 동작 |
+## GitHub Actions 실제 실행
+
+| 구분 | 결과 | 증빙 |
 | --- | --- | --- |
-| 메인 관제 화면 | README.md, assets/dashboard/*.svg | 라이트·다크 카드 6종, 진행률, 7일 그래프; 원장 기반 수치 |
-| AI 규칙·인계 | AGENTS.md, AI_COMPACT.md, WORKING_SUMMARY.md, TODO.md | 안전 검사부터 결과 기록까지 16단계, 상태 동기화 |
-| 보고·지식 | BRANCH_REPORT.md, ERROR_LOG.md, TEST_REPORT.md, CHANGELOG.md, KNOWLEDGE.md, DECISIONS.md | 현재 상태와 과거 이력 분리 |
-| 원장·증빙 | docs/evidence/, docs/daily/, docs/raw/, docs/archive/ | JSON 상태·작업·SHA·로그·시각 검수·기존 기록 보존 |
-| 검사 | scripts/control.py, scripts/config.json | 전체·특정 브랜치, 변경 감지, 정적 규칙, 캐시, 중복 방지 |
-| 화면 생성 | scripts/dashboard.py | Markdown 관리 구간 보존, SVG·통계·링크 확인 |
-| 예약 준비 | scripts/scheduled_run.py, scripts/run-scheduled.ps1 | KST 09시·18시, 중복 구간 차단, 실패 재시도 |
-| 안전장치 | .control-hooks/pre-push, scripts/install-local-guards.ps1, .gitignore | 로컬 push 차단, 비공개 실행 캐시 제외 |
-| 자체 검증 | tests/test_control.py | 임시 저장소·fixture 기반 34개 테스트 |
+| 최초 push 실행 | success | [run 48554471586](https://github.com/parksunsu0113/MyStyle/actions/runs/48554471586) |
+| 수동 workflow_dispatch | success | [run 48554611041](https://github.com/parksunsu0113/MyStyle/actions/runs/48554611041) |
+| 자동화 fixture 테스트 | 각 실행 34개 통과 | [push 로그](evidence/actions-48554471586.log), [수동 로그](evidence/actions-48554611041.log) |
+| 원격 정적 검사·문서/SVG 검증 | success | 각 run의 inspect step 및 artifact |
+| 결과 보존 | artifact 업로드 성공, 14일 보관 | 각 실행 페이지 artifact |
 
-## 대시보드 디자인 및 시각 검수
+workflow는 원본 repo와 대상 branch를 검사하며 `contents: read`, 인증정보 비보존 checkout, push URL 차단, 12분 job 제한, 중복 실행 직렬화로 구성했다. 팀원 코드는 Git 객체로 읽고 실행하지 않는다. CI가 생성한 보고서는 artifact이며 원격 commit/push하지 않는다. 저장소 README는 승인된 게시 시점 스냅샷이다.
 
-여백이 있는 개발자 관제센터 형태로 구성했다. SVG 16개를 저장소 내부에서 관리하며 picture media로 테마를 선택한다. 모바일에서 카드가 줄바꿈되고, 브랜치 요약은 짧은 3열 표로 표시된다. 진행률과 7일 기록은 텍스트로도 제공한다. 마지막 문서 갱신과 검사 시각, 실제 예약 없음, 원격 미반영을 명시한다.
+현재 워크플로가 최초 push에서 등록된 뒤 대상 branch의 수동 실행도 실제 성공했다. 정시 예약 가능 여부는 별도다. [실행 메타데이터](evidence/github-actions.json).
 
-[로컬 미리보기](evidence/README.preview.html), [데스크톱 라이트](evidence/dashboard-desktop-light.png), [데스크톱 다크](evidence/dashboard-desktop-dark.png), [모바일 라이트](evidence/dashboard-mobile-light.png), [모바일 다크](evidence/dashboard-mobile-dark.png), [검수 데이터](evidence/visual-review.json).
+## 09시·18시 KST 예약의 정확한 차단 원인
 
-로컬 Markdown HTML을 Chrome에서 1100px·390px, 라이트·다크 4가지로 검수했다. 각 화면의 SVG 8개 로드 및 올바른 테마 선택, 페이지 가로 넘침 없음을 확인했다. GitHub가 호스팅한 README 렌더링과 모바일 실기기는 미검증이다.
+workflow에 UTC `0 0,9 * * *`를 선언했다. 이는 KST 09:00·18:00이다. 그러나 **GitHub schedule은 기본 branch의 workflow만 실행한다. 현재 기본 branch는 main이고, main에는 workflow가 없다 (원본 Contents API 404).** 작업 branch에만 있는 cron은 실행되지 않는다. 따라서 README의 예약 카드는 `BLOCKED`로 표시하고 정시 실행 성공으로 보고하지 않는다.
 
-## 실제 원격 검사 결과
+추가 권한만으로 이 제약이 해결되지는 않는다. main 수정 금지와 현재 기본 branch 유지 조건에서는 다음 중 별도 선택이 필요하다.
 
-원격 브랜치 10개: main, 박경은, 박윤우, 백수민, 변지현, 신선혜, 안지민, 이가흔, 장경준선배, 조예지. 모두 초기 SHA `206709f2221b00d024949db2b7a4daf9500948bb`다.
+1. 기존 외부 스케줄러 진입점을 지속 실행 호스트에서 5분마다 호출 (main 변경 불필요).
+2. 별도 관리 저장소의 GitHub Actions schedule에서 원본 장경준선배를 읽기 전용으로 검사 (별도 저장소 구성 필요).
+3. main 변경을 새로 승인한 경우에만 기본 branch에 최소 controller 추가. 이번 작업에서는 수행하지 않음.
 
-팀원 8개 브랜치를 읽기 전용으로 검사했다. 전부 README.md 하나이며 코드 파일은 0개다. 상태는 **검사 대상 코드 없음**이다. 정적 정상 브랜치 0개, 발견·해결·미해결 오류 0개이며 이는 검사할 코드가 없었던 결과다. 팀원 build·test·런타임 의존성은 실행하지 않았다. 실제 오류의 해결 제안은 현재 없으며 fixture 오류와 제안 생성은 자체 테스트에서 검증했다.
+서버 Actions 정책·workflow 기본 권한 조회 API는 CLI에서 403, 연결 앱의 협업자 권한 조회도 403이었다. 하지만 실제 CLI push와 Actions push·수동 run이 성공했으므로 이를 실행 권한 부족으로 오인하지 않는다. 정책 설정은 변경하지 않았다.
 
-첫 전체 검사 10개와 특정 브랜치의 동일 SHA 캐시 재사용 1개를 실제 실행했다. [브랜치 보고서](BRANCH_REPORT.md), [오류 기록](ERROR_LOG.md), [실행 원장](evidence/state.json)에 시각과 근거가 있다.
+[GitHub 공식 schedule 문서](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule), [운영 방법과 외부 진입점](AUTOMATION.md).
 
-## 실제 명령과 결과
+## 원본 GitHub README·SVG 표시
 
-| 명령 | 결과 |
-| --- | --- |
-| `python scripts/control.py guard` | 허용 저장소·브랜치·루트·원격 주소 확인 |
-| `powershell -NoProfile -File scripts/install-local-guards.ps1` | 이 checkout의 push URL 무효화·pre-push 설치 |
-| `python scripts/control.py inspect` | 실제 원격 10개 검사, 원장·문서·SVG 저장 |
-| `python scripts/control.py inspect --branch '박경은'` | 동일 SHA 캐시 재사용, 불필요한 코드 재검사 없음 |
-| `python scripts/control.py verify` | fixture 테스트 34개 통과, 종료 코드 0; 생성 파일 검증 통과 |
-| `python scripts/control.py render` | 원장 기반 문서·SVG·통계·링크 검증 통과 |
-| `python scripts/control.py schedule` | 09시·18시 KST 후보 계산; 실제 예약 미연결 표시 |
-| `powershell -NoProfile -File scripts/run-scheduled.ps1` | 예약 구간 밖에서 정상 대기 종료; 실제 OS 예약 아님 |
-| `git hook run pre-push` | 기대한 종료 코드 1, push 차단 메시지; 네트워크 사용 없음 |
+실제 원본 [장경준선배 페이지](https://github.com/parksunsu0113/MyStyle/tree/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0)를 Chrome에서 열어 확인했다. README의 MyStyle 제목과 SVG 8개가 로드됐고, 라이트·다크·390px 모바일에서 페이지 가로 넘침이 없었다. 16개 SVG는 원본 branch 내부 파일이다.
 
-실제 테스트 stdout/stderr는 [테스트 보고서](TEST_REPORT.md)의 로그 링크에 보존된다. 초기 Windows PowerShell 인코딩 및 PID 조회 호환성 문제를 수정한 후 재검증했다. 프로덕션 의존성 없이 동작한다. 시각 검수에만 workspace의 work/에 Markdown 패키지와 headless Chrome을 사용했다.
+[실제 페이지 검수 데이터](evidence/github-publication.json), [라이트](evidence/github-desktop-light.png), [다크](evidence/github-desktop-dark.png), [모바일](evidence/github-mobile-dark.png).
 
-## 요청된 검증 시나리오 대응
+위 저장소 내 스크린샷은 첫 게시 커밋의 스냅샷이다. 검증 결과를 기록한 후속 커밋도 push 뒤 실제 페이지와 Actions를 다시 확인한다. 모바일 실기기·웹 Codex 설정·GitHub 서버 보호 설정은 미검증이다.
 
-| 시나리오 | 실제 확인 |
-| --- | --- |
-| 1 초기 분석, 2 원격 목록, 3 기존 코드 | 실제 원격 SHA·파일 목록 확인; 코드 없음 |
-| 4 신규 커밋 감지 | 격리 임시 저장소의 새 commit·변경 파일 감지 테스트 |
-| 5 오류 fixture, 6 보고서 생성 | Python/JSON 구문·import·의존성·충돌·보안·중복 탐지 및 기록 |
-| 7 중복 방지, 8 해결 감지 | 같은 오류 재등록 방지·해결·재발·부분검사 시 해결 보류 |
-| 9 TODO, 10 Markdown 동기화 | 같은 작업 원장에서 TODO·요약·인계 생성; 갱신 시각 일치 검사 |
-| 11 README, 12 SVG, 13 통계 | 실제 파일 생성·SVG XML 파싱·링크·원장 수치 비교·로컬 시각 검수 |
-| 14 브랜치 안전장치 | main·다른 branch·다른 원격·다른 push URL·하위 루트 차단 fixture |
-| 15 예약 스크립트 | KST 후보·구간·성공 중복 방지·실패 재시도 fixture, 실제 구간 밖 실행 |
-| 16 실패·복구 | 예외 시 잠금 해제·백업 복원·손상 파일 archive·timeout fixture |
+## 구현과 현재 상태
 
-## 완료·대기 및 필요한 환경
+전체 구조는 [프로젝트 개요](PROJECT_SUMMARY.md), 실제 범위는 [운영 문서](AUTOMATION.md), 현재 원장은 [TODO](TODO.md)·[상태](WORKING_SUMMARY.md) 참조. 기존 Markdown 문서, SVG 16개, 검사·생성·잠금·타임아웃·오류 중복 방지·해결 추적·백업 복구·예약 진입점과 fixture 테스트를 보존했다.
 
-로컬 구현·실제 읽기 검사·자체 테스트·문서·시각 검수·원격 안전 비교는 완료했다. 전체 작업 원장 16개 중 로컬 14개가 완료 대상이고, 원격 반영과 상시 runner 연결 2개는 대기다. 빌드·테스트할 실제 팀원 코드도 현재 없다.
+팀원 branch 8개는 여전히 코드 파일 0개이며 검사 대상 코드 없음이다. 정상 코드로 간주하지 않는다. 작업 branch의 자동화 코드도 게시 후 정적으로 읽었고 실제 발견 항목은 [오류 기록](ERROR_LOG.md)으로 관리한다. build·팀원 테스트·실제 코드 실행은 하지 않았다.
 
-상시 실행에는 계속 켜져 있는 Windows/Linux 호스트, Python/Git, GitHub 읽기 전용 자격 증명, 외부 스케줄러가 필요하다. runner는 5분마다 진입점을 호출하고 코드에서 KST 시간을 판정한다. AI 분석 상시 실행은 별도 허가된 AI 환경이 필요하며 일반 스크립트와 구분한다.
-
-이번 단계에 추가 권한은 필요하지 않다. 향후 원격 반영에는 사용자의 명시적 승인과 장경준선배 브랜치 쓰기 권한이 필요하다. 다른 브랜치·서버 설정 권한은 필요하지 않다. 팀원 코드 실행은 비밀정보·쓰기 권한이 없는 격리 환경을 먼저 마련해야 한다.
-
-다음 작업은 사용자가 로컬 결과물을 검토한 뒤 지정 브랜치 반영 여부를 결정하는 것이다. 실제 runner 연결 후에만 offline 상태를 바꾼다.
-
-## 원격 안전 검증
-
-[전후 SHA 및 안전 증빙](evidence/remote-safety.json)에서 원격 10개 head가 초기 조회와 모두 일치함을 확인했다. main·팀원 branch 모두 변경 없음, 로컬 작업 branch도 장경준선배 하나다. push URL은 `DISABLED_BY_MYSTYLE`이며 hook 차단도 실제 검증했다.
-
-원격 Push·Issue·PR·Merge·branch 삭제·공유 설정 변경을 수행하지 않았다. GitHub 서버 보호 설정과 웹 Codex의 기준 브랜치 UI 설정은 이 로컬 세션에서 미검증이다. 향후 웹 세션 사용 시 작업 전에 직접 확인해야 한다.
+원본 게시, Actions 실행, 화면 검수, 보호 대상 SHA 비교는 완료했다. 원본 branch만의 정시 schedule 활성화는 기본 branch 제약 때문에 대기 상태다. 다음 작업은 main을 유지할 경우 외부 스케줄러 또는 별도 관리 저장소 controller를 선택하는 것이다. 승인 없이 추가 환경을 생성하지 않는다.

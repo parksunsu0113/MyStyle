@@ -4,7 +4,7 @@
 
 사용자가 원본 저장소의 장경준선배 반영을 승인했다. 이전 로컬 단계 보고서는 archive/FINAL_REPORT.local-2026-12-10.md에 보존한다. 현재 게시·실행 결과는 FINAL_REPORT.md와 evidence/github-publication.json을 기준으로 한다.
 
-`.github/workflows/control-center.yml`은 대상 branch의 push와 workflow_dispatch, UTC `0 0,9 * * *` (09:00·18:00 KST)를 선언한다. **원본 기본 branch가 main이고 workflow는 장경준선배에만 있으므로 schedule은 활성화되지 않는다.** 기본 branch나 main 파일을 바꾸지 않는다. workflow_dispatch도 기본 branch 관련 제약이 있으므로 실제 API 결과로 확인한다.
+`.github/workflows/control-center.yml`은 대상 branch의 push와 workflow_dispatch, UTC `0 0,9 * * *` (09:00·18:00 KST)를 선언한다. **원본 기본 branch가 main이고 workflow는 장경준선배에만 있으므로 schedule은 활성화되지 않는다.** 기본 branch나 main 파일을 바꾸지 않는다. 최초 push로 workflow가 등록된 뒤 `gh workflow run control-center.yml --repo parksunsu0113/MyStyle --ref '장경준선배'` 수동 실행도 실제 성공했다. 수동 실행 성공은 정시 schedule 활성화를 의미하지 않는다.
 
 workflow의 contents 권한은 read이며 팀원 코드를 실행하지 않는다. 원본 repo·대상 branch·push commit을 검증한 뒤 자체 fixture와 원격 정적 검사를 실행한다. 결과는 14일 보관 artifact로 업로드하고 원격 commit/push는 하지 않는다. README는 승인된 게시 시점 스냅샷이며 Actions artifact와 실시간 동기화되는 화면이 아니다.
 
@@ -93,7 +93,7 @@ guard는 현재 checkout 루트·브랜치·원격 URL·실효 URL·push URL을 
 python scripts/control.py publish-check --branch '장경준선배'
 ```
 
-위 명령은 읽기 전용 사전 확인이다. push 구현은 없다. 향후 승인 시 정확한 refspec `HEAD:refs/heads/장경준선배`, 최신 원격 SHA, 실제 쓰기 권한을 다시 검증해야 한다. 강제 push·타 브랜치 반영은 허용하지 않는다. 현재 작업은 승인 요청이나 원격 변경 없이 종료한다.
+위 명령은 읽기 전용 사전 확인이다. 도구 자체에 push 구현은 없다. 승인된 게시 시에도 정확한 refspec `HEAD:refs/heads/장경준선배`, 최신 원격 SHA, 실제 쓰기 권한을 다시 검증해야 한다. 강제 push·타 브랜치 반영은 허용하지 않는다. 초기 작업은 원격 변경 없이 종료했고 후속 사용자 승인에 따른 실제 게시 결과는 FINAL_REPORT.md에 기록한다.
 
 ## 데이터 수정 규칙
 

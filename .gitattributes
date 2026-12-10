@@ -1,0 +1,2 @@
+# Preserve verbatim Actions logs, including timestamp-only lines with trailing spaces.
+docs/evidence/actions-*.log -whitespace

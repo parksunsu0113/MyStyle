@@ -1,19 +1,5 @@
 {
-  "at": "2026-12-10T22:09:43+09:00",
-  "guard": {
-    "repository": "parksunsu0113/MyStyle",
-    "branch": "장경준선배",
-    "head": "206709f2221b00d024949db2b7a4daf9500948bb",
-    "remote": "https://github.com/parksunsu0113/MyStyle.git",
-    "protection": "로컬 검사·push 차단 / 서버 보호 설정 미검증"
-  },
-  "metadata": {
-    "defaultBranchRef": {
-      "name": "main"
-    },
-    "nameWithOwner": "parksunsu0113/MyStyle",
-    "url": "https://github.com/parksunsu0113/MyStyle"
-  },
+  "at": "2026-12-10T22:20:36+09:00",
   "before": {
     "main": "206709f2221b00d024949db2b7a4daf9500948bb",
     "박경은": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -35,24 +21,14 @@
     "신선혜": "206709f2221b00d024949db2b7a4daf9500948bb",
     "안지민": "206709f2221b00d024949db2b7a4daf9500948bb",
     "이가흔": "206709f2221b00d024949db2b7a4daf9500948bb",
-    "장경준선배": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "장경준선배": "d508027194d91ece150edc1662d65bb2cc7ffd74",
     "조예지": "206709f2221b00d024949db2b7a4daf9500948bb"
   },
-  "all_remote_heads_unchanged": true,
+  "allowed_changed_branch": "장경준선배",
   "main_unchanged": true,
   "teammate_heads_unchanged": true,
-  "only_allowed_local_branch": true,
-  "local_branches": [
-    "장경준선배"
-  ],
-  "push_hook_test": {
-    "command": "git hook run pre-push",
-    "returncode": 1,
-    "stderr": "MyStyle: all pushes are disabled. User approval and exact branch/permission verification required.",
-    "network_used": false
-  },
-  "push_url": "DISABLED_BY_MYSTYLE",
-  "remote_write_operations_performed": [],
-  "server_branch_protection": "미검증·변경하지 않음",
-  "web_codex_base_branch": "로컬 세션에서는 확인 불가"
+  "protected_heads_unchanged": true,
+  "target_contains_original_history": true,
+  "force_push": false,
+  "note": "Snapshot after first approved push; final commit verification is also reported in chat."
 }

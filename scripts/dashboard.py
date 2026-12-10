@@ -61,6 +61,7 @@ def assets(root, state, m):
     folder.mkdir(parents=True, exist_ok=True)
     deployment = state.get("deployment", {})
     blocked = deployment.get("schedule", {}).get("status") == "blocked-default-branch"
+    progress_caption = "APPROVED BRANCH PUBLISHED · SCHEDULE BLOCKED BY DEFAULT BRANCH" if deployment.get("publication") == "published" else "LOCAL IMPLEMENTATION · REMOTE PUBLISH AND SCHEDULER PENDING"
     cards = [("tasks", "TASKS COMPLETED", f"{m['done']} / {m['total']}", f"{m['active']} active · {m['waiting']} waiting · {m['failed']} failed"),
              ("branches", "TEAM BRANCHES INSPECTED", f"{m['checked']} / {m['team_branches']}", f"{m['no_code']} no code · {m['normal']} static clean"),
              ("findings", "OPEN FINDINGS", str(m["unresolved"]), f"{m['errors']} detected · {m['resolved']} resolved"),
@@ -72,7 +73,7 @@ def assets(root, state, m):
         for name, label, value, subtitle in cards:
             body = f'<rect x="1" y="1" width="278" height="122" rx="14" class="panel"/><rect x="18" y="20" width="4" height="15" rx="2" class="accent"/><text x="31" y="32" font-size="11" letter-spacing="1" class="muted">{label}</text><text x="19" y="77" font-size="34" font-weight="700" class="ink">{escape(value)}</text><text x="19" y="105" font-size="11" class="muted">{escape(subtitle)}</text>'
             (folder / f"{name}-{theme}.svg").write_text(svg(body, 280, 124, dark, label + ": " + value), encoding="utf-8")
-        body = f'<rect x="1" y="1" width="858" height="116" rx="16" class="panel"/><text x="24" y="33" font-size="14" class="muted">IMPLEMENTATION PROGRESS</text><text x="836" y="35" text-anchor="end" font-size="22" font-weight="700" class="ink">{m["progress"]}%</text><rect x="24" y="55" width="812" height="12" rx="6" class="bg"/><rect x="24" y="55" width="{812*m["progress"]/100}" height="12" rx="6" class="accent"/><text x="24" y="96" font-size="12" class="muted">LOCAL IMPLEMENTATION · REMOTE PUBLISH AND SCHEDULER PENDING</text>'
+        body = f'<rect x="1" y="1" width="858" height="116" rx="16" class="panel"/><text x="24" y="33" font-size="14" class="muted">IMPLEMENTATION PROGRESS</text><text x="836" y="35" text-anchor="end" font-size="22" font-weight="700" class="ink">{m["progress"]}%</text><rect x="24" y="55" width="812" height="12" rx="6" class="bg"/><rect x="24" y="55" width="{812*m["progress"]/100}" height="12" rx="6" class="accent"/><text x="24" y="96" font-size="12" class="muted">{progress_caption}</text>'
         (folder / f"progress-{theme}.svg").write_text(svg(body, 860, 118, dark, "구현 진행률 " + str(m["progress"]) + "%"), encoding="utf-8")
         dates = [(datetime.now(KST).date() - timedelta(days=i)).isoformat() for i in reversed(range(7))]
         counts = Counter(r["started_at"][:10] for r in state["runs"])

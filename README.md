@@ -1,13 +1,13 @@
 # MyStyle AI Control Center
 
 <!-- CONTROL:CENTER:START -->
-<p><strong>● LOCAL READY</strong> · <code>READ ONLY SCAN</code> · <code>ACTIONS PENDING</code> · <code>SCHEDULE BLOCKED</code></p>
+<p><strong>● PUBLISHED</strong> · <code>READ ONLY SCAN</code> · <code>ACTIONS VERIFIED</code> · <code>SCHEDULE BLOCKED</code></p>
 
 AI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제센터
 
 **저장소:** `parksunsu0113/MyStyle` · **작업 브랜치:** `장경준선배`
 
-> 이 화면은 실행되는 앱이 아닌 저장소 스냅샷입니다. **문서 갱신: 2026-12-10T22:16:18+09:00** · 마지막 원격 검사: 2026-12-10T22:04:04+09:00. 이후 변경은 자동 반영되지 않습니다. 정시 예약 상태: 예약 차단: 기본 branch main에 workflow 없음 / main 수정 금지.
+> 이 화면은 실행되는 앱이 아닌 저장소 스냅샷입니다. **문서 갱신: 2026-12-10T22:22:10+09:00** · 마지막 원격 검사: 2026-12-10T22:18:55+09:00. 이후 변경은 자동 반영되지 않습니다. 정시 예약 상태: 예약 차단: 기본 branch main에 workflow 없음 / main 수정 금지.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/tasks-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/tasks-light.svg"><img alt="완료·전체 작업 수" src="assets/dashboard/tasks-light.svg" width="280"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/branches-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/branches-light.svg"><img alt="실제 팀원 브랜치 검사 수" src="assets/dashboard/branches-light.svg" width="280"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/findings-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/findings-light.svg"><img alt="미해결 오류·검토 항목 수" src="assets/dashboard/findings-light.svg" width="280"></picture>
 
@@ -19,18 +19,18 @@ AI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제
 
 | 항목 | 실제 기록 |
 | --- | --- |
-| AI 자동화 | GitHub Actions 실행 검증 대기 / 지속 AI 세션 미연결 |
-| 현재 작업 | 사용자 승인 후 지정 브랜치 원격 반영; 지정 브랜치 GitHub Actions 실제 실행 검증; 원본 GitHub README·SVG 게시 검증; 게시 후 main·팀원 SHA 불변 검증 |
-| 작업 수 | 전체 19 · 완료 14 · 진행 4 · 대기 1 · 실패 0 |
+| AI 자동화 | GitHub Actions push 검사 성공 / 지속 AI 세션 미연결 |
+| 현재 작업 | 진행 중인 로컬 작업 없음 |
+| 작업 수 | 전체 19 · 완료 18 · 진행 0 · 대기 1 · 실패 0 |
 | 팀원 브랜치 | 전체 8 · 검사 8 · 정적 정상 0 · 코드 없음 8 |
 | 오류·검토 항목 | 발견 0 · 해결 0 · 미해결 0 |
-| 실제 테스트 | 34개 / 종료 코드 0 / 2026-12-10T22:15:35+09:00 (자동화 fixture 테스트) |
-| 오늘 검사 | 2 |
+| 실제 테스트 | 34개 / 종료 코드 0 / 2026-12-10T22:21:12+09:00 (자동화 fixture 테스트) |
+| 오늘 검사 | 3 |
 | 다음 검사 | 실제 예약 없음 / 설정상 후보 2026-12-11T09:00:00+09:00 |
 | 브랜치 보호 | 로컬 안전장치 설치 / GitHub 서버 보호 설정 미검증·변경 없음 |
-| 다음 작업 | 읽기 전용 상시 runner 연결 및 실제 예약 확인 |
+| 다음 작업 | 09시·18시 KST 정시 실행 환경 연결 |
 
-작업 원장 기준 전체 진행률: **74%**. 대기·진행 항목은 [작업 목록](docs/TODO.md)을 따릅니다.
+작업 원장 기준 전체 진행률: **95%**. 대기·진행 항목은 [작업 목록](docs/TODO.md)을 따릅니다.
 
 ## 팀원 브랜치 현황
 
@@ -44,7 +44,7 @@ AI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제
 | 신선혜 | 코드 없음 | 206709f2 |
 | 안지민 | 코드 없음 | 206709f2 |
 | 이가흔 | 코드 없음 | 206709f2 |
-| 장경준선배 | 코드 없음 | 206709f2 |
+| 장경준선배 | 정적 규칙 통과 | d5080271 |
 | 조예지 | 코드 없음 | 206709f2 |
 
 
@@ -55,22 +55,22 @@ AI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/history-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/history-light.svg"><img alt="최근 7일 실제 원격 검사 실행 횟수" src="assets/dashboard/history-light.svg" width="860"></picture>
 
-12/04: 0 · 12/05: 0 · 12/06: 0 · 12/07: 0 · 12/08: 0 · 12/09: 0 · 12/10: 2
+12/04: 0 · 12/05: 0 · 12/06: 0 · 12/07: 0 · 12/08: 0 · 12/09: 0 · 12/10: 3
 
 ## 최근 활동
 
 ```text
-2026-12-10T22:08:20+09:00 [script] 자동화 자체 테스트 종료 코드 0
-2026-12-10T22:08:34+09:00 [AI] 로컬 구현·34개 자체 테스트·4개 화면 검수·원격 SHA 불변 확인; 원격 반영 및 runner 연결 대기
-2026-12-10T22:09:26+09:00 [script] 자동화 자체 테스트 종료 코드 0
 2026-12-10T22:13:22+09:00 [AI] 사용자 원격 반영 승인 확인; 지정 브랜치 게시와 Actions 실제 실행 검증 시작
 2026-12-10T22:14:49+09:00 [script] 자동화 자체 테스트 종료 코드 0
 2026-12-10T22:15:35+09:00 [script] 자동화 자체 테스트 종료 코드 0
+2026-12-10T22:18:55+09:00 [script] 원격 정적 검사 1개 / 동일 커밋 재사용 9개
+2026-12-10T22:19:24+09:00 [AI] 원본 지정 branch push·Actions push/수동 실행 성공·GitHub README/SVG 게시 확인; main·팀원 SHA 불변
+2026-12-10T22:21:12+09:00 [script] 자동화 자체 테스트 종료 코드 0
 ```
 
-최근 기준 커밋: `206709f2221b00d024949db2b7a4daf9500948bb` — Initial commit
+최근 기준 커밋: `d508027194d91ece150edc1662d65bb2cc7ffd74` — feat: add AI control center and branch-scoped Actions checks
 
-로컬 변경 파일: `README.md`, `.control-hooks/pre-push`, `.github/workflows/control-center.yml`, `.gitignore`, `AGENTS.md`, `assets/dashboard/branches-dark.svg`, `assets/dashboard/branches-light.svg`, `assets/dashboard/findings-dark.svg`, `assets/dashboard/findings-light.svg`, `assets/dashboard/history-dark.svg`, `assets/dashboard/history-light.svg`, `assets/dashboard/progress-dark.svg` 외 54개. 전체 목록은 `git status --short --untracked-files=all`로 확인합니다.
+로컬 변경 파일: `AGENTS.md`, `README.md`, `assets/dashboard/history-dark.svg`, `assets/dashboard/history-light.svg`, `assets/dashboard/progress-dark.svg`, `assets/dashboard/progress-light.svg`, `assets/dashboard/runs-dark.svg`, `assets/dashboard/runs-light.svg`, `assets/dashboard/tasks-dark.svg`, `assets/dashboard/tasks-light.svg`, `docs/AI_COMPACT.md`, `docs/AUTOMATION.md` 외 34개. 전체 목록은 `git status --short --untracked-files=all`로 확인합니다.
 
 ## 주요 문서
 
@@ -84,7 +84,9 @@ python scripts/control.py inspect
 python scripts/control.py verify
 ```
 
-원본 저장소 `parksunsu0113/MyStyle`의 `장경준선배` 게시 상태: 사용자 승인 후 반영 진행 중. 정시 예약은 기본 branch 제약으로 차단되어 있습니다.
+원본 저장소 `parksunsu0113/MyStyle`의 `장경준선배` 게시 상태: 게시 확인 완료. 정시 예약은 기본 branch 제약으로 차단되어 있습니다.
 
 [최종 구축 보고서](docs/FINAL_REPORT.md) · [로컬 화면 미리보기](docs/evidence/README.preview.html)
+
+[실제 GitHub Actions 실행 결과](https://github.com/parksunsu0113/MyStyle/actions/runs/48554471586) · 검증 결과: success
 <!-- CONTROL:CENTER:END -->

@@ -266,27 +266,93 @@
       ]
     },
     "장경준선배": {
-      "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
-      "checked_at": "2026-12-10T22:03:24+09:00",
+      "sha": "d508027194d91ece150edc1662d65bb2cc7ffd74",
+      "checked_at": "2026-12-10T22:18:53+09:00",
       "signature": "b0c92c8ed7a9a832949751e7e7a72b8195cd3462d3245d50111c61aecd47a1f6",
-      "status": "no-code",
-      "files": 1,
-      "code_files": 0,
+      "status": "static-clean",
+      "files": 67,
+      "code_files": 7,
       "checks": {
-        "python_syntax": 0,
-        "json_syntax": 0,
+        "python_syntax": 4,
+        "json_syntax": 10,
         "relative_imports": 0,
         "dependency_manifests": 0,
-        "conflict_markers": 0,
-        "security_patterns": 0,
+        "conflict_markers": 7,
+        "security_patterns": 7,
         "duplicate_files": 0
       },
       "skipped": [],
       "changed_files": [
-        "README.md"
+        ".control-hooks/pre-push",
+        ".github/workflows/control-center.yml",
+        ".gitignore",
+        "AGENTS.md",
+        "README.md",
+        "assets/dashboard/branches-dark.svg",
+        "assets/dashboard/branches-light.svg",
+        "assets/dashboard/findings-dark.svg",
+        "assets/dashboard/findings-light.svg",
+        "assets/dashboard/history-dark.svg",
+        "assets/dashboard/history-light.svg",
+        "assets/dashboard/progress-dark.svg",
+        "assets/dashboard/progress-light.svg",
+        "assets/dashboard/runner-dark.svg",
+        "assets/dashboard/runner-light.svg",
+        "assets/dashboard/runs-dark.svg",
+        "assets/dashboard/runs-light.svg",
+        "assets/dashboard/tasks-dark.svg",
+        "assets/dashboard/tasks-light.svg",
+        "assets/dashboard/tests-dark.svg",
+        "assets/dashboard/tests-light.svg",
+        "docs/AI_COMPACT.md",
+        "docs/AUTOMATION.md",
+        "docs/BRANCH_REPORT.md",
+        "docs/CHANGELOG.md",
+        "docs/DECISIONS.md",
+        "docs/ERROR_LOG.md",
+        "docs/FINAL_REPORT.md",
+        "docs/KNOWLEDGE.md",
+        "docs/PROJECT_SUMMARY.md",
+        "docs/TEST_REPORT.md",
+        "docs/TODO.md",
+        "docs/WORKING_SUMMARY.md",
+        "docs/archive/FINAL_REPORT.local-2026-12-10.md",
+        "docs/archive/FINAL_REPORT.local-2026-12-10.original.txt",
+        "docs/archive/README.initial.md",
+        "docs/daily/2026-12-10.md",
+        "docs/evidence/README.preview.html",
+        "docs/evidence/dashboard-desktop-dark.png",
+        "docs/evidence/dashboard-desktop-light.png",
+        "docs/evidence/dashboard-light.png",
+        "docs/evidence/dashboard-mobile-dark.png",
+        "docs/evidence/dashboard-mobile-light.png",
+        "docs/evidence/dashboard.json",
+        "docs/evidence/file-manifest.json",
+        "docs/evidence/final-verification.json",
+        "docs/evidence/pre-push.json",
+        "docs/evidence/remote-before.json",
+        "docs/evidence/remote-safety.json",
+        "docs/evidence/state.json",
+        "docs/evidence/tasks.json",
+        "docs/evidence/tests-20261210-220402.txt",
+        "docs/evidence/tests-20261210-220514.txt",
+        "docs/evidence/tests-20261210-220820.txt",
+        "docs/evidence/tests-20261210-220926.txt",
+        "docs/evidence/tests-20261210-221449.txt",
+        "docs/evidence/tests-20261210-221535.txt",
+        "docs/evidence/visual-review.json",
+        "docs/raw/IMPLEMENTATION.md",
+        "docs/raw/PUBLISH_APPROVAL.md",
+        "scripts/config.json",
+        "scripts/control.py",
+        "scripts/dashboard.py",
+        "scripts/install-local-guards.ps1",
+        "scripts/run-scheduled.ps1",
+        "scripts/scheduled_run.py",
+        "tests/test_control.py"
       ],
-      "previous_sha": null,
-      "commit": "Initial commit",
+      "previous_sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "commit": "feat: add AI control center and branch-scoped Actions checks",
       "possible_conflicts": [],
       "unverified": [
         "코드 실행",
@@ -364,6 +430,27 @@
       ],
       "status": "success",
       "finished_at": "2026-12-10T22:04:04+09:00"
+    },
+    {
+      "started_at": "2026-12-10T22:18:53+09:00",
+      "mode": "static-only",
+      "source": "real-remote",
+      "checked": [
+        "장경준선배"
+      ],
+      "cached": [
+        "main",
+        "박경은",
+        "박윤우",
+        "백수민",
+        "변지현",
+        "신선혜",
+        "안지민",
+        "이가흔",
+        "조예지"
+      ],
+      "status": "success",
+      "finished_at": "2026-12-10T22:18:55+09:00"
     }
   ],
   "events": [
@@ -421,17 +508,32 @@
       "at": "2026-12-10T22:15:35+09:00",
       "actor": "script",
       "message": "자동화 자체 테스트 종료 코드 0"
+    },
+    {
+      "at": "2026-12-10T22:18:55+09:00",
+      "actor": "script",
+      "message": "원격 정적 검사 1개 / 동일 커밋 재사용 9개"
+    },
+    {
+      "at": "2026-12-10T22:19:24+09:00",
+      "actor": "AI",
+      "message": "원본 지정 branch push·Actions push/수동 실행 성공·GitHub README/SVG 게시 확인; main·팀원 SHA 불변"
+    },
+    {
+      "at": "2026-12-10T22:21:12+09:00",
+      "actor": "script",
+      "message": "자동화 자체 테스트 종료 코드 0"
     }
   ],
   "tests": {
-    "at": "2026-12-10T22:15:35+09:00",
+    "at": "2026-12-10T22:21:12+09:00",
     "command": "python -m unittest discover -s tests -v",
     "returncode": 0,
     "count": 34,
-    "evidence": "docs/evidence/tests-20261210-221535.txt",
+    "evidence": "docs/evidence/tests-20261210-222112.txt",
     "scope": "격리 fixture·자동화 자체 테스트; 팀원 코드 실행 아님"
   },
-  "rendered_at": "2026-12-10T22:16:18+09:00",
+  "rendered_at": "2026-12-10T22:22:10+09:00",
   "remote_audits": [],
   "remote_heads": {
     "main": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -442,20 +544,26 @@
     "신선혜": "206709f2221b00d024949db2b7a4daf9500948bb",
     "안지민": "206709f2221b00d024949db2b7a4daf9500948bb",
     "이가흔": "206709f2221b00d024949db2b7a4daf9500948bb",
-    "장경준선배": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "장경준선배": "d508027194d91ece150edc1662d65bb2cc7ffd74",
     "조예지": "206709f2221b00d024949db2b7a4daf9500948bb"
   },
-  "inventory_at": "2026-12-10T22:04:03+09:00",
+  "inventory_at": "2026-12-10T22:18:53+09:00",
   "deployment": {
-    "publication": "pending",
+    "publication": "published",
     "actions": {
-      "status": "pending"
+      "status": "success",
+      "run_url": "https://github.com/parksunsu0113/MyStyle/actions/runs/48554471586",
+      "run_id": 48554471586,
+      "verified_sha": "d508027194d91ece150edc1662d65bb2cc7ffd74",
+      "manual_run_url": "https://github.com/parksunsu0113/MyStyle/actions/runs/48554611041"
     },
     "schedule": {
       "status": "blocked-default-branch",
       "default_branch": "main",
       "cron_utc": "0 0,9 * * *",
       "reason": "schedule requires workflow on default branch; main changes prohibited"
-    }
+    },
+    "published_sha": "d508027194d91ece150edc1662d65bb2cc7ffd74",
+    "remote_preview_verified": true
   }
 }

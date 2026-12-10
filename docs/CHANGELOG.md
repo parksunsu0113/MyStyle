@@ -1,5 +1,13 @@
 # 변경 이력
 
+## 2026-12-10 — 승인된 원본 branch 게시
+
+- 사용자 승인에 따라 원본 parksunsu0113/MyStyle의 장경준선배에만 일반 push.
+- branch 한정 Actions workflow 추가. 실제 push·workflow_dispatch 검증 성공 및 artifact 저장.
+- 09시·18시 KST cron 선언, 기본 branch main에 workflow가 없어 schedule 비활성임을 명시.
+- 원본 GitHub README·SVG 라이트·다크·모바일 표시와 보호 대상 SHA 불변 확인.
+- 기존 로컬 완료 보고서는 archive에 보존. 실제 증빙은 evidence/github-actions.json과 github-publication.json 참조.
+
 ## 2026-12-10 — 로컬 관제센터 구축
 
 - 대상 저장소와 장경준선배 브랜치를 확인하고 해당 브랜치만 clone.

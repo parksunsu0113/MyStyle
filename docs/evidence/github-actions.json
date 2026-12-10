@@ -1,0 +1,283 @@
+{
+  "at": "2026-12-10T22:19:24+09:00",
+  "repository": "parksunsu0113/MyStyle",
+  "fork": false,
+  "default_branch": "main",
+  "before": {
+    "main": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "박경은": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "박윤우": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "백수민": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "변지현": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "신선혜": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "안지민": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "이가흔": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "장경준선배": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "조예지": "206709f2221b00d024949db2b7a4daf9500948bb"
+  },
+  "after_first_push": {
+    "main": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "박경은": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "박윤우": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "백수민": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "변지현": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "신선혜": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "안지민": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "이가흔": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "장경준선배": "d508027194d91ece150edc1662d65bb2cc7ffd74",
+    "조예지": "206709f2221b00d024949db2b7a4daf9500948bb"
+  },
+  "protected_heads_unchanged": true,
+  "push_commit": "d508027194d91ece150edc1662d65bb2cc7ffd74",
+  "runs": [
+    {
+      "conclusion": "success",
+      "databaseId": 48554471586,
+      "event": "push",
+      "headSha": "d508027194d91ece150edc1662d65bb2cc7ffd74",
+      "jobs": [
+        {
+          "completedAt": "2026-12-10T13:16:50Z",
+          "conclusion": "success",
+          "databaseId": 149179850709,
+          "name": "inspect",
+          "startedAt": "2026-12-10T13:16:42Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-12-10T13:16:44Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-12-10T13:16:43Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-10T13:16:46Z",
+              "conclusion": "success",
+              "name": "Checkout the permitted branch only",
+              "number": 2,
+              "startedAt": "2026-12-10T13:16:44Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-10T13:16:46Z",
+              "conclusion": "success",
+              "name": "Check event scope and exact push commit",
+              "number": 3,
+              "startedAt": "2026-12-10T13:16:46Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-10T13:16:47Z",
+              "conclusion": "success",
+              "name": "Test automation using isolated fixtures",
+              "number": 4,
+              "startedAt": "2026-12-10T13:16:46Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-10T13:16:47Z",
+              "conclusion": "success",
+              "name": "Inspect remote branches without executing their code",
+              "number": 5,
+              "startedAt": "2026-12-10T13:16:47Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-10T13:16:47Z",
+              "conclusion": "success",
+              "name": "Publish truthful run summary",
+              "number": 6,
+              "startedAt": "2026-12-10T13:16:47Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-10T13:16:48Z",
+              "conclusion": "success",
+              "name": "Preserve generated reports and test evidence",
+              "number": 7,
+              "startedAt": "2026-12-10T13:16:47Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-10T13:16:49Z",
+              "conclusion": "success",
+              "name": "Post Checkout the permitted branch only",
+              "number": 14,
+              "startedAt": "2026-12-10T13:16:48Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-10T13:16:49Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 15,
+              "startedAt": "2026-12-10T13:16:49Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/parksunsu0113/MyStyle/actions/runs/48554471586/job/149179850709"
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/parksunsu0113/MyStyle/actions/runs/48554471586",
+      "artifacts": {
+        "total_count": 1,
+        "artifacts": [
+          {
+            "id": 16410021693,
+            "node_id": "MDg6QXJ0aWZhY3QxNjQxMDAyMTY5Mw==",
+            "name": "mystyle-control-center-48554471586-1",
+            "size_in_bytes": 850568,
+            "url": "https://api.github.com/repos/parksunsu0113/MyStyle/actions/artifacts/16410021693",
+            "archive_download_url": "https://api.github.com/repos/parksunsu0113/MyStyle/actions/artifacts/16410021693/zip",
+            "expired": false,
+            "digest": "sha256:97a03b551601a855cbb345b93bef30afee2a2beb23ed76e94856513952ee85b0",
+            "created_at": "2026-12-10T13:16:48Z",
+            "updated_at": "2026-12-10T13:16:48Z",
+            "expires_at": "2026-12-24T13:16:47Z",
+            "workflow_run": {
+              "id": 48554471586,
+              "repository_id": 1490766953,
+              "head_repository_id": 1490766953,
+              "head_branch": "장경준선배",
+              "head_sha": "d508027194d91ece150edc1662d65bb2cc7ffd74"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 48554611041,
+      "event": "workflow_dispatch",
+      "headSha": "d508027194d91ece150edc1662d65bb2cc7ffd74",
+      "jobs": [
+        {
+          "completedAt": "2026-12-10T13:17:35Z",
+          "conclusion": "success",
+          "databaseId": 149180359680,
+          "name": "inspect",
+          "startedAt": "2026-12-10T13:17:28Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-12-10T13:17:30Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-12-10T13:17:29Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-10T13:17:31Z",
+              "conclusion": "success",
+              "name": "Checkout the permitted branch only",
+              "number": 2,
+              "startedAt": "2026-12-10T13:17:30Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-10T13:17:31Z",
+              "conclusion": "success",
+              "name": "Check event scope and exact push commit",
+              "number": 3,
+              "startedAt": "2026-12-10T13:17:31Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-10T13:17:32Z",
+              "conclusion": "success",
+              "name": "Test automation using isolated fixtures",
+              "number": 4,
+              "startedAt": "2026-12-10T13:17:31Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-10T13:17:32Z",
+              "conclusion": "success",
+              "name": "Inspect remote branches without executing their code",
+              "number": 5,
+              "startedAt": "2026-12-10T13:17:32Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-10T13:17:32Z",
+              "conclusion": "success",
+              "name": "Publish truthful run summary",
+              "number": 6,
+              "startedAt": "2026-12-10T13:17:32Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-10T13:17:33Z",
+              "conclusion": "success",
+              "name": "Preserve generated reports and test evidence",
+              "number": 7,
+              "startedAt": "2026-12-10T13:17:32Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-10T13:17:34Z",
+              "conclusion": "success",
+              "name": "Post Checkout the permitted branch only",
+              "number": 14,
+              "startedAt": "2026-12-10T13:17:33Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-12-10T13:17:34Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 15,
+              "startedAt": "2026-12-10T13:17:34Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/parksunsu0113/MyStyle/actions/runs/48554611041/job/149180359680"
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/parksunsu0113/MyStyle/actions/runs/48554611041",
+      "artifacts": {
+        "total_count": 1,
+        "artifacts": [
+          {
+            "id": 16410530466,
+            "node_id": "MDg6QXJ0aWZhY3QxNjQxMDUzMDQ2Ng==",
+            "name": "mystyle-control-center-48554611041-1",
+            "size_in_bytes": 850563,
+            "url": "https://api.github.com/repos/parksunsu0113/MyStyle/actions/artifacts/16410530466",
+            "archive_download_url": "https://api.github.com/repos/parksunsu0113/MyStyle/actions/artifacts/16410530466/zip",
+            "expired": false,
+            "digest": "sha256:27ddc337b9cc60c9b0c50fd45a3e624d2b9c520bdc61ac7f50398050d9b2494e",
+            "created_at": "2026-12-10T13:17:33Z",
+            "updated_at": "2026-12-10T13:17:33Z",
+            "expires_at": "2026-12-24T13:17:32Z",
+            "workflow_run": {
+              "id": 48554611041,
+              "repository_id": 1490766953,
+              "head_repository_id": 1490766953,
+              "head_branch": "장경준선배",
+              "head_sha": "d508027194d91ece150edc1662d65bb2cc7ffd74"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "schedule": {
+    "status": "blocked-default-branch",
+    "cron_utc": "0 0,9 * * *",
+    "kst": [
+      "09:00",
+      "18:00"
+    ],
+    "main_workflow_http_status": 404,
+    "reason": "Workflow exists only on 장경준선배; GitHub schedule runs only from default branch main; main edits prohibited"
+  },
+  "actions_settings_api": "403 read denied; no settings modified; actual push and dispatch runs succeeded",
+  "issues_prs_merges_created": [],
+  "force_push": false
+}

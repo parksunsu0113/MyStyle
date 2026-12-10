@@ -1,0 +1,188 @@
+{
+  "at": "2026-12-10T13:17:31.204Z",
+  "source": "Actual original github.com repository branch page, Chrome CDP",
+  "url": "https://github.com/parksunsu0113/MyStyle/tree/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0",
+  "results": [
+    {
+      "name": "github-desktop-light",
+      "ready": true,
+      "title": "GitHub - parksunsu0113/MyStyle at 장경준선배 · GitHub",
+      "url": "https://github.com/parksunsu0113/MyStyle/tree/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0",
+      "header": "MyStyle AI Control Center",
+      "text": "MyStyle AI Control Center\n\n● LOCAL READY · READ ONLY SCAN · ACTIONS PENDING · SCHEDULE BLOCKED\n\nAI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제센터\n\n저장소: parksunsu0113/MyStyle · 작업 브랜치: 장경준선배\n\n이 화면은 실행되는 앱이 아닌 저장소 스냅샷입니다. 문서 갱신: 2026-12-10T22:16:18+09:00 · 마지막 원격 검사: 2026-12-10T22:04:04+09:00. 이후 변경은 자동 반영되지 않습니다. 정시 예약 상태: 예약 차단: 기본 branch main에 workflow 없음 / main 수정 금지.\n\n  \n\n  \n\n운영 상태\n항목\t실제 기록\nAI 자동화\tGitHub Actions 실행 검증 대기 / 지속 AI 세션 미연결\n현재 작업\t사용자 승인 후 지정 브랜치 원격 반영; 지정 브랜치 GitHub Actions 실제 실행 검증; 원본 GitHub README·SVG 게시 검증; 게시 후 main·팀원 SHA 불변 검증\n작업 수\t전체 19 · 완료 14 · 진행 4 · 대기 1 · 실패 0\n팀원 브랜치\t전체 8 · 검사 8 · 정적 정상 0 · 코드 없음 8\n오류·검토 항목\t발견 0 · 해결 0 · 미해결 0\n실제 테스트\t34개 / 종료 코드 0 / 2026-12-10T22:15:35+09:00 (자동화 fixture 테스트)\n오늘 검사\t2\n다음 검사\t실제 예약 없음 / 설정상 후보 2026-12-11T09:00:00+09:00\n브랜치 보호\t로컬 안전장치 설치 / GitHub 서버 보호 설정 미검증·변경 없음\n다음 작업\t읽기 전용 상시 runner 연결 및 실제 예약 확인\n\n작업 원장 기준 전체 진행률: 74%. 대기·진행 항목은 작업 목록을 따릅니다.\n\n팀원 브랜치 현황\n브랜치\t상태\tSHA\nmain\t코드 없음\t206709f2\n박경은\t코드 없음\t206709f2\n박윤우\t코드 없음\t206709f2\n백수민\t코드 없음\t206709f2\n변지현\t코드 없음\t206709f2\n신선혜\t코드 없음\t206709f2\n안지민\t코드 없음\t206709f2\n이가흔\t코드 없음\t206709f2\n장경준선배\t코드 없음\t206709f2\n조예지\t코드 없음\t206709f2\n\n전체 SHA·검사 시각·변경 파일·검사 한계는 브랜치 검사 보고서에서 확인합니다. 코드 없음은 정상 판정에 포함하지 않습니다. 정적 규칙 통과는 빌드·실행·전체 보안 검증을 의미하지 않습니다.\n\n최근 7일 검사 기록\n\n12/04: 0 · 12/05: 0 · 12/06: 0 · 12/07: 0 · 12/08: 0 · 12/09: 0 · 12/10: 2\n\n최근 활동\n2026-12-10T22:08:20+09:00 [script] 자동화 자체 테스트 종료 코드 0\n2026-12-10T22:08:34+09:00 [AI] 로컬 구현·34개 자체 테스트·4개 화면 검수·원격 SHA 불변 확인; 원격 반영 및 runner 연결 대기\n2026-12-10T22:09:26+09:00 [script] 자동화 자체 테스트 종료 코드 0\n2026-12-10T22:13:22+09:00 [AI] 사용자 원격 반영 승인 확인; 지정 브랜치 게시와 Actions 실제 실행 검증 시작\n2026-12-10T22:14:49+09:00 [script] 자동화 자체 테스트 종료 코드 0\n2026-12-10T22:15:35+09:00 [script] 자동화 자체 테스트 종료 코드 0\n\n\n최근 기준 커밋: 206709f2221b00d024949db2b7a4daf9500948bb — Initial commit\n\n로컬 변경 파일: README.md, .control-hooks/pre-push, .github/workflows/control-center.yml, .gitignore, AGENTS.md, assets/dashboard/branches-dark.svg, assets/dashboard/branches-light.svg, assets/dashboard/findings-dark.svg, assets/dashboard/findings-light.svg, assets/dashboard/history-dark.svg, assets/dashboard/history-light.svg, assets/dashboard/progress-dark.svg 외 54개. 전체 목록은 git status --short --untracked-files=all로 확인합니다.\n\n주요 문서\n\n현재 상태 · 작업 목록 · 브랜치 · 오류 · 테스트 · 자동화 실행 · 다음 AI 인계\n\n프로젝트 개요 · 변경 이력 · 지식 · 결정 · AI 규칙 · 원장 · 대시보드 데이터\n\npython scripts/control.py guard\npython scripts/control.py inspect\npython scripts/control.py verify\n\n원본 저장소 parksunsu0113/MyStyle의 장경준선배 게시 상태: 사용자 승인 후 반영 진행 중. 정시 예약은 기본 branch 제약으로 차단되어 있습니다.\n\n최종 구축 보고서 · 로컬 화면 미리보기",
+      "images": [
+        {
+          "src": "https://github.com/parksunsu0113/MyStyle/raw/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0/assets/dashboard/tasks-light.svg",
+          "loaded": true,
+          "alt": "완료·전체 작업 수"
+        },
+        {
+          "src": "https://github.com/parksunsu0113/MyStyle/raw/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0/assets/dashboard/branches-light.svg",
+          "loaded": true,
+          "alt": "실제 팀원 브랜치 검사 수"
+        },
+        {
+          "src": "https://github.com/parksunsu0113/MyStyle/raw/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0/assets/dashboard/findings-light.svg",
+          "loaded": true,
+          "alt": "미해결 오류·검토 항목 수"
+        },
+        {
+          "src": "https://github.com/parksunsu0113/MyStyle/raw/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0/assets/dashboard/tests-light.svg",
+          "loaded": true,
+          "alt": "자동화 자체 테스트 수"
+        },
+        {
+          "src": "https://github.com/parksunsu0113/MyStyle/raw/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0/assets/dashboard/runs-light.svg",
+          "loaded": true,
+          "alt": "오늘 원격 검사 횟수"
+        },
+        {
+          "src": "https://github.com/parksunsu0113/MyStyle/raw/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0/assets/dashboard/runner-light.svg",
+          "loaded": true,
+          "alt": "정시 예약 실행 상태"
+        },
+        {
+          "src": "https://github.com/parksunsu0113/MyStyle/raw/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0/assets/dashboard/progress-light.svg",
+          "loaded": true,
+          "alt": "기록된 작업 완료율"
+        },
+        {
+          "src": "https://github.com/parksunsu0113/MyStyle/raw/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0/assets/dashboard/history-light.svg",
+          "loaded": true,
+          "alt": "최근 7일 실제 원격 검사 실행 횟수"
+        }
+      ],
+      "rect": {
+        "x": 117.5,
+        "y": 895,
+        "width": 838,
+        "height": 3253.25
+      },
+      "viewport": 1400,
+      "scroll": 1385,
+      "scheme": "light",
+      "screenshot": "docs/evidence/github-desktop-light.png"
+    },
+    {
+      "name": "github-desktop-dark",
+      "ready": true,
+      "title": "GitHub - parksunsu0113/MyStyle at 장경준선배 · GitHub",
+      "url": "https://github.com/parksunsu0113/MyStyle/tree/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0",
+      "header": "MyStyle AI Control Center",
+      "text": "MyStyle AI Control Center\n\n● LOCAL READY · READ ONLY SCAN · ACTIONS PENDING · SCHEDULE BLOCKED\n\nAI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제센터\n\n저장소: parksunsu0113/MyStyle · 작업 브랜치: 장경준선배\n\n이 화면은 실행되는 앱이 아닌 저장소 스냅샷입니다. 문서 갱신: 2026-12-10T22:16:18+09:00 · 마지막 원격 검사: 2026-12-10T22:04:04+09:00. 이후 변경은 자동 반영되지 않습니다. 정시 예약 상태: 예약 차단: 기본 branch main에 workflow 없음 / main 수정 금지.\n\n  \n\n  \n\n운영 상태\n항목\t실제 기록\nAI 자동화\tGitHub Actions 실행 검증 대기 / 지속 AI 세션 미연결\n현재 작업\t사용자 승인 후 지정 브랜치 원격 반영; 지정 브랜치 GitHub Actions 실제 실행 검증; 원본 GitHub README·SVG 게시 검증; 게시 후 main·팀원 SHA 불변 검증\n작업 수\t전체 19 · 완료 14 · 진행 4 · 대기 1 · 실패 0\n팀원 브랜치\t전체 8 · 검사 8 · 정적 정상 0 · 코드 없음 8\n오류·검토 항목\t발견 0 · 해결 0 · 미해결 0\n실제 테스트\t34개 / 종료 코드 0 / 2026-12-10T22:15:35+09:00 (자동화 fixture 테스트)\n오늘 검사\t2\n다음 검사\t실제 예약 없음 / 설정상 후보 2026-12-11T09:00:00+09:00\n브랜치 보호\t로컬 안전장치 설치 / GitHub 서버 보호 설정 미검증·변경 없음\n다음 작업\t읽기 전용 상시 runner 연결 및 실제 예약 확인\n\n작업 원장 기준 전체 진행률: 74%. 대기·진행 항목은 작업 목록을 따릅니다.\n\n팀원 브랜치 현황\n브랜치\t상태\tSHA\nmain\t코드 없음\t206709f2\n박경은\t코드 없음\t206709f2\n박윤우\t코드 없음\t206709f2\n백수민\t코드 없음\t206709f2\n변지현\t코드 없음\t206709f2\n신선혜\t코드 없음\t206709f2\n안지민\t코드 없음\t206709f2\n이가흔\t코드 없음\t206709f2\n장경준선배\t코드 없음\t206709f2\n조예지\t코드 없음\t206709f2\n\n전체 SHA·검사 시각·변경 파일·검사 한계는 브랜치 검사 보고서에서 확인합니다. 코드 없음은 정상 판정에 포함하지 않습니다. 정적 규칙 통과는 빌드·실행·전체 보안 검증을 의미하지 않습니다.\n\n최근 7일 검사 기록\n\n12/04: 0 · 12/05: 0 · 12/06: 0 · 12/07: 0 · 12/08: 0 · 12/09: 0 · 12/10: 2\n\n최근 활동\n2026-12-10T22:08:20+09:00 [script] 자동화 자체 테스트 종료 코드 0\n2026-12-10T22:08:34+09:00 [AI] 로컬 구현·34개 자체 테스트·4개 화면 검수·원격 SHA 불변 확인; 원격 반영 및 runner 연결 대기\n2026-12-10T22:09:26+09:00 [script] 자동화 자체 테스트 종료 코드 0\n2026-12-10T22:13:22+09:00 [AI] 사용자 원격 반영 승인 확인; 지정 브랜치 게시와 Actions 실제 실행 검증 시작\n2026-12-10T22:14:49+09:00 [script] 자동화 자체 테스트 종료 코드 0\n2026-12-10T22:15:35+09:00 [script] 자동화 자체 테스트 종료 코드 0\n\n\n최근 기준 커밋: 206709f2221b00d024949db2b7a4daf9500948bb — Initial commit\n\n로컬 변경 파일: README.md, .control-hooks/pre-push, .github/workflows/control-center.yml, .gitignore, AGENTS.md, assets/dashboard/branches-dark.svg, assets/dashboard/branches-light.svg, assets/dashboard/findings-dark.svg, assets/dashboard/findings-light.svg, assets/dashboard/history-dark.svg, assets/dashboard/history-light.svg, assets/dashboard/progress-dark.svg 외 54개. 전체 목록은 git status --short --untracked-files=all로 확인합니다.\n\n주요 문서\n\n현재 상태 · 작업 목록 · 브랜치 · 오류 · 테스트 · 자동화 실행 · 다음 AI 인계\n\n프로젝트 개요 · 변경 이력 · 지식 · 결정 · AI 규칙 · 원장 · 대시보드 데이터\n\npython scripts/control.py guard\npython scripts/control.py inspect\npython scripts/control.py verify\n\n원본 저장소 parksunsu0113/MyStyle의 장경준선배 게시 상태: 사용자 승인 후 반영 진행 중. 정시 예약은 기본 branch 제약으로 차단되어 있습니다.\n\n최종 구축 보고서 · 로컬 화면 미리보기",
+      "images": [
+        {
+          "src": "https://github.com/parksunsu0113/MyStyle/raw/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0/assets/dashboard/tasks-dark.svg",
+          "loaded": true,
+          "alt": "완료·전체 작업 수"
+        },
+        {
+          "src": "https://github.com/parksunsu0113/MyStyle/raw/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0/assets/dashboard/branches-dark.svg",
+          "loaded": true,
+          "alt": "실제 팀원 브랜치 검사 수"
+        },
+        {
+          "src": "https://github.com/parksunsu0113/MyStyle/raw/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0/assets/dashboard/findings-dark.svg",
+          "loaded": true,
+          "alt": "미해결 오류·검토 항목 수"
+        },
+        {
+          "src": "https://github.com/parksunsu0113/MyStyle/raw/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0/assets/dashboard/tests-dark.svg",
+          "loaded": true,
+          "alt": "자동화 자체 테스트 수"
+        },
+        {
+          "src": "https://github.com/parksunsu0113/MyStyle/raw/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0/assets/dashboard/runs-dark.svg",
+          "loaded": true,
+          "alt": "오늘 원격 검사 횟수"
+        },
+        {
+          "src": "https://github.com/parksunsu0113/MyStyle/raw/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0/assets/dashboard/runner-dark.svg",
+          "loaded": true,
+          "alt": "정시 예약 실행 상태"
+        },
+        {
+          "src": "https://github.com/parksunsu0113/MyStyle/raw/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0/assets/dashboard/progress-dark.svg",
+          "loaded": true,
+          "alt": "기록된 작업 완료율"
+        },
+        {
+          "src": "https://github.com/parksunsu0113/MyStyle/raw/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0/assets/dashboard/history-dark.svg",
+          "loaded": true,
+          "alt": "최근 7일 실제 원격 검사 실행 횟수"
+        }
+      ],
+      "rect": {
+        "x": 117.5,
+        "y": 895,
+        "width": 838,
+        "height": 3253.25
+      },
+      "viewport": 1400,
+      "scroll": 1385,
+      "scheme": "dark",
+      "screenshot": "docs/evidence/github-desktop-dark.png"
+    },
+    {
+      "name": "github-mobile-dark",
+      "ready": true,
+      "title": "GitHub - parksunsu0113/MyStyle at 장경준선배 · GitHub",
+      "url": "https://github.com/parksunsu0113/MyStyle/tree/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0",
+      "header": "MyStyle AI Control Center",
+      "text": "MyStyle AI Control Center\n\n● LOCAL READY · READ ONLY SCAN · ACTIONS PENDING · SCHEDULE BLOCKED\n\nAI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제센터\n\n저장소: parksunsu0113/MyStyle · 작업 브랜치: 장경준선배\n\n이 화면은 실행되는 앱이 아닌 저장소 스냅샷입니다. 문서 갱신: 2026-12-10T22:16:18+09:00 · 마지막 원격 검사: 2026-12-10T22:04:04+09:00. 이후 변경은 자동 반영되지 않습니다. 정시 예약 상태: 예약 차단: 기본 branch main에 workflow 없음 / main 수정 금지.\n\n  \n\n  \n\n운영 상태\n항목\t실제 기록\nAI 자동화\tGitHub Actions 실행 검증 대기 / 지속 AI 세션 미연결\n현재 작업\t사용자 승인 후 지정 브랜치 원격 반영; 지정 브랜치 GitHub Actions 실제 실행 검증; 원본 GitHub README·SVG 게시 검증; 게시 후 main·팀원 SHA 불변 검증\n작업 수\t전체 19 · 완료 14 · 진행 4 · 대기 1 · 실패 0\n팀원 브랜치\t전체 8 · 검사 8 · 정적 정상 0 · 코드 없음 8\n오류·검토 항목\t발견 0 · 해결 0 · 미해결 0\n실제 테스트\t34개 / 종료 코드 0 / 2026-12-10T22:15:35+09:00 (자동화 fixture 테스트)\n오늘 검사\t2\n다음 검사\t실제 예약 없음 / 설정상 후보 2026-12-11T09:00:00+09:00\n브랜치 보호\t로컬 안전장치 설치 / GitHub 서버 보호 설정 미검증·변경 없음\n다음 작업\t읽기 전용 상시 runner 연결 및 실제 예약 확인\n\n작업 원장 기준 전체 진행률: 74%. 대기·진행 항목은 작업 목록을 따릅니다.\n\n팀원 브랜치 현황\n브랜치\t상태\tSHA\nmain\t코드 없음\t206709f2\n박경은\t코드 없음\t206709f2\n박윤우\t코드 없음\t206709f2\n백수민\t코드 없음\t206709f2\n변지현\t코드 없음\t206709f2\n신선혜\t코드 없음\t206709f2\n안지민\t코드 없음\t206709f2\n이가흔\t코드 없음\t206709f2\n장경준선배\t코드 없음\t206709f2\n조예지\t코드 없음\t206709f2\n\n전체 SHA·검사 시각·변경 파일·검사 한계는 브랜치 검사 보고서에서 확인합니다. 코드 없음은 정상 판정에 포함하지 않습니다. 정적 규칙 통과는 빌드·실행·전체 보안 검증을 의미하지 않습니다.\n\n최근 7일 검사 기록\n\n12/04: 0 · 12/05: 0 · 12/06: 0 · 12/07: 0 · 12/08: 0 · 12/09: 0 · 12/10: 2\n\n최근 활동\n2026-12-10T22:08:20+09:00 [script] 자동화 자체 테스트 종료 코드 0\n2026-12-10T22:08:34+09:00 [AI] 로컬 구현·34개 자체 테스트·4개 화면 검수·원격 SHA 불변 확인; 원격 반영 및 runner 연결 대기\n2026-12-10T22:09:26+09:00 [script] 자동화 자체 테스트 종료 코드 0\n2026-12-10T22:13:22+09:00 [AI] 사용자 원격 반영 승인 확인; 지정 브랜치 게시와 Actions 실제 실행 검증 시작\n2026-12-10T22:14:49+09:00 [script] 자동화 자체 테스트 종료 코드 0\n2026-12-10T22:15:35+09:00 [script] 자동화 자체 테스트 종료 코드 0\n\n\n최근 기준 커밋: 206709f2221b00d024949db2b7a4daf9500948bb — Initial commit\n\n로컬 변경 파일: README.md, .control-hooks/pre-push, .github/workflows/control-center.yml, .gitignore, AGENTS.md, assets/dashboard/branches-dark.svg, assets/dashboard/branches-light.svg, assets/dashboard/findings-dark.svg, assets/dashboard/findings-light.svg, assets/dashboard/history-dark.svg, assets/dashboard/history-light.svg, assets/dashboard/progress-dark.svg 외 54개. 전체 목록은 git status --short --untracked-files=all로 확인합니다.\n\n주요 문서\n\n현재 상태 · 작업 목록 · 브랜치 · 오류 · 테스트 · 자동화 실행 · 다음 AI 인계\n\n프로젝트 개요 · 변경 이력 · 지식 · 결정 · AI 규칙 · 원장 · 대시보드 데이터\n\npython scripts/control.py guard\npython scripts/control.py inspect\npython scripts/control.py verify\n\n원본 저장소 parksunsu0113/MyStyle의 장경준선배 게시 상태: 사용자 승인 후 반영 진행 중. 정시 예약은 기본 branch 제약으로 차단되어 있습니다.\n\n최종 구축 보고서 · 로컬 화면 미리보기",
+      "images": [
+        {
+          "src": "https://github.com/parksunsu0113/MyStyle/raw/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0/assets/dashboard/tasks-dark.svg",
+          "loaded": true,
+          "alt": "완료·전체 작업 수"
+        },
+        {
+          "src": "https://github.com/parksunsu0113/MyStyle/raw/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0/assets/dashboard/branches-dark.svg",
+          "loaded": true,
+          "alt": "실제 팀원 브랜치 검사 수"
+        },
+        {
+          "src": "https://github.com/parksunsu0113/MyStyle/raw/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0/assets/dashboard/findings-dark.svg",
+          "loaded": true,
+          "alt": "미해결 오류·검토 항목 수"
+        },
+        {
+          "src": "https://github.com/parksunsu0113/MyStyle/raw/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0/assets/dashboard/tests-dark.svg",
+          "loaded": true,
+          "alt": "자동화 자체 테스트 수"
+        },
+        {
+          "src": "https://github.com/parksunsu0113/MyStyle/raw/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0/assets/dashboard/runs-dark.svg",
+          "loaded": true,
+          "alt": "오늘 원격 검사 횟수"
+        },
+        {
+          "src": "https://github.com/parksunsu0113/MyStyle/raw/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0/assets/dashboard/runner-dark.svg",
+          "loaded": true,
+          "alt": "정시 예약 실행 상태"
+        },
+        {
+          "src": "https://github.com/parksunsu0113/MyStyle/raw/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0/assets/dashboard/progress-dark.svg",
+          "loaded": true,
+          "alt": "기록된 작업 완료율"
+        },
+        {
+          "src": "https://github.com/parksunsu0113/MyStyle/raw/%EC%9E%A5%EA%B2%BD%EC%A4%80%EC%84%A0%EB%B0%B0/assets/dashboard/history-dark.svg",
+          "loaded": true,
+          "alt": "최근 7일 실제 원격 검사 실행 횟수"
+        }
+      ],
+      "rect": {
+        "x": 33,
+        "y": 1123,
+        "width": 324,
+        "height": 4657.4375
+      },
+      "viewport": 390,
+      "scroll": 390,
+      "scheme": "dark",
+      "screenshot": "docs/evidence/github-mobile-dark.png"
+    }
+  ],
+  "checked_commit": "d508027194d91ece150edc1662d65bb2cc7ffd74"
+}

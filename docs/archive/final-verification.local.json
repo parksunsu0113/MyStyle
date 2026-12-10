@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-10T22:10:30+09:00",
+  "scope": {
+    "repository": "parksunsu0113/MyStyle",
+    "branch": "장경준선배",
+    "head": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "remote": "https://github.com/parksunsu0113/MyStyle.git",
+    "protection": "로컬 검사·push 차단 / 서버 보호 설정 미검증"
+  },
+  "unit_tests": {
+    "at": "2026-12-10T22:09:26+09:00",
+    "command": "python -m unittest discover -s tests -v",
+    "returncode": 0,
+    "count": 34,
+    "evidence": "docs/evidence/tests-20261210-220926.txt",
+    "scope": "격리 fixture·자동화 자체 테스트; 팀원 코드 실행 아님"
+  },
+  "final_verify_cli_returncode": 0,
+  "generated_links_svg_metrics": "passed",
+  "diff_check_returncode": 0,
+  "original_readme_content_preserved": true,
+  "original_readme_comparison": "Git blob vs archived checkout; CRLF normalized",
+  "active_locks": [],
+  "source_sha256": {
+    "scripts/config.json": "1e5643cfd736673739bd8f645bf02930f495e32787a5bf7a86c6ac01597b4927",
+    "scripts/control.py": "8b19ef00bf8515d879d5a9db94640c420c9a5e7b5c5bcfb5ba28ddfe12783767",
+    "scripts/dashboard.py": "16873f064b94af19b261cd87701b2f92ea016e56199cc8778e575f9246082a37",
+    "scripts/install-local-guards.ps1": "200060936ff6d99aed086b26290fd49bca222f32c171e511a39d1608d95cc939",
+    "scripts/run-scheduled.ps1": "2aa5ee939504498958b03e3516a74015ec79a400ef70b57d73152b0260cd5087",
+    "scripts/scheduled_run.py": "eebf1709e624f4323841e76acf7eab882386f31129907d019a9dd925a1067321",
+    "tests/test_control.py": "c498315fa0d75053e34cc599b7997a035f1259d3deb154e38a34aef0348d9bc3"
+  },
+  "remote_safety": "remote-safety.json",
+  "visual_review": "visual-review.json"
+}
