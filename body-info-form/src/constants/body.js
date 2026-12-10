@@ -7,7 +7,21 @@
 export const LIMITS = {
   height: { min: 50, max: 250, unit: 'cm' },
   weight: { min: 10, max: 300, unit: 'kg' },
+  chest: { min: 60, max: 150, unit: 'cm' }, // 가슴둘레 슬라이더 범위
+  waist: { min: 50, max: 140, unit: 'cm' }, // 허리둘레 슬라이더 범위
 };
+
+/** 성별을 입력하지 않았거나 키가 비었을 때 쓰는 기본 키 */
+export const DEFAULT_HEIGHT = { male: 173, female: 161, '': 167 };
+
+/**
+ * 둘레 슬라이더(가슴둘레, 허리둘레) 설정. 값은 cm.
+ * 사용자가 슬라이더를 움직이기 전에는 키·몸무게·성별로 추정한 값을 쓴다 (utils/bodySize.js).
+ */
+export const GIRTH_SLIDERS = [
+  { name: 'chest', label: '가슴둘레' },
+  { name: 'waist', label: '허리둘레' },
+];
 
 /**
  * 성별 선택지.

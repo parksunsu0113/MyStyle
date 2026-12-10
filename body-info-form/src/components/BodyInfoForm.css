@@ -72,3 +72,17 @@
   background: #3b82f6; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer;
 }
 .body-form__submit:disabled { background: #cbd5e1; cursor: not-allowed; }
+
+/* 둘레 슬라이더(가슴둘레, 허리둘레): 이름 왼쪽 / "추정"·"자동" + cm 값 오른쪽 */
+.body-form__girth { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
+.body-form__girth-head { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+.body-form__girth-label { color: #374151; }
+.body-form__girth-value { display: flex; align-items: center; gap: 6px; font-weight: 600; color: #1d4ed8; font-variant-numeric: tabular-nums; }
+/* "추정" 표시: 아직 직접 정하지 않은 값 */
+.body-form__girth-tag { font-size: 11px; font-weight: 500; color: #6b7280; background: #f3f4f6; border-radius: 6px; padding: 2px 6px; }
+/* "자동" 버튼: 직접 정한 값을 추정값으로 되돌림 */
+.body-form__girth-reset {
+  font-size: 11px; font-weight: 500; color: #3b82f6; background: #eff6ff;
+  border: 0; border-radius: 6px; padding: 2px 6px; cursor: pointer;
+}
+.body-form__girth-reset:hover { background: #dbeafe; }

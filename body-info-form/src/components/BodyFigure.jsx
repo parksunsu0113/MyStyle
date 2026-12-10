@@ -11,6 +11,9 @@
  *   - weight    : 키와 함께 BMI를 계산해서 몸통·팔·다리 두께(fat)에 반영
  *   - shoulder  : 어깨 너비 (0~100, 클수록 넓음)
  *   - lowerBody : 골반·허벅지·종아리 두께 (0~100, 클수록 두꺼움)
+ *   - chest     : 가슴둘레 cm → 추정값(estimateGirth)보다 크면 가슴 폭이 넓어지고 팔이 바깥으로 밀림
+ *   - waist     : 허리둘레 cm → 추정값보다 크면 허리가 두꺼워짐
+ *                 (추정값과 같으면 키·몸무게로 그린 기본 체형 그대로. 몸 위에 점선 타원으로 위치 표시)
  *   키·몸무게가 비었거나 범위 밖(입력 중)이면 기본 체형(BMI 21)으로 그린다.
  *
  * [그리는 방법]
@@ -25,7 +28,8 @@
  * ============================================================================
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { DEFAULT_SHAPE, LIMITS } from '../constants/body';
+import { DEFAULT_SHAPE } from '../constants/body';
+import { clamp, estimateGirth, lerp, resolveBody } from '../utils/bodySize';
 import './BodyFigure.css';
 
 const CX = 120; // 몸 중심선 x 좌표
@@ -123,13 +127,10 @@ function smoothPath(pts) {
   return d;
 }
 
-/** 성별을 입력하지 않았을 때 쓰는 기본 키 */
-const DEFAULT_HEIGHT = { male: 173, female: 161, '': 167 };
-
-const lerp = (a, b, t) => a + (b - a) * t;
-const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
-/** 값이 LIMITS 범위 안의 숫자면 true (입력 도중 "1", "17" 같은 값은 false) */
-const inRange = (v, key) => typeof v === 'number' && v >= LIMITS[key].min && v <= LIMITS[key].max;
+/** 가슴둘레를 표시하는 y 좌표 (겨드랑이 바로 아래) */
+const CHEST_Y = 120;
+/** 허리둘레를 표시하는 y 좌표 (몸통에서 가장 잘록한 곳) */
+const WAIST_Y = 150;
 
 /**
  * 목표값 객체(target)를 향해 매 프레임 20%씩 다가가는 값을 반환 → 부드러운 변형 애니메이션.
@@ -167,14 +168,18 @@ function useSmooth(target) {
 
 /**
  * 체형 파라미터 → SVG 좌표 계산.
- * @param {{f:number, fat:number, sh:number, lo:number}} p
+ * @param {{f:number, fat:number, sh:number, lo:number, cr:number, wr:number}} p
  *   f: 여성스러움 0(남)~1(여), fat: 몸 두께 배율(1=보통), sh: 어깨 0~1, lo: 하체 0~1
+ *   cr / wr: 가슴·허리둘레 배율 (입력한 둘레 ÷ 추정 둘레, 1 = 기본 체형)
  * 모든 너비 값은 "중심선에서 한쪽까지의 거리"(반폭)이다.
  */
-function buildShape({ f, fat, sh, lo }) {
+function buildShape({ f, fat, sh, lo, cr = 1, wr = 1 }) {
   const nw = 8 + (fat - 1) * 6; // 목 반폭
   const sw = lerp(47, 40, f) * lerp(0.82, 1.18, sh) + (fat - 1) * 8; // 어깨 반폭
-  const wa = lerp(29, 23, f) * fat; // 허리 반폭 (여자일수록 잘록)
+  const wa = lerp(29, 23, f) * fat * wr; // 허리 반폭 (여자일수록 잘록, 허리둘레 반영)
+  // 가슴: 기본 가슴 반폭(sw - 13)에 비해 늘어난/줄어든 양. 몸통 위쪽과 팔 위치를 이만큼 옮긴다
+  const chestDelta = (sw - 13) * (cr - 1);
+  const ch = sw - 13 + chestDelta; // 가슴 반폭 (CHEST_Y 위치)
   const hp = lerp(31, 37, f) * (1 + (fat - 1) * 0.7) * lerp(0.88, 1.15, lo); // 골반 반폭
 
   const ua = 13 * (0.6 + 0.4 * fat); // 위팔 두께
@@ -188,7 +193,7 @@ function buildShape({ f, fat, sh, lo }) {
   const ankleX = kneeX * 0.85; // 발목 중심 x
 
   // 세로 위치(y) 기준점 — 몸 비율을 바꾸려면 여기를 조절
-  // 머리 22~62 / 어깨 86 / 허리 150 / 골반 192(HIP_Y) / 가랑이 205 / 무릎 295 / 발목 381(ANKLE_Y) / 바닥 400
+  // 머리 22~62 / 어깨 86 / 가슴 120(CHEST_Y) / 허리 150(WAIST_Y) / 골반 192(HIP_Y) / 가랑이 205 / 무릎 295 / 발목 381(ANKLE_Y) / 바닥 400
 
   // 몸통 윤곽: 목 왼쪽 → 왼쪽 어깨 → 허리 → 골반 → 가랑이 → 오른쪽으로 대칭
   const L = (dx) => CX - dx;
@@ -197,19 +202,19 @@ function buildShape({ f, fat, sh, lo }) {
     `M ${L(nw)} 56`,
     `L ${L(nw)} 70`,
     `Q ${L(nw)} 82 ${L(sw - 10)} 85.5`, // 승모근 경사 (어깨 끝 둥근 부분은 팔 도형이 그림)
-    `Q ${L(sw - 4)} 87 ${L(sw - 4)} 100`,
-    `Q ${L(sw - 4)} 112 ${L(sw - 13)} 120`, // 겨드랑이 (팔 안쪽으로 들어가야 팔과 몸 사이 틈이 생김)
-    `Q ${L(wa + 2)} 135 ${L(wa)} 150`, // 허리
+    `Q ${L(sw - 4 + chestDelta * 0.6)} 87 ${L(sw - 4 + chestDelta * 0.6)} 100`,
+    `Q ${L(sw - 4 + chestDelta * 0.8)} 112 ${L(ch)} ${CHEST_Y}`, // 겨드랑이·가슴 (팔 안쪽으로 들어가야 팔과 몸 사이 틈이 생김)
+    `Q ${L(lerp(ch, wa, 0.6) + 2)} 135 ${L(wa)} ${WAIST_Y}`, // 허리
     // 허리 → 골반: S자 곡선. 골반 가장 넓은 곳(HIP_Y)에서 방향이 수직이 되게 해서
     // 다리 바깥선(같은 지점에서 수직으로 시작)과 꺾임 없이 하나의 곡선으로 이어짐
     `C ${L(wa)} 166 ${L(hp)} ${HIP_Y - 17} ${L(hp)} ${HIP_Y}`,
     `L ${L(hp - 1)} 205`,
     `L ${R(hp - 1)} 205`,
     `L ${R(hp)} ${HIP_Y}`,
-    `C ${R(hp)} ${HIP_Y - 17} ${R(wa)} 166 ${R(wa)} 150`,
-    `Q ${R(wa + 2)} 135 ${R(sw - 13)} 120`,
-    `Q ${R(sw - 4)} 112 ${R(sw - 4)} 100`,
-    `Q ${R(sw - 4)} 87 ${R(sw - 10)} 85.5`,
+    `C ${R(hp)} ${HIP_Y - 17} ${R(wa)} 166 ${R(wa)} ${WAIST_Y}`,
+    `Q ${R(lerp(ch, wa, 0.6) + 2)} 135 ${R(ch)} ${CHEST_Y}`,
+    `Q ${R(sw - 4 + chestDelta * 0.8)} 112 ${R(sw - 4 + chestDelta * 0.6)} 100`,
+    `Q ${R(sw - 4 + chestDelta * 0.6)} 87 ${R(sw - 10)} 85.5`,
     `Q ${R(nw)} 82 ${R(nw)} 70`,
     `L ${R(nw)} 56 Z`,
   ].join(' ');
@@ -229,9 +234,9 @@ function buildShape({ f, fat, sh, lo }) {
     ].join(' ');
   };
 
-  // 팔: 어깨 → 팔꿈치 → 손목. 몸이 두꺼워지면 팔이 몸통에 묻히지 않게 바깥으로 밀어냄
-  const shoulderX = sw - 5;
-  const elbowX = Math.max(sw, wa + ua / 2 + 3);
+  // 팔: 어깨 → 팔꿈치 → 손목. 몸(가슴·허리)이 두꺼워지면 팔이 몸통에 묻히지 않게 바깥으로 밀어냄
+  const shoulderX = sw - 5 + chestDelta * 0.6;
+  const elbowX = Math.max(sw + chestDelta, wa + ua / 2 + 3);
   const wristX = Math.max(sw - 3, hp + fa / 2 + 3);
 
   // 팔 윤곽 (side: -1 왼쪽, 1 오른쪽)
@@ -263,7 +268,7 @@ function buildShape({ f, fat, sh, lo }) {
     // 맨 앞에 어깨 꼭대기 점을 추가 → 몸통 어깨선에서 팔로 끊김 없이 이어짐
     // 끝은 몸통 안쪽 점으로 닫음(몸통에 가려짐)
     const toScreen = ([dx, y]) => [CX + side * dx, y];
-    const outerPts = [[sw - 15, 89], [sw - 5, 87.4], ...outer].map(toScreen);
+    const outerPts = [[sw - 15, 89], [sw - 5 + chestDelta * 0.5, 87.4], ...outer].map(toScreen);
     const innerPts = inner.reverse().map(toScreen);
     return `${smoothPath(outerPts)} ${smoothPath(innerPts).replace('M', 'L')} L ${CX + side * (shoulderX - 8)} ${ARM_Y.shoulder - 4} Z`;
   };
@@ -275,7 +280,7 @@ function buildShape({ f, fat, sh, lo }) {
   const handScale = clamp(fa / 10.4, 0.9, 1.25) * 1.05;
   const footScale = clamp(0.9 + 0.1 * fat, 0.95, 1.1);
 
-  return { torso, leg, arm, wristX, ankleX, handAngle, handScale, footScale };
+  return { torso, leg, arm, wristX, ankleX, handAngle, handScale, footScale, ch, wa };
 }
 
 /**
@@ -285,6 +290,8 @@ function buildShape({ f, fat, sh, lo }) {
  * @param {'male'|'female'|''} props.gender
  * @param {number} props.shoulder   0~100
  * @param {number} props.lowerBody  0~100
+ * @param {number} [props.chest]    가슴둘레 cm (없으면 추정값)
+ * @param {number} [props.waist]    허리둘레 cm (없으면 추정값)
  */
 export default function BodyFigure({
   height = null,
@@ -292,12 +299,15 @@ export default function BodyFigure({
   gender = '',
   shoulder = DEFAULT_SHAPE,
   lowerBody = DEFAULT_SHAPE,
+  chest,
+  waist,
 }) {
   // ── 1) 입력값 정리: 비었거나 입력 중인 값은 기본값으로 ──
-  const hasHeight = inRange(height, 'height');
-  const hasWeight = inRange(weight, 'weight');
-  const h = hasHeight ? height : DEFAULT_HEIGHT[gender] ?? DEFAULT_HEIGHT[''];
-  const bmi = hasWeight ? weight / (h / 100) ** 2 : 21; // 몸무게 없으면 보통 체형(BMI 21)
+  const { h, bmi, hasHeight, hasWeight } = resolveBody({ gender, height, weight }); // 몸무게 없으면 BMI 21
+  // 둘레: 추정값 대비 배율. 직접 정하지 않았으면 추정값 그대로라 배율 1
+  const est = estimateGirth({ gender, height, weight });
+  const cr = clamp((chest ?? est.chest) / est.chest, 0.7, 1.5);
+  const wr = clamp((waist ?? est.waist) / est.waist, 0.7, 1.6);
 
   // ── 2) 그림용 파라미터 (목표값) ──
   const target = useMemo(
@@ -306,11 +316,13 @@ export default function BodyFigure({
       fat: clamp(1 + (bmi - 21) * 0.045, 0.75, 1.6), // BMI 21 = 1.0
       sh: shoulder / 100,
       lo: lowerBody / 100,
+      cr,
+      wr,
       s: clamp(h, 100, 215) / 200, // 키 → 크기 배율 (그림이 화면을 벗어나지 않게 제한)
       maleHair: gender === 'male' ? 1 : 0,
       femaleHair: gender === 'female' ? 1 : 0,
     }),
-    [gender, bmi, shoulder, lowerBody, h],
+    [gender, bmi, shoulder, lowerBody, h, cr, wr],
   );
 
   // ── 3) 애니메이션 적용된 현재값으로 좌표 계산 ──
@@ -377,6 +389,10 @@ export default function BodyFigure({
             <path d={shape.torso} />
             <circle cx={CX} cy="42" r="20" />
           </g>
+
+          {/* 가슴·허리 둘레 위치 표시 (점선 타원) */}
+          <ellipse className="body-figure__measure" cx={CX} cy={CHEST_Y} rx={shape.ch + 1} ry="3.5" />
+          <ellipse className="body-figure__measure" cx={CX} cy={WAIST_Y} rx={shape.wa + 1} ry="3.5" />
 
           {/* 앞머리 (남녀 공통, 성별 선택 안 하면 숨김) */}
           <path

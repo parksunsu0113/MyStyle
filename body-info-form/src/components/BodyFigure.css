@@ -31,3 +31,6 @@
 .body-figure__shadow { fill: #e2e8f0; }
 
 .body-figure__caption { margin: 0; color: #6b7280; font-size: 14px; }
+
+/* 가슴·허리 둘레 표시선 (몸 위에 그리는 점선 타원) */
+.body-figure__measure { fill: none; stroke: #1d4ed8; stroke-width: 1; stroke-dasharray: 3 2; opacity: .7; }
