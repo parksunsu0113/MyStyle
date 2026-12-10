@@ -55,6 +55,14 @@
 }
 .body-form__unit { color: #6b7280; font-size: 14px; }
 
+/* 체형 슬라이더(어깨넓이, 하체 굵기): 스케치처럼 테두리 박스 안에 제목 / 슬라이더 / 양끝 문구 */
+.body-form__slider-box {
+  display: flex; flex-direction: column; gap: 6px;
+  border: 1.5px solid #d1d5db; border-radius: 10px; padding: 14px 16px 12px;
+}
+.body-form__range { width: 100%; margin: 4px 0; accent-color: #3b82f6; cursor: pointer; }
+.body-form__range-labels { display: flex; justify-content: space-between; color: #6b7280; font-size: 13px; }
+
 /* 에러 메시지 */
 .body-form__error { margin: 0; color: #ef4444; font-size: 13px; }
 

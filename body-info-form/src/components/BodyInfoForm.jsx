@@ -1,61 +1,53 @@
 /**
  * ============================================================================
- * BodyInfoForm.jsx — 키 · 몸무게 · 성별 입력 폼 컴포넌트
+ * BodyInfoForm.jsx — 성별 · 키 · 몸무게 · 어깨넓이 · 하체 굵기 입력 폼
  * ============================================================================
  * [프로젝트] MyStyle (미림마이스터고 1-4 협업 프로젝트)
- * [역할]     사용자의 신체 정보(키, 몸무게, 성별)를 입력받아 검증한 뒤
- *            부모 컴포넌트에 onSubmit 콜백으로 전달한다.
- *            이 데이터는 이후 단계(예: 체형 분석 / 스타일 추천)의 입력값이 된다.
+ * [역할]     사용자의 신체 정보를 입력받아 검증한다.
+ *            - 입력이 바뀔 때마다 onChange로 현재 값을 알려준다 → 옆의 체형 그림(BodyFigure)이 실시간으로 변함
+ *            - "다음" 버튼을 누르면 onSubmit으로 최종 값을 넘긴다 → 이후 단계(스타일 추천 등)의 입력값
  *
  * [사용 예]
  *   <BodyInfoForm
- *     onSubmit={(data) => console.log(data)}   // { height: 170, weight: 65, gender: 'female' }
- *     initialValues={{ height: 170 }}          // 선택: 이전 입력값 복원용
+ *     onChange={(data) => setPreview(data)}  // 입력 중 실시간 값 (미완성 값은 null)
+ *     onSubmit={(data) => setResult(data)}   // 검증 통과한 최종 값
+ *     initialValues={{ height: 170 }}        // 선택: 이전 입력값 복원용
  *   />
  *
+ * [넘겨주는 데이터 형식] (onChange, onSubmit 공통)
+ *   {
+ *     height: number | null,    // cm. 비어 있으면 null (onSubmit 때는 항상 숫자)
+ *     weight: number | null,    // kg
+ *     gender: 'male' | 'female' | '',
+ *     shoulder: number,         // 0~100, 클수록 어깨가 넓음
+ *     lowerBody: number,        // 0~100, 클수록 하체가 두꺼움
+ *   }
+ *
  * [동작 요약]
- *   1. 입력값은 문자열로 state(form)에 보관한다. (입력 중 "17." 같은 중간 상태를 허용하기 위해)
+ *   1. 키·몸무게는 문자열로 state(form)에 보관한다. (입력 중 "17." 같은 중간 상태를 허용하기 위해)
  *   2. 매 렌더마다 validate()로 에러를 계산한다. (에러를 state로 따로 두지 않음)
  *   3. 에러 메시지는 사용자가 해당 필드를 한 번 건드린 뒤(touched)에만 보여준다.
- *   4. 제출 시 문자열 → 숫자로 변환해서 onSubmit에 넘긴다.
+ *   4. 바깥으로 넘길 때는 toData()로 숫자 변환한다.
  *
  * [수정 시 참고]
- *   - 입력 범위를 바꾸려면 LIMITS만 고치면 된다. (검증 문구·단위 표시에 자동 반영)
- *   - 성별 옵션을 추가하려면 GENDERS 배열에 항목을 추가한다. (CSS는 2열 grid라 함께 조정 필요)
- *   - 숫자 필드를 추가하려면: LIMITS에 범위 추가 → validate()의 필드 목록에 추가
- *     → JSX 하단 숫자 입력 필드 배열에 추가 → handleChange의 숫자 필드 조건에 추가
+ *   - 입력 범위·성별 옵션·슬라이더 문구는 src/constants/body.js 에서 바꾼다.
  *   - 스타일은 BodyInfoForm.css (BEM 방식 클래스명: body-form__요소, is-상태)
  * ============================================================================
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { DEFAULT_SHAPE, GENDERS, LIMITS, SHAPE_SLIDERS } from '../constants/body';
 import './BodyInfoForm.css';
 
-/**
- * 숫자 입력 허용 범위와 단위.
- * 검증(validate)과 화면의 단위 표시(body-form__unit)에서 함께 사용한다.
- * 팀 기준이 정해지면 여기 값만 바꾸면 된다.
- */
-const LIMITS = {
-  height: { min: 50, max: 250, unit: 'cm' },
-  weight: { min: 10, max: 300, unit: 'kg' },
-};
-
-/**
- * 성별 선택지.
- * value: onSubmit으로 넘어가는 실제 값 (다른 기능에서 'male' | 'female'로 비교함)
- * label: 화면에 보이는 글자
- */
-const GENDERS = [
-  { value: 'male', label: '남성' },
-  { value: 'female', label: '여성' },
+/** 키·몸무게 입력칸 정보 (같은 구조라 배열로 반복 렌더링) */
+const NUMBER_FIELDS = [
+  { name: 'height', label: '키', placeholder: '키 입력 (예: 170)' },
+  { name: 'weight', label: '몸무게', placeholder: '몸무게 입력 (예: 65)' },
 ];
 
 /**
  * 폼 값을 검사해서 에러 메시지 객체를 반환한다.
  * 에러가 없으면 빈 객체 {} → isValid 판단에 사용.
- *
- * @param {{height: string, weight: string, gender: string}} values  form state (모두 문자열)
- * @returns {{height?: string, weight?: string, gender?: string}}    필드별 에러 메시지
+ * (슬라이더는 항상 0~100 안의 값이라 검사하지 않음)
  */
 function validate({ height, weight, gender }) {
   const errors = {};
@@ -77,20 +69,31 @@ function validate({ height, weight, gender }) {
   return errors;
 }
 
+/** form state(문자열 포함) → 바깥으로 넘길 데이터(숫자)로 변환. 빈 칸은 null */
+function toData(form) {
+  return {
+    height: form.height === '' ? null : Number(form.height),
+    weight: form.weight === '' ? null : Number(form.weight),
+    gender: form.gender,
+    shoulder: form.shoulder,
+    lowerBody: form.lowerBody,
+  };
+}
+
 /**
- * 키 · 몸무게 · 성별 입력 폼
  * @param {object}   props
- * @param {(data: {height: number, weight: number, gender: 'male'|'female'}) => void} [props.onSubmit]
- *        모든 값이 유효할 때 "다음" 버튼을 누르면 호출된다. 숫자는 number 타입으로 변환되어 전달됨.
- * @param {{height?: number, weight?: number, gender?: string}} [props.initialValues]
- *        처음 화면에 채워 둘 값 (뒤로 가기 후 재진입 등). 생략 가능.
+ * @param {(data) => void} [props.onChange]  입력이 바뀔 때마다 호출 (체형 그림 실시간 반영용)
+ * @param {(data) => void} [props.onSubmit]  모든 값이 유효할 때 "다음" 버튼을 누르면 호출
+ * @param {object}   [props.initialValues]   처음 화면에 채워 둘 값. 생략 가능.
  */
-export default function BodyInfoForm({ onSubmit, initialValues = {} }) {
-  // 입력값 state — input 제어를 위해 전부 문자열로 관리 (number로 두면 "17." 입력이 깨짐)
+export default function BodyInfoForm({ onChange, onSubmit, initialValues = {} }) {
+  // 입력값 state — 키·몸무게는 문자열, 슬라이더는 숫자(0~100)
   const [form, setForm] = useState({
     height: initialValues.height?.toString() ?? '',
     weight: initialValues.weight?.toString() ?? '',
     gender: initialValues.gender ?? '',
+    shoulder: initialValues.shoulder ?? DEFAULT_SHAPE,
+    lowerBody: initialValues.lowerBody ?? DEFAULT_SHAPE,
   });
   // 사용자가 한 번이라도 건드린(blur 된) 필드 목록. 처음부터 에러가 빨갛게 뜨는 걸 막기 위함.
   const [touched, setTouched] = useState({});
@@ -99,12 +102,20 @@ export default function BodyInfoForm({ onSubmit, initialValues = {} }) {
   const errors = validate(form);
   const isValid = Object.keys(errors).length === 0;
 
+  // 입력이 바뀔 때마다 부모에게 현재 값을 알려줌 → 옆 체형 그림이 바로 변함
+  // (주의: 부모가 넘기는 onChange는 setState처럼 매 렌더 같은 함수여야 무한 호출이 안 생김)
+  useEffect(() => {
+    onChange?.(toData(form));
+  }, [form, onChange]);
+
+  const setField = (name, value) => setForm((prev) => ({ ...prev, [name]: value }));
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     // 숫자 필드는 "숫자 + 소수점 이하 한 자리"까지만 허용 (예: 170, 170.5)
     // 정규식에 맞지 않는 입력은 state에 반영하지 않아서 아예 타이핑이 안 된다.
     if ((name === 'height' || name === 'weight') && !/^\d*\.?\d{0,1}$/.test(value)) return;
-    setForm((prev) => ({ ...prev, [name]: value }));
+    setField(name, value);
   };
 
   // 포커스가 빠지면 해당 필드를 touched로 표시 → 이때부터 에러 메시지 노출
@@ -115,12 +126,7 @@ export default function BodyInfoForm({ onSubmit, initialValues = {} }) {
     // 제출 시도 시에는 모든 필드의 에러를 보여준다
     setTouched({ height: true, weight: true, gender: true });
     if (!isValid) return;
-    // 부모에게는 숫자 타입으로 변환해서 전달
-    onSubmit?.({
-      height: Number(form.height),
-      weight: Number(form.weight),
-      gender: form.gender,
-    });
+    onSubmit?.(toData(form));
   };
 
   // touched 된 필드에 에러가 있을 때만 에러 메시지 문자열을 반환 (없으면 falsy)
@@ -130,7 +136,7 @@ export default function BodyInfoForm({ onSubmit, initialValues = {} }) {
     // noValidate: 브라우저 기본 검증 말풍선 대신 위의 validate()만 사용
     <form className="body-form" onSubmit={handleSubmit} noValidate>
       <h2 className="body-form__title">신체 정보 입력</h2>
-      <p className="body-form__desc">정확한 결과를 위해 키, 몸무게, 성별을 입력해 주세요.</p>
+      <p className="body-form__desc">입력한 대로 왼쪽 사람의 체형이 바뀌어요.</p>
 
       {/* ── 성별: 라디오 버튼을 숨기고 label 전체를 버튼처럼 보이게 함 (CSS 참고) ── */}
       <fieldset className="body-form__field">
@@ -159,11 +165,8 @@ export default function BodyInfoForm({ onSubmit, initialValues = {} }) {
         {showError('gender') && <p className="body-form__error">{errors.gender}</p>}
       </fieldset>
 
-      {/* ── 숫자 입력 필드(키, 몸무게): 같은 구조라 배열로 반복 렌더링 ── */}
-      {[
-        { name: 'height', label: '키', placeholder: '예: 170' },
-        { name: 'weight', label: '몸무게', placeholder: '예: 65' },
-      ].map(({ name, label, placeholder }) => (
+      {/* ── 숫자 입력 필드(키, 몸무게) ── */}
+      {NUMBER_FIELDS.map(({ name, label, placeholder }) => (
         <div className="body-form__field" key={name}>
           <label className="body-form__label" htmlFor={name}>{label}</label>
           <div className={`body-form__input-wrap ${showError(name) ? 'has-error' : ''}`}>
@@ -183,6 +186,27 @@ export default function BodyInfoForm({ onSubmit, initialValues = {} }) {
             <span className="body-form__unit">{LIMITS[name].unit}</span>
           </div>
           {showError(name) && <p className="body-form__error">{errors[name]}</p>}
+        </div>
+      ))}
+
+      {/* ── 체형 슬라이더(어깨넓이, 하체 굵기) ──
+          스케치대로 왼쪽 = 넓음/두꺼움 이라서, 슬라이더 값은 (100 - 데이터 값)으로 뒤집어서 씀 */}
+      {SHAPE_SLIDERS.map(({ name, label, leftText, rightText }) => (
+        <div className="body-form__slider-box" key={name}>
+          <label className="body-form__label" htmlFor={name}>{label}</label>
+          <input
+            id={name}
+            className="body-form__range"
+            type="range"
+            min="0"
+            max="100"
+            value={100 - form[name]}
+            onChange={(e) => setField(name, 100 - Number(e.target.value))}
+          />
+          <div className="body-form__range-labels">
+            <span>{leftText}</span>
+            <span>{rightText}</span>
+          </div>
         </div>
       ))}
 

@@ -1,0 +1,41 @@
+/* App.css — 전체 화면 레이아웃 (왼쪽 체형 그림 / 오른쪽 입력 폼) */
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 16px;
+  box-sizing: border-box;
+}
+
+/* PC: 2단, 모바일(720px 이하): 1단 */
+.app__layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* 흰색 카드 박스 */
+.app__card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .06), 0 8px 24px rgba(0, 0, 0, .04);
+}
+
+/* 그림 카드는 스크롤해도 화면에 붙어 있게 (폼이 길어질 때 대비) */
+.app__figure {
+  position: sticky;
+  top: 24px;
+  padding: 24px 16px;
+}
+
+.app__debug {
+  max-width: 400px;
+  margin: 24px auto 0;
+  text-align: left;
+}
+
+@media (max-width: 720px) {
+  .app__layout { grid-template-columns: 1fr; }
+  .app__figure { position: static; }
+}

@@ -1,0 +1,33 @@
+/*
+ * BodyFigure.css — 체형 그림(SVG) 스타일
+ * 팔·다리는 stroke(선)로, 몸통·머리는 fill(채우기)로 그리기 때문에
+ * .body-figure__body 안에서는 fill과 stroke를 같은 색으로 맞춰 하나의 실루엣처럼 보이게 한다.
+ */
+
+.body-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.body-figure__svg { width: 100%; max-width: 320px; height: auto; }
+
+/* 몸 색상: 몸 색을 바꾸려면 아래 두 값을 같이 바꿀 것 */
+.body-figure__body { fill: #93b4f0; stroke: #93b4f0; stroke-linecap: round; }
+/* 손가락·발가락 사이 구분선 (몸 색보다 살짝 진하게) */
+.body-figure__body .body-figure__detail { fill: none; stroke: #7096dc; stroke-width: .7; }
+/* 머리카락 */
+.body-figure__hair { fill: #334155; transition: opacity .25s; }
+
+/* 눈금자 (50cm 간격 점선) */
+.body-figure__ruler line { stroke: #e5e7eb; stroke-dasharray: 3 4; }
+.body-figure__ruler text { fill: #9ca3af; font-size: 10px; }
+
+/* 키 표시선 */
+.body-figure__marker line { stroke: #3b82f6; stroke-dasharray: 4 3; }
+.body-figure__marker text { fill: #1d4ed8; font-size: 12px; font-weight: 600; }
+
+.body-figure__shadow { fill: #e2e8f0; }
+
+.body-figure__caption { margin: 0; color: #6b7280; font-size: 14px; }
