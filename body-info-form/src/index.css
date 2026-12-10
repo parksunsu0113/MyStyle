@@ -1,0 +1,2 @@
+/* index.css — 전역 스타일 (페이지 배경 등). 컴포넌트별 스타일은 components/*.css 에 작성 */
+body { margin: 0; background: #f9fafb; min-height: 100vh; }
