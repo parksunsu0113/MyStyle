@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-10T22:16:18+09:00",
+  "repository": "parksunsu0113/MyStyle",
+  "fork": false,
+  "default_branch": "main",
+  "push_permission": true,
+  "target_branch": "장경준선배",
+  "remote_heads": {
+    "main": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "박경은": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "박윤우": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "백수민": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "변지현": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "신선혜": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "안지민": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "이가흔": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "장경준선배": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "조예지": "206709f2221b00d024949db2b7a4daf9500948bb"
+  },
+  "approved_by": "user follow-up in current chat",
+  "force": false,
+  "refspec": "HEAD:refs/heads/장경준선배"
+}

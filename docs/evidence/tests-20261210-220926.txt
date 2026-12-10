@@ -1,0 +1,40 @@
+동일 예약 구간 이미 완료
+test_conflict_marker (test_control.AnalyzerTests) ... ok
+test_dedup_resolved_reopened (test_control.AnalyzerTests) ... ok
+test_duplicate_file (test_control.AnalyzerTests) ... ok
+test_json_syntax (test_control.AnalyzerTests) ... ok
+test_missing_relative_import (test_control.AnalyzerTests) ... ok
+test_nearest_package (test_control.AnalyzerTests) ... ok
+test_no_code_is_not_normal (test_control.AnalyzerTests) ... ok
+test_python_parent_import (test_control.AnalyzerTests) ... ok
+test_python_relative_import (test_control.AnalyzerTests) ... ok
+test_python_syntax_never_executes (test_control.AnalyzerTests) ... ok
+test_relative_import_resolves_index (test_control.AnalyzerTests) ... ok
+test_secrets_are_redacted (test_control.AnalyzerTests) ... ok
+test_undeclared_dependency_and_builtin (test_control.AnalyzerTests) ... ok
+test_valid_python (test_control.AnalyzerTests) ... ok
+test_active_lock_cannot_be_recovered (test_control.PersistenceTests) ... ok
+test_atomic_and_backup_recovery (test_control.PersistenceTests) ... ok
+test_corrupt_state_does_not_destroy_backup (test_control.PersistenceTests) ... ok
+test_lock_blocks_concurrent_and_cleans_after_failure (test_control.PersistenceTests) ... ok
+test_managed_preserves_human_notes (test_control.PersistenceTests) ... ok
+test_unmanaged_document_is_not_overwritten (test_control.PersistenceTests) ... ok
+test_initial_no_code_and_cache_without_checkout (test_control.RepositoryTests) ... ok
+test_main_and_other_checkout_blocked (test_control.RepositoryTests) ... ok
+test_new_commit_detection_error_report_and_resolution (test_control.RepositoryTests) ... ok
+test_render_metrics_links_svg_and_history (test_control.RepositoryTests) ... ok
+test_scope_guard_and_wrong_target (test_control.RepositoryTests) ... ok
+test_size_limit_marks_partial (test_control.RepositoryTests) ... ok
+test_timeout_does_not_publish_partial_state (test_control.RepositoryTests) ... ok
+test_unexpected_remote_and_subdirectory_blocked (test_control.RepositoryTests) ... ok
+test_wrong_remote_and_push_url_blocked (test_control.RepositoryTests) ... ok
+test_next_kst_slot (test_control.ScheduleTests) ... ok
+test_scheduler_due (test_control.ScheduleTests) ... ok
+test_scheduler_failure_is_retryable_and_logs_preserved (test_control.ScheduleTests) ... ok
+test_scheduler_success_is_not_repeated (test_control.ScheduleTests) ... ok
+test_scheduler_timeout_releases_lock (test_control.ScheduleTests) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 12.296s
+
+OK

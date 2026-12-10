@@ -1,0 +1,135 @@
+[
+  {
+    "id": "T01",
+    "priority": "P1",
+    "status": "done",
+    "title": "저장소·브랜치 확인 및 로컬 쓰기 안전장치",
+    "evidence": "scripts/control.py, .control-hooks/pre-push"
+  },
+  {
+    "id": "T02",
+    "priority": "P1",
+    "status": "done",
+    "title": "Markdown 문서 체계와 기존 README 보존",
+    "evidence": "docs/, docs/archive/README.initial.md"
+  },
+  {
+    "id": "T03",
+    "priority": "P1",
+    "status": "done",
+    "title": "실제 원격 브랜치 초기 조사",
+    "evidence": "docs/evidence/state.json: branches"
+  },
+  {
+    "id": "T04",
+    "priority": "P1",
+    "status": "done",
+    "title": "코드 비실행 정적 검사 엔진",
+    "evidence": "scripts/control.py: analyze"
+  },
+  {
+    "id": "T05",
+    "priority": "P1",
+    "status": "done",
+    "title": "신규 커밋 감지와 동일 SHA 캐시",
+    "evidence": "tests/test_control.py: RepositoryTests"
+  },
+  {
+    "id": "T06",
+    "priority": "P1",
+    "status": "done",
+    "title": "오류 보고·중복 방지·해결 상태 추적",
+    "evidence": "tests/test_control.py: AnalyzerTests, RepositoryTests"
+  },
+  {
+    "id": "T07",
+    "priority": "P1",
+    "status": "done",
+    "title": "작업 원장과 Markdown 상태 동기화",
+    "evidence": "scripts/dashboard.py: render"
+  },
+  {
+    "id": "T08",
+    "priority": "P1",
+    "status": "done",
+    "title": "라이트·다크 SVG 카드·진행률·7일 그래프",
+    "evidence": "assets/dashboard/"
+  },
+  {
+    "id": "T09",
+    "priority": "P1",
+    "status": "done",
+    "title": "잠금·제한시간·로그·백업 복구",
+    "evidence": "tests/test_control.py: PersistenceTests"
+  },
+  {
+    "id": "T10",
+    "priority": "P1",
+    "status": "done",
+    "title": "KST 09시·18시 외부 예약 진입점",
+    "evidence": "scripts/scheduled_run.py, scripts/run-scheduled.ps1"
+  },
+  {
+    "id": "T11",
+    "priority": "P1",
+    "status": "done",
+    "title": "격리 fixture 전체 자동화 테스트",
+    "evidence": "docs/TEST_REPORT.md"
+  },
+  {
+    "id": "T12",
+    "priority": "P1",
+    "status": "done",
+    "title": "로컬 README 시각 검수와 링크·수치 검증",
+    "evidence": "docs/evidence/visual-review.json"
+  },
+  {
+    "id": "T13",
+    "priority": "P1",
+    "status": "done",
+    "title": "작업 전후 원격 SHA 안전 비교",
+    "evidence": "docs/evidence/remote-safety.json"
+  },
+  {
+    "id": "T14",
+    "priority": "P1",
+    "status": "done",
+    "title": "최종 보고와 AI 인계 문서 동기화",
+    "evidence": "docs/FINAL_REPORT.md"
+  },
+  {
+    "id": "T15",
+    "priority": "P2",
+    "status": "active",
+    "title": "사용자 승인 후 지정 브랜치 원격 반영",
+    "evidence": "docs/raw/PUBLISH_APPROVAL.md"
+  },
+  {
+    "id": "T16",
+    "priority": "P2",
+    "status": "waiting",
+    "title": "읽기 전용 상시 runner 연결 및 실제 예약 확인",
+    "evidence": "GitHub schedule은 기본 branch main 필요; main 변경 금지로 대기"
+  },
+  {
+    "id": "T17",
+    "priority": "P1",
+    "status": "active",
+    "title": "지정 브랜치 GitHub Actions 실제 실행 검증",
+    "evidence": ".github/workflows/control-center.yml"
+  },
+  {
+    "id": "T18",
+    "priority": "P1",
+    "status": "active",
+    "title": "원본 GitHub README·SVG 게시 검증",
+    "evidence": "게시 후 원본 페이지·원본 이미지 검증 예정"
+  },
+  {
+    "id": "T19",
+    "priority": "P1",
+    "status": "active",
+    "title": "게시 후 main·팀원 SHA 불변 검증",
+    "evidence": "게시 직전·직후 원격 목록 비교 예정"
+  }
+]

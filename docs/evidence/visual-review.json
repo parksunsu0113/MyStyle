@@ -1,0 +1,178 @@
+{
+  "at": "2026-12-10T13:09:41.426Z",
+  "method": "Local Markdown HTML + Chrome CDP; GitHub hosted rendering and physical mobile device unverified",
+  "results": [
+    {
+      "name": "desktop-light",
+      "title": "MyStyle README — local preview",
+      "viewport": 1100,
+      "scroll": 1085,
+      "images": [
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/tasks-light.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/branches-light.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/findings-light.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/tests-light.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/runs-light.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/runner-light.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/progress-light.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/history-light.svg",
+          "loaded": true
+        }
+      ],
+      "theme": "light",
+      "screenshot": "docs/evidence/dashboard-desktop-light.png",
+      "height": 3041
+    },
+    {
+      "name": "desktop-dark",
+      "title": "MyStyle README — local preview",
+      "viewport": 1100,
+      "scroll": 1085,
+      "images": [
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/tasks-dark.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/branches-dark.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/findings-dark.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/tests-dark.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/runs-dark.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/runner-dark.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/progress-dark.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/history-dark.svg",
+          "loaded": true
+        }
+      ],
+      "theme": "dark",
+      "screenshot": "docs/evidence/dashboard-desktop-dark.png",
+      "height": 3041
+    },
+    {
+      "name": "mobile-light",
+      "title": "MyStyle README — local preview",
+      "viewport": 390,
+      "scroll": 390,
+      "images": [
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/tasks-light.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/branches-light.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/findings-light.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/tests-light.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/runs-light.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/runner-light.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/progress-light.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/history-light.svg",
+          "loaded": true
+        }
+      ],
+      "theme": "light",
+      "screenshot": "docs/evidence/dashboard-mobile-light.png",
+      "height": 4093
+    },
+    {
+      "name": "mobile-dark",
+      "title": "MyStyle README — local preview",
+      "viewport": 390,
+      "scroll": 390,
+      "images": [
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/tasks-dark.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/branches-dark.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/findings-dark.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/tests-dark.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/runs-dark.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/runner-dark.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/progress-dark.svg",
+          "loaded": true
+        },
+        {
+          "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/history-dark.svg",
+          "loaded": true
+        }
+      ],
+      "theme": "dark",
+      "screenshot": "docs/evidence/dashboard-mobile-dark.png",
+      "height": 4093
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "repository": "parksunsu0113/MyStyle",
+  "branch": "장경준선배",
+  "schedule_hours_kst": [9, 18],
+  "timeout_seconds": 300,
+  "max_files": 500,
+  "max_blob_bytes": 524288,
+  "max_total_bytes": 8388608
+}

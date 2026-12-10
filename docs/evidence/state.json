@@ -1,0 +1,461 @@
+{
+  "schema": 1,
+  "branches": {
+    "main": {
+      "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "checked_at": "2026-12-10T22:03:24+09:00",
+      "signature": "b0c92c8ed7a9a832949751e7e7a72b8195cd3462d3245d50111c61aecd47a1f6",
+      "status": "no-code",
+      "files": 1,
+      "code_files": 0,
+      "checks": {
+        "python_syntax": 0,
+        "json_syntax": 0,
+        "relative_imports": 0,
+        "dependency_manifests": 0,
+        "conflict_markers": 0,
+        "security_patterns": 0,
+        "duplicate_files": 0
+      },
+      "skipped": [],
+      "changed_files": [
+        "README.md"
+      ],
+      "previous_sha": null,
+      "commit": "Initial commit",
+      "possible_conflicts": [],
+      "unverified": [
+        "코드 실행",
+        "빌드",
+        "프로젝트 테스트",
+        "외부 패키지 설치/존재",
+        "JS/TS 및 Python 외 언어 문법",
+        "의미 기반 중복 코드",
+        "실제 merge 충돌"
+      ]
+    },
+    "박경은": {
+      "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "checked_at": "2026-12-10T22:03:24+09:00",
+      "signature": "b0c92c8ed7a9a832949751e7e7a72b8195cd3462d3245d50111c61aecd47a1f6",
+      "status": "no-code",
+      "files": 1,
+      "code_files": 0,
+      "checks": {
+        "python_syntax": 0,
+        "json_syntax": 0,
+        "relative_imports": 0,
+        "dependency_manifests": 0,
+        "conflict_markers": 0,
+        "security_patterns": 0,
+        "duplicate_files": 0
+      },
+      "skipped": [],
+      "changed_files": [
+        "README.md"
+      ],
+      "previous_sha": null,
+      "commit": "Initial commit",
+      "possible_conflicts": [],
+      "unverified": [
+        "코드 실행",
+        "빌드",
+        "프로젝트 테스트",
+        "외부 패키지 설치/존재",
+        "JS/TS 및 Python 외 언어 문법",
+        "의미 기반 중복 코드",
+        "실제 merge 충돌"
+      ]
+    },
+    "박윤우": {
+      "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "checked_at": "2026-12-10T22:03:24+09:00",
+      "signature": "b0c92c8ed7a9a832949751e7e7a72b8195cd3462d3245d50111c61aecd47a1f6",
+      "status": "no-code",
+      "files": 1,
+      "code_files": 0,
+      "checks": {
+        "python_syntax": 0,
+        "json_syntax": 0,
+        "relative_imports": 0,
+        "dependency_manifests": 0,
+        "conflict_markers": 0,
+        "security_patterns": 0,
+        "duplicate_files": 0
+      },
+      "skipped": [],
+      "changed_files": [
+        "README.md"
+      ],
+      "previous_sha": null,
+      "commit": "Initial commit",
+      "possible_conflicts": [],
+      "unverified": [
+        "코드 실행",
+        "빌드",
+        "프로젝트 테스트",
+        "외부 패키지 설치/존재",
+        "JS/TS 및 Python 외 언어 문법",
+        "의미 기반 중복 코드",
+        "실제 merge 충돌"
+      ]
+    },
+    "백수민": {
+      "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "checked_at": "2026-12-10T22:03:24+09:00",
+      "signature": "b0c92c8ed7a9a832949751e7e7a72b8195cd3462d3245d50111c61aecd47a1f6",
+      "status": "no-code",
+      "files": 1,
+      "code_files": 0,
+      "checks": {
+        "python_syntax": 0,
+        "json_syntax": 0,
+        "relative_imports": 0,
+        "dependency_manifests": 0,
+        "conflict_markers": 0,
+        "security_patterns": 0,
+        "duplicate_files": 0
+      },
+      "skipped": [],
+      "changed_files": [
+        "README.md"
+      ],
+      "previous_sha": null,
+      "commit": "Initial commit",
+      "possible_conflicts": [],
+      "unverified": [
+        "코드 실행",
+        "빌드",
+        "프로젝트 테스트",
+        "외부 패키지 설치/존재",
+        "JS/TS 및 Python 외 언어 문법",
+        "의미 기반 중복 코드",
+        "실제 merge 충돌"
+      ]
+    },
+    "변지현": {
+      "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "checked_at": "2026-12-10T22:03:24+09:00",
+      "signature": "b0c92c8ed7a9a832949751e7e7a72b8195cd3462d3245d50111c61aecd47a1f6",
+      "status": "no-code",
+      "files": 1,
+      "code_files": 0,
+      "checks": {
+        "python_syntax": 0,
+        "json_syntax": 0,
+        "relative_imports": 0,
+        "dependency_manifests": 0,
+        "conflict_markers": 0,
+        "security_patterns": 0,
+        "duplicate_files": 0
+      },
+      "skipped": [],
+      "changed_files": [
+        "README.md"
+      ],
+      "previous_sha": null,
+      "commit": "Initial commit",
+      "possible_conflicts": [],
+      "unverified": [
+        "코드 실행",
+        "빌드",
+        "프로젝트 테스트",
+        "외부 패키지 설치/존재",
+        "JS/TS 및 Python 외 언어 문법",
+        "의미 기반 중복 코드",
+        "실제 merge 충돌"
+      ]
+    },
+    "신선혜": {
+      "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "checked_at": "2026-12-10T22:03:24+09:00",
+      "signature": "b0c92c8ed7a9a832949751e7e7a72b8195cd3462d3245d50111c61aecd47a1f6",
+      "status": "no-code",
+      "files": 1,
+      "code_files": 0,
+      "checks": {
+        "python_syntax": 0,
+        "json_syntax": 0,
+        "relative_imports": 0,
+        "dependency_manifests": 0,
+        "conflict_markers": 0,
+        "security_patterns": 0,
+        "duplicate_files": 0
+      },
+      "skipped": [],
+      "changed_files": [
+        "README.md"
+      ],
+      "previous_sha": null,
+      "commit": "Initial commit",
+      "possible_conflicts": [],
+      "unverified": [
+        "코드 실행",
+        "빌드",
+        "프로젝트 테스트",
+        "외부 패키지 설치/존재",
+        "JS/TS 및 Python 외 언어 문법",
+        "의미 기반 중복 코드",
+        "실제 merge 충돌"
+      ]
+    },
+    "안지민": {
+      "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "checked_at": "2026-12-10T22:03:24+09:00",
+      "signature": "b0c92c8ed7a9a832949751e7e7a72b8195cd3462d3245d50111c61aecd47a1f6",
+      "status": "no-code",
+      "files": 1,
+      "code_files": 0,
+      "checks": {
+        "python_syntax": 0,
+        "json_syntax": 0,
+        "relative_imports": 0,
+        "dependency_manifests": 0,
+        "conflict_markers": 0,
+        "security_patterns": 0,
+        "duplicate_files": 0
+      },
+      "skipped": [],
+      "changed_files": [
+        "README.md"
+      ],
+      "previous_sha": null,
+      "commit": "Initial commit",
+      "possible_conflicts": [],
+      "unverified": [
+        "코드 실행",
+        "빌드",
+        "프로젝트 테스트",
+        "외부 패키지 설치/존재",
+        "JS/TS 및 Python 외 언어 문법",
+        "의미 기반 중복 코드",
+        "실제 merge 충돌"
+      ]
+    },
+    "이가흔": {
+      "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "checked_at": "2026-12-10T22:03:24+09:00",
+      "signature": "b0c92c8ed7a9a832949751e7e7a72b8195cd3462d3245d50111c61aecd47a1f6",
+      "status": "no-code",
+      "files": 1,
+      "code_files": 0,
+      "checks": {
+        "python_syntax": 0,
+        "json_syntax": 0,
+        "relative_imports": 0,
+        "dependency_manifests": 0,
+        "conflict_markers": 0,
+        "security_patterns": 0,
+        "duplicate_files": 0
+      },
+      "skipped": [],
+      "changed_files": [
+        "README.md"
+      ],
+      "previous_sha": null,
+      "commit": "Initial commit",
+      "possible_conflicts": [],
+      "unverified": [
+        "코드 실행",
+        "빌드",
+        "프로젝트 테스트",
+        "외부 패키지 설치/존재",
+        "JS/TS 및 Python 외 언어 문법",
+        "의미 기반 중복 코드",
+        "실제 merge 충돌"
+      ]
+    },
+    "장경준선배": {
+      "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "checked_at": "2026-12-10T22:03:24+09:00",
+      "signature": "b0c92c8ed7a9a832949751e7e7a72b8195cd3462d3245d50111c61aecd47a1f6",
+      "status": "no-code",
+      "files": 1,
+      "code_files": 0,
+      "checks": {
+        "python_syntax": 0,
+        "json_syntax": 0,
+        "relative_imports": 0,
+        "dependency_manifests": 0,
+        "conflict_markers": 0,
+        "security_patterns": 0,
+        "duplicate_files": 0
+      },
+      "skipped": [],
+      "changed_files": [
+        "README.md"
+      ],
+      "previous_sha": null,
+      "commit": "Initial commit",
+      "possible_conflicts": [],
+      "unverified": [
+        "코드 실행",
+        "빌드",
+        "프로젝트 테스트",
+        "외부 패키지 설치/존재",
+        "JS/TS 및 Python 외 언어 문법",
+        "의미 기반 중복 코드",
+        "실제 merge 충돌"
+      ]
+    },
+    "조예지": {
+      "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "checked_at": "2026-12-10T22:03:24+09:00",
+      "signature": "b0c92c8ed7a9a832949751e7e7a72b8195cd3462d3245d50111c61aecd47a1f6",
+      "status": "no-code",
+      "files": 1,
+      "code_files": 0,
+      "checks": {
+        "python_syntax": 0,
+        "json_syntax": 0,
+        "relative_imports": 0,
+        "dependency_manifests": 0,
+        "conflict_markers": 0,
+        "security_patterns": 0,
+        "duplicate_files": 0
+      },
+      "skipped": [],
+      "changed_files": [
+        "README.md"
+      ],
+      "previous_sha": null,
+      "commit": "Initial commit",
+      "possible_conflicts": [],
+      "unverified": [
+        "코드 실행",
+        "빌드",
+        "프로젝트 테스트",
+        "외부 패키지 설치/존재",
+        "JS/TS 및 Python 외 언어 문법",
+        "의미 기반 중복 코드",
+        "실제 merge 충돌"
+      ]
+    }
+  },
+  "findings": [],
+  "runs": [
+    {
+      "started_at": "2026-12-10T22:03:24+09:00",
+      "mode": "static-only",
+      "source": "real-remote",
+      "checked": [
+        "main",
+        "박경은",
+        "박윤우",
+        "백수민",
+        "변지현",
+        "신선혜",
+        "안지민",
+        "이가흔",
+        "장경준선배",
+        "조예지"
+      ],
+      "cached": [],
+      "status": "success",
+      "finished_at": "2026-12-10T22:03:27+09:00"
+    },
+    {
+      "started_at": "2026-12-10T22:04:03+09:00",
+      "mode": "static-only",
+      "source": "real-remote",
+      "checked": [],
+      "cached": [
+        "박경은"
+      ],
+      "status": "success",
+      "finished_at": "2026-12-10T22:04:04+09:00"
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-10T22:03:24+09:00",
+      "actor": "AI",
+      "message": "지정 브랜치에서 로컬 관제센터 구현; 원격 소스 실행 경로 없음"
+    },
+    {
+      "at": "2026-12-10T22:03:27+09:00",
+      "actor": "script",
+      "message": "원격 정적 검사 10개 / 동일 커밋 재사용 0개"
+    },
+    {
+      "at": "2026-12-10T22:04:02+09:00",
+      "actor": "script",
+      "message": "자동화 자체 테스트 종료 코드 0"
+    },
+    {
+      "at": "2026-12-10T22:04:04+09:00",
+      "actor": "script",
+      "message": "원격 정적 검사 0개 / 동일 커밋 재사용 1개"
+    },
+    {
+      "at": "2026-12-10T22:05:14+09:00",
+      "actor": "script",
+      "message": "자동화 자체 테스트 종료 코드 0"
+    },
+    {
+      "at": "2026-12-10T22:08:20+09:00",
+      "actor": "script",
+      "message": "자동화 자체 테스트 종료 코드 0"
+    },
+    {
+      "at": "2026-12-10T22:08:34+09:00",
+      "actor": "AI",
+      "message": "로컬 구현·34개 자체 테스트·4개 화면 검수·원격 SHA 불변 확인; 원격 반영 및 runner 연결 대기"
+    },
+    {
+      "at": "2026-12-10T22:09:26+09:00",
+      "actor": "script",
+      "message": "자동화 자체 테스트 종료 코드 0"
+    },
+    {
+      "at": "2026-12-10T22:13:22+09:00",
+      "actor": "AI",
+      "message": "사용자 원격 반영 승인 확인; 지정 브랜치 게시와 Actions 실제 실행 검증 시작"
+    },
+    {
+      "at": "2026-12-10T22:14:49+09:00",
+      "actor": "script",
+      "message": "자동화 자체 테스트 종료 코드 0"
+    },
+    {
+      "at": "2026-12-10T22:15:35+09:00",
+      "actor": "script",
+      "message": "자동화 자체 테스트 종료 코드 0"
+    }
+  ],
+  "tests": {
+    "at": "2026-12-10T22:15:35+09:00",
+    "command": "python -m unittest discover -s tests -v",
+    "returncode": 0,
+    "count": 34,
+    "evidence": "docs/evidence/tests-20261210-221535.txt",
+    "scope": "격리 fixture·자동화 자체 테스트; 팀원 코드 실행 아님"
+  },
+  "rendered_at": "2026-12-10T22:16:18+09:00",
+  "remote_audits": [],
+  "remote_heads": {
+    "main": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "박경은": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "박윤우": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "백수민": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "변지현": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "신선혜": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "안지민": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "이가흔": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "장경준선배": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "조예지": "206709f2221b00d024949db2b7a4daf9500948bb"
+  },
+  "inventory_at": "2026-12-10T22:04:03+09:00",
+  "deployment": {
+    "publication": "pending",
+    "actions": {
+      "status": "pending"
+    },
+    "schedule": {
+      "status": "blocked-default-branch",
+      "default_branch": "main",
+      "cron_utc": "0 0,9 * * *",
+      "reason": "schedule requires workflow on default branch; main changes prohibited"
+    }
+  }
+}

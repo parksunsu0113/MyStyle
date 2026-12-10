@@ -1,0 +1,198 @@
+"""Render managed Markdown sections and repository-local, theme-aware SVGs."""
+from collections import Counter
+from datetime import datetime, timedelta
+from html import escape
+import json
+from pathlib import Path
+
+from control import BRANCH, KST, REPOSITORY, atomic, git, next_slot, now, read_json
+
+START = "<!-- CONTROL:CENTER:START -->"
+END = "<!-- CONTROL:CENTER:END -->"
+LABELS = {"no-code": "검사 대상 코드 없음", "partial": "부분 검사", "issues": "검토 항목 발견", "static-clean": "정적 규칙 통과"}
+
+
+def cell(value):
+    return escape(str(value)).replace("|", "&#124;").replace("\n", " ").replace("\r", " ")
+
+
+def metrics(state, tasks):
+    counts = Counter(t["status"] for t in tasks)
+    heads = state.get("remote_heads", {})
+    team = {b for b in heads if b not in {"main", BRANCH}}
+    checked = {b: v for b, v in state["branches"].items() if b in team and v["sha"] == heads[b]}
+    findings = state["findings"]
+    return {"total": len(tasks), "done": counts["done"], "active": counts["active"], "waiting": counts["waiting"],
+            "failed": counts["failed"], "progress": round(100 * counts["done"] / len(tasks)) if tasks else 0,
+            "team_branches": len(team), "checked": len(checked), "normal": sum(v["status"] == "static-clean" for v in checked.values()),
+            "no_code": sum(v["status"] == "no-code" for v in checked.values()),
+            "errors": len(findings), "resolved": sum(f["status"] == "resolved" for f in findings),
+            "unresolved": sum(f["status"] == "open" for f in findings),
+            "today_runs": sum(r["started_at"][:10] == datetime.now(KST).date().isoformat() for r in state["runs"]),
+            "test_count": (state.get("tests") or {}).get("count")}
+
+
+def managed(path, title, content):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    block = START + "\n" + content.rstrip() + "\n" + END
+    if path.exists():
+        text = path.read_text(encoding="utf-8")
+        if START not in text or END not in text:
+            raise RuntimeError(f"소유하지 않은 기존 문서 덮어쓰기 차단: {path}")
+        before, rest = text.split(START, 1)
+        _, after = rest.split(END, 1)
+        text = before + block + after
+    else:
+        text = f"# {title}\n\n{block}\n"
+    if not path.exists() or path.read_text(encoding="utf-8") != text:
+        temp = path.with_name(path.name + ".tmp")
+        temp.write_text(text, encoding="utf-8")
+        temp.replace(path)
+
+
+def svg(body, width, height, dark, label):
+    bg, panel, ink, muted, border = ("#0b1120", "#111c30", "#edf5ff", "#91a5be", "#263751") if dark else ("#f5f8fd", "#ffffff", "#12243b", "#516781", "#d7e2ef")
+    style = f".bg{{fill:{bg}}}.panel{{fill:{panel};stroke:{border}}}.ink{{fill:{ink}}}.muted{{fill:{muted}}}.accent{{fill:#31b8a2}}text{{font-family:Segoe UI,Arial,sans-serif}}"
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{escape(label, quote=True)}"><title>{escape(label)}</title><style>{style}</style>{body}</svg>\n'
+
+
+def assets(root, state, m):
+    folder = root / "assets/dashboard"
+    folder.mkdir(parents=True, exist_ok=True)
+    deployment = state.get("deployment", {})
+    blocked = deployment.get("schedule", {}).get("status") == "blocked-default-branch"
+    cards = [("tasks", "TASKS COMPLETED", f"{m['done']} / {m['total']}", f"{m['active']} active · {m['waiting']} waiting · {m['failed']} failed"),
+             ("branches", "TEAM BRANCHES INSPECTED", f"{m['checked']} / {m['team_branches']}", f"{m['no_code']} no code · {m['normal']} static clean"),
+             ("findings", "OPEN FINDINGS", str(m["unresolved"]), f"{m['errors']} detected · {m['resolved']} resolved"),
+             ("tests", "AUTOMATION TEST CASES", str(m["test_count"]) if m["test_count"] is not None else "—", "PASSED" if state.get("tests") and state["tests"]["returncode"] == 0 else "NOT VERIFIED / FAILED"),
+             ("runs", "INSPECTION RUNS TODAY", str(m["today_runs"]), "KST · recorded remote inspections"),
+             ("runner", "SCHEDULED RUNNER", "BLOCKED" if blocked else "OFFLINE", "Default branch policy · main unchanged" if blocked else "09:00 / 18:00 KST · not connected")]
+    for dark in (False, True):
+        theme = "dark" if dark else "light"
+        for name, label, value, subtitle in cards:
+            body = f'<rect x="1" y="1" width="278" height="122" rx="14" class="panel"/><rect x="18" y="20" width="4" height="15" rx="2" class="accent"/><text x="31" y="32" font-size="11" letter-spacing="1" class="muted">{label}</text><text x="19" y="77" font-size="34" font-weight="700" class="ink">{escape(value)}</text><text x="19" y="105" font-size="11" class="muted">{escape(subtitle)}</text>'
+            (folder / f"{name}-{theme}.svg").write_text(svg(body, 280, 124, dark, label + ": " + value), encoding="utf-8")
+        body = f'<rect x="1" y="1" width="858" height="116" rx="16" class="panel"/><text x="24" y="33" font-size="14" class="muted">IMPLEMENTATION PROGRESS</text><text x="836" y="35" text-anchor="end" font-size="22" font-weight="700" class="ink">{m["progress"]}%</text><rect x="24" y="55" width="812" height="12" rx="6" class="bg"/><rect x="24" y="55" width="{812*m["progress"]/100}" height="12" rx="6" class="accent"/><text x="24" y="96" font-size="12" class="muted">LOCAL IMPLEMENTATION · REMOTE PUBLISH AND SCHEDULER PENDING</text>'
+        (folder / f"progress-{theme}.svg").write_text(svg(body, 860, 118, dark, "구현 진행률 " + str(m["progress"]) + "%"), encoding="utf-8")
+        dates = [(datetime.now(KST).date() - timedelta(days=i)).isoformat() for i in reversed(range(7))]
+        counts = Counter(r["started_at"][:10] for r in state["runs"])
+        peak = max(1, *(counts[d] for d in dates))
+        body = '<rect x="1" y="1" width="858" height="216" rx="16" class="panel"/><text x="24" y="32" font-size="14" class="ink">REMOTE INSPECTIONS / LAST 7 DAYS</text><text x="24" y="52" font-size="11" class="muted">KST · each bar = recorded runs · fixture tests excluded</text>'
+        for i, date in enumerate(dates):
+            x, height = 70 + i * 116, counts[date] / peak * 96
+            body += f'<rect x="{x}" y="{166-height}" width="36" height="{max(2,height)}" rx="4" class="accent"/><text x="{x+18}" y="{151-height}" text-anchor="middle" font-size="13" class="ink">{counts[date]}</text><text x="{x+18}" y="194" text-anchor="middle" font-size="12" class="muted">{date[5:]}</text>'
+        (folder / f"history-{theme}.svg").write_text(svg(body, 860, 218, dark, "최근 7일 실제 원격 검사 실행 횟수"), encoding="utf-8")
+
+
+def picture(name, alt, width=280):
+    return f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/{name}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/{name}-light.svg"><img alt="{alt}" src="assets/dashboard/{name}-light.svg" width="{width}"></picture>'
+
+
+def table(headers, rows):
+    return "| " + " | ".join(headers) + " |\n| " + " | ".join("---" for _ in headers) + " |\n" + "\n".join("| " + " | ".join(cell(x) for x in row) + " |" for row in rows) + "\n"
+
+
+def render(root, state, config):
+    tasks = read_json(root / "docs/evidence/tasks.json", [])
+    m = metrics(state, tasks)
+    stamp = now()
+    deployment = state.get("deployment", {})
+    published = deployment.get("publication") == "published"
+    action = deployment.get("actions", {})
+    actions_ok = action.get("status") == "success"
+    schedule_blocked = deployment.get("schedule", {}).get("status") == "blocked-default-branch"
+    runner_status = "예약 차단: 기본 branch main에 workflow 없음 / main 수정 금지" if schedule_blocked else "미연결"
+    actions_text = "GitHub Actions push 검사 성공" if actions_ok else "GitHub Actions 실행 검증 대기" if deployment else "스크립트 수동 실행 가능"
+    assets(root, state, m)
+    heads = state.get("remote_heads", {})
+    latest = state["runs"][-1]["finished_at"] if state["runs"] else "미검사"
+    active = [t["title"] for t in tasks if t["status"] == "active"]
+    waiting = [t for t in tasks if t["status"] == "waiting"]
+    task_next = waiting[0]["title"] if waiting else "실제 신규 작업 없음"
+    branch_rows = []
+    for name, sha in heads.items():
+        b = state["branches"].get(name, {})
+        current = b.get("sha") == sha
+        branch_rows.append([name, "기준" if name == "main" else "작업" if name == BRANCH else "팀원", sha[:12], LABELS.get(b.get("status"), "미검사") if current else "새 커밋 미검사", b.get("checked_at", "미검사"), b.get("code_files", "—")])
+    links = " · ".join(f"[{label}](docs/{file}.md)" for label, file in [("현재 상태", "WORKING_SUMMARY"), ("작업 목록", "TODO"), ("브랜치", "BRANCH_REPORT"), ("오류", "ERROR_LOG"), ("테스트", "TEST_REPORT"), ("자동화 실행", "AUTOMATION"), ("다음 AI 인계", "AI_COMPACT")])
+    tests = state.get("tests")
+    test_text = f"{tests['count']}개 / 종료 코드 {tests['returncode']} / {tests['at']} (자동화 fixture 테스트)" if tests else "미실행"
+    readme = f"""<p><strong>● {'PUBLISHED' if published else 'LOCAL READY'}</strong> · <code>READ ONLY SCAN</code> · <code>{'ACTIONS VERIFIED' if actions_ok else 'ACTIONS PENDING' if deployment else 'SCHEDULE OFFLINE'}</code> · <code>{'SCHEDULE BLOCKED' if schedule_blocked else 'LOCAL PUSH GUARD'}</code></p>
+
+AI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제센터
+
+**저장소:** `{REPOSITORY}` · **작업 브랜치:** `{BRANCH}`
+
+> 이 화면은 실행되는 앱이 아닌 저장소 스냅샷입니다. **문서 갱신: {stamp}** · 마지막 원격 검사: {latest}. 이후 변경은 자동 반영되지 않습니다. 정시 예약 상태: {runner_status}.
+
+{picture('tasks', '완료·전체 작업 수')} {picture('branches', '실제 팀원 브랜치 검사 수')} {picture('findings', '미해결 오류·검토 항목 수')}
+
+{picture('tests', '자동화 자체 테스트 수')} {picture('runs', '오늘 원격 검사 횟수')} {picture('runner', '정시 예약 실행 상태')}
+
+{picture('progress', '기록된 작업 완료율', 860)}
+
+## 운영 상태
+
+""" + table(["항목", "실제 기록"], [["AI 자동화", actions_text + " / 지속 AI 세션 미연결"], ["현재 작업", "; ".join(active) or "진행 중인 로컬 작업 없음"], ["작업 수", f"전체 {m['total']} · 완료 {m['done']} · 진행 {m['active']} · 대기 {m['waiting']} · 실패 {m['failed']}"], ["팀원 브랜치", f"전체 {m['team_branches']} · 검사 {m['checked']} · 정적 정상 {m['normal']} · 코드 없음 {m['no_code']}"], ["오류·검토 항목", f"발견 {m['errors']} · 해결 {m['resolved']} · 미해결 {m['unresolved']}"], ["실제 테스트", test_text], ["오늘 검사", m["today_runs"]], ["다음 검사", "실제 예약 없음 / 설정상 후보 " + next_slot(config)], ["브랜치 보호", "로컬 안전장치 설치 / GitHub 서버 보호 설정 미검증·변경 없음"], ["다음 작업", task_next]]) + f"""
+작업 원장 기준 전체 진행률: **{m['progress']}%**. 대기·진행 항목은 [작업 목록](docs/TODO.md)을 따릅니다.
+
+## 팀원 브랜치 현황
+
+{table(['브랜치', '상태', 'SHA'], [[row[0], '코드 없음' if row[3] == '검사 대상 코드 없음' else row[3], row[2][:8]] for row in branch_rows])}
+
+전체 SHA·검사 시각·변경 파일·검사 한계는 [브랜치 검사 보고서](docs/BRANCH_REPORT.md)에서 확인합니다.
+`코드 없음`은 정상 판정에 포함하지 않습니다. `정적 규칙 통과`는 빌드·실행·전체 보안 검증을 의미하지 않습니다.
+
+## 최근 7일 검사 기록
+
+{picture('history', '최근 7일 실제 원격 검사 실행 횟수', 860)}
+
+{ ' · '.join((datetime.now(KST).date() - timedelta(days=i)).strftime('%m/%d') + ': ' + str(sum(r['started_at'][:10] == (datetime.now(KST).date() - timedelta(days=i)).isoformat() for r in state['runs'])) for i in reversed(range(7))) }
+
+## 최근 활동
+
+"""
+    # Escape all untrusted metadata; activities are generated only from completed operations.
+    readme += "```text\n" + "\n".join(f"{e['at']} [{e['actor']}] {e['message']}".replace("`", "'").replace("\n", " ") for e in state["events"][-6:]) + "\n```\n\n"
+    local = git(root, "status", "--short", "--untracked-files=all").splitlines()
+    readme += f"최근 기준 커밋: `{git(root, 'rev-parse', 'HEAD').strip()}` — {cell(git(root, 'log', '-1', '--format=%s').strip())}\n\n"
+    readme += "로컬 변경 파일: " + (", ".join(f"`{cell(x[3:])}`" for x in local[:12]) or "없음") + (f" 외 {len(local)-12}개" if len(local) > 12 else "") + ". 전체 목록은 `git status --short --untracked-files=all`로 확인합니다.\n\n"
+    readme += f"## 주요 문서\n\n{links}\n\n[프로젝트 개요](docs/PROJECT_SUMMARY.md) · [변경 이력](docs/CHANGELOG.md) · [지식](docs/KNOWLEDGE.md) · [결정](docs/DECISIONS.md) · [AI 규칙](AGENTS.md) · [원장](docs/evidence/state.json) · [대시보드 데이터](docs/evidence/dashboard.json)\n\n```powershell\npython scripts/control.py guard\npython scripts/control.py inspect\npython scripts/control.py verify\n```\n\n원격 반영 없이 로컬에서 완성된 상태입니다. GitHub에서 이 화면을 보려면 사용자 승인 후 `{BRANCH}`에 반영해야 합니다.\n"
+    if (root / "docs/FINAL_REPORT.md").exists():
+        readme += "\n[최종 구축 보고서](docs/FINAL_REPORT.md) · [로컬 화면 미리보기](docs/evidence/README.preview.html)\n"
+    if deployment:
+        original = f"원격 반영 없이 로컬에서 완성된 상태입니다. GitHub에서 이 화면을 보려면 사용자 승인 후 `{BRANCH}`에 반영해야 합니다."
+        readme = readme.replace(original, f"원본 저장소 `{REPOSITORY}`의 `{BRANCH}` 게시 상태: {'게시 확인 완료' if published else '사용자 승인 후 반영 진행 중'}. 정시 예약은 기본 branch 제약으로 차단되어 있습니다.")
+        if action.get("run_url"):
+            readme += f"\n[실제 GitHub Actions 실행 결과]({action['run_url']}) · 검증 결과: {cell(action['status'])}\n"
+    managed(root / "README.md", "MyStyle AI Control Center", readme)
+    common = f"갱신: {stamp}\n\n"
+    statuses = {"done": "완료", "active": "진행", "waiting": "대기", "failed": "실패"}
+    managed(root / "docs/TODO.md", "작업 목록", common + table(["ID", "우선순위", "상태", "작업", "근거·조건"], [[t['id'], t['priority'], statuses[t['status']], t['title'], t['evidence']] for t in tasks]))
+    summary = common + f"- 저장소: `{REPOSITORY}` / 브랜치: `{BRANCH}`\n- 현재 작업: {'; '.join(active) or '진행 중인 로컬 작업 없음'}\n- 완료 {m['done']}/{m['total']}; 진행 {m['active']}; 대기 {m['waiting']}; 실패 {m['failed']}\n- 다음 작업: {task_next}\n- 마지막 원격 검사: {latest}\n- 예약 실행 환경: {runner_status}\n- 원격 반영: {'원본 지정 branch 게시 확인' if published else '승인된 반영 진행 중' if deployment else '수행 안 함'}\n- Actions: {actions_text}\n- Issue / PR / Merge: 수행 안 함\n- 검증 범위: [테스트 보고서](TEST_REPORT.md), [브랜치 보고서](BRANCH_REPORT.md)\n"
+    managed(root / "docs/WORKING_SUMMARY.md", "현재 작업 상태", summary)
+    managed(root / "docs/AI_COMPACT.md", "다음 AI 세션 인계", summary + "\n먼저 AGENTS.md와 TODO.md를 읽고 guard 실행. 원장 state.json·tasks.json을 근거로 작업. GitHub 기본 브랜치는 main이며 웹 Codex 기준 브랜치 설정은 이 로컬 세션에서 확인 불가. 웹 세션에서는 장경준선배인지 별도 확인. 서버 보호 설정 미검증. 팀원 코드는 실행하지 않음.\n")
+    branch_text = common + f"원격 목록 조회: {state.get('inventory_at', '미조회')}. main과 작업 브랜치는 팀원 수에서 제외합니다.\n\n" + table(["브랜치", "구분", "SHA", "상태", "검사 시각", "코드 수"], branch_rows)
+    for name, b in state["branches"].items():
+        branch_text += f"\n## {cell(name)}\n\n- SHA: `{b['sha']}`\n- 커밋: {cell(b['commit'])}\n- 파일 {b['files']} / 코드 파일 {b['code_files']}\n- 변경 파일: {', '.join(cell(x) for x in b['changed_files']) or '없음'} (이전 검사 기준; 최초 검사는 전체 목록)\n- 실행 규칙: {cell(json.dumps(b['checks'], ensure_ascii=False))}\n- 제한·건너뜀: {cell(', '.join(b['skipped']) or '없음')}\n- 변경 경로 겹침: {cell(', '.join(b['possible_conflicts']) or '없음')} (실제 merge 미실행)\n- 미검증: {cell(' / '.join(b['unverified']))}\n"
+    managed(root / "docs/BRANCH_REPORT.md", "읽기 전용 브랜치 검사", branch_text)
+    error_text = common + "실제 원격 코드에서 발견된 항목만 이 문서에 집계합니다. 모의 오류는 테스트 증빙에만 존재합니다. 누락은 전체 검사 성공 시에만 해결로 전환합니다. 정적 미검출은 런타임 해결 검증이 아닙니다.\n"
+    if not state["findings"]:
+        error_text += "\n등록된 항목 없음. 코드가 없는 브랜치의 무결성을 보증하지 않습니다.\n"
+    for f in state["findings"]:
+        error_text += "\n## " + f["id"] + "\n\n" + table(["필드", "기록"], [[k, v] for k, v in f.items()])
+    managed(root / "docs/ERROR_LOG.md", "오류·검토 항목", error_text)
+    test_text = common + "팀원 코드는 실행하지 않았습니다. 아래 결과는 자동화 자체의 격리 fixture 테스트입니다.\n\n"
+    if tests:
+        test_text += table(["항목", "결과"], [[k, v] for k, v in tests.items()]) + f"\n[실제 stdout/stderr 증빙]({Path(tests['evidence']).relative_to('docs').as_posix()})\n"
+    else:
+        test_text += "미실행\n"
+    test_text += "\nGitHub 원격 README·SVG: " + ("게시 검수 완료 (evidence/github-publication.json 참조)" if deployment.get("remote_preview_verified") else "미검증") + ". 모바일 실기기·웹 Codex 설정·서버 브랜치 보호: 미검증. 로컬 시각 검수는 evidence/visual-review.json 참조.\n"
+    managed(root / "docs/TEST_REPORT.md", "실제 테스트 결과", test_text)
+    day = datetime.now(KST).date().isoformat()
+    day_runs = [r for r in state["runs"] if r["started_at"][:10] == day]
+    managed(root / f"docs/daily/{day}.md", f"{day} 실행 기록", common + table(["시작", "종료", "상태", "실제 검사", "캐시"], [[r['started_at'], r['finished_at'], r['status'], len(r['checked']), len(r['cached'])] for r in day_runs]) + "\n전체 이력은 ../evidence/state.json의 runs와 events에 보존됩니다.\n")
+    state["rendered_at"] = stamp
+    atomic(root / "docs/evidence/dashboard.json", {"updated_at": stamp, "metrics": m, "last_inspection": latest, "runner": "offline", "next_nominal": next_slot(config)})
+    from control import save
+    save(root, state)

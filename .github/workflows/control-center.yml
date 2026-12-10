@@ -1,0 +1,79 @@
+name: MyStyle AI Control Center
+
+# schedule only fires from GitHub's default branch. main is deliberately unchanged.
+# These UTC times correspond to 09:00 and 18:00 Asia/Seoul; inactive on this branch.
+on:
+  push:
+    branches: ['장경준선배']
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0,9 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mystyle-control-center
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    if: github.repository == 'parksunsu0113/MyStyle' && (github.ref == 'refs/heads/장경준선배' || github.event_name == 'schedule')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONIOENCODING: utf-8
+      EXPECTED_REPOSITORY: parksunsu0113/MyStyle
+      EXPECTED_BRANCH: 장경준선배
+    steps:
+      - name: Checkout the permitted branch only
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: parksunsu0113/MyStyle
+          ref: 장경준선배
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+
+      - name: Check event scope and exact push commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "$EXPECTED_REPOSITORY"
+          test "$(git branch --show-current)" = "$EXPECTED_BRANCH"
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          fi
+          git config --local remote.origin.pushurl DISABLED_BY_MYSTYLE
+          python3 scripts/control.py guard
+
+      - name: Test automation using isolated fixtures
+        run: python3 scripts/control.py verify
+
+      - name: Inspect remote branches without executing their code
+        run: python3 scripts/control.py inspect
+
+      - name: Publish truthful run summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo '## MyStyle branch inspection'
+            echo 'Repository: parksunsu0113/MyStyle'
+            echo 'Working branch: 장경준선배'
+            echo 'Reports are artifacts; this workflow never commits or pushes.'
+            echo '09:00 / 18:00 KST schedule is BLOCKED while the workflow is absent from default branch main.'
+            echo 'Team member code is read as Git objects and is never executed.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Preserve generated reports and test evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: mystyle-control-center-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            README.md
+            docs/
+            assets/dashboard/
+          if-no-files-found: error
+          retention-days: 14
