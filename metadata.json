@@ -1,0 +1,6 @@
+{
+  "name": "나만의 코디",
+  "description": "카카오맵 장소 TPO 분석과 신체 치수를 기반으로 AI 패션 코디와 9:16 마네킹 룩북을 생성하는 웹 애플리케이션",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

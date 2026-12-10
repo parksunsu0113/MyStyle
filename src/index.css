@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #f6f4ff;
+    color: #1e1b2e;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.studio-canvas-bg {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(124, 92, 255, 0.1) 0%, transparent 38%),
+    radial-gradient(circle at 88% 85%, rgba(139, 114, 255, 0.12) 0%, transparent 42%),
+    linear-gradient(180deg, #f5f3ff 0%, #f9f8ff 50%, #f3f1ff 100%);
+}
