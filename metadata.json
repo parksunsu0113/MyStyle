@@ -1,0 +1,6 @@
+{
+  "name": "STYLE AI",
+  "description": "AI 맞춤 코디 추천, 코디 아카이브, 스타일 취향 분석 및 스마트 옷장 관리 서비스",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

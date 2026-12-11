@@ -1,0 +1,23 @@
+/**
+ * ============================================================================
+ * [파일명] src/app/globals.css
+ * [역할] Next.js 애플리케이션 전역 스타일시트 (Tailwind CSS v4)
+ * ============================================================================
+ */
+
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    color: #1e293b;
+    background-color: #f4f7fa;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
