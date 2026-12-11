@@ -12,6 +12,6 @@
   "max_catchup_slots": 14,
   "max_slot_attempts": 6,
   "max_conflict_pairs": 64,
-  "remote_publish_enabled": false,
+  "remote_publish_enabled": true,
   "controller_gate_required": true
 }

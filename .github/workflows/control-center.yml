@@ -140,10 +140,10 @@ jobs:
             echo '## MyStyle branch inspection'
             echo 'Repository: parksunsu0113/MyStyle'
             echo 'Working branch: 박경은'
-            echo 'V2 reports persist in Git only after separately approved publication.'
+            echo 'Reports are committed to 박경은 only by the owner-gated controller_mode publication job.'
             echo 'The scan job has contents:read. Publication defaults OFF and requires two explicit gates.'
-            echo '09:00 / 18:00 KST schedule is BLOCKED while the workflow is absent from default branch main.'
-            echo 'External 5-minute dispatch is prepared but not provisioned. auto checks SHAs; due KST slots force full scans.'
+            echo 'Clock: parksunsu0113/MyStyle-Clock dispatches every 5 minutes (GitHub schedule; may be delayed). MyStyle main is unchanged.'
+            echo 'auto checks SHAs; due 09:00 / 18:00 KST slots force full scans.'
             echo 'Controller history is durable Git storage. Temporary artifact/cache uploads default OFF to avoid additional storage charges.'
             echo 'Team member code is read as Git objects and is never executed.'
           } >> "$GITHUB_STEP_SUMMARY"

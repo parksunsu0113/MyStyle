@@ -546,7 +546,9 @@ class BranchHandoverTests(unittest.TestCase):
     def test_config_scope_matches_and_is_validated(self):
         config = c.configuration(HANDOVER_ROOT)
         self.assertEqual(config["branch"], HANDOVER_WORK)
-        self.assertFalse(config["remote_publish_enabled"], "자동 게시는 기본 OFF 유지")
+        # 2026-12-11 소유자 승인으로 박경은 자동 반영 ON. 중지 스위치(시계 control.json) gate는 필수 유지.
+        self.assertTrue(config["remote_publish_enabled"])
+        self.assertTrue(config["controller_gate_required"])
 
     def test_workflows_only_reference_work_branch(self):
         for name in ("control-center.yml", "controller-publish.yml"):
@@ -577,6 +579,33 @@ class BranchHandoverTests(unittest.TestCase):
         m = d.metrics(state, [])
         self.assertEqual(m["team_branches"], 2)  # 장경준선배 + 백수민, main·박경은 제외
         self.assertEqual(m["checked"], 2)
+
+    def test_stop_switch_lives_in_owner_clock_repository(self):
+        self.assertEqual(controller_policy.CONTROLLER, "parksunsu0113/MyStyle-Clock")
+        self.assertEqual(controller_policy.POLICY_REF, "main")
+
+    def test_stop_switch_lookup_uses_token_header_without_leaking_it(self):
+        import base64, io
+        seen = {}
+        policy = {"controller_repository": controller_policy.CONTROLLER, "source_repository": c.REPOSITORY,
+                  "source_branch": HANDOVER_WORK, "enabled": True, "publish_enabled": True, "owner_policy_confirmed": True}
+        body = json.dumps({"content": base64.b64encode(json.dumps(policy).encode()).decode()}).encode()
+        class Response(io.BytesIO):
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+        def fake(request, timeout):
+            seen["url"] = request.full_url
+            seen["auth"] = request.get_header("Authorization")
+            return Response(body)
+        with patch.dict(os.environ, {"GH_TOKEN": "fixture-token"}), patch.object(controller_policy, "urlopen", side_effect=fake):
+            controller_policy.enforce({"controller_gate_required": True})
+        self.assertIn("MyStyle-Clock/contents/control.json?ref=main", seen["url"])
+        self.assertEqual(seen["auth"], "Bearer fixture-token")
+        paused = dict(policy, publish_enabled=False)
+        body = json.dumps({"content": base64.b64encode(json.dumps(paused).encode()).decode()}).encode()
+        with patch.object(controller_policy, "urlopen", side_effect=fake):
+            with self.assertRaises(PermissionError):
+                controller_policy.enforce({"controller_gate_required": True})
 
 
 if __name__ == "__main__":

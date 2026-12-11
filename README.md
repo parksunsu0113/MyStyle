@@ -7,7 +7,7 @@ AI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제
 
 **저장소:** `parksunsu0113/MyStyle` · **작업 브랜치:** `박경은`
 
-> 이 화면은 실행되는 앱이 아닌 저장소 스냅샷입니다. **문서 갱신: 2026-12-11T22:02:46+09:00** · 마지막 원격 검사: 2026-12-11T22:02:46+09:00. 이후 변경은 자동 반영되지 않습니다. 정시 예약 상태: 별도 Controller 생성 / 실제 예약 검증 중.
+> 이 화면은 실행되는 앱이 아닌 저장소 스냅샷입니다. **문서 갱신: 2026-12-11T22:50:35+09:00** · 마지막 원격 검사: 2026-12-11T22:02:46+09:00. 이후 변경은 자동 반영되지 않습니다. 정시 예약 상태: 별도 Controller 생성 / 실제 예약 검증 중.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/tasks-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/tasks-light.svg"><img alt="완료·전체 작업 수" src="assets/dashboard/tasks-light.svg" width="280"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/branches-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/branches-light.svg"><img alt="실제 팀원 브랜치 검사 수" src="assets/dashboard/branches-light.svg" width="280"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/findings-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/findings-light.svg"><img alt="미해결 오류·검토 항목 수" src="assets/dashboard/findings-light.svg" width="280"></picture>
 
@@ -68,9 +68,9 @@ AI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제
 2026-12-11T22:02:46+09:00 [script] V2 원격 정적 검사 2개 / SHA 재사용 8개; 팀원 코드 실행 없음
 ```
 
-최근 기준 커밋: `8240d6fd34da0ce7882140b8f03dcb5caefcd609` — docs: record verified controller delivery and pending operational gates
+최근 기준 커밋: `ea4b365afeb0451da30e2080166c6a77fe9a1431` — docs: record MyStyle-Clock setup and verified dispatch chain
 
-로컬 변경 파일: `.github/workflows/control-center.yml`, `.github/workflows/controller-publish.yml`, `AGENTS.md`, `README.md`, `assets/dashboard/branches-dark.svg`, `assets/dashboard/branches-light.svg`, `assets/dashboard/history-dark.svg`, `assets/dashboard/history-light.svg`, `assets/dashboard/progress-dark.svg`, `assets/dashboard/progress-light.svg`, `assets/dashboard/runs-dark.svg`, `assets/dashboard/runs-light.svg` 외 26개. 전체 목록은 `git status --short --untracked-files=all`로 확인합니다.
+로컬 변경 파일: `.github/workflows/control-center.yml`, `scripts/config.json`, `scripts/controller_policy.py`, `tests/test_v2.py`, `scripts/tooling/node_modules`. 전체 목록은 `git status --short --untracked-files=all`로 확인합니다.
 
 ## 주요 문서
 
@@ -94,5 +94,5 @@ python scripts/control.py verify
 
 [5분 운영 개선 · 외부 실행 권한·비용](docs/OPERATIONS_REPORT.md) — 별도 Controller: 별도 Controller 생성 / 실제 예약 검증 중; [구축 검증](docs/CONTROLLER_REPORT.md).
 
-보고서 게시 설정: **OFF** · 검사 정책: `28bac86968c9`
+보고서 게시 설정: **ON — 실제 실행 검증은 별도** · 검사 정책: `28bac86968c9`
 <!-- CONTROL:CENTER:END -->
