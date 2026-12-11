@@ -2,7 +2,8 @@
 // The only loaded module is this repository's pinned, trusted TypeScript parser.
 // Team sources arrive as JSON data on stdin. No team config, imports or code run.
 const fs = require('node:fs');
-const ts = require('./tooling/node_modules/typescript');
+const toolingRequire = require('node:module').createRequire(require.resolve('./tooling/package.json'));
+const ts = toolingRequire('typescript');
 if (process.argv.includes('--probe')) {
   process.stdout.write(JSON.stringify({version:ts.version,mode:'syntax-only-no-resolve'}));
   process.exit(0);
@@ -12,8 +13,8 @@ if (Buffer.byteLength(input)>10*1024*1024) throw Error('Parser input limit');
 if(process.argv.includes('--jsonc')){
   const payload=JSON.parse(input);
   const parsed=ts.parseConfigFileTextToJson('lock.jsonc',payload.source);
-  process.stdout.write(JSON.stringify({version:ts.version,data:parsed.config,error:parsed.error?{code:parsed.error.code}:null}));
-  process.exit(0);
+  process.stdout.write(JSON.stringify({version:ts.version,data:parsed.config,error:parsed.error?{code:parsed.error.code}:null}),()=>process.exit(0));
+  return;
 }
 const files=JSON.parse(input);
 const sources=new Map(files.map(f=>[f.path,ts.createSourceFile(f.path,f.source,ts.ScriptTarget.Latest,true,ts.getScriptKindFromFileName(f.path))]));

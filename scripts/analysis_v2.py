@@ -37,7 +37,10 @@ def jsonc_data(source):
                           input=json.dumps({"source":source}),capture_output=True,encoding="utf-8",timeout=20,env=env,cwd=PARSER_ROOT)
     if result.returncode:
         raise RuntimeError("Trusted JSONC parser failed")
-    parsed=json.loads(result.stdout)
+    try:
+        parsed=json.loads(result.stdout)
+    except ValueError as error:
+        raise RuntimeError('Trusted JSONC parser output is incomplete or invalid') from error
     if parsed.get("error"):
         raise ValueError("Invalid JSONC")
     return parsed["data"]
@@ -113,13 +116,21 @@ def extra_security(branch, sha, path, source):
                     if isinstance(target, ast.Name) and re.search(r"(?i)(?:password|api_key|access_token|secret)$", target.id) and isinstance(value, ast.Constant) and isinstance(value.value, str) and len(value.value) >= 8 and not re.search(r"(?i)example|placeholder|dummy|redacted", value.value):
                         found.append(finding(branch, sha, path, node.lineno, "hardcoded-credential", "하드코딩된 자격 증명 후보 (값은 기록하지 않음)", "high", verified=False, suggestion="실제 비밀인지 확인 후 환경 주입 방식으로 전환하고 키를 교체"))
             if isinstance(node, ast.Call):
+                name=node.func.id if isinstance(node.func,ast.Name) else node.func.attr if isinstance(node.func,ast.Attribute) else ''
+                shell=any(k.arg=='shell' and isinstance(k.value,ast.Constant) and k.value.value is True for k in node.keywords)
+                if name in {'eval','exec'} or shell:
+                    found.append(finding(branch,sha,path,node.lineno,'dynamic-execution','Python AST 동적 실행 또는 shell=True 호출 검토 필요','medium',verified=False))
+                if name in {'system','popen','run','Popen','call','check_call','check_output'} and (shell or name in {'system','popen'}):
+                    for argument in node.args:
+                        if isinstance(argument,ast.Constant) and isinstance(argument.value,str) and re.search(r'(?i)(?:curl|wget)\b[^\n]*\|\s*(?:bash|sh)\b',argument.value):
+                            found.append(finding(branch,sha,path,node.lineno,'remote-shell-pipe','셸 호출에 원격 다운로드 직접 실행 명령 존재','high',verified=False))
                 for keyword in node.keywords:
                     if keyword.arg in {"verify", "check_hostname"} and isinstance(keyword.value, ast.Constant) and keyword.value.value is False:
                         found.append(finding(branch, sha, path, node.lineno, "tls-verification-disabled", "TLS 인증서 검증 비활성화 후보", "high", verified=False, suggestion="검증을 활성화하고 신뢰할 CA를 설정"))
     for index, line in enumerate(source.splitlines(), 1):
         if re.search(r"(?i)https?://[^\s/@:'\"]+:[^\s/@'\"]+@", line):
             found.append(finding(branch, sha, path, index, "credential-in-url", "URL 내 자격 증명 후보 (값은 기록하지 않음)", "high", verified=False))
-        if re.search(r"(?i)(?:curl|wget)\b[^\n]*\|\s*(?:bash|sh)\b", line):
+        if path.endswith(('.sh','.ps1')) and re.search(r"(?i)(?:curl|wget)\b[^\n]*\|\s*(?:bash|sh)\b", line):
             found.append(finding(branch, sha, path, index, "remote-shell-pipe", "원격 다운로드의 셸 직접 실행 패턴", "high", verified=False, suggestion="다운로드 서명·해시 검증과 실행 단계를 분리"))
     return found
 
@@ -127,7 +138,7 @@ def extra_security(branch, sha, path, source):
 def dependency_findings(branch, sha, sources, all_files):
     from control import finding
     found = []
-    checks = {"dependency_policy": 0, "advisory_versions": 0,"bun_lockfiles":0}
+    checks = {"dependency_policy": 0, "advisory_versions": 0,"bun_lockfiles":0,'lock_parser_failures':0}
     advisories = json.loads((PARSER_ROOT / "advisories.json").read_text(encoding="utf-8"))
     def add(path, kind, message, severity="medium", verified=False):
         found.append(finding(branch, sha, path, 1, kind, message, severity, verified=verified, suggestion="보고서의 근거를 확인하고 lockfile과 의존성을 함께 갱신"))
@@ -160,6 +171,9 @@ def dependency_findings(branch, sha, sources, all_files):
                 checks['bun_lockfiles']+=1
             except (ValueError,AttributeError):
                 add(bunpath,"invalid-bun-lock","Bun 텍스트 lockfile 구문/구조 오류",verified=True)
+            except (RuntimeError,OSError,subprocess.TimeoutExpired):
+                checks['lock_parser_failures']+=1
+                add(bunpath,'lock-parser-unavailable','신뢰 JSONC 파서 출력/실행 실패; lockfile 구문 오류로 단정하지 않음','info')
         if deps and not any(str(folder / name) in all_files for name in ("package-lock.json", "yarn.lock", "pnpm-lock.yaml", "npm-shrinkwrap.json","bun.lock","bun.lockb")):
             add(path, "missing-lockfile", "의존성은 있으나 같은 package의 lockfile 없음")
         for name, version in deps.items():
@@ -236,11 +250,13 @@ def analyze_selected(branch, sha, selected, contexts, all_files):
     found, checks = analyze(branch, sha, {**contexts, **selected}, all_files)
     # V2 duplicates are computed globally from Git blob hashes, not a partial subset.
     found = [f for f in found if f["type"] != "duplicate-file" and not
-             (PurePosixPath(f["path"]).suffix in JS_EXT and f["type"] in {"missing-relative-import", "undeclared-dependency", "dynamic-execution"})]
+             (PurePosixPath(f["path"]).suffix in JS_EXT and f["type"] in {"missing-relative-import", "undeclared-dependency", "dynamic-execution"})
+             and not (f['path'].endswith('.py') and f['type']=='dynamic-execution')]
     parsed = syntax_js(selected)
     refs = {p: python_references(p, source) for p, source in selected.items()}
     checks["js_ts_syntax"] = 0
     checks["generated_type_imports"] = 0
+    checks['declared_node_modules_imports'] = 0
     incomplete = []
     for path, source in selected.items():
         found.extend(extra_security(branch, sha, path, source))
@@ -275,8 +291,20 @@ def analyze_selected(branch, sha, selected, contexts, all_files):
                 spec = entry["specifier"]
                 if spec.startswith("."):
                     generated=PurePosixPath(path).name == 'next-env.d.ts' and spec.startswith(('./.next/types/','./.next/dev/types/'))
+                    declared=False
+                    normalized=reference_candidates(path,spec)[0]
+                    if '/node_modules/' in normalized:
+                        package_root,dep_path=normalized.split('/node_modules/',1)
+                        dep_name='/'.join(dep_path.split('/')[:2]) if dep_path.startswith('@') else dep_path.split('/')[0]
+                        try:
+                            metadata=json.loads(contexts.get(package_root+'/package.json','{}'))
+                            declared=any(dep_name in metadata.get(field,{}) for field in ('dependencies','devDependencies','optionalDependencies'))
+                        except (ValueError,AttributeError,TypeError):
+                            pass
                     if generated:
                         checks['generated_type_imports']+=1
+                    elif declared:
+                        checks['declared_node_modules_imports']+=1
                     elif "?" not in spec and not any(candidate in all_files for candidate in reference_candidates(path,spec)):
                         found.append(finding(branch,sha,path,entry["line"],"missing-relative-import","상대 import 대상 파일 없음",verified=False))
                 elif package is not None and not spec.startswith(("node:","http:","https:","@/","~/","/","#")):

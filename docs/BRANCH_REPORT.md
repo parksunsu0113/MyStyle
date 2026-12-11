@@ -1,22 +1,22 @@
 # 읽기 전용 브랜치 검사
 
 <!-- CONTROL:CENTER:START -->
-갱신: 2026-12-11T13:45:27+09:00
+갱신: 2026-12-11T13:55:27+09:00
 
-원격 목록 조회: 2026-12-11T13:40:12+09:00. main과 작업 브랜치는 팀원 수에서 제외합니다.
+원격 목록 조회: 2026-12-11T13:53:59+09:00. main과 작업 브랜치는 팀원 수에서 제외합니다.
 
 | 브랜치 | 구분 | SHA | 상태 | 검사 시각 | 코드 수 |
 | --- | --- | --- | --- | --- | --- |
-| main | 기준 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-11T13:40:12+09:00 | 0 |
-| 박경은 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-11T13:40:12+09:00 | 0 |
-| 박윤우 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-11T13:40:12+09:00 | 0 |
-| 백수민 | 팀원 | 0240d54bcd99 | 검토 항목 발견 | 2026-12-11T13:40:12+09:00 | 11 |
-| 변지현 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-11T13:40:12+09:00 | 0 |
-| 신선혜 | 팀원 | 551d2f0ebc15 | 검토 항목 발견 | 2026-12-11T13:40:12+09:00 | 12 |
-| 안지민 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-11T13:40:12+09:00 | 0 |
-| 이가흔 | 팀원 | 93075ab104c1 | 검토 항목 발견 | 2026-12-11T13:40:12+09:00 | 25 |
-| 장경준선배 | 작업 | bd41be8e1144 | 정적 규칙 통과 | 2026-12-11T13:40:12+09:00 | 6 |
-| 조예지 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-11T13:40:12+09:00 | 0 |
+| main | 기준 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-11T13:53:59+09:00 | 0 |
+| 박경은 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-11T13:53:59+09:00 | 0 |
+| 박윤우 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-11T13:53:59+09:00 | 0 |
+| 백수민 | 팀원 | 0240d54bcd99 | 검토 항목 발견 | 2026-12-11T13:53:59+09:00 | 11 |
+| 변지현 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-11T13:53:59+09:00 | 0 |
+| 신선혜 | 팀원 | 551d2f0ebc15 | 검토 항목 발견 | 2026-12-11T13:53:59+09:00 | 12 |
+| 안지민 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-11T13:53:59+09:00 | 0 |
+| 이가흔 | 팀원 | 93075ab104c1 | 검토 항목 발견 | 2026-12-11T13:53:59+09:00 | 25 |
+| 장경준선배 | 작업 | 3c37e671fb89 | 정적 규칙 통과 | 2026-12-11T13:53:59+09:00 | 18 |
+| 조예지 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-11T13:53:59+09:00 | 0 |
 
 ## main
 
@@ -24,7 +24,7 @@
 - 커밋: Initial commit
 - 파일 1 / 코드 파일 0
 - 변경 파일: 없음 (이전 검사 기준; 최초 검사는 전체 목록)
-- 실행 규칙: {&quot;python_syntax&quot;: 0, &quot;json_syntax&quot;: 0, &quot;relative_imports&quot;: 0, &quot;dependency_manifests&quot;: 0, &quot;conflict_markers&quot;: 0, &quot;security_patterns&quot;: 0, &quot;duplicate_files&quot;: 0, &quot;js_ts_syntax&quot;: 0, &quot;generated_type_imports&quot;: 0, &quot;dependency_policy&quot;: 0, &quot;advisory_versions&quot;: 0, &quot;bun_lockfiles&quot;: 0}
+- 실행 규칙: {&quot;python_syntax&quot;: 0, &quot;json_syntax&quot;: 0, &quot;relative_imports&quot;: 0, &quot;dependency_manifests&quot;: 0, &quot;conflict_markers&quot;: 0, &quot;security_patterns&quot;: 0, &quot;duplicate_files&quot;: 0, &quot;js_ts_syntax&quot;: 0, &quot;generated_type_imports&quot;: 0, &quot;declared_node_modules_imports&quot;: 0, &quot;dependency_policy&quot;: 0, &quot;advisory_versions&quot;: 0, &quot;bun_lockfiles&quot;: 0, &quot;lock_parser_failures&quot;: 0}
 - 제한·건너뜀: 없음
 - 격리 3-way 충돌 경로: 없음 (작업 디렉터리 merge 미실행)
 - 미검증: 팀원 코드 실행·빌드·타입 검사 / 오프라인 목록 밖 취약점 / 의미 기반 중복 / 런타임 병합 호환성
@@ -37,7 +37,7 @@
 - 커밋: Initial commit
 - 파일 1 / 코드 파일 0
 - 변경 파일: 없음 (이전 검사 기준; 최초 검사는 전체 목록)
-- 실행 규칙: {&quot;python_syntax&quot;: 0, &quot;json_syntax&quot;: 0, &quot;relative_imports&quot;: 0, &quot;dependency_manifests&quot;: 0, &quot;conflict_markers&quot;: 0, &quot;security_patterns&quot;: 0, &quot;duplicate_files&quot;: 0, &quot;js_ts_syntax&quot;: 0, &quot;generated_type_imports&quot;: 0, &quot;dependency_policy&quot;: 0, &quot;advisory_versions&quot;: 0, &quot;bun_lockfiles&quot;: 0}
+- 실행 규칙: {&quot;python_syntax&quot;: 0, &quot;json_syntax&quot;: 0, &quot;relative_imports&quot;: 0, &quot;dependency_manifests&quot;: 0, &quot;conflict_markers&quot;: 0, &quot;security_patterns&quot;: 0, &quot;duplicate_files&quot;: 0, &quot;js_ts_syntax&quot;: 0, &quot;generated_type_imports&quot;: 0, &quot;declared_node_modules_imports&quot;: 0, &quot;dependency_policy&quot;: 0, &quot;advisory_versions&quot;: 0, &quot;bun_lockfiles&quot;: 0, &quot;lock_parser_failures&quot;: 0}
 - 제한·건너뜀: 없음
 - 격리 3-way 충돌 경로: 없음 (작업 디렉터리 merge 미실행)
 - 미검증: 팀원 코드 실행·빌드·타입 검사 / 오프라인 목록 밖 취약점 / 의미 기반 중복 / 런타임 병합 호환성
@@ -50,7 +50,7 @@
 - 커밋: Initial commit
 - 파일 1 / 코드 파일 0
 - 변경 파일: 없음 (이전 검사 기준; 최초 검사는 전체 목록)
-- 실행 규칙: {&quot;python_syntax&quot;: 0, &quot;json_syntax&quot;: 0, &quot;relative_imports&quot;: 0, &quot;dependency_manifests&quot;: 0, &quot;conflict_markers&quot;: 0, &quot;security_patterns&quot;: 0, &quot;duplicate_files&quot;: 0, &quot;js_ts_syntax&quot;: 0, &quot;generated_type_imports&quot;: 0, &quot;dependency_policy&quot;: 0, &quot;advisory_versions&quot;: 0, &quot;bun_lockfiles&quot;: 0}
+- 실행 규칙: {&quot;python_syntax&quot;: 0, &quot;json_syntax&quot;: 0, &quot;relative_imports&quot;: 0, &quot;dependency_manifests&quot;: 0, &quot;conflict_markers&quot;: 0, &quot;security_patterns&quot;: 0, &quot;duplicate_files&quot;: 0, &quot;js_ts_syntax&quot;: 0, &quot;generated_type_imports&quot;: 0, &quot;declared_node_modules_imports&quot;: 0, &quot;dependency_policy&quot;: 0, &quot;advisory_versions&quot;: 0, &quot;bun_lockfiles&quot;: 0, &quot;lock_parser_failures&quot;: 0}
 - 제한·건너뜀: 없음
 - 격리 3-way 충돌 경로: 없음 (작업 디렉터리 merge 미실행)
 - 미검증: 팀원 코드 실행·빌드·타입 검사 / 오프라인 목록 밖 취약점 / 의미 기반 중복 / 런타임 병합 호환성
@@ -63,7 +63,7 @@
 - 커밋: 백수민 나만의 코디 프로젝트 업로드
 - 파일 21 / 코드 파일 11
 - 변경 파일: 없음 (이전 검사 기준; 최초 검사는 전체 목록)
-- 실행 규칙: {&quot;python_syntax&quot;: 0, &quot;json_syntax&quot;: 4, &quot;relative_imports&quot;: 9, &quot;dependency_manifests&quot;: 1, &quot;conflict_markers&quot;: 11, &quot;security_patterns&quot;: 11, &quot;duplicate_files&quot;: 0, &quot;js_ts_syntax&quot;: 9, &quot;generated_type_imports&quot;: 0, &quot;dependency_policy&quot;: 1, &quot;advisory_versions&quot;: 294, &quot;bun_lockfiles&quot;: 1}
+- 실행 규칙: {&quot;python_syntax&quot;: 0, &quot;json_syntax&quot;: 4, &quot;relative_imports&quot;: 9, &quot;dependency_manifests&quot;: 1, &quot;conflict_markers&quot;: 11, &quot;security_patterns&quot;: 11, &quot;duplicate_files&quot;: 0, &quot;js_ts_syntax&quot;: 9, &quot;generated_type_imports&quot;: 0, &quot;declared_node_modules_imports&quot;: 0, &quot;dependency_policy&quot;: 1, &quot;advisory_versions&quot;: 294, &quot;bun_lockfiles&quot;: 1, &quot;lock_parser_failures&quot;: 0}
 - 제한·건너뜀: 없음
 - 격리 3-way 충돌 경로: 없음 (작업 디렉터리 merge 미실행)
 - 미검증: 팀원 코드 실행·빌드·타입 검사 / 오프라인 목록 밖 취약점 / 의미 기반 중복 / 런타임 병합 호환성
@@ -82,7 +82,7 @@
 - 커밋: Initial commit
 - 파일 1 / 코드 파일 0
 - 변경 파일: 없음 (이전 검사 기준; 최초 검사는 전체 목록)
-- 실행 규칙: {&quot;python_syntax&quot;: 0, &quot;json_syntax&quot;: 0, &quot;relative_imports&quot;: 0, &quot;dependency_manifests&quot;: 0, &quot;conflict_markers&quot;: 0, &quot;security_patterns&quot;: 0, &quot;duplicate_files&quot;: 0, &quot;js_ts_syntax&quot;: 0, &quot;generated_type_imports&quot;: 0, &quot;dependency_policy&quot;: 0, &quot;advisory_versions&quot;: 0, &quot;bun_lockfiles&quot;: 0}
+- 실행 규칙: {&quot;python_syntax&quot;: 0, &quot;json_syntax&quot;: 0, &quot;relative_imports&quot;: 0, &quot;dependency_manifests&quot;: 0, &quot;conflict_markers&quot;: 0, &quot;security_patterns&quot;: 0, &quot;duplicate_files&quot;: 0, &quot;js_ts_syntax&quot;: 0, &quot;generated_type_imports&quot;: 0, &quot;declared_node_modules_imports&quot;: 0, &quot;dependency_policy&quot;: 0, &quot;advisory_versions&quot;: 0, &quot;bun_lockfiles&quot;: 0, &quot;lock_parser_failures&quot;: 0}
 - 제한·건너뜀: 없음
 - 격리 3-way 충돌 경로: 없음 (작업 디렉터리 merge 미실행)
 - 미검증: 팀원 코드 실행·빌드·타입 검사 / 오프라인 목록 밖 취약점 / 의미 기반 중복 / 런타임 병합 호환성
@@ -95,7 +95,7 @@
 - 커밋: 팔둘레·신발 사이즈 입력 추가
 - 파일 24 / 코드 파일 12
 - 변경 파일: 없음 (이전 검사 기준; 최초 검사는 전체 목록)
-- 실행 규칙: {&quot;python_syntax&quot;: 0, &quot;json_syntax&quot;: 3, &quot;relative_imports&quot;: 11, &quot;dependency_manifests&quot;: 1, &quot;conflict_markers&quot;: 12, &quot;security_patterns&quot;: 12, &quot;duplicate_files&quot;: 0, &quot;js_ts_syntax&quot;: 7, &quot;generated_type_imports&quot;: 0, &quot;dependency_policy&quot;: 1, &quot;advisory_versions&quot;: 70, &quot;bun_lockfiles&quot;: 0}
+- 실행 규칙: {&quot;python_syntax&quot;: 0, &quot;json_syntax&quot;: 3, &quot;relative_imports&quot;: 11, &quot;dependency_manifests&quot;: 1, &quot;conflict_markers&quot;: 12, &quot;security_patterns&quot;: 12, &quot;duplicate_files&quot;: 0, &quot;js_ts_syntax&quot;: 7, &quot;generated_type_imports&quot;: 0, &quot;declared_node_modules_imports&quot;: 0, &quot;dependency_policy&quot;: 1, &quot;advisory_versions&quot;: 70, &quot;bun_lockfiles&quot;: 0, &quot;lock_parser_failures&quot;: 0}
 - 제한·건너뜀: 없음
 - 격리 3-way 충돌 경로: 없음 (작업 디렉터리 merge 미실행)
 - 미검증: 팀원 코드 실행·빌드·타입 검사 / 오프라인 목록 밖 취약점 / 의미 기반 중복 / 런타임 병합 호환성
@@ -114,7 +114,7 @@
 - 커밋: Initial commit
 - 파일 1 / 코드 파일 0
 - 변경 파일: 없음 (이전 검사 기준; 최초 검사는 전체 목록)
-- 실행 규칙: {&quot;python_syntax&quot;: 0, &quot;json_syntax&quot;: 0, &quot;relative_imports&quot;: 0, &quot;dependency_manifests&quot;: 0, &quot;conflict_markers&quot;: 0, &quot;security_patterns&quot;: 0, &quot;duplicate_files&quot;: 0, &quot;js_ts_syntax&quot;: 0, &quot;generated_type_imports&quot;: 0, &quot;dependency_policy&quot;: 0, &quot;advisory_versions&quot;: 0, &quot;bun_lockfiles&quot;: 0}
+- 실행 규칙: {&quot;python_syntax&quot;: 0, &quot;json_syntax&quot;: 0, &quot;relative_imports&quot;: 0, &quot;dependency_manifests&quot;: 0, &quot;conflict_markers&quot;: 0, &quot;security_patterns&quot;: 0, &quot;duplicate_files&quot;: 0, &quot;js_ts_syntax&quot;: 0, &quot;generated_type_imports&quot;: 0, &quot;declared_node_modules_imports&quot;: 0, &quot;dependency_policy&quot;: 0, &quot;advisory_versions&quot;: 0, &quot;bun_lockfiles&quot;: 0, &quot;lock_parser_failures&quot;: 0}
 - 제한·건너뜀: 없음
 - 격리 3-way 충돌 경로: 없음 (작업 디렉터리 merge 미실행)
 - 미검증: 팀원 코드 실행·빌드·타입 검사 / 오프라인 목록 밖 취약점 / 의미 기반 중복 / 런타임 병합 호환성
@@ -127,7 +127,7 @@
 - 커밋: 메인화면입니다
 - 파일 32 / 코드 파일 25
 - 변경 파일: 없음 (이전 검사 기준; 최초 검사는 전체 목록)
-- 실행 규칙: {&quot;python_syntax&quot;: 0, &quot;json_syntax&quot;: 3, &quot;relative_imports&quot;: 46, &quot;dependency_manifests&quot;: 1, &quot;conflict_markers&quot;: 25, &quot;security_patterns&quot;: 25, &quot;duplicate_files&quot;: 0, &quot;js_ts_syntax&quot;: 24, &quot;generated_type_imports&quot;: 2, &quot;dependency_policy&quot;: 1, &quot;advisory_versions&quot;: 350, &quot;bun_lockfiles&quot;: 1}
+- 실행 규칙: {&quot;python_syntax&quot;: 0, &quot;json_syntax&quot;: 3, &quot;relative_imports&quot;: 46, &quot;dependency_manifests&quot;: 1, &quot;conflict_markers&quot;: 25, &quot;security_patterns&quot;: 25, &quot;duplicate_files&quot;: 0, &quot;js_ts_syntax&quot;: 24, &quot;generated_type_imports&quot;: 2, &quot;declared_node_modules_imports&quot;: 0, &quot;dependency_policy&quot;: 1, &quot;advisory_versions&quot;: 350, &quot;bun_lockfiles&quot;: 1, &quot;lock_parser_failures&quot;: 0}
 - 제한·건너뜀: 없음
 - 격리 3-way 충돌 경로: README.md (작업 디렉터리 merge 미실행)
 - 미검증: 팀원 코드 실행·빌드·타입 검사 / 오프라인 목록 밖 취약점 / 의미 기반 중복 / 런타임 병합 호환성
@@ -142,16 +142,16 @@
 
 ## 장경준선배
 
-- SHA: `bd41be8e114424d40affd5577a47839ae8117d5c`
-- 커밋: docs: record verified GitHub publication and scheduled-run limitation
-- 파일 78 / 코드 파일 6
+- SHA: `3c37e671fb898d3424679947f54f37338c783b88`
+- 커밋: feat: publish V2 full scans of actual team uploads and unrelated-history safeguards
+- 파일 139 / 코드 파일 18
 - 변경 파일: 없음 (이전 검사 기준; 최초 검사는 전체 목록)
-- 실행 규칙: {&quot;python_syntax&quot;: 4, &quot;json_syntax&quot;: 1, &quot;relative_imports&quot;: 0, &quot;dependency_manifests&quot;: 0, &quot;conflict_markers&quot;: 6, &quot;security_patterns&quot;: 6, &quot;duplicate_files&quot;: 0, &quot;js_ts_syntax&quot;: 0, &quot;generated_type_imports&quot;: 0, &quot;dependency_policy&quot;: 0, &quot;advisory_versions&quot;: 0, &quot;bun_lockfiles&quot;: 0}
+- 실행 규칙: {&quot;python_syntax&quot;: 14, &quot;json_syntax&quot;: 4, &quot;relative_imports&quot;: 0, &quot;dependency_manifests&quot;: 1, &quot;conflict_markers&quot;: 18, &quot;security_patterns&quot;: 18, &quot;duplicate_files&quot;: 0, &quot;js_ts_syntax&quot;: 1, &quot;generated_type_imports&quot;: 0, &quot;declared_node_modules_imports&quot;: 1, &quot;dependency_policy&quot;: 1, &quot;advisory_versions&quot;: 2, &quot;bun_lockfiles&quot;: 0, &quot;lock_parser_failures&quot;: 0}
 - 제한·건너뜀: 없음
 - 격리 3-way 충돌 경로: README.md (작업 디렉터리 merge 미실행)
 - 미검증: 팀원 코드 실행·빌드·타입 검사 / 오프라인 목록 밖 취약점 / 의미 기반 중복 / 런타임 병합 호환성
 
-증분 검사 범위: {&quot;strategy&quot;: &quot;full&quot;, &quot;analyzed_files&quot;: [&quot;scripts/config.json&quot;, &quot;scripts/control.py&quot;, &quot;scripts/dashboard.py&quot;, &quot;scripts/install-local-guards.ps1&quot;, &quot;scripts/run-scheduled.ps1&quot;, &quot;scripts/scheduled_run.py&quot;, &quot;tests/test_control.py&quot;], &quot;reused_files&quot;: [], &quot;deleted_files&quot;: [], &quot;renamed_files&quot;: {}, &quot;generated_excluded&quot;: 50, &quot;bytes_read&quot;: 66937}
+증분 검사 범위: {&quot;strategy&quot;: &quot;full&quot;, &quot;analyzed_files&quot;: [&quot;scripts/advisories.json&quot;, &quot;scripts/analysis_v2.py&quot;, &quot;scripts/ci_failure.py&quot;, &quot;scripts/config.json&quot;, &quot;scripts/conflicts.py&quot;, &quot;scripts/control.py&quot;, &quot;scripts/dashboard.py&quot;, &quot;scripts/freshness.py&quot;, &quot;scripts/install-local-guards.ps1&quot;, &quot;scripts/js_syntax.cjs&quot;, &quot;scripts/persistence.py&quot;, &quot;scripts/publisher.py&quot;, &quot;scripts/refresh-now.ps1&quot;, &quot;scripts/run-scheduled.ps1&quot;, &quot;scripts/schedule_v2.py&quot;, &quot;scripts/scheduled_run.py&quot;, &quot;scripts/tooling/package-lock.json&quot;, &quot;scripts/tooling/package.json&quot;, &quot;scripts/v2_engine.py&quot;, &quot;tests/test_control.py&quot;, &quot;tests/test_team_inspection.py&quot;, &quot;tests/test_v2.py&quot;], &quot;reused_files&quot;: [], &quot;deleted_files&quot;: [], &quot;renamed_files&quot;: {}, &quot;generated_excluded&quot;: 90, &quot;bytes_read&quot;: 176269}
 
 ## 조예지
 
@@ -159,7 +159,7 @@
 - 커밋: Initial commit
 - 파일 1 / 코드 파일 0
 - 변경 파일: 없음 (이전 검사 기준; 최초 검사는 전체 목록)
-- 실행 규칙: {&quot;python_syntax&quot;: 0, &quot;json_syntax&quot;: 0, &quot;relative_imports&quot;: 0, &quot;dependency_manifests&quot;: 0, &quot;conflict_markers&quot;: 0, &quot;security_patterns&quot;: 0, &quot;duplicate_files&quot;: 0, &quot;js_ts_syntax&quot;: 0, &quot;generated_type_imports&quot;: 0, &quot;dependency_policy&quot;: 0, &quot;advisory_versions&quot;: 0, &quot;bun_lockfiles&quot;: 0}
+- 실행 규칙: {&quot;python_syntax&quot;: 0, &quot;json_syntax&quot;: 0, &quot;relative_imports&quot;: 0, &quot;dependency_manifests&quot;: 0, &quot;conflict_markers&quot;: 0, &quot;security_patterns&quot;: 0, &quot;duplicate_files&quot;: 0, &quot;js_ts_syntax&quot;: 0, &quot;generated_type_imports&quot;: 0, &quot;declared_node_modules_imports&quot;: 0, &quot;dependency_policy&quot;: 0, &quot;advisory_versions&quot;: 0, &quot;bun_lockfiles&quot;: 0, &quot;lock_parser_failures&quot;: 0}
 - 제한·건너뜀: 없음
 - 격리 3-way 충돌 경로: 없음 (작업 디렉터리 merge 미실행)
 - 미검증: 팀원 코드 실행·빌드·타입 검사 / 오프라인 목록 밖 취약점 / 의미 기반 중복 / 런타임 병합 호환성
@@ -172,40 +172,40 @@
 
 | 브랜치 쌍 | 결과 | 충돌·이력 단절 시 겹침 경로 | 검사 시각 |
 | --- | --- | --- | --- |
-| 박경은 / 박윤우 | identical | 없음 | 2026-12-11T13:40:18+09:00 |
-| 박경은 / 백수민 | unrelated-history | README.md | 2026-12-11T13:40:19+09:00 |
-| 박경은 / 변지현 | identical | 없음 | 2026-12-11T13:40:19+09:00 |
-| 박경은 / 신선혜 | clean-text-merge | 없음 | 2026-12-11T13:40:19+09:00 |
-| 박경은 / 안지민 | identical | 없음 | 2026-12-11T13:40:19+09:00 |
-| 박경은 / 이가흔 | clean-text-merge | 없음 | 2026-12-11T13:40:19+09:00 |
-| 박경은 / 장경준선배 | clean-text-merge | 없음 | 2026-12-11T13:40:19+09:00 |
-| 박경은 / 조예지 | identical | 없음 | 2026-12-11T13:40:19+09:00 |
-| 박윤우 / 백수민 | unrelated-history | README.md | 2026-12-11T13:40:19+09:00 |
-| 박윤우 / 변지현 | identical | 없음 | 2026-12-11T13:40:19+09:00 |
-| 박윤우 / 신선혜 | clean-text-merge | 없음 | 2026-12-11T13:40:19+09:00 |
-| 박윤우 / 안지민 | identical | 없음 | 2026-12-11T13:40:19+09:00 |
-| 박윤우 / 이가흔 | clean-text-merge | 없음 | 2026-12-11T13:40:20+09:00 |
-| 박윤우 / 장경준선배 | clean-text-merge | 없음 | 2026-12-11T13:40:20+09:00 |
-| 박윤우 / 조예지 | identical | 없음 | 2026-12-11T13:40:20+09:00 |
-| 백수민 / 변지현 | unrelated-history | README.md | 2026-12-11T13:40:20+09:00 |
-| 백수민 / 신선혜 | unrelated-history | README.md | 2026-12-11T13:40:20+09:00 |
-| 백수민 / 안지민 | unrelated-history | README.md | 2026-12-11T13:40:20+09:00 |
-| 백수민 / 이가흔 | unrelated-history | README.md, bun.lock, metadata.json, package.json, src/App.tsx, tsconfig.json | 2026-12-11T13:40:20+09:00 |
-| 백수민 / 장경준선배 | unrelated-history | .gitignore, README.md | 2026-12-11T13:40:20+09:00 |
-| 백수민 / 조예지 | unrelated-history | README.md | 2026-12-11T13:40:21+09:00 |
-| 변지현 / 신선혜 | clean-text-merge | 없음 | 2026-12-11T13:40:21+09:00 |
-| 변지현 / 안지민 | identical | 없음 | 2026-12-11T13:40:21+09:00 |
-| 변지현 / 이가흔 | clean-text-merge | 없음 | 2026-12-11T13:40:21+09:00 |
-| 변지현 / 장경준선배 | clean-text-merge | 없음 | 2026-12-11T13:40:21+09:00 |
-| 변지현 / 조예지 | identical | 없음 | 2026-12-11T13:40:21+09:00 |
-| 신선혜 / 안지민 | clean-text-merge | 없음 | 2026-12-11T13:40:21+09:00 |
-| 신선혜 / 이가흔 | clean-text-merge | 없음 | 2026-12-11T13:40:21+09:00 |
-| 신선혜 / 장경준선배 | clean-text-merge | 없음 | 2026-12-11T13:40:22+09:00 |
-| 신선혜 / 조예지 | clean-text-merge | 없음 | 2026-12-11T13:40:22+09:00 |
-| 안지민 / 이가흔 | clean-text-merge | 없음 | 2026-12-11T13:40:22+09:00 |
-| 안지민 / 장경준선배 | clean-text-merge | 없음 | 2026-12-11T13:40:22+09:00 |
-| 안지민 / 조예지 | identical | 없음 | 2026-12-11T13:40:22+09:00 |
-| 이가흔 / 장경준선배 | conflict | README.md | 2026-12-11T13:40:22+09:00 |
-| 이가흔 / 조예지 | clean-text-merge | 없음 | 2026-12-11T13:40:23+09:00 |
-| 장경준선배 / 조예지 | clean-text-merge | 없음 | 2026-12-11T13:40:23+09:00 |
+| 박경은 / 박윤우 | identical | 없음 | 2026-12-11T13:54:06+09:00 |
+| 박경은 / 백수민 | unrelated-history | README.md | 2026-12-11T13:54:06+09:00 |
+| 박경은 / 변지현 | identical | 없음 | 2026-12-11T13:54:06+09:00 |
+| 박경은 / 신선혜 | clean-text-merge | 없음 | 2026-12-11T13:54:06+09:00 |
+| 박경은 / 안지민 | identical | 없음 | 2026-12-11T13:54:06+09:00 |
+| 박경은 / 이가흔 | clean-text-merge | 없음 | 2026-12-11T13:54:07+09:00 |
+| 박경은 / 장경준선배 | clean-text-merge | 없음 | 2026-12-11T13:54:07+09:00 |
+| 박경은 / 조예지 | identical | 없음 | 2026-12-11T13:54:07+09:00 |
+| 박윤우 / 백수민 | unrelated-history | README.md | 2026-12-11T13:54:07+09:00 |
+| 박윤우 / 변지현 | identical | 없음 | 2026-12-11T13:54:07+09:00 |
+| 박윤우 / 신선혜 | clean-text-merge | 없음 | 2026-12-11T13:54:07+09:00 |
+| 박윤우 / 안지민 | identical | 없음 | 2026-12-11T13:54:07+09:00 |
+| 박윤우 / 이가흔 | clean-text-merge | 없음 | 2026-12-11T13:54:07+09:00 |
+| 박윤우 / 장경준선배 | clean-text-merge | 없음 | 2026-12-11T13:54:08+09:00 |
+| 박윤우 / 조예지 | identical | 없음 | 2026-12-11T13:54:08+09:00 |
+| 백수민 / 변지현 | unrelated-history | README.md | 2026-12-11T13:54:08+09:00 |
+| 백수민 / 신선혜 | unrelated-history | README.md | 2026-12-11T13:54:08+09:00 |
+| 백수민 / 안지민 | unrelated-history | README.md | 2026-12-11T13:54:08+09:00 |
+| 백수민 / 이가흔 | unrelated-history | README.md, bun.lock, metadata.json, package.json, src/App.tsx, tsconfig.json | 2026-12-11T13:54:08+09:00 |
+| 백수민 / 장경준선배 | unrelated-history | .gitignore, README.md | 2026-12-11T13:54:08+09:00 |
+| 백수민 / 조예지 | unrelated-history | README.md | 2026-12-11T13:54:08+09:00 |
+| 변지현 / 신선혜 | clean-text-merge | 없음 | 2026-12-11T13:54:08+09:00 |
+| 변지현 / 안지민 | identical | 없음 | 2026-12-11T13:54:08+09:00 |
+| 변지현 / 이가흔 | clean-text-merge | 없음 | 2026-12-11T13:54:09+09:00 |
+| 변지현 / 장경준선배 | clean-text-merge | 없음 | 2026-12-11T13:54:09+09:00 |
+| 변지현 / 조예지 | identical | 없음 | 2026-12-11T13:54:09+09:00 |
+| 신선혜 / 안지민 | clean-text-merge | 없음 | 2026-12-11T13:54:09+09:00 |
+| 신선혜 / 이가흔 | clean-text-merge | 없음 | 2026-12-11T13:54:09+09:00 |
+| 신선혜 / 장경준선배 | clean-text-merge | 없음 | 2026-12-11T13:54:09+09:00 |
+| 신선혜 / 조예지 | clean-text-merge | 없음 | 2026-12-11T13:54:10+09:00 |
+| 안지민 / 이가흔 | clean-text-merge | 없음 | 2026-12-11T13:54:10+09:00 |
+| 안지민 / 장경준선배 | clean-text-merge | 없음 | 2026-12-11T13:54:10+09:00 |
+| 안지민 / 조예지 | identical | 없음 | 2026-12-11T13:54:10+09:00 |
+| 이가흔 / 장경준선배 | conflict | README.md | 2026-12-11T13:54:10+09:00 |
+| 이가흔 / 조예지 | clean-text-merge | 없음 | 2026-12-11T13:54:10+09:00 |
+| 장경준선배 / 조예지 | clean-text-merge | 없음 | 2026-12-11T13:54:11+09:00 |
 <!-- CONTROL:CENTER:END -->

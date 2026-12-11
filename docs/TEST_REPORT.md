@@ -1,20 +1,20 @@
 # 실제 테스트 결과
 
 <!-- CONTROL:CENTER:START -->
-갱신: 2026-12-11T13:45:27+09:00
+갱신: 2026-12-11T13:55:27+09:00
 
 팀원 코드는 실행하지 않았습니다. 아래 결과는 자동화 자체의 격리 fixture 테스트입니다.
 
 | 항목 | 결과 |
 | --- | --- |
-| at | 2026-12-11T13:43:40+09:00 |
+| at | 2026-12-11T13:55:21+09:00 |
 | command | python -m unittest discover -s tests -v |
 | returncode | 0 |
-| count | 80 |
-| evidence | docs/evidence/tests-20261211-134340.txt |
+| count | 83 |
+| evidence | docs/evidence/tests-20261211-135521.txt |
 | scope | 격리 fixture·자동화 자체 테스트; 팀원 코드 실행 아님 |
 
-[실제 stdout/stderr 증빙](evidence/tests-20261211-134340.txt)
+[실제 stdout/stderr 증빙](evidence/tests-20261211-135521.txt)
 
 GitHub 원격 README·SVG: 미검증. 모바일 실기기·웹 Codex 설정·서버 브랜치 보호: 미검증. 로컬 시각 검수는 evidence/visual-review.json 참조.
 <!-- CONTROL:CENTER:END -->

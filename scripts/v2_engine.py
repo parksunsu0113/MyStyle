@@ -54,7 +54,7 @@ def reconcile_v2(state, branch, sha, found, complete, stamp, renames=None):
         item["branch_presence"] = "present"
         item["priority"] = PRIORITY.get(item["severity"], "P2")
     corrected={old['id'] for old in candidates if complete and old.get('sha') == sha and old.get('status') == 'open'
-               and old['type'] in {'missing-relative-import','missing-lockfile'} and old['id'] not in {f['id'] for f in found}}
+               and old['type'] in {'missing-relative-import','missing-lockfile','lock-parser-unavailable'} and old['id'] not in {f['id'] for f in found}}
     reconcile(state, branch, sha, found, complete, stamp)
     for item in state['findings']:
         if item['id'] in corrected and item['status'] == 'resolved':
@@ -164,6 +164,8 @@ def inspect_v2(root, state, config, selected=None, rescan=False):
         found, checks, references, incomplete = analyze_selected(branch, sha, sources, contexts, files)
         skipped += incomplete
         deps, dep_checks = dependency_findings(branch, sha, contexts, files)
+        if dep_checks.get('lock_parser_failures'):
+            skipped.append('dependency lockfiles (trusted parser output unavailable)')
         found.extend(anchor(f, contexts.get(f["path"], "")) for f in deps)
         checks.update(dep_checks)
         # JSON context findings always refresh; other unchanged file findings survive.

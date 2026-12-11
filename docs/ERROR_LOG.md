@@ -1,7 +1,7 @@
 # 오류·검토 항목
 
 <!-- CONTROL:CENTER:START -->
-갱신: 2026-12-11T13:45:27+09:00
+갱신: 2026-12-11T13:55:27+09:00
 
 실제 원격 코드에서 발견된 항목만 이 문서에 집계합니다. 모의 오류는 테스트 증빙에만 존재합니다. 누락은 전체 검사 성공 시에만 해결로 전환합니다. 정적 미검출은 런타임 해결 검증이 아닙니다.
 
@@ -245,4 +245,62 @@
 | resolution_sha | 93075ab104c1990ee35a44e60b91926bd3b75243 |
 | resolution | 검사 규칙 보정 후 같은 불변 SHA에서 오탐 제외; 팀원 코드 수정으로 집계하지 않음 |
 | dismissed_at | 2026-12-11T13:34:10+09:00 |
+
+## 515968301b7468bb
+
+| 필드 | 기록 |
+| --- | --- |
+| id | 515968301b7468bb |
+| branch | 백수민 |
+| sha | 0240d54bcd9910735fcc3c261970a18d0b3688c2 |
+| path | bun.lock |
+| line | 1 |
+| type | lock-parser-unavailable |
+| message | 신뢰 JSONC 파서 출력/실행 실패; lockfile 구문 오류로 단정하지 않음 |
+| severity | info |
+| cause | 정적 분석에서 규칙 일치 |
+| suggestion | 보고서의 근거를 확인하고 lockfile과 의존성을 함께 갱신 |
+| verification | 검토 필요 |
+| evidence | git blob a016e2552b748878ece33a78d2614388f4dc125c at 0240d54bcd9910735fcc3c261970a18d0b3688c2:bun.lock; parsed 2026-12-11T13:50:01+09:00; scanner 2.1.1 |
+| status | dismissed |
+| anchor | ec15891645fd1bdcf6526110 |
+| priority | P4 |
+| confidence | review |
+| location_history | [{&#x27;sha&#x27;: &#x27;0240d54bcd9910735fcc3c261970a18d0b3688c2&#x27;, &#x27;path&#x27;: &#x27;bun.lock&#x27;, &#x27;line&#x27;: 1}] |
+| branch_presence | present |
+| first_seen | 2026-12-11T13:50:01+09:00 |
+| last_seen | 2026-12-11T13:50:01+09:00 |
+| resolved_at | None |
+| resolution_sha | 0240d54bcd9910735fcc3c261970a18d0b3688c2 |
+| resolution | 검사기 출력 전송 문제 복구; 팀원 소스 수정 아님 |
+| dismissed_at | 2026-12-11T13:55:22+09:00 |
+
+## 0fbec1066f04a0a9
+
+| 필드 | 기록 |
+| --- | --- |
+| id | 0fbec1066f04a0a9 |
+| branch | 이가흔 |
+| sha | 93075ab104c1990ee35a44e60b91926bd3b75243 |
+| path | bun.lock |
+| line | 1 |
+| type | lock-parser-unavailable |
+| message | 신뢰 JSONC 파서 출력/실행 실패; lockfile 구문 오류로 단정하지 않음 |
+| severity | info |
+| cause | 정적 분석에서 규칙 일치 |
+| suggestion | 보고서의 근거를 확인하고 lockfile과 의존성을 함께 갱신 |
+| verification | 검토 필요 |
+| evidence | git blob 1173591981b9230772e0fb21a141cd775a8964d7 at 93075ab104c1990ee35a44e60b91926bd3b75243:bun.lock; parsed 2026-12-11T13:50:01+09:00; scanner 2.1.1 |
+| status | dismissed |
+| anchor | ec15891645fd1bdcf6526110 |
+| priority | P4 |
+| confidence | review |
+| location_history | [{&#x27;sha&#x27;: &#x27;93075ab104c1990ee35a44e60b91926bd3b75243&#x27;, &#x27;path&#x27;: &#x27;bun.lock&#x27;, &#x27;line&#x27;: 1}] |
+| branch_presence | present |
+| first_seen | 2026-12-11T13:50:01+09:00 |
+| last_seen | 2026-12-11T13:50:01+09:00 |
+| resolved_at | None |
+| resolution_sha | 93075ab104c1990ee35a44e60b91926bd3b75243 |
+| resolution | 검사기 출력 전송 문제 복구; 팀원 소스 수정 아님 |
+| dismissed_at | 2026-12-11T13:55:22+09:00 |
 <!-- CONTROL:CENTER:END -->

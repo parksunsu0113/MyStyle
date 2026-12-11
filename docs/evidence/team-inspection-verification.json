@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-11T13:44:03+09:00",
+  "at": "2026-12-11T13:55:23+09:00",
   "scope": {
     "repository": "parksunsu0113/MyStyle",
     "branch": "장경준선배",
-    "head": "bd41be8e114424d40affd5577a47839ae8117d5c",
+    "head": "3c37e671fb898d3424679947f54f37338c783b88",
     "remote": "https://github.com/parksunsu0113/MyStyle.git",
     "protection": "로컬 검사·push 차단 / 서버 보호 설정 미검증"
   },
@@ -28,12 +28,12 @@
     "신선혜": "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8",
     "안지민": "206709f2221b00d024949db2b7a4daf9500948bb",
     "이가흔": "93075ab104c1990ee35a44e60b91926bd3b75243",
-    "장경준선배": "bd41be8e114424d40affd5577a47839ae8117d5c",
+    "장경준선배": "3c37e671fb898d3424679947f54f37338c783b88",
     "조예지": "206709f2221b00d024949db2b7a4daf9500948bb"
   },
-  "all_remote_heads_unchanged_before_publish": true,
+  "protected_remote_heads_unchanged": true,
   "full_scan": {
-    "started_at": "2026-12-11T13:40:12+09:00",
+    "started_at": "2026-12-11T13:53:59+09:00",
     "mode": "static-only-v2",
     "source": "real-remote",
     "checked": [
@@ -189,19 +189,34 @@
       "장경준선배": {
         "strategy": "full",
         "analyzed_files": [
+          "scripts/advisories.json",
+          "scripts/analysis_v2.py",
+          "scripts/ci_failure.py",
           "scripts/config.json",
+          "scripts/conflicts.py",
           "scripts/control.py",
           "scripts/dashboard.py",
+          "scripts/freshness.py",
           "scripts/install-local-guards.ps1",
+          "scripts/js_syntax.cjs",
+          "scripts/persistence.py",
+          "scripts/publisher.py",
+          "scripts/refresh-now.ps1",
           "scripts/run-scheduled.ps1",
+          "scripts/schedule_v2.py",
           "scripts/scheduled_run.py",
-          "tests/test_control.py"
+          "scripts/tooling/package-lock.json",
+          "scripts/tooling/package.json",
+          "scripts/v2_engine.py",
+          "tests/test_control.py",
+          "tests/test_team_inspection.py",
+          "tests/test_v2.py"
         ],
         "reused_files": [],
         "deleted_files": [],
         "renamed_files": {},
-        "generated_excluded": 50,
-        "bytes_read": 66937
+        "generated_excluded": 90,
+        "bytes_read": 176269
       },
       "조예지": {
         "strategy": "full",
@@ -215,7 +230,7 @@
     },
     "force_full_rescan": true,
     "persistent_cache_used": false,
-    "finished_at": "2026-12-11T13:40:23+09:00"
+    "finished_at": "2026-12-11T13:54:11+09:00"
   },
   "team_counts": {
     "백수민": {
@@ -231,9 +246,11 @@
         "duplicate_files": 0,
         "js_ts_syntax": 9,
         "generated_type_imports": 0,
+        "declared_node_modules_imports": 0,
         "dependency_policy": 1,
         "advisory_versions": 294,
-        "bun_lockfiles": 1
+        "bun_lockfiles": 1,
+        "lock_parser_failures": 0
       }
     },
     "신선혜": {
@@ -249,9 +266,11 @@
         "duplicate_files": 0,
         "js_ts_syntax": 7,
         "generated_type_imports": 0,
+        "declared_node_modules_imports": 0,
         "dependency_policy": 1,
         "advisory_versions": 70,
-        "bun_lockfiles": 0
+        "bun_lockfiles": 0,
+        "lock_parser_failures": 0
       }
     },
     "이가흔": {
@@ -267,9 +286,11 @@
         "duplicate_files": 0,
         "js_ts_syntax": 24,
         "generated_type_imports": 2,
+        "declared_node_modules_imports": 0,
         "dependency_policy": 1,
         "advisory_versions": 350,
-        "bun_lockfiles": 1
+        "bun_lockfiles": 1,
+        "lock_parser_failures": 0
       }
     }
   },
@@ -281,15 +302,15 @@
   },
   "findings": {
     "open_manual_reviews": 5,
-    "dismissed_rule_corrections": 4,
+    "dismissed_rule_corrections": 6,
     "confirmed_js_ts_syntax_errors": 0
   },
   "tests": {
-    "at": "2026-12-11T13:43:40+09:00",
+    "at": "2026-12-11T13:55:21+09:00",
     "command": "python -m unittest discover -s tests -v",
     "returncode": 0,
-    "count": 80,
-    "evidence": "docs/evidence/tests-20261211-134340.txt",
+    "count": 83,
+    "evidence": "docs/evidence/tests-20261211-135521.txt",
     "scope": "격리 fixture·자동화 자체 테스트; 팀원 코드 실행 아님"
   },
   "actionlint": {
@@ -298,9 +319,9 @@
     "stderr": ""
   },
   "freshness": {
-    "checked_at": "2026-12-11T13:44:04+09:00",
-    "last_inventory_at": "2026-12-11T13:40:12+09:00",
-    "age_hours": 0.06,
+    "checked_at": "2026-12-11T13:55:23+09:00",
+    "last_inventory_at": "2026-12-11T13:53:59+09:00",
+    "age_hours": 0.02,
     "changed_refs": [],
     "ignored_self_report_changes": [],
     "refresh_required": false,
@@ -309,18 +330,18 @@
     "action": "Run inspect --rescan or manually dispatch the permitted workflow; this command does not update documents or provision a runner"
   },
   "source_sha256": {
-    "scripts/analysis_v2.py": "05eb6d048be66f7ba33efecb31dec95a826eb620f1d0776a0d63312f6e405e20",
+    "scripts/analysis_v2.py": "10859a62f6aecb73a793f1e2ba89c7e0cfbebd100848938e9fb8e9c0e54c2f9a",
     "scripts/ci_failure.py": "48b5ec9b3e273c706610371048d2097d787403ae96abf8144e7b3cb1d4adb6cb",
     "scripts/conflicts.py": "0a04db554ca35d293c5314c8bdc3dc91354d2a5cf4fef29340f7dda37dd0bb8e",
-    "scripts/control.py": "c816977a907f470f1f1792cd67594ee03b74e0374e0968f58efce2a59cdca5e9",
+    "scripts/control.py": "b05bc6d267e2fde4dd275400eb19fede6ef07e61b246235eb08b69aa5a4b4420",
     "scripts/dashboard.py": "6e5c3f8ded3557d47081c2624690b55495486c0f8d49b7c4ba60b29c5be2106e",
     "scripts/freshness.py": "4f26fe0ddc04dc5e1ce12d8da15180646c95cdb3b6245e831242be9a38d63a75",
     "scripts/persistence.py": "480e1fe4cd67ede68b783ca53cb0b0c1fb40a67967ceb90fdcd604135bcc68fd",
     "scripts/publisher.py": "21e33086c2ee461182fe13fc5b4dfd565b968724768dc29f79468a91f84153a0",
     "scripts/scheduled_run.py": "541dad1bce0e791032d521f322de806e4f540fe74e3f36608a173ecc879c32f3",
     "scripts/schedule_v2.py": "2572203602fecf5782f691f50473272f31ebfd7d3de1782e098bb5aa8cb7e489",
-    "scripts/v2_engine.py": "356b9a718bd1155d9c5c7172cadfe077035d82de756f94a3c6f5fc6e7851ca0a",
-    "scripts/js_syntax.cjs": "d4a9c96bc71bb5f89f6dbd1770b205275c4c784bfdc21b3b08ee9db12bd498f1",
+    "scripts/v2_engine.py": "d3ea4223485b513dd8e5947d466273e2765083a75fc909954e9f528a0cab9667",
+    "scripts/js_syntax.cjs": "0e7aa4f708925e567b7192698ed3b531e235defa688dea8effa69ea3442d1fcb",
     "scripts/install-local-guards.ps1": "200060936ff6d99aed086b26290fd49bca222f32c171e511a39d1608d95cc939",
     "scripts/refresh-now.ps1": "2df7aecaa1061c5fded68700520984fb32185a121ab2305418e21f62d51dfc6f",
     "scripts/run-scheduled.ps1": "2aa5ee939504498958b03e3516a74015ec79a400ef70b57d73152b0260cd5087",
@@ -329,11 +350,12 @@
     "scripts/tooling/package-lock.json": "e82ccdc794dbfd602254f6e1a989d3a2ed1aea26ac0f1619706824f46033b52e",
     "scripts/tooling/package.json": "30400fdca9d07843f2a7d2394a8f8c308fc89d0d48d1c96017b2510a77a86fc0",
     "tests/test_control.py": "2874b5fcf0bf43b8380b893978785eec85df831ae18be0b913589f37af8bc4d8",
-    "tests/test_team_inspection.py": "a973cbbc2fabaca5092120de00621f2a225eded4739321e3c9c05e8565fe97b5",
+    "tests/test_team_inspection.py": "5f98f28391060d7f2dcaddeae88b5a91c5e6692dddc135fb67a2b9260170cb4a",
     "tests/test_v2.py": "21f23ec113e7125dad5723c652f1d08067dd8cc7fc3e315c543cf548d6764b95",
     ".github/workflows/control-center.yml": "0f0e688a13cd683fa564bc60f2e39ad5778f00ffb4cb9d81763ebdc994de5d73"
   },
   "team_code_executed": false,
   "team_dependencies_installed": false,
-  "remote_write_performed_yet": false
+  "first_publication": "3c37e671fb898d3424679947f54f37338c783b88",
+  "first_actions_run": 48715627532
 }

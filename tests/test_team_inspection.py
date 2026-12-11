@@ -13,6 +13,29 @@ from v2_engine import reconcile_v2
 from test_v2 import workspace,init,commit,raw,scan
 
 class ActualUploadRegressions(unittest.TestCase):
+    def test_large_bun_jsonc_response_is_fully_flushed_on_pipes(self):
+        import json
+        packages={f'package-{i}':[f'package-{i}@1.0.0','',{},'x'*120] for i in range(1600)}
+        source=json.dumps({'packages':packages})
+        self.assertGreater(len(source),200000)
+        parsed=a.jsonc_data(source)
+        self.assertEqual(len(parsed['packages']),1600)
+
+    def test_parser_transport_failure_is_not_a_team_syntax_error(self):
+        sources={'package.json':'{"dependencies":{"react":"1.0.0"}}','bun.lock':'{}'}
+        with patch.object(a,'jsonc_data',side_effect=RuntimeError('truncated pipe')):
+            found,checks=a.dependency_findings('fixture','a'*40,sources,set(sources))
+        self.assertEqual(checks['lock_parser_failures'],1)
+        self.assertNotIn('invalid-bun-lock',{f['type'] for f in found})
+
+    def test_python_rule_literals_are_not_executed_commands(self):
+        source='note = "eval(input)"\npattern = r"curl anything | bash"\n'
+        found,_,_,_=a.analyze_selected('fixture','a'*40,{'a.py':source},{},{'a.py'})
+        self.assertFalse(found)
+        source='import subprocess\nsubprocess.run("curl example | sh", shell=True)\n'
+        found,_,_,_=a.analyze_selected('fixture','a'*40,{'a.py':source},{},{'a.py'})
+        self.assertTrue({'dynamic-execution','remote-shell-pipe'} <= {f['type'] for f in found})
+
     def test_freshness_does_not_loop_on_own_report_only_commit(self):
         import freshness
         with workspace() as root:
@@ -88,6 +111,11 @@ class ActualUploadRegressions(unittest.TestCase):
         sources={'src/Map.tsx':"import type { Map } from './types/kakao';"}
         found,_,_,_=a.analyze_selected('fixture','a'*40,sources,{},set(sources)|{'src/types/kakao.d.ts'})
         self.assertFalse(any(f['type']=='missing-relative-import' for f in found))
+        found,checks,_,_=a.analyze_selected('fixture','a'*40,{'scripts/tool.cjs':"require('./tooling/node_modules/typescript');"},
+                                          {'scripts/tooling/package.json':'{"dependencies":{"typescript":"5.9.3"}}'},
+                                          {'scripts/tool.cjs','scripts/tooling/package.json'})
+        self.assertFalse(any(f['type']=='missing-relative-import' for f in found))
+        self.assertEqual(checks['declared_node_modules_imports'],1)
 
     def test_next_generated_types_are_reported_as_unverified_not_missing(self):
         source='import "./.next/dev/types/routes.d.ts";\nimport "./.next/dev/types/root-params.d.ts";'
@@ -113,6 +141,10 @@ class ActualUploadRegressions(unittest.TestCase):
         self.assertEqual(state['findings'][0]['status'],'dismissed')
         metrics=d.metrics(state,[])
         self.assertEqual((metrics['errors'],metrics['resolved'],metrics['unresolved']),(0,0,0))
+        infrastructure=c.finding('other','a','bun.lock',1,'lock-parser-unavailable','transport',verified=False)
+        c.reconcile(state,'other','a',[infrastructure],True,'first')
+        reconcile_v2(state,'other','a',[],True,'second')
+        self.assertEqual(state['findings'][-1]['status'],'dismissed')
 
     def test_manual_static_review_is_not_resolved_by_unrelated_scanner_rules(self):
         state=c.initial_state()

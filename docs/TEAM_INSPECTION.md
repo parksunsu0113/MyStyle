@@ -251,4 +251,6 @@ TypeScript 파서는 고정 5.9.3이며 팀원 package의 TypeScript 7.0.2를 �
 
 ## 이번 실제 검증 증빙
 
-[전체 재검사·검증 원장](evidence/team-inspection-verification.json): 기존 70개에 신규 10개를 더한 **80개 테스트 통과**, actionlint 종료 코드 0. 원격 10개 full, cached=[], reused_files=[]를 검증했다. 이전 34개 테스트 파일은 보존했다.
+[전체 재검사·검증 원장](evidence/team-inspection-verification.json): 기존 70개에 신규 13개를 더한 **83개 테스트 통과**, actionlint 종료 코드 0. 원격 10개 full, cached=[], reused_files=[]를 검증했다. 이전 34개 테스트 파일은 보존했다.
+
+첫 Actions 48715627532는 80개 테스트와 검사 실행이 성공했지만 artifact의 Bun JSONC 출력 절단 및 검사기 문자열 오탐이 확인됐다. 대용량 출력 flush 완료 후 종료하도록 수정하고 파서 전송 실패를 소스 구문 오류와 분리했다. Python 명령 규칙은 AST 호출을 확인하고, 선언된 설치 모듈 경로를 구분했다. 200KB 이상 응답·전송 실패·규칙 문자열 회귀 검증을 추가했다. 이는 검사기 보정이며 팀원 코드를 수정하거나 팀원 오류가 해결됐다는 뜻이 아니다.

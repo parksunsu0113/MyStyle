@@ -3,8 +3,8 @@
   "branches": {
     "main": {
       "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
-      "checked_at": "2026-12-11T13:40:12+09:00",
-      "signature": "a16f2f577ba19effc6b2ccf27fe79d17ef6ed4bbaa83710472b5e205c4081168",
+      "checked_at": "2026-12-11T13:53:59+09:00",
+      "signature": "0705d8912f8960eb693e905bf05bb6c181e89d4ea00ccfcf382b3db76876f078",
       "status": "no-code",
       "files": 1,
       "code_files": 0,
@@ -18,9 +18,11 @@
         "duplicate_files": 0,
         "js_ts_syntax": 0,
         "generated_type_imports": 0,
+        "declared_node_modules_imports": 0,
         "dependency_policy": 0,
         "advisory_versions": 0,
-        "bun_lockfiles": 0
+        "bun_lockfiles": 0,
+        "lock_parser_failures": 0
       },
       "skipped": [],
       "changed_files": [],
@@ -52,8 +54,8 @@
     },
     "박경은": {
       "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
-      "checked_at": "2026-12-11T13:40:12+09:00",
-      "signature": "a16f2f577ba19effc6b2ccf27fe79d17ef6ed4bbaa83710472b5e205c4081168",
+      "checked_at": "2026-12-11T13:53:59+09:00",
+      "signature": "0705d8912f8960eb693e905bf05bb6c181e89d4ea00ccfcf382b3db76876f078",
       "status": "no-code",
       "files": 1,
       "code_files": 0,
@@ -67,9 +69,11 @@
         "duplicate_files": 0,
         "js_ts_syntax": 0,
         "generated_type_imports": 0,
+        "declared_node_modules_imports": 0,
         "dependency_policy": 0,
         "advisory_versions": 0,
-        "bun_lockfiles": 0
+        "bun_lockfiles": 0,
+        "lock_parser_failures": 0
       },
       "skipped": [],
       "changed_files": [],
@@ -101,8 +105,8 @@
     },
     "박윤우": {
       "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
-      "checked_at": "2026-12-11T13:40:12+09:00",
-      "signature": "a16f2f577ba19effc6b2ccf27fe79d17ef6ed4bbaa83710472b5e205c4081168",
+      "checked_at": "2026-12-11T13:53:59+09:00",
+      "signature": "0705d8912f8960eb693e905bf05bb6c181e89d4ea00ccfcf382b3db76876f078",
       "status": "no-code",
       "files": 1,
       "code_files": 0,
@@ -116,9 +120,11 @@
         "duplicate_files": 0,
         "js_ts_syntax": 0,
         "generated_type_imports": 0,
+        "declared_node_modules_imports": 0,
         "dependency_policy": 0,
         "advisory_versions": 0,
-        "bun_lockfiles": 0
+        "bun_lockfiles": 0,
+        "lock_parser_failures": 0
       },
       "skipped": [],
       "changed_files": [],
@@ -150,8 +156,8 @@
     },
     "백수민": {
       "sha": "0240d54bcd9910735fcc3c261970a18d0b3688c2",
-      "checked_at": "2026-12-11T13:40:12+09:00",
-      "signature": "a16f2f577ba19effc6b2ccf27fe79d17ef6ed4bbaa83710472b5e205c4081168",
+      "checked_at": "2026-12-11T13:53:59+09:00",
+      "signature": "0705d8912f8960eb693e905bf05bb6c181e89d4ea00ccfcf382b3db76876f078",
       "status": "issues",
       "files": 21,
       "code_files": 11,
@@ -165,9 +171,11 @@
         "duplicate_files": 0,
         "js_ts_syntax": 9,
         "generated_type_imports": 0,
+        "declared_node_modules_imports": 0,
         "dependency_policy": 1,
         "advisory_versions": 294,
-        "bun_lockfiles": 1
+        "bun_lockfiles": 1,
+        "lock_parser_failures": 0
       },
       "skipped": [],
       "changed_files": [],
@@ -175,6 +183,24 @@
       "commit": "백수민 나만의 코디 프로젝트 업로드",
       "possible_conflicts": [],
       "file_results": {
+        "src/types/coordinate.ts": {
+          "oid": "a19e3f71d0589934c6608c4fd7dbff3f2fafa25d",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "vite.config.ts": {
+          "oid": "13ef0d4e2e60facfe493174bc1245c4b09a7da8d",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "src/types/kakao.d.ts": {
+          "oid": "9a2ee1b6b540d72b903693094c35386daa8cf56a",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
         "src/main.tsx": {
           "oid": "c1d9f920661cb84283eeabccd6ac72fe4233460c",
           "references": [
@@ -218,13 +244,49 @@
             "src/index.css/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "src/vite-env.d.ts": {
+          "oid": "25e73814c6dd958603503abe3d5fc359b1c6eb8f",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "package-lock.json": {
+          "oid": "245bf4e8fe8bc85a4f301517125b4e24ff4139b2",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
         "src/index.css": {
           "oid": "040a6f1814d1886340908e174bc8028001bdc2a0",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "bun.lock": {
+          "oid": "a016e2552b748878ece33a78d2614388f4dc125c",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "metadata.json": {
+          "oid": "cac4c7a3b8a99b0d16e61921c48ceb0d7310b8a6",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "tsconfig.json": {
+          "oid": "fca23493e5d16909e0185dde78d031c7edc0180f",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "package.json": {
+          "oid": "710e0d551669759b4f0e94726af8baf277b1805c",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
         "src/components/KakaoPlaceMap.tsx": {
           "oid": "e14fd059cabe62c4e549a1c1c122b23b8ec30604",
@@ -269,87 +331,7 @@
             "src/types/kakao/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "package-lock.json": {
-          "oid": "245bf4e8fe8bc85a4f301517125b4e24ff4139b2",
-          "references": [],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "src/vite-env.d.ts": {
-          "oid": "25e73814c6dd958603503abe3d5fc359b1c6eb8f",
-          "references": [],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "index.html": {
-          "oid": "9cd45ed4e9e6c84f8d6febc609ae79807caf896a",
-          "references": [],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "vite.config.ts": {
-          "oid": "13ef0d4e2e60facfe493174bc1245c4b09a7da8d",
-          "references": [],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "src/types/coordinate.ts": {
-          "oid": "a19e3f71d0589934c6608c4fd7dbff3f2fafa25d",
-          "references": [],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "src/lib/coordiDbBridge.ts": {
-          "oid": "f7b10dc954fe0d949c9b74083f73fdd5a1d5c37c",
-          "references": [
-            "src/types/coordinate",
-            "src/types/coordinate.js",
-            "src/types/coordinate.jsx",
-            "src/types/coordinate.ts",
-            "src/types/coordinate.tsx",
-            "src/types/coordinate.d.ts",
-            "src/types/coordinate.d.mts",
-            "src/types/coordinate.d.cts",
-            "src/types/coordinate.mjs",
-            "src/types/coordinate.cjs",
-            "src/types/coordinate.mts",
-            "src/types/coordinate.cts",
-            "src/types/coordinate.json",
-            "src/types/coordinate.css",
-            "src/types/coordinate/index.js",
-            "src/types/coordinate/index.ts",
-            "src/types/coordinate/index.tsx",
-            "src/types/coordinate/index.jsx",
-            "src/types/coordinate/index.d.ts"
-          ],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "src/types/kakao.d.ts": {
-          "oid": "9a2ee1b6b540d72b903693094c35386daa8cf56a",
-          "references": [],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "package.json": {
-          "oid": "710e0d551669759b4f0e94726af8baf277b1805c",
-          "references": [],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "bun.lock": {
-          "oid": "a016e2552b748878ece33a78d2614388f4dc125c",
-          "references": [],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "metadata.json": {
-          "oid": "cac4c7a3b8a99b0d16e61921c48ceb0d7310b8a6",
-          "references": [],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
         "src/App.tsx": {
           "oid": "f992f73d888b5cce05d354b18251be921e88089b",
@@ -413,7 +395,33 @@
             "src/types/coordinate/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "src/lib/coordiDbBridge.ts": {
+          "oid": "f7b10dc954fe0d949c9b74083f73fdd5a1d5c37c",
+          "references": [
+            "src/types/coordinate",
+            "src/types/coordinate.js",
+            "src/types/coordinate.jsx",
+            "src/types/coordinate.ts",
+            "src/types/coordinate.tsx",
+            "src/types/coordinate.d.ts",
+            "src/types/coordinate.d.mts",
+            "src/types/coordinate.d.cts",
+            "src/types/coordinate.mjs",
+            "src/types/coordinate.cjs",
+            "src/types/coordinate.mts",
+            "src/types/coordinate.cts",
+            "src/types/coordinate.json",
+            "src/types/coordinate.css",
+            "src/types/coordinate/index.js",
+            "src/types/coordinate/index.ts",
+            "src/types/coordinate/index.tsx",
+            "src/types/coordinate/index.jsx",
+            "src/types/coordinate/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
         "server.ts": {
           "oid": "3e258fa7c73bc97ad0781580b5d1d3581059252a",
@@ -441,13 +449,13 @@
             "src/types/coordinate.tsx"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
-        "tsconfig.json": {
-          "oid": "fca23493e5d16909e0185dde78d031c7edc0180f",
+        "index.html": {
+          "oid": "9cd45ed4e9e6c84f8d6febc609ae79807caf896a",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
         }
       },
       "file_blobs": {
@@ -571,8 +579,8 @@
     },
     "변지현": {
       "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
-      "checked_at": "2026-12-11T13:40:12+09:00",
-      "signature": "a16f2f577ba19effc6b2ccf27fe79d17ef6ed4bbaa83710472b5e205c4081168",
+      "checked_at": "2026-12-11T13:53:59+09:00",
+      "signature": "0705d8912f8960eb693e905bf05bb6c181e89d4ea00ccfcf382b3db76876f078",
       "status": "no-code",
       "files": 1,
       "code_files": 0,
@@ -586,9 +594,11 @@
         "duplicate_files": 0,
         "js_ts_syntax": 0,
         "generated_type_imports": 0,
+        "declared_node_modules_imports": 0,
         "dependency_policy": 0,
         "advisory_versions": 0,
-        "bun_lockfiles": 0
+        "bun_lockfiles": 0,
+        "lock_parser_failures": 0
       },
       "skipped": [],
       "changed_files": [],
@@ -620,8 +630,8 @@
     },
     "신선혜": {
       "sha": "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8",
-      "checked_at": "2026-12-11T13:40:12+09:00",
-      "signature": "a16f2f577ba19effc6b2ccf27fe79d17ef6ed4bbaa83710472b5e205c4081168",
+      "checked_at": "2026-12-11T13:53:59+09:00",
+      "signature": "0705d8912f8960eb693e905bf05bb6c181e89d4ea00ccfcf382b3db76876f078",
       "status": "issues",
       "files": 24,
       "code_files": 12,
@@ -635,9 +645,11 @@
         "duplicate_files": 0,
         "js_ts_syntax": 7,
         "generated_type_imports": 0,
+        "declared_node_modules_imports": 0,
         "dependency_policy": 1,
         "advisory_versions": 70,
-        "bun_lockfiles": 0
+        "bun_lockfiles": 0,
+        "lock_parser_failures": 0
       },
       "skipped": [],
       "changed_files": [],
@@ -645,11 +657,11 @@
       "commit": "팔둘레·신발 사이즈 입력 추가",
       "possible_conflicts": [],
       "file_results": {
-        "body-info-form/src/components/BodyInfoForm.css": {
-          "oid": "9677d4b41a00f2cd1f673272b51fa3558b0f4a49",
+        "body-info-form/src/components/BodyFigure.css": {
+          "oid": "c9c806d893fa6480e25acca482c31f8398b61e01",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
         "body-info-form/src/components/BodyInfoForm.jsx": {
           "oid": "582e0c5c607a6c884240695d6b47d7ad4c2e1255",
@@ -713,120 +725,13 @@
             "body-info-form/src/components/BodyInfoForm.css/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "body-info-form/package-lock.json": {
-          "oid": "cb6185fb85aa9f2a846a48756ead301b8d2c6bbd",
-          "references": [],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "body-info-form/src/App.css": {
-          "oid": "9eacc0ce0e9c82d1d8d24985a81f4bd22e37203a",
-          "references": [],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "body-info-form/vite.config.js": {
-          "oid": "9982072c14949379a05b48f656856691a6f0ab86",
-          "references": [],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "body-info-form/src/components/BodyFigure.jsx": {
-          "oid": "92a2b487944364dbcbe6fa18e53a06368de5dddd",
-          "references": [
-            "body-info-form/src/utils/bodySize",
-            "body-info-form/src/utils/bodySize.js",
-            "body-info-form/src/utils/bodySize.jsx",
-            "body-info-form/src/utils/bodySize.ts",
-            "body-info-form/src/utils/bodySize.tsx",
-            "body-info-form/src/utils/bodySize.d.ts",
-            "body-info-form/src/utils/bodySize.d.mts",
-            "body-info-form/src/utils/bodySize.d.cts",
-            "body-info-form/src/utils/bodySize.mjs",
-            "body-info-form/src/utils/bodySize.cjs",
-            "body-info-form/src/utils/bodySize.mts",
-            "body-info-form/src/utils/bodySize.cts",
-            "body-info-form/src/utils/bodySize.json",
-            "body-info-form/src/utils/bodySize.css",
-            "body-info-form/src/utils/bodySize/index.js",
-            "body-info-form/src/utils/bodySize/index.ts",
-            "body-info-form/src/utils/bodySize/index.tsx",
-            "body-info-form/src/utils/bodySize/index.jsx",
-            "body-info-form/src/utils/bodySize/index.d.ts",
-            "body-info-form/src/components/BodyFigure.css",
-            "body-info-form/src/components/BodyFigure.css.js",
-            "body-info-form/src/components/BodyFigure.css.jsx",
-            "body-info-form/src/components/BodyFigure.css.ts",
-            "body-info-form/src/components/BodyFigure.css.tsx",
-            "body-info-form/src/components/BodyFigure.css.d.ts",
-            "body-info-form/src/components/BodyFigure.css.d.mts",
-            "body-info-form/src/components/BodyFigure.css.d.cts",
-            "body-info-form/src/components/BodyFigure.css.mjs",
-            "body-info-form/src/components/BodyFigure.css.cjs",
-            "body-info-form/src/components/BodyFigure.css.mts",
-            "body-info-form/src/components/BodyFigure.css.cts",
-            "body-info-form/src/components/BodyFigure.css.json",
-            "body-info-form/src/components/BodyFigure.css.css",
-            "body-info-form/src/components/BodyFigure.css/index.js",
-            "body-info-form/src/components/BodyFigure.css/index.ts",
-            "body-info-form/src/components/BodyFigure.css/index.tsx",
-            "body-info-form/src/components/BodyFigure.css/index.jsx",
-            "body-info-form/src/components/BodyFigure.css/index.d.ts"
-          ],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "body-info-form/src/components/BodyFigure.css": {
-          "oid": "c9c806d893fa6480e25acca482c31f8398b61e01",
-          "references": [],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
         "body-info-form/index.html": {
           "oid": "7dc573a083b0cc0c32546834abbf71789fdd6619",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "body-info-form/src/constants/body.js": {
-          "oid": "eb4a66e50c883aca03acfb965bf744ffb1de5278",
-          "references": [],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "body-info-form/package.json": {
-          "oid": "81a8a9b60bc22603f3929d636dfa3930e75424a4",
-          "references": [],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "body-info-form/src/utils/bodySize.js": {
-          "oid": "c328dd48c76af103dc57e58da9c585e7fae46725",
-          "references": [
-            "body-info-form/src/constants/body",
-            "body-info-form/src/constants/body.js",
-            "body-info-form/src/constants/body.jsx",
-            "body-info-form/src/constants/body.ts",
-            "body-info-form/src/constants/body.tsx",
-            "body-info-form/src/constants/body.d.ts",
-            "body-info-form/src/constants/body.d.mts",
-            "body-info-form/src/constants/body.d.cts",
-            "body-info-form/src/constants/body.mjs",
-            "body-info-form/src/constants/body.cjs",
-            "body-info-form/src/constants/body.mts",
-            "body-info-form/src/constants/body.cts",
-            "body-info-form/src/constants/body.json",
-            "body-info-form/src/constants/body.css",
-            "body-info-form/src/constants/body/index.js",
-            "body-info-form/src/constants/body/index.ts",
-            "body-info-form/src/constants/body/index.tsx",
-            "body-info-form/src/constants/body/index.jsx",
-            "body-info-form/src/constants/body/index.d.ts"
-          ],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
         "body-info-form/src/main.jsx": {
           "oid": "f51051d46493bbd0717621dc3437485129d6317d",
@@ -872,19 +777,13 @@
             "body-info-form/src/App.tsx"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
-        "body-info-form/.oxlintrc.json": {
-          "oid": "1255078235d0ce4e80ac34866d5ce2af89aa6220",
+        "body-info-form/src/components/BodyInfoForm.css": {
+          "oid": "9677d4b41a00f2cd1f673272b51fa3558b0f4a49",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "body-info-form/src/index.css": {
-          "oid": "a5d3b13f920e9e2ea733892cacc1961d3507643d",
-          "references": [],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
         "body-info-form/src/App.jsx": {
           "oid": "23518355c65f76ee11a9053236edf1db04f13eb0",
@@ -948,7 +847,120 @@
             "body-info-form/src/App.css/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "body-info-form/vite.config.js": {
+          "oid": "9982072c14949379a05b48f656856691a6f0ab86",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "body-info-form/package-lock.json": {
+          "oid": "cb6185fb85aa9f2a846a48756ead301b8d2c6bbd",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "body-info-form/package.json": {
+          "oid": "81a8a9b60bc22603f3929d636dfa3930e75424a4",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "body-info-form/src/index.css": {
+          "oid": "a5d3b13f920e9e2ea733892cacc1961d3507643d",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "body-info-form/.oxlintrc.json": {
+          "oid": "1255078235d0ce4e80ac34866d5ce2af89aa6220",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "body-info-form/src/utils/bodySize.js": {
+          "oid": "c328dd48c76af103dc57e58da9c585e7fae46725",
+          "references": [
+            "body-info-form/src/constants/body",
+            "body-info-form/src/constants/body.js",
+            "body-info-form/src/constants/body.jsx",
+            "body-info-form/src/constants/body.ts",
+            "body-info-form/src/constants/body.tsx",
+            "body-info-form/src/constants/body.d.ts",
+            "body-info-form/src/constants/body.d.mts",
+            "body-info-form/src/constants/body.d.cts",
+            "body-info-form/src/constants/body.mjs",
+            "body-info-form/src/constants/body.cjs",
+            "body-info-form/src/constants/body.mts",
+            "body-info-form/src/constants/body.cts",
+            "body-info-form/src/constants/body.json",
+            "body-info-form/src/constants/body.css",
+            "body-info-form/src/constants/body/index.js",
+            "body-info-form/src/constants/body/index.ts",
+            "body-info-form/src/constants/body/index.tsx",
+            "body-info-form/src/constants/body/index.jsx",
+            "body-info-form/src/constants/body/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "body-info-form/src/constants/body.js": {
+          "oid": "eb4a66e50c883aca03acfb965bf744ffb1de5278",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "body-info-form/src/App.css": {
+          "oid": "9eacc0ce0e9c82d1d8d24985a81f4bd22e37203a",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "body-info-form/src/components/BodyFigure.jsx": {
+          "oid": "92a2b487944364dbcbe6fa18e53a06368de5dddd",
+          "references": [
+            "body-info-form/src/utils/bodySize",
+            "body-info-form/src/utils/bodySize.js",
+            "body-info-form/src/utils/bodySize.jsx",
+            "body-info-form/src/utils/bodySize.ts",
+            "body-info-form/src/utils/bodySize.tsx",
+            "body-info-form/src/utils/bodySize.d.ts",
+            "body-info-form/src/utils/bodySize.d.mts",
+            "body-info-form/src/utils/bodySize.d.cts",
+            "body-info-form/src/utils/bodySize.mjs",
+            "body-info-form/src/utils/bodySize.cjs",
+            "body-info-form/src/utils/bodySize.mts",
+            "body-info-form/src/utils/bodySize.cts",
+            "body-info-form/src/utils/bodySize.json",
+            "body-info-form/src/utils/bodySize.css",
+            "body-info-form/src/utils/bodySize/index.js",
+            "body-info-form/src/utils/bodySize/index.ts",
+            "body-info-form/src/utils/bodySize/index.tsx",
+            "body-info-form/src/utils/bodySize/index.jsx",
+            "body-info-form/src/utils/bodySize/index.d.ts",
+            "body-info-form/src/components/BodyFigure.css",
+            "body-info-form/src/components/BodyFigure.css.js",
+            "body-info-form/src/components/BodyFigure.css.jsx",
+            "body-info-form/src/components/BodyFigure.css.ts",
+            "body-info-form/src/components/BodyFigure.css.tsx",
+            "body-info-form/src/components/BodyFigure.css.d.ts",
+            "body-info-form/src/components/BodyFigure.css.d.mts",
+            "body-info-form/src/components/BodyFigure.css.d.cts",
+            "body-info-form/src/components/BodyFigure.css.mjs",
+            "body-info-form/src/components/BodyFigure.css.cjs",
+            "body-info-form/src/components/BodyFigure.css.mts",
+            "body-info-form/src/components/BodyFigure.css.cts",
+            "body-info-form/src/components/BodyFigure.css.json",
+            "body-info-form/src/components/BodyFigure.css.css",
+            "body-info-form/src/components/BodyFigure.css/index.js",
+            "body-info-form/src/components/BodyFigure.css/index.ts",
+            "body-info-form/src/components/BodyFigure.css/index.tsx",
+            "body-info-form/src/components/BodyFigure.css/index.jsx",
+            "body-info-form/src/components/BodyFigure.css/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
         }
       },
       "file_blobs": {
@@ -1083,8 +1095,8 @@
     },
     "안지민": {
       "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
-      "checked_at": "2026-12-11T13:40:12+09:00",
-      "signature": "a16f2f577ba19effc6b2ccf27fe79d17ef6ed4bbaa83710472b5e205c4081168",
+      "checked_at": "2026-12-11T13:53:59+09:00",
+      "signature": "0705d8912f8960eb693e905bf05bb6c181e89d4ea00ccfcf382b3db76876f078",
       "status": "no-code",
       "files": 1,
       "code_files": 0,
@@ -1098,9 +1110,11 @@
         "duplicate_files": 0,
         "js_ts_syntax": 0,
         "generated_type_imports": 0,
+        "declared_node_modules_imports": 0,
         "dependency_policy": 0,
         "advisory_versions": 0,
-        "bun_lockfiles": 0
+        "bun_lockfiles": 0,
+        "lock_parser_failures": 0
       },
       "skipped": [],
       "changed_files": [],
@@ -1132,8 +1146,8 @@
     },
     "이가흔": {
       "sha": "93075ab104c1990ee35a44e60b91926bd3b75243",
-      "checked_at": "2026-12-11T13:40:12+09:00",
-      "signature": "a16f2f577ba19effc6b2ccf27fe79d17ef6ed4bbaa83710472b5e205c4081168",
+      "checked_at": "2026-12-11T13:53:59+09:00",
+      "signature": "0705d8912f8960eb693e905bf05bb6c181e89d4ea00ccfcf382b3db76876f078",
       "status": "issues",
       "files": 32,
       "code_files": 25,
@@ -1147,9 +1161,11 @@
         "duplicate_files": 0,
         "js_ts_syntax": 24,
         "generated_type_imports": 2,
+        "declared_node_modules_imports": 0,
         "dependency_policy": 1,
         "advisory_versions": 350,
-        "bun_lockfiles": 1
+        "bun_lockfiles": 1,
+        "lock_parser_failures": 0
       },
       "skipped": [],
       "changed_files": [],
@@ -1159,6 +1175,63 @@
         "README.md"
       ],
       "file_results": {
+        "scripts/dev.mjs": {
+          "oid": "a6a099b410d82e4f121d7234e4b9ce6ad9b065bd",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "src/components/CardIllustrations.tsx": {
+          "oid": "3af58c0f1955076c6b1f2745f0ed53c37cffcc3b",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "next-env.d.ts": {
+          "oid": "ac48aef8eb9675336a996ba600f37607120d8efc",
+          "references": [
+            ".next/dev/types/routes.d.ts",
+            ".next/dev/types/routes.d.ts.js",
+            ".next/dev/types/routes.d.ts.jsx",
+            ".next/dev/types/routes.d.ts.ts",
+            ".next/dev/types/routes.d.ts.tsx",
+            ".next/dev/types/routes.d.ts.d.ts",
+            ".next/dev/types/routes.d.ts.d.mts",
+            ".next/dev/types/routes.d.ts.d.cts",
+            ".next/dev/types/routes.d.ts.mjs",
+            ".next/dev/types/routes.d.ts.cjs",
+            ".next/dev/types/routes.d.ts.mts",
+            ".next/dev/types/routes.d.ts.cts",
+            ".next/dev/types/routes.d.ts.json",
+            ".next/dev/types/routes.d.ts.css",
+            ".next/dev/types/routes.d.ts/index.js",
+            ".next/dev/types/routes.d.ts/index.ts",
+            ".next/dev/types/routes.d.ts/index.tsx",
+            ".next/dev/types/routes.d.ts/index.jsx",
+            ".next/dev/types/routes.d.ts/index.d.ts",
+            ".next/dev/types/root-params.d.ts",
+            ".next/dev/types/root-params.d.ts.js",
+            ".next/dev/types/root-params.d.ts.jsx",
+            ".next/dev/types/root-params.d.ts.ts",
+            ".next/dev/types/root-params.d.ts.tsx",
+            ".next/dev/types/root-params.d.ts.d.ts",
+            ".next/dev/types/root-params.d.ts.d.mts",
+            ".next/dev/types/root-params.d.ts.d.cts",
+            ".next/dev/types/root-params.d.ts.mjs",
+            ".next/dev/types/root-params.d.ts.cjs",
+            ".next/dev/types/root-params.d.ts.mts",
+            ".next/dev/types/root-params.d.ts.cts",
+            ".next/dev/types/root-params.d.ts.json",
+            ".next/dev/types/root-params.d.ts.css",
+            ".next/dev/types/root-params.d.ts/index.js",
+            ".next/dev/types/root-params.d.ts/index.ts",
+            ".next/dev/types/root-params.d.ts/index.tsx",
+            ".next/dev/types/root-params.d.ts/index.jsx",
+            ".next/dev/types/root-params.d.ts/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
         "src/app/coordi/page.tsx": {
           "oid": "18a40e3847a7a2d2560aa9edc0b9d676fa90cf53",
           "references": [
@@ -1202,36 +1275,82 @@
             "src/components/NextAppShell/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
-        "src/components/CardIllustrations.tsx": {
-          "oid": "3af58c0f1955076c6b1f2745f0ed53c37cffcc3b",
-          "references": [],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "src/app/layout.tsx": {
-          "oid": "e55023ff6ed37b2c3177acb9cb2bc973c0669a70",
+        "src/views/ProfilePage.tsx": {
+          "oid": "26cbafbb3f691039b8882f6519f9fd9f034041be",
           "references": [
-            "src/app/globals.css",
-            "src/app/globals.css.js",
-            "src/app/globals.css.jsx",
-            "src/app/globals.css.ts",
-            "src/app/globals.css.tsx",
-            "src/app/globals.css.d.ts",
-            "src/app/globals.css.d.mts",
-            "src/app/globals.css.d.cts",
-            "src/app/globals.css.mjs",
-            "src/app/globals.css.cjs",
-            "src/app/globals.css.mts",
-            "src/app/globals.css.cts",
-            "src/app/globals.css.json",
-            "src/app/globals.css.css",
-            "src/app/globals.css/index.js",
-            "src/app/globals.css/index.ts",
-            "src/app/globals.css/index.tsx",
-            "src/app/globals.css/index.jsx",
-            "src/app/globals.css/index.d.ts",
+            "src/types/routes",
+            "src/types/routes.js",
+            "src/types/routes.jsx",
+            "src/types/routes.ts",
+            "src/types/routes.tsx",
+            "src/types/routes.d.ts",
+            "src/types/routes.d.mts",
+            "src/types/routes.d.cts",
+            "src/types/routes.mjs",
+            "src/types/routes.cjs",
+            "src/types/routes.mts",
+            "src/types/routes.cts",
+            "src/types/routes.json",
+            "src/types/routes.css",
+            "src/types/routes/index.js",
+            "src/types/routes/index.ts",
+            "src/types/routes/index.tsx",
+            "src/types/routes/index.jsx",
+            "src/types/routes/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "src/views/WardrobePage.tsx": {
+          "oid": "b7b0765405d8a2c1e1fcdb76b0524ed200c58974",
+          "references": [
+            "src/types/routes",
+            "src/types/routes.js",
+            "src/types/routes.jsx",
+            "src/types/routes.ts",
+            "src/types/routes.tsx",
+            "src/types/routes.d.ts",
+            "src/types/routes.d.mts",
+            "src/types/routes.d.cts",
+            "src/types/routes.mjs",
+            "src/types/routes.cjs",
+            "src/types/routes.mts",
+            "src/types/routes.cts",
+            "src/types/routes.json",
+            "src/types/routes.css",
+            "src/types/routes/index.js",
+            "src/types/routes/index.ts",
+            "src/types/routes/index.tsx",
+            "src/types/routes/index.jsx",
+            "src/types/routes/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "src/app/auth/page.tsx": {
+          "oid": "1b15220d014b4efe391268cced900b325a2d1072",
+          "references": [
+            "src/views/AuthPage",
+            "src/views/AuthPage.js",
+            "src/views/AuthPage.jsx",
+            "src/views/AuthPage.ts",
+            "src/views/AuthPage.tsx",
+            "src/views/AuthPage.d.ts",
+            "src/views/AuthPage.d.mts",
+            "src/views/AuthPage.d.cts",
+            "src/views/AuthPage.mjs",
+            "src/views/AuthPage.cjs",
+            "src/views/AuthPage.mts",
+            "src/views/AuthPage.cts",
+            "src/views/AuthPage.json",
+            "src/views/AuthPage.css",
+            "src/views/AuthPage/index.js",
+            "src/views/AuthPage/index.ts",
+            "src/views/AuthPage/index.tsx",
+            "src/views/AuthPage/index.jsx",
+            "src/views/AuthPage/index.d.ts",
             "src/components/NextAppShell",
             "src/components/NextAppShell.js",
             "src/components/NextAppShell.jsx",
@@ -1253,7 +1372,219 @@
             "src/components/NextAppShell/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "src/app/preference/page.tsx": {
+          "oid": "f38285d8e40ca524a62f25c3e01e7894fda12d3f",
+          "references": [
+            "src/views/PreferencePage",
+            "src/views/PreferencePage.js",
+            "src/views/PreferencePage.jsx",
+            "src/views/PreferencePage.ts",
+            "src/views/PreferencePage.tsx",
+            "src/views/PreferencePage.d.ts",
+            "src/views/PreferencePage.d.mts",
+            "src/views/PreferencePage.d.cts",
+            "src/views/PreferencePage.mjs",
+            "src/views/PreferencePage.cjs",
+            "src/views/PreferencePage.mts",
+            "src/views/PreferencePage.cts",
+            "src/views/PreferencePage.json",
+            "src/views/PreferencePage.css",
+            "src/views/PreferencePage/index.js",
+            "src/views/PreferencePage/index.ts",
+            "src/views/PreferencePage/index.tsx",
+            "src/views/PreferencePage/index.jsx",
+            "src/views/PreferencePage/index.d.ts",
+            "src/components/NextAppShell",
+            "src/components/NextAppShell.js",
+            "src/components/NextAppShell.jsx",
+            "src/components/NextAppShell.ts",
+            "src/components/NextAppShell.tsx",
+            "src/components/NextAppShell.d.ts",
+            "src/components/NextAppShell.d.mts",
+            "src/components/NextAppShell.d.cts",
+            "src/components/NextAppShell.mjs",
+            "src/components/NextAppShell.cjs",
+            "src/components/NextAppShell.mts",
+            "src/components/NextAppShell.cts",
+            "src/components/NextAppShell.json",
+            "src/components/NextAppShell.css",
+            "src/components/NextAppShell/index.js",
+            "src/components/NextAppShell/index.ts",
+            "src/components/NextAppShell/index.tsx",
+            "src/components/NextAppShell/index.jsx",
+            "src/components/NextAppShell/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "src/app/wardrobe/page.tsx": {
+          "oid": "2a875db258b0000d45ebfae29774b27e2cd693f0",
+          "references": [
+            "src/views/WardrobePage",
+            "src/views/WardrobePage.js",
+            "src/views/WardrobePage.jsx",
+            "src/views/WardrobePage.ts",
+            "src/views/WardrobePage.tsx",
+            "src/views/WardrobePage.d.ts",
+            "src/views/WardrobePage.d.mts",
+            "src/views/WardrobePage.d.cts",
+            "src/views/WardrobePage.mjs",
+            "src/views/WardrobePage.cjs",
+            "src/views/WardrobePage.mts",
+            "src/views/WardrobePage.cts",
+            "src/views/WardrobePage.json",
+            "src/views/WardrobePage.css",
+            "src/views/WardrobePage/index.js",
+            "src/views/WardrobePage/index.ts",
+            "src/views/WardrobePage/index.tsx",
+            "src/views/WardrobePage/index.jsx",
+            "src/views/WardrobePage/index.d.ts",
+            "src/components/NextAppShell",
+            "src/components/NextAppShell.js",
+            "src/components/NextAppShell.jsx",
+            "src/components/NextAppShell.ts",
+            "src/components/NextAppShell.tsx",
+            "src/components/NextAppShell.d.ts",
+            "src/components/NextAppShell.d.mts",
+            "src/components/NextAppShell.d.cts",
+            "src/components/NextAppShell.mjs",
+            "src/components/NextAppShell.cjs",
+            "src/components/NextAppShell.mts",
+            "src/components/NextAppShell.cts",
+            "src/components/NextAppShell.json",
+            "src/components/NextAppShell.css",
+            "src/components/NextAppShell/index.js",
+            "src/components/NextAppShell/index.ts",
+            "src/components/NextAppShell/index.tsx",
+            "src/components/NextAppShell/index.jsx",
+            "src/components/NextAppShell/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "src/app/profile/page.tsx": {
+          "oid": "635388092fb473bf645e1b1069931bdf2e460b0d",
+          "references": [
+            "src/views/ProfilePage",
+            "src/views/ProfilePage.js",
+            "src/views/ProfilePage.jsx",
+            "src/views/ProfilePage.ts",
+            "src/views/ProfilePage.tsx",
+            "src/views/ProfilePage.d.ts",
+            "src/views/ProfilePage.d.mts",
+            "src/views/ProfilePage.d.cts",
+            "src/views/ProfilePage.mjs",
+            "src/views/ProfilePage.cjs",
+            "src/views/ProfilePage.mts",
+            "src/views/ProfilePage.cts",
+            "src/views/ProfilePage.json",
+            "src/views/ProfilePage.css",
+            "src/views/ProfilePage/index.js",
+            "src/views/ProfilePage/index.ts",
+            "src/views/ProfilePage/index.tsx",
+            "src/views/ProfilePage/index.jsx",
+            "src/views/ProfilePage/index.d.ts",
+            "src/components/NextAppShell",
+            "src/components/NextAppShell.js",
+            "src/components/NextAppShell.jsx",
+            "src/components/NextAppShell.ts",
+            "src/components/NextAppShell.tsx",
+            "src/components/NextAppShell.d.ts",
+            "src/components/NextAppShell.d.mts",
+            "src/components/NextAppShell.d.cts",
+            "src/components/NextAppShell.mjs",
+            "src/components/NextAppShell.cjs",
+            "src/components/NextAppShell.mts",
+            "src/components/NextAppShell.cts",
+            "src/components/NextAppShell.json",
+            "src/components/NextAppShell.css",
+            "src/components/NextAppShell/index.js",
+            "src/components/NextAppShell/index.ts",
+            "src/components/NextAppShell/index.tsx",
+            "src/components/NextAppShell/index.jsx",
+            "src/components/NextAppShell/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "src/views/PreferencePage.tsx": {
+          "oid": "06d60fccc426f585acd277511253138919578bfd",
+          "references": [
+            "src/types/routes",
+            "src/types/routes.js",
+            "src/types/routes.jsx",
+            "src/types/routes.ts",
+            "src/types/routes.tsx",
+            "src/types/routes.d.ts",
+            "src/types/routes.d.mts",
+            "src/types/routes.d.cts",
+            "src/types/routes.mjs",
+            "src/types/routes.cjs",
+            "src/types/routes.mts",
+            "src/types/routes.cts",
+            "src/types/routes.json",
+            "src/types/routes.css",
+            "src/types/routes/index.js",
+            "src/types/routes/index.ts",
+            "src/types/routes/index.tsx",
+            "src/types/routes/index.jsx",
+            "src/types/routes/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "src/types/routes.ts": {
+          "oid": "d72fb3372dc122be33bfcc2f51506c9b856d771e",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "src/app/history/page.tsx": {
+          "oid": "ab8298628b8c2e350308338a11f412d3baf08ba8",
+          "references": [
+            "src/views/CoordiHistoryPage",
+            "src/views/CoordiHistoryPage.js",
+            "src/views/CoordiHistoryPage.jsx",
+            "src/views/CoordiHistoryPage.ts",
+            "src/views/CoordiHistoryPage.tsx",
+            "src/views/CoordiHistoryPage.d.ts",
+            "src/views/CoordiHistoryPage.d.mts",
+            "src/views/CoordiHistoryPage.d.cts",
+            "src/views/CoordiHistoryPage.mjs",
+            "src/views/CoordiHistoryPage.cjs",
+            "src/views/CoordiHistoryPage.mts",
+            "src/views/CoordiHistoryPage.cts",
+            "src/views/CoordiHistoryPage.json",
+            "src/views/CoordiHistoryPage.css",
+            "src/views/CoordiHistoryPage/index.js",
+            "src/views/CoordiHistoryPage/index.ts",
+            "src/views/CoordiHistoryPage/index.tsx",
+            "src/views/CoordiHistoryPage/index.jsx",
+            "src/views/CoordiHistoryPage/index.d.ts",
+            "src/components/NextAppShell",
+            "src/components/NextAppShell.js",
+            "src/components/NextAppShell.jsx",
+            "src/components/NextAppShell.ts",
+            "src/components/NextAppShell.tsx",
+            "src/components/NextAppShell.d.ts",
+            "src/components/NextAppShell.d.mts",
+            "src/components/NextAppShell.d.cts",
+            "src/components/NextAppShell.mjs",
+            "src/components/NextAppShell.cjs",
+            "src/components/NextAppShell.mts",
+            "src/components/NextAppShell.cts",
+            "src/components/NextAppShell.json",
+            "src/components/NextAppShell.css",
+            "src/components/NextAppShell/index.js",
+            "src/components/NextAppShell/index.ts",
+            "src/components/NextAppShell/index.tsx",
+            "src/components/NextAppShell/index.jsx",
+            "src/components/NextAppShell/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
         "src/components/NextAppShell.tsx": {
           "oid": "a92dd5293456d5b4251f1da6ab9fd10f105a5457",
@@ -1431,161 +1762,7 @@
             "src/views/AuthPage/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "scripts/dev.mjs": {
-          "oid": "a6a099b410d82e4f121d7234e4b9ce6ad9b065bd",
-          "references": [],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "src/app/auth/page.tsx": {
-          "oid": "1b15220d014b4efe391268cced900b325a2d1072",
-          "references": [
-            "src/views/AuthPage",
-            "src/views/AuthPage.js",
-            "src/views/AuthPage.jsx",
-            "src/views/AuthPage.ts",
-            "src/views/AuthPage.tsx",
-            "src/views/AuthPage.d.ts",
-            "src/views/AuthPage.d.mts",
-            "src/views/AuthPage.d.cts",
-            "src/views/AuthPage.mjs",
-            "src/views/AuthPage.cjs",
-            "src/views/AuthPage.mts",
-            "src/views/AuthPage.cts",
-            "src/views/AuthPage.json",
-            "src/views/AuthPage.css",
-            "src/views/AuthPage/index.js",
-            "src/views/AuthPage/index.ts",
-            "src/views/AuthPage/index.tsx",
-            "src/views/AuthPage/index.jsx",
-            "src/views/AuthPage/index.d.ts",
-            "src/components/NextAppShell",
-            "src/components/NextAppShell.js",
-            "src/components/NextAppShell.jsx",
-            "src/components/NextAppShell.ts",
-            "src/components/NextAppShell.tsx",
-            "src/components/NextAppShell.d.ts",
-            "src/components/NextAppShell.d.mts",
-            "src/components/NextAppShell.d.cts",
-            "src/components/NextAppShell.mjs",
-            "src/components/NextAppShell.cjs",
-            "src/components/NextAppShell.mts",
-            "src/components/NextAppShell.cts",
-            "src/components/NextAppShell.json",
-            "src/components/NextAppShell.css",
-            "src/components/NextAppShell/index.js",
-            "src/components/NextAppShell/index.ts",
-            "src/components/NextAppShell/index.tsx",
-            "src/components/NextAppShell/index.jsx",
-            "src/components/NextAppShell/index.d.ts"
-          ],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "next-env.d.ts": {
-          "oid": "ac48aef8eb9675336a996ba600f37607120d8efc",
-          "references": [
-            ".next/dev/types/routes.d.ts",
-            ".next/dev/types/routes.d.ts.js",
-            ".next/dev/types/routes.d.ts.jsx",
-            ".next/dev/types/routes.d.ts.ts",
-            ".next/dev/types/routes.d.ts.tsx",
-            ".next/dev/types/routes.d.ts.d.ts",
-            ".next/dev/types/routes.d.ts.d.mts",
-            ".next/dev/types/routes.d.ts.d.cts",
-            ".next/dev/types/routes.d.ts.mjs",
-            ".next/dev/types/routes.d.ts.cjs",
-            ".next/dev/types/routes.d.ts.mts",
-            ".next/dev/types/routes.d.ts.cts",
-            ".next/dev/types/routes.d.ts.json",
-            ".next/dev/types/routes.d.ts.css",
-            ".next/dev/types/routes.d.ts/index.js",
-            ".next/dev/types/routes.d.ts/index.ts",
-            ".next/dev/types/routes.d.ts/index.tsx",
-            ".next/dev/types/routes.d.ts/index.jsx",
-            ".next/dev/types/routes.d.ts/index.d.ts",
-            ".next/dev/types/root-params.d.ts",
-            ".next/dev/types/root-params.d.ts.js",
-            ".next/dev/types/root-params.d.ts.jsx",
-            ".next/dev/types/root-params.d.ts.ts",
-            ".next/dev/types/root-params.d.ts.tsx",
-            ".next/dev/types/root-params.d.ts.d.ts",
-            ".next/dev/types/root-params.d.ts.d.mts",
-            ".next/dev/types/root-params.d.ts.d.cts",
-            ".next/dev/types/root-params.d.ts.mjs",
-            ".next/dev/types/root-params.d.ts.cjs",
-            ".next/dev/types/root-params.d.ts.mts",
-            ".next/dev/types/root-params.d.ts.cts",
-            ".next/dev/types/root-params.d.ts.json",
-            ".next/dev/types/root-params.d.ts.css",
-            ".next/dev/types/root-params.d.ts/index.js",
-            ".next/dev/types/root-params.d.ts/index.ts",
-            ".next/dev/types/root-params.d.ts/index.tsx",
-            ".next/dev/types/root-params.d.ts/index.jsx",
-            ".next/dev/types/root-params.d.ts/index.d.ts"
-          ],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "src/views/CoordiPage.tsx": {
-          "oid": "1c3696ecee6568c0571d8f15eb71fbbb05266261",
-          "references": [
-            "src/types/routes",
-            "src/types/routes.js",
-            "src/types/routes.jsx",
-            "src/types/routes.ts",
-            "src/types/routes.tsx",
-            "src/types/routes.d.ts",
-            "src/types/routes.d.mts",
-            "src/types/routes.d.cts",
-            "src/types/routes.mjs",
-            "src/types/routes.cjs",
-            "src/types/routes.mts",
-            "src/types/routes.cts",
-            "src/types/routes.json",
-            "src/types/routes.css",
-            "src/types/routes/index.js",
-            "src/types/routes/index.ts",
-            "src/types/routes/index.tsx",
-            "src/types/routes/index.jsx",
-            "src/types/routes/index.d.ts"
-          ],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "src/app/globals.css": {
-          "oid": "4a6a825d547f774604137c560ec8ff6ee25c7e2b",
-          "references": [],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "src/views/AuthPage.tsx": {
-          "oid": "ea3f308efe51a0774da544560017855f6554b228",
-          "references": [
-            "src/types/routes",
-            "src/types/routes.js",
-            "src/types/routes.jsx",
-            "src/types/routes.ts",
-            "src/types/routes.tsx",
-            "src/types/routes.d.ts",
-            "src/types/routes.d.mts",
-            "src/types/routes.d.cts",
-            "src/types/routes.mjs",
-            "src/types/routes.cjs",
-            "src/types/routes.mts",
-            "src/types/routes.cts",
-            "src/types/routes.json",
-            "src/types/routes.css",
-            "src/types/routes/index.js",
-            "src/types/routes/index.ts",
-            "src/types/routes/index.tsx",
-            "src/types/routes/index.jsx",
-            "src/types/routes/index.d.ts"
-          ],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
         "src/app/page.tsx": {
           "oid": "fb39aff1f7d8837ce615acce3c64c4358dd8f18d",
@@ -1630,59 +1807,13 @@
             "src/components/NextAppShell/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
-        "src/views/PreferencePage.tsx": {
-          "oid": "06d60fccc426f585acd277511253138919578bfd",
-          "references": [
-            "src/types/routes",
-            "src/types/routes.js",
-            "src/types/routes.jsx",
-            "src/types/routes.ts",
-            "src/types/routes.tsx",
-            "src/types/routes.d.ts",
-            "src/types/routes.d.mts",
-            "src/types/routes.d.cts",
-            "src/types/routes.mjs",
-            "src/types/routes.cjs",
-            "src/types/routes.mts",
-            "src/types/routes.cts",
-            "src/types/routes.json",
-            "src/types/routes.css",
-            "src/types/routes/index.js",
-            "src/types/routes/index.ts",
-            "src/types/routes/index.tsx",
-            "src/types/routes/index.jsx",
-            "src/types/routes/index.d.ts"
-          ],
+        "bun.lock": {
+          "oid": "1173591981b9230772e0fb21a141cd775a8964d7",
+          "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "src/views/ProfilePage.tsx": {
-          "oid": "26cbafbb3f691039b8882f6519f9fd9f034041be",
-          "references": [
-            "src/types/routes",
-            "src/types/routes.js",
-            "src/types/routes.jsx",
-            "src/types/routes.ts",
-            "src/types/routes.tsx",
-            "src/types/routes.d.ts",
-            "src/types/routes.d.mts",
-            "src/types/routes.d.cts",
-            "src/types/routes.mjs",
-            "src/types/routes.cjs",
-            "src/types/routes.mts",
-            "src/types/routes.cts",
-            "src/types/routes.json",
-            "src/types/routes.css",
-            "src/types/routes/index.js",
-            "src/types/routes/index.ts",
-            "src/types/routes/index.tsx",
-            "src/types/routes/index.jsx",
-            "src/types/routes/index.d.ts"
-          ],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
         "src/components/Navbar.tsx": {
           "oid": "3f8521f28813b43a6c10bf1bfb5c54d85db6ed2f",
@@ -1727,186 +1858,31 @@
             "src/components/CardIllustrations/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "src/app/history/page.tsx": {
-          "oid": "ab8298628b8c2e350308338a11f412d3baf08ba8",
-          "references": [
-            "src/views/CoordiHistoryPage",
-            "src/views/CoordiHistoryPage.js",
-            "src/views/CoordiHistoryPage.jsx",
-            "src/views/CoordiHistoryPage.ts",
-            "src/views/CoordiHistoryPage.tsx",
-            "src/views/CoordiHistoryPage.d.ts",
-            "src/views/CoordiHistoryPage.d.mts",
-            "src/views/CoordiHistoryPage.d.cts",
-            "src/views/CoordiHistoryPage.mjs",
-            "src/views/CoordiHistoryPage.cjs",
-            "src/views/CoordiHistoryPage.mts",
-            "src/views/CoordiHistoryPage.cts",
-            "src/views/CoordiHistoryPage.json",
-            "src/views/CoordiHistoryPage.css",
-            "src/views/CoordiHistoryPage/index.js",
-            "src/views/CoordiHistoryPage/index.ts",
-            "src/views/CoordiHistoryPage/index.tsx",
-            "src/views/CoordiHistoryPage/index.jsx",
-            "src/views/CoordiHistoryPage/index.d.ts",
-            "src/components/NextAppShell",
-            "src/components/NextAppShell.js",
-            "src/components/NextAppShell.jsx",
-            "src/components/NextAppShell.ts",
-            "src/components/NextAppShell.tsx",
-            "src/components/NextAppShell.d.ts",
-            "src/components/NextAppShell.d.mts",
-            "src/components/NextAppShell.d.cts",
-            "src/components/NextAppShell.mjs",
-            "src/components/NextAppShell.cjs",
-            "src/components/NextAppShell.mts",
-            "src/components/NextAppShell.cts",
-            "src/components/NextAppShell.json",
-            "src/components/NextAppShell.css",
-            "src/components/NextAppShell/index.js",
-            "src/components/NextAppShell/index.ts",
-            "src/components/NextAppShell/index.tsx",
-            "src/components/NextAppShell/index.jsx",
-            "src/components/NextAppShell/index.d.ts"
-          ],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "src/app/preference/page.tsx": {
-          "oid": "f38285d8e40ca524a62f25c3e01e7894fda12d3f",
-          "references": [
-            "src/views/PreferencePage",
-            "src/views/PreferencePage.js",
-            "src/views/PreferencePage.jsx",
-            "src/views/PreferencePage.ts",
-            "src/views/PreferencePage.tsx",
-            "src/views/PreferencePage.d.ts",
-            "src/views/PreferencePage.d.mts",
-            "src/views/PreferencePage.d.cts",
-            "src/views/PreferencePage.mjs",
-            "src/views/PreferencePage.cjs",
-            "src/views/PreferencePage.mts",
-            "src/views/PreferencePage.cts",
-            "src/views/PreferencePage.json",
-            "src/views/PreferencePage.css",
-            "src/views/PreferencePage/index.js",
-            "src/views/PreferencePage/index.ts",
-            "src/views/PreferencePage/index.tsx",
-            "src/views/PreferencePage/index.jsx",
-            "src/views/PreferencePage/index.d.ts",
-            "src/components/NextAppShell",
-            "src/components/NextAppShell.js",
-            "src/components/NextAppShell.jsx",
-            "src/components/NextAppShell.ts",
-            "src/components/NextAppShell.tsx",
-            "src/components/NextAppShell.d.ts",
-            "src/components/NextAppShell.d.mts",
-            "src/components/NextAppShell.d.cts",
-            "src/components/NextAppShell.mjs",
-            "src/components/NextAppShell.cjs",
-            "src/components/NextAppShell.mts",
-            "src/components/NextAppShell.cts",
-            "src/components/NextAppShell.json",
-            "src/components/NextAppShell.css",
-            "src/components/NextAppShell/index.js",
-            "src/components/NextAppShell/index.ts",
-            "src/components/NextAppShell/index.tsx",
-            "src/components/NextAppShell/index.jsx",
-            "src/components/NextAppShell/index.d.ts"
-          ],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "package.json": {
-          "oid": "a2c52fa92d62443e340883e2b02313010faacda9",
-          "references": [],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "src/app/wardrobe/page.tsx": {
-          "oid": "2a875db258b0000d45ebfae29774b27e2cd693f0",
-          "references": [
-            "src/views/WardrobePage",
-            "src/views/WardrobePage.js",
-            "src/views/WardrobePage.jsx",
-            "src/views/WardrobePage.ts",
-            "src/views/WardrobePage.tsx",
-            "src/views/WardrobePage.d.ts",
-            "src/views/WardrobePage.d.mts",
-            "src/views/WardrobePage.d.cts",
-            "src/views/WardrobePage.mjs",
-            "src/views/WardrobePage.cjs",
-            "src/views/WardrobePage.mts",
-            "src/views/WardrobePage.cts",
-            "src/views/WardrobePage.json",
-            "src/views/WardrobePage.css",
-            "src/views/WardrobePage/index.js",
-            "src/views/WardrobePage/index.ts",
-            "src/views/WardrobePage/index.tsx",
-            "src/views/WardrobePage/index.jsx",
-            "src/views/WardrobePage/index.d.ts",
-            "src/components/NextAppShell",
-            "src/components/NextAppShell.js",
-            "src/components/NextAppShell.jsx",
-            "src/components/NextAppShell.ts",
-            "src/components/NextAppShell.tsx",
-            "src/components/NextAppShell.d.ts",
-            "src/components/NextAppShell.d.mts",
-            "src/components/NextAppShell.d.cts",
-            "src/components/NextAppShell.mjs",
-            "src/components/NextAppShell.cjs",
-            "src/components/NextAppShell.mts",
-            "src/components/NextAppShell.cts",
-            "src/components/NextAppShell.json",
-            "src/components/NextAppShell.css",
-            "src/components/NextAppShell/index.js",
-            "src/components/NextAppShell/index.ts",
-            "src/components/NextAppShell/index.tsx",
-            "src/components/NextAppShell/index.jsx",
-            "src/components/NextAppShell/index.d.ts"
-          ],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "bun.lock": {
-          "oid": "1173591981b9230772e0fb21a141cd775a8964d7",
-          "references": [],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
         "metadata.json": {
           "oid": "5170676d84c256ea63baf29f4206cf5194adf42a",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
-        "src/views/CoordiHistoryPage.tsx": {
-          "oid": "a2a4ccfe88f587483c861ec900c8b82a4e7a09c5",
-          "references": [
-            "src/types/routes",
-            "src/types/routes.js",
-            "src/types/routes.jsx",
-            "src/types/routes.ts",
-            "src/types/routes.tsx",
-            "src/types/routes.d.ts",
-            "src/types/routes.d.mts",
-            "src/types/routes.d.cts",
-            "src/types/routes.mjs",
-            "src/types/routes.cjs",
-            "src/types/routes.mts",
-            "src/types/routes.cts",
-            "src/types/routes.json",
-            "src/types/routes.css",
-            "src/types/routes/index.js",
-            "src/types/routes/index.ts",
-            "src/types/routes/index.tsx",
-            "src/types/routes/index.jsx",
-            "src/types/routes/index.d.ts"
-          ],
+        "tsconfig.json": {
+          "oid": "52c70017b4c7cce73bcce7ff86d373c75849371b",
+          "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "package.json": {
+          "oid": "a2c52fa92d62443e340883e2b02313010faacda9",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "postcss.config.mjs": {
+          "oid": "5b32800cbd7ab5eb6c7c31586b5bbcd800befeb0",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
         "src/App.tsx": {
           "oid": "140dd5f17e7ee3027ce89eaadd7a68a949125961",
@@ -2084,7 +2060,78 @@
             "src/types/routes/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "src/views/AuthPage.tsx": {
+          "oid": "ea3f308efe51a0774da544560017855f6554b228",
+          "references": [
+            "src/types/routes",
+            "src/types/routes.js",
+            "src/types/routes.jsx",
+            "src/types/routes.ts",
+            "src/types/routes.tsx",
+            "src/types/routes.d.ts",
+            "src/types/routes.d.mts",
+            "src/types/routes.d.cts",
+            "src/types/routes.mjs",
+            "src/types/routes.cjs",
+            "src/types/routes.mts",
+            "src/types/routes.cts",
+            "src/types/routes.json",
+            "src/types/routes.css",
+            "src/types/routes/index.js",
+            "src/types/routes/index.ts",
+            "src/types/routes/index.tsx",
+            "src/types/routes/index.jsx",
+            "src/types/routes/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "src/app/layout.tsx": {
+          "oid": "e55023ff6ed37b2c3177acb9cb2bc973c0669a70",
+          "references": [
+            "src/app/globals.css",
+            "src/app/globals.css.js",
+            "src/app/globals.css.jsx",
+            "src/app/globals.css.ts",
+            "src/app/globals.css.tsx",
+            "src/app/globals.css.d.ts",
+            "src/app/globals.css.d.mts",
+            "src/app/globals.css.d.cts",
+            "src/app/globals.css.mjs",
+            "src/app/globals.css.cjs",
+            "src/app/globals.css.mts",
+            "src/app/globals.css.cts",
+            "src/app/globals.css.json",
+            "src/app/globals.css.css",
+            "src/app/globals.css/index.js",
+            "src/app/globals.css/index.ts",
+            "src/app/globals.css/index.tsx",
+            "src/app/globals.css/index.jsx",
+            "src/app/globals.css/index.d.ts",
+            "src/components/NextAppShell",
+            "src/components/NextAppShell.js",
+            "src/components/NextAppShell.jsx",
+            "src/components/NextAppShell.ts",
+            "src/components/NextAppShell.tsx",
+            "src/components/NextAppShell.d.ts",
+            "src/components/NextAppShell.d.mts",
+            "src/components/NextAppShell.d.cts",
+            "src/components/NextAppShell.mjs",
+            "src/components/NextAppShell.cjs",
+            "src/components/NextAppShell.mts",
+            "src/components/NextAppShell.cts",
+            "src/components/NextAppShell.json",
+            "src/components/NextAppShell.css",
+            "src/components/NextAppShell/index.js",
+            "src/components/NextAppShell/index.ts",
+            "src/components/NextAppShell/index.tsx",
+            "src/components/NextAppShell/index.jsx",
+            "src/components/NextAppShell/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
         "src/views/HomePage.tsx": {
           "oid": "ef1264a09bcca3110ce1da8ead0ebdc87a8b98c4",
@@ -2129,61 +2176,22 @@
             "src/components/CardIllustrations/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
-        "src/types/routes.ts": {
-          "oid": "d72fb3372dc122be33bfcc2f51506c9b856d771e",
+        "src/app/globals.css": {
+          "oid": "4a6a825d547f774604137c560ec8ff6ee25c7e2b",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
-        "src/app/profile/page.tsx": {
-          "oid": "635388092fb473bf645e1b1069931bdf2e460b0d",
-          "references": [
-            "src/views/ProfilePage",
-            "src/views/ProfilePage.js",
-            "src/views/ProfilePage.jsx",
-            "src/views/ProfilePage.ts",
-            "src/views/ProfilePage.tsx",
-            "src/views/ProfilePage.d.ts",
-            "src/views/ProfilePage.d.mts",
-            "src/views/ProfilePage.d.cts",
-            "src/views/ProfilePage.mjs",
-            "src/views/ProfilePage.cjs",
-            "src/views/ProfilePage.mts",
-            "src/views/ProfilePage.cts",
-            "src/views/ProfilePage.json",
-            "src/views/ProfilePage.css",
-            "src/views/ProfilePage/index.js",
-            "src/views/ProfilePage/index.ts",
-            "src/views/ProfilePage/index.tsx",
-            "src/views/ProfilePage/index.jsx",
-            "src/views/ProfilePage/index.d.ts",
-            "src/components/NextAppShell",
-            "src/components/NextAppShell.js",
-            "src/components/NextAppShell.jsx",
-            "src/components/NextAppShell.ts",
-            "src/components/NextAppShell.tsx",
-            "src/components/NextAppShell.d.ts",
-            "src/components/NextAppShell.d.mts",
-            "src/components/NextAppShell.d.cts",
-            "src/components/NextAppShell.mjs",
-            "src/components/NextAppShell.cjs",
-            "src/components/NextAppShell.mts",
-            "src/components/NextAppShell.cts",
-            "src/components/NextAppShell.json",
-            "src/components/NextAppShell.css",
-            "src/components/NextAppShell/index.js",
-            "src/components/NextAppShell/index.ts",
-            "src/components/NextAppShell/index.tsx",
-            "src/components/NextAppShell/index.jsx",
-            "src/components/NextAppShell/index.d.ts"
-          ],
+        "next.config.mjs": {
+          "oid": "c0c3a8b6428d157d6b2fbc7c06235e5db5d8143e",
+          "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
-        "src/views/WardrobePage.tsx": {
-          "oid": "b7b0765405d8a2c1e1fcdb76b0524ed200c58974",
+        "src/views/CoordiHistoryPage.tsx": {
+          "oid": "a2a4ccfe88f587483c861ec900c8b82a4e7a09c5",
           "references": [
             "src/types/routes",
             "src/types/routes.js",
@@ -2206,25 +2214,33 @@
             "src/types/routes/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
-        "next.config.mjs": {
-          "oid": "c0c3a8b6428d157d6b2fbc7c06235e5db5d8143e",
-          "references": [],
+        "src/views/CoordiPage.tsx": {
+          "oid": "1c3696ecee6568c0571d8f15eb71fbbb05266261",
+          "references": [
+            "src/types/routes",
+            "src/types/routes.js",
+            "src/types/routes.jsx",
+            "src/types/routes.ts",
+            "src/types/routes.tsx",
+            "src/types/routes.d.ts",
+            "src/types/routes.d.mts",
+            "src/types/routes.d.cts",
+            "src/types/routes.mjs",
+            "src/types/routes.cjs",
+            "src/types/routes.mts",
+            "src/types/routes.cts",
+            "src/types/routes.json",
+            "src/types/routes.css",
+            "src/types/routes/index.js",
+            "src/types/routes/index.ts",
+            "src/types/routes/index.tsx",
+            "src/types/routes/index.jsx",
+            "src/types/routes/index.d.ts"
+          ],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "tsconfig.json": {
-          "oid": "52c70017b4c7cce73bcce7ff86d373c75849371b",
-          "references": [],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
-        "postcss.config.mjs": {
-          "oid": "5b32800cbd7ab5eb6c7c31586b5bbcd800befeb0",
-          "references": [],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
         }
       },
       "file_blobs": {
@@ -2404,75 +2420,187 @@
       ]
     },
     "장경준선배": {
-      "sha": "bd41be8e114424d40affd5577a47839ae8117d5c",
-      "checked_at": "2026-12-11T13:40:12+09:00",
-      "signature": "a16f2f577ba19effc6b2ccf27fe79d17ef6ed4bbaa83710472b5e205c4081168",
+      "sha": "3c37e671fb898d3424679947f54f37338c783b88",
+      "checked_at": "2026-12-11T13:53:59+09:00",
+      "signature": "0705d8912f8960eb693e905bf05bb6c181e89d4ea00ccfcf382b3db76876f078",
       "status": "static-clean",
-      "files": 78,
-      "code_files": 6,
+      "files": 139,
+      "code_files": 18,
       "checks": {
-        "python_syntax": 4,
-        "json_syntax": 1,
+        "python_syntax": 14,
+        "json_syntax": 4,
         "relative_imports": 0,
-        "dependency_manifests": 0,
-        "conflict_markers": 6,
-        "security_patterns": 6,
+        "dependency_manifests": 1,
+        "conflict_markers": 18,
+        "security_patterns": 18,
         "duplicate_files": 0,
-        "js_ts_syntax": 0,
+        "js_ts_syntax": 1,
         "generated_type_imports": 0,
-        "dependency_policy": 0,
-        "advisory_versions": 0,
-        "bun_lockfiles": 0
+        "declared_node_modules_imports": 1,
+        "dependency_policy": 1,
+        "advisory_versions": 2,
+        "bun_lockfiles": 0,
+        "lock_parser_failures": 0
       },
       "skipped": [],
       "changed_files": [],
-      "previous_sha": "bd41be8e114424d40affd5577a47839ae8117d5c",
-      "commit": "docs: record verified GitHub publication and scheduled-run limitation",
+      "previous_sha": "3c37e671fb898d3424679947f54f37338c783b88",
+      "commit": "feat: publish V2 full scans of actual team uploads and unrelated-history safeguards",
       "possible_conflicts": [
         "README.md"
       ],
       "file_results": {
-        "scripts/run-scheduled.ps1": {
-          "oid": "f21d9f24c9f2135c1aaba209b1bd385b0d37acc2",
-          "references": [],
-          "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
-        },
         "scripts/config.json": {
-          "oid": "6366575dd22753fa63008419261359017c84d07e",
+          "oid": "688828d1a587949b874b1e11ec37b23d5cb8f3b0",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
-        "scripts/control.py": {
-          "oid": "6fb3846e359e552a86f1f6b0eb41ba8b1516106b",
+        "scripts/schedule_v2.py": {
+          "oid": "48d23903fed047e4d4b199c149b580d1b0bdc111",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
-        "tests/test_control.py": {
-          "oid": "6509ec478672a5ab9ca6375c4753a5dc1c913df7",
+        "scripts/freshness.py": {
+          "oid": "94dae623fff5cd763d1f6def164a324a55df7727",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
-        "scripts/scheduled_run.py": {
-          "oid": "6d1bf956ee55f1987f1fe7050a98df890110e99a",
+        "scripts/js_syntax.cjs": {
+          "oid": "7680a77e6b90cbe7556ff8d1b793345f79c30d12",
+          "references": [
+            "scripts/tooling/node_modules/typescript",
+            "scripts/tooling/node_modules/typescript.js",
+            "scripts/tooling/node_modules/typescript.jsx",
+            "scripts/tooling/node_modules/typescript.ts",
+            "scripts/tooling/node_modules/typescript.tsx",
+            "scripts/tooling/node_modules/typescript.d.ts",
+            "scripts/tooling/node_modules/typescript.d.mts",
+            "scripts/tooling/node_modules/typescript.d.cts",
+            "scripts/tooling/node_modules/typescript.mjs",
+            "scripts/tooling/node_modules/typescript.cjs",
+            "scripts/tooling/node_modules/typescript.mts",
+            "scripts/tooling/node_modules/typescript.cts",
+            "scripts/tooling/node_modules/typescript.json",
+            "scripts/tooling/node_modules/typescript.css",
+            "scripts/tooling/node_modules/typescript/index.js",
+            "scripts/tooling/node_modules/typescript/index.ts",
+            "scripts/tooling/node_modules/typescript/index.tsx",
+            "scripts/tooling/node_modules/typescript/index.jsx",
+            "scripts/tooling/node_modules/typescript/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "scripts/persistence.py": {
+          "oid": "c77f42f26efab97b2ac87e3d38a72a498225af12",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "scripts/v2_engine.py": {
+          "oid": "aa416d251bd0446a89cfe058304a50d3f3476697",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "scripts/dashboard.py": {
+          "oid": "ea8d67252b4780beba13c2d195014cba78a6128d",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "scripts/refresh-now.ps1": {
+          "oid": "cf133c2560a2051feb5a6151adfe0a8647ac8d4a",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
         "scripts/install-local-guards.ps1": {
           "oid": "4c0ec6151d37131fdefa5cba007f8ce980095392",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
         },
-        "scripts/dashboard.py": {
-          "oid": "1ba91a0c97392b5b27ed93a4bdebf839fc5715aa",
+        "scripts/control.py": {
+          "oid": "0fe6ad2b103de3c50f45c7b4a7e11220d52a080e",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T13:40:12+09:00"
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "scripts/conflicts.py": {
+          "oid": "a37c61a192ce68929d461b04dcc0101d79c1fa74",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "tests/test_control.py": {
+          "oid": "6509ec478672a5ab9ca6375c4753a5dc1c913df7",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "scripts/analysis_v2.py": {
+          "oid": "df2ac6984d5b7433afb69633cb86fdfd83371a89",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "scripts/ci_failure.py": {
+          "oid": "7680ec2cb75203fea70947d20cfe1fcf7617abfc",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "tests/test_team_inspection.py": {
+          "oid": "c32b97606573840499ea70bfd063448149efa6bb",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "scripts/scheduled_run.py": {
+          "oid": "791a5bc70f69c39df709ccec4c40fe2c1c569eea",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "scripts/publisher.py": {
+          "oid": "f955b1f9b1355d550f3a87fd4a7c0b2051b56e25",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "scripts/tooling/package.json": {
+          "oid": "2700fd7d17b229937b0bd5a17178bfb450e701e8",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "scripts/tooling/package-lock.json": {
+          "oid": "00ac9ed477045957e4f450e5f251cd1abef5b462",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "scripts/run-scheduled.ps1": {
+          "oid": "f21d9f24c9f2135c1aaba209b1bd385b0d37acc2",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "tests/test_v2.py": {
+          "oid": "1b00eae9064cc55a95c6185253d0720be2d4f58f",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
+        },
+        "scripts/advisories.json": {
+          "oid": "9d7768f7e22c4fb6a5bcec0d0f389b218b86b57b",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-11T13:53:59+09:00"
         }
       },
       "file_blobs": {
@@ -2481,56 +2609,56 @@
           "size": 127
         },
         ".gitattributes": {
-          "oid": "21741c65c0e5a98093374f69f27fe64c6e9c9c2a",
-          "size": 127
+          "oid": "6291d72b66189790493e6cf8a1f3e099b59e635f",
+          "size": 254
         },
         ".github/workflows/control-center.yml": {
-          "oid": "c46fd93afb5cab11c062ebcde6f348be0dfc6398",
-          "size": 2753
+          "oid": "be821d903a33272d88b9fcaa2a96375ec74cd9a2",
+          "size": 5835
         },
         ".gitignore": {
           "oid": "ba86051669eda359acddd0829f9e1b04de8f1451",
           "size": 82
         },
         "AGENTS.md": {
-          "oid": "97da310879d2181e517d4eeb67bff7d660eeb750",
-          "size": 4240
+          "oid": "7bf644fb826f05beba04867604e67aabc64ae5cb",
+          "size": 6087
         },
         "README.md": {
-          "oid": "9c2e8bb7dc1a9242a84a38c00fd80bce04dfee82",
-          "size": 7216
+          "oid": "b38a29876766dfde47641f098fa21619d5181db5",
+          "size": 7427
         },
         "assets/dashboard/branches-dark.svg": {
-          "oid": "c048cd4eb0f91d498e9f61c7836bc347ade19535",
+          "oid": "782784799cc6cd1880a4c77df878fa774d5814f6",
           "size": 753
         },
         "assets/dashboard/branches-light.svg": {
-          "oid": "18c1d30231546c3f6b5c32225603d01a64a48dc6",
+          "oid": "50fd69c2c780c509e9dc4984ca0c012d8a0d901e",
           "size": 753
         },
         "assets/dashboard/findings-dark.svg": {
-          "oid": "1c35b901e525df0b3d781da329ca570fe0b94888",
+          "oid": "53a12b17a7aa6052edcaa6d79f52ba358aff5065",
           "size": 708
         },
         "assets/dashboard/findings-light.svg": {
-          "oid": "d86e662b42fe2f6594738a3423a4af2e53280227",
+          "oid": "1993b0d50e1f69542d358364f6b62464de5724a0",
           "size": 708
         },
         "assets/dashboard/history-dark.svg": {
-          "oid": "77b24f7ad987f36e4732f9fca643982d29822d86",
-          "size": 2289
+          "oid": "3d7851d89f288c9fbaaaaca34710375f59f68e59",
+          "size": 2305
         },
         "assets/dashboard/history-light.svg": {
-          "oid": "52fbdc4c8eb69a0391a0b06da99b49d73df9809c",
-          "size": 2289
+          "oid": "a1f382c3be8bbb5c972c5861941252fae39e4168",
+          "size": 2305
         },
         "assets/dashboard/progress-dark.svg": {
-          "oid": "a07adadea6072c6191d51a0b85ca985be9b56e0e",
-          "size": 833
+          "oid": "781093ca38b1487a3907c44265e7d5cda28cb5c4",
+          "size": 831
         },
         "assets/dashboard/progress-light.svg": {
-          "oid": "2f59e830cc994afa372c44fb3399bee439262704",
-          "size": 833
+          "oid": "aee1d0b74736e3d1bdd01ac680516564e42a979e",
+          "size": 831
         },
         "assets/dashboard/runner-dark.svg": {
           "oid": "93fee167607b7d6c9a22de3f197b75269c3446fe",
@@ -2549,68 +2677,80 @@
           "size": 742
         },
         "assets/dashboard/tasks-dark.svg": {
-          "oid": "c68aa26075b207408e1bbfc817747537634d6022",
+          "oid": "4e6593ed420f83684331f34a5284c007c51ecd52",
           "size": 741
         },
         "assets/dashboard/tasks-light.svg": {
-          "oid": "2ba643b820690a293446e7f35e95a2a5f3b530ec",
+          "oid": "16154cccc77792676d525501a1063a3fa0f9a146",
           "size": 741
         },
         "assets/dashboard/tests-dark.svg": {
-          "oid": "cb7c79cb4771b4e08711c3a74d96c56e793d0781",
+          "oid": "4d522ade735eb29282142f9f1b8b6e98a42c9a43",
           "size": 717
         },
         "assets/dashboard/tests-light.svg": {
-          "oid": "46dbd24454e2368eff93062fb1211e1af211925a",
+          "oid": "65accddf32eba6b4890d45ac63f4534b890cd154",
           "size": 717
         },
         "docs/AI_COMPACT.md": {
-          "oid": "e31450618168f8c0d758f0e2f66aa9c1397d3836",
-          "size": 1073
+          "oid": "92d0ec205bfa620db2003a2385c33e93d52467da",
+          "size": 1472
         },
         "docs/AUTOMATION.md": {
-          "oid": "26a34346b57ad78600f17cf0900c28ba945e46bf",
-          "size": 9281
+          "oid": "9fbb5173c2727748dfe9d08f472f2412b113fdb4",
+          "size": 14257
         },
         "docs/BRANCH_REPORT.md": {
-          "oid": "f1fe0d8a6c95f762002bcff95a083e464ff2f62b",
-          "size": 10570
+          "oid": "d616c260a796ffee0c9a834315d8960d0fb97a88",
+          "size": 20382
         },
         "docs/CHANGELOG.md": {
-          "oid": "3774c2e07861fcfbcdf73a81996c1ab3a7b1d1e5",
-          "size": 1285
+          "oid": "c5a6a12592fc69fd3bc00c4aacd224a2a65e2ff5",
+          "size": 2840
         },
         "docs/DECISIONS.md": {
-          "oid": "0a3e5b026f8ec59ca1b192f85e086b9514275a9c",
-          "size": 1242
+          "oid": "30c27cce340be8f1639b1764c0b22f6865528433",
+          "size": 2242
         },
         "docs/ERROR_LOG.md": {
-          "oid": "ef79f396dd8e794db33ecec8592a379da41d33e3",
-          "size": 478
+          "oid": "9fe8b8c42d4021e45ce6b3013467df9d531f8ed1",
+          "size": 11089
         },
         "docs/FINAL_REPORT.md": {
-          "oid": "531bb7680adf21699083e2a55e95b2d9e3bbb541",
-          "size": 6002
+          "oid": "e4adc32b032ab0444d3fcce4494ec6872ce1e287",
+          "size": 6176
         },
         "docs/KNOWLEDGE.md": {
           "oid": "c6df7a653eeee83aea7263fb05d4c52b5d10030a",
           "size": 1091
         },
         "docs/PROJECT_SUMMARY.md": {
-          "oid": "6d87753019491d994a7ff0500d42907d9eb4a305",
-          "size": 1991
+          "oid": "c9eb8360808e125c76c2dbec077764828d903b8d",
+          "size": 2744
+        },
+        "docs/REFRESH_PLAN.md": {
+          "oid": "d868e07961334bc8aa828de7e63a1f286d01c2d6",
+          "size": 4254
+        },
+        "docs/TEAM_INSPECTION.md": {
+          "oid": "08d460600979cb0501644e2cc90034422b61cd27",
+          "size": 17084
         },
         "docs/TEST_REPORT.md": {
-          "oid": "3ca222ccc2290adb904baf84be04a75913110b39",
-          "size": 830
+          "oid": "a0d2e5eee9e9501c675f695a5f6b1aa99a34663b",
+          "size": 777
         },
         "docs/TODO.md": {
-          "oid": "7d3e6026408874a7977710c32386c50e3ef752a0",
-          "size": 2437
+          "oid": "4294defca371e7de2c63e15c6c492b0079c1f977",
+          "size": 4843
+        },
+        "docs/V2_REPORT.md": {
+          "oid": "5f7f2db0a39f94779fdc039f183831821f27ff6d",
+          "size": 9884
         },
         "docs/WORKING_SUMMARY.md": {
-          "oid": "855f07d58e57d2c7413e960b7cef833665958489",
-          "size": 725
+          "oid": "16e4e76d112f642e6f685ea2163969fdbde532aa",
+          "size": 1124
         },
         "docs/archive/FINAL_REPORT.local-2026-12-10.md": {
           "oid": "f3e1b72928075e63cee77727434112d00383fa27",
@@ -2633,12 +2773,16 @@
           "size": 2391
         },
         "docs/daily/2026-12-10.md": {
-          "oid": "0e5bd7ff69e8ca5a2269297ef6a03d47e114886a",
-          "size": 515
+          "oid": "0ecaa258d4fe51e4470aca0a146b4463327462a0",
+          "size": 669
+        },
+        "docs/daily/2026-12-11.md": {
+          "oid": "328d4ca45d8a1c878bd4b7ed7ed6a953ec8507cc",
+          "size": 517
         },
         "docs/evidence/README.preview.html": {
-          "oid": "fdb41e1be774c6f690d8c67e5273ccc1f27c4e78",
-          "size": 10170
+          "oid": "1ecb2538f04c607bec129d10ab1ab785383049a3",
+          "size": 10618
         },
         "docs/evidence/actions-48554471586.log": {
           "oid": "97e14ea0fa0c799441a388ddfb9bab45020fa137",
@@ -2649,32 +2793,32 @@
           "size": 37672
         },
         "docs/evidence/dashboard-desktop-dark.png": {
-          "oid": "0ac69875fd79ab3f919b887e338898ad7efd0db9",
-          "size": 214578
+          "oid": "79ce269c4fd58e87507728ee168bc40004578440",
+          "size": 214516
         },
         "docs/evidence/dashboard-desktop-light.png": {
-          "oid": "9c84f0c87a192be40e809b7dd87640bd85f7a14d",
-          "size": 213827
+          "oid": "6503a9c015243855f4a799e0031e2f154c88bf1e",
+          "size": 218294
         },
         "docs/evidence/dashboard-light.png": {
           "oid": "9755a1c567c7e18a4c6dca01dd7e5719d0a363cb",
           "size": 132941
         },
         "docs/evidence/dashboard-mobile-dark.png": {
-          "oid": "8d4fdddef0540520f328f03fd5d60b4bc4abb0d1",
-          "size": 181870
+          "oid": "8708571f6b18f63a383b6d37a77366bd964c5fc0",
+          "size": 192674
         },
         "docs/evidence/dashboard-mobile-light.png": {
-          "oid": "135c20b2a84e92b92a2fa66e23cd5d353b9883f0",
-          "size": 180528
+          "oid": "f4514b0a2b123bed2620527b01ead83248c264e6",
+          "size": 190906
         },
         "docs/evidence/dashboard.json": {
-          "oid": "e9d18a07e271288d9294313ec90bfc9996987492",
+          "oid": "63603fc86d5cd8ecb774b819746f877a223e9cf6",
           "size": 469
         },
         "docs/evidence/file-manifest.json": {
-          "oid": "74d7e232008de7314b468945a389b53bdaa69708",
-          "size": 3053
+          "oid": "d00ba78b5599a3a46617fe7f952f1c7efe03b5c0",
+          "size": 7117
         },
         "docs/evidence/final-verification.json": {
           "oid": "1b5a7032fb0b6e18df306b2e3a25c2d16d73daec",
@@ -2700,8 +2844,120 @@
           "oid": "4eac7bcf30f07831330eab3ede5c3dc216848463",
           "size": 20365
         },
+        "docs/evidence/history/approvals/1796963972995514900.json": {
+          "oid": "5739e91b5074c26604423026b6ad3acf3fbd6fcd",
+          "size": 880
+        },
+        "docs/evidence/history/states/1868dec76eb87128895a461adb76c153d2fc4acea3536419840db1d422f6b8dd.json": {
+          "oid": "0384fbb73eac81f7e5448fa4262c48075a1dfadd",
+          "size": 155000
+        },
+        "docs/evidence/history/states/212ae99ab04c03dbd3255d270fec8d6716ac7f8996ec58936793df9188f19f78.json": {
+          "oid": "7f54ba85b3b5371a3066471d91993ab1fed983db",
+          "size": 190163
+        },
+        "docs/evidence/history/states/22e002fcd6d5b5d03fdd8f91f03e1ca9a2c3acfc0d35a3e2cb743a56f5722d53.json": {
+          "oid": "1bc1d0d77f7ca2d84fbbc852b6cc9d4786a6d961",
+          "size": 52546
+        },
+        "docs/evidence/history/states/2851ab77519c06bae2dd27dc88c152c2898f4fa28a2b9a6f148a2d1c5a6ca51f.json": {
+          "oid": "386265023745a43629432fa56dc830b75317bce9",
+          "size": 52546
+        },
+        "docs/evidence/history/states/2a6875d3076a0540a63be31b0e7913db4201fc3257f8d6f10347f792d8617db0.json": {
+          "oid": "8f9b6346fe66dcdc1403286e74972383732e697b",
+          "size": 190163
+        },
+        "docs/evidence/history/states/2d53b4f5e894a5a3b7ef50b8b1fd8f094709f6bcda535200cd36fc9df7a8e6cb.json": {
+          "oid": "9043b91c2fb4faefc1109ba5d71ba11284e37c1e",
+          "size": 155141
+        },
+        "docs/evidence/history/states/31d77cd0c484c5c756e0c431518dcff5e0f622f06302ee65b6f35b3f7b969cca.json": {
+          "oid": "e958a46a999e298ff6caf57d521e4fab1f0fde47",
+          "size": 190304
+        },
+        "docs/evidence/history/states/642644c24e42d7fbdb176a80581c5ffc00cafafcdd7594aaaef92f6237aa991e.json": {
+          "oid": "bb64e4a89a16541afb1c3c02cd88dbfd5bfafebd",
+          "size": 184146
+        },
+        "docs/evidence/history/states/75174dbf2249f55e5c14223423622ee01cbb4f359745ec7d322edcafeebfae69.json": {
+          "oid": "dd8b9627dddab5bd6aa23c5a106132cb15fb6391",
+          "size": 51882
+        },
+        "docs/evidence/history/states/76724b841b4a6d77fced4ea53f264491636add62c06211bbd5b26e0623a81a50.json": {
+          "oid": "9542b0ebe0ea1a9d63b3e5ce06693b967cc9ad0d",
+          "size": 140899
+        },
+        "docs/evidence/history/states/7f91631f5a1f2556de55bf232902301ec67d702b71ec4789dcc5a402b1169c1b.json": {
+          "oid": "5da822b4b6ef0a32b465b290077b8adddd693003",
+          "size": 52687
+        },
+        "docs/evidence/history/states/828ed3be168b5f163ec847796cb36c5bb939d0b2051a179390841c0bf0a2595a.json": {
+          "oid": "39758e98d86bb30f4aaa20de9826e921e5e87e07",
+          "size": 53088
+        },
+        "docs/evidence/history/states/888658905c54a0df6e3cd4f77a2f3e6afc4224335160b2b7a962583f082ba944.json": {
+          "oid": "fe9499c4763500fbe7ceefc711210e4384ae03f0",
+          "size": 52828
+        },
+        "docs/evidence/history/states/8af0801ad1fc0971d70d743b0a566062f488dc94642edacbab590b617e2fdba5.json": {
+          "oid": "271c416f958ab43cd2d4c9ecb91dc89b5d76588e",
+          "size": 53088
+        },
+        "docs/evidence/history/states/8e2652a69d5d522300601fc3e1252f5b7d82cf95a992a49f0870d2cfac9d0a25.json": {
+          "oid": "b4109754baadcbceaaecdd5a6a7fe68233eeb14e",
+          "size": 155141
+        },
+        "docs/evidence/history/states/9d685473163917df1defe6f45a06e5e5bf34f24fcc27c3d2cb4c9f109cdddb17.json": {
+          "oid": "ecf3373d25450e458b417b2b290478c39c4e6d87",
+          "size": 52828
+        },
+        "docs/evidence/history/states/9de12fb717158397cba05bd8d0bb68bbc89427b0a6889e8bcaadda408e0e89fa.json": {
+          "oid": "37efca765874dcbd98d1e5f1a106c2857bd88ec1",
+          "size": 140899
+        },
+        "docs/evidence/history/states/bad4d7422d928aaa8eb8384fffb2debda21b3d3aa6f1df89ab8b6d8508d659f9.json": {
+          "oid": "15156f259496b15f9a1fd7ac3a9ca8db5ab51cfb",
+          "size": 51882
+        },
+        "docs/evidence/history/states/bd8ac273906c2c75d8c2bbdbeadc12582526c3e5cb2cb812d780f25d14449ce0.json": {
+          "oid": "34dc7846cf1df009a477ed56d10a2e678d6891b3",
+          "size": 190304
+        },
+        "docs/evidence/history/states/ca6819879dd31cbae3a14e676f13c9abee9a3ae6123eba742d269fd68d0ee40c.json": {
+          "oid": "71b26114c99a5f0047e43c1ef56f24eb9815f612",
+          "size": 190022
+        },
+        "docs/evidence/history/states/d3e51a9044b466845ad10af2f3642d478a3fd0bb21473e23cefdaa35b2a55fce.json": {
+          "oid": "f0db12d09a34615c720f792c5a05b8f6aa26f3c8",
+          "size": 53088
+        },
+        "docs/evidence/history/states/d49148da425d760c25833ca5057a3586d8d8202a156e410f06b73a861ea25f2d.json": {
+          "oid": "3ea0051e6af86a23be14cee1ac84ec1aee54d73d",
+          "size": 155000
+        },
+        "docs/evidence/history/states/dc6fee344721ffe8017835e894d690e53c736c2ec81ae0b2afd151d6852142cf.json": {
+          "oid": "022253a9be462a8b486a094526449fef38c4f208",
+          "size": 52687
+        },
+        "docs/evidence/history/states/e824d62e6910002cdae48f734e42964cb04a9e9782200cabba008a25d6bdbb70.json": {
+          "oid": "951647ab83ba63fa769527115bafb102f2ac7f74",
+          "size": 190304
+        },
+        "docs/evidence/history/states/ecdfefdf4cbbcc2d4b5dc9da5d0107f4e2d06c39228ea00a8c046eaa68570f57.json": {
+          "oid": "602f856fdad34ae99353f40c6669f208624df4a6",
+          "size": 190304
+        },
+        "docs/evidence/history/states/fa71b201732842eb6d191a96bbd27de76cb034962ed04919eaa7d1da112d5ac9.json": {
+          "oid": "9a6936771833d209222a6eecfd030ef39744f4d8",
+          "size": 190022
+        },
+        "docs/evidence/history/tasks/1796912671162249900.json": {
+          "oid": "01429f69066a23fbc2719587627f11b0f2c06039",
+          "size": 14094
+        },
         "docs/evidence/pre-push.json": {
-          "oid": "5503744136bf3b9df8680df587f45854101e6cd0",
+          "oid": "e604eec74b7c3f6adf70f0b709fa071af7e2ba0f",
           "size": 943
         },
         "docs/evidence/remote-before.json": {
@@ -2713,12 +2969,20 @@
           "size": 1611
         },
         "docs/evidence/state.json": {
-          "oid": "65e1e4e893bb0bcd17c2cedce2c6ad953e47d751",
-          "size": 17679
+          "oid": "7f6ac94817a429b41b84a19f2428aa3f96dca93e",
+          "size": 190304
         },
         "docs/evidence/tasks.json": {
-          "oid": "f62f585ec5bdc745aeb0d3dec8e57a1d78ccdb22",
-          "size": 3726
+          "oid": "6a9c5836e8ed5cdda08c6d0fa4d69fe554db821d",
+          "size": 7540
+        },
+        "docs/evidence/team-analysis.json": {
+          "oid": "6af5b19aa08d0b594f6bc46f286a81d52b0ca1ed",
+          "size": 22937
+        },
+        "docs/evidence/team-inspection-verification.json": {
+          "oid": "4f78edd7a15d44dba9f03ed8a2796391f30ce6ce",
+          "size": 11932
         },
         "docs/evidence/tests-20261210-220402.txt": {
           "oid": "1ffbfe54cd1baa5ca45deff27d865cb47bf90d73",
@@ -2748,8 +3012,48 @@
           "oid": "5bd8fdcc434bf4927e823bd552e2422ebff1d501",
           "size": 2554
         },
+        "docs/evidence/tests-20261210-232058.txt": {
+          "oid": "53c45506acecda95cf6c9da1709ebd80384ea1dc",
+          "size": 5830
+        },
+        "docs/evidence/tests-20261210-232242.txt": {
+          "oid": "7fbdd275b12738dc0b07cbafd8566b2382913779",
+          "size": 5830
+        },
+        "docs/evidence/tests-20261211-133706.txt": {
+          "oid": "6572f3cb8732636fa3bc922e191937a574f8f264",
+          "size": 6823
+        },
+        "docs/evidence/tests-20261211-134150.txt": {
+          "oid": "7c4124a3dc503ca37c919a5af0737c62de075c44",
+          "size": 6823
+        },
+        "docs/evidence/tests-20261211-134340.txt": {
+          "oid": "62446d788dd2ab17ae20f57f1d060d507ccbcfbf",
+          "size": 6932
+        },
+        "docs/evidence/v2-actionlint.json": {
+          "oid": "f8ce8df73a2bc42d5ae2758f94abd6b9dcc979fb",
+          "size": 283
+        },
+        "docs/evidence/v2-design.json": {
+          "oid": "c77be0df98cc3de3ac632dbcc09ce86cc173dbbf",
+          "size": 1581
+        },
+        "docs/evidence/v2-file-manifest.json": {
+          "oid": "fe272cfc11903bb45af951d3eac90bc8332d4ece",
+          "size": 3480
+        },
+        "docs/evidence/v2-publish-plan.json": {
+          "oid": "82bd50831442561e04c4e15f6698d140776835e0",
+          "size": 3056
+        },
+        "docs/evidence/v2-verification.json": {
+          "oid": "cd88df63b5e0e51566eb3775ec0d6d0d74747634",
+          "size": 17011
+        },
         "docs/evidence/visual-review.json": {
-          "oid": "ce406d8c772d450d365edeee2916ad2c5e17b0a2",
+          "oid": "8c390b90426ad7b567e63cab426e0963ab357d8a",
           "size": 7627
         },
         "docs/raw/IMPLEMENTATION.md": {
@@ -2760,51 +3064,134 @@
           "oid": "fda73f4ec4317ecb128c033e26ca30df7e739acc",
           "size": 1459
         },
+        "docs/raw/TEAM_SCAN_APPROVAL.md": {
+          "oid": "c0d6cd5d8054e7e884a7aafd9748ec83735e5760",
+          "size": 1316
+        },
+        "docs/raw/V2_IMPLEMENTATION.md": {
+          "oid": "3ed67ec981720b921b854592b099621b68f35b4e",
+          "size": 2871
+        },
+        "scripts/advisories.json": {
+          "oid": "9d7768f7e22c4fb6a5bcec0d0f389b218b86b57b",
+          "size": 1143
+        },
+        "scripts/analysis_v2.py": {
+          "oid": "df2ac6984d5b7433afb69633cb86fdfd83371a89",
+          "size": 18190
+        },
+        "scripts/ci_failure.py": {
+          "oid": "7680ec2cb75203fea70947d20cfe1fcf7617abfc",
+          "size": 529
+        },
         "scripts/config.json": {
-          "oid": "6366575dd22753fa63008419261359017c84d07e",
-          "size": 212
+          "oid": "688828d1a587949b874b1e11ec37b23d5cb8f3b0",
+          "size": 400
+        },
+        "scripts/conflicts.py": {
+          "oid": "a37c61a192ce68929d461b04dcc0101d79c1fa74",
+          "size": 5035
         },
         "scripts/control.py": {
-          "oid": "6fb3846e359e552a86f1f6b0eb41ba8b1516106b",
-          "size": 25819
+          "oid": "0fe6ad2b103de3c50f45c7b4a7e11220d52a080e",
+          "size": 28427
         },
         "scripts/dashboard.py": {
-          "oid": "1ba91a0c97392b5b27ed93a4bdebf839fc5715aa",
-          "size": 19174
+          "oid": "ea8d67252b4780beba13c2d195014cba78a6128d",
+          "size": 23702
+        },
+        "scripts/freshness.py": {
+          "oid": "94dae623fff5cd763d1f6def164a324a55df7727",
+          "size": 1955
         },
         "scripts/install-local-guards.ps1": {
           "oid": "4c0ec6151d37131fdefa5cba007f8ce980095392",
+          "size": 592
+        },
+        "scripts/js_syntax.cjs": {
+          "oid": "7680a77e6b90cbe7556ff8d1b793345f79c30d12",
+          "size": 3651
+        },
+        "scripts/persistence.py": {
+          "oid": "c77f42f26efab97b2ac87e3d38a72a498225af12",
+          "size": 5395
+        },
+        "scripts/publisher.py": {
+          "oid": "f955b1f9b1355d550f3a87fd4a7c0b2051b56e25",
+          "size": 10601
+        },
+        "scripts/refresh-now.ps1": {
+          "oid": "cf133c2560a2051feb5a6151adfe0a8647ac8d4a",
           "size": 592
         },
         "scripts/run-scheduled.ps1": {
           "oid": "f21d9f24c9f2135c1aaba209b1bd385b0d37acc2",
           "size": 267
         },
+        "scripts/schedule_v2.py": {
+          "oid": "48d23903fed047e4d4b199c149b580d1b0bdc111",
+          "size": 5823
+        },
         "scripts/scheduled_run.py": {
-          "oid": "6d1bf956ee55f1987f1fe7050a98df890110e99a",
-          "size": 2546
+          "oid": "791a5bc70f69c39df709ccec4c40fe2c1c569eea",
+          "size": 2896
+        },
+        "scripts/tooling/package-lock.json": {
+          "oid": "00ac9ed477045957e4f450e5f251cd1abef5b462",
+          "size": 723
+        },
+        "scripts/tooling/package.json": {
+          "oid": "2700fd7d17b229937b0bd5a17178bfb450e701e8",
+          "size": 220
+        },
+        "scripts/v2_engine.py": {
+          "oid": "aa416d251bd0446a89cfe058304a50d3f3476697",
+          "size": 13279
         },
         "tests/test_control.py": {
           "oid": "6509ec478672a5ab9ca6375c4753a5dc1c913df7",
           "size": 18327
+        },
+        "tests/test_team_inspection.py": {
+          "oid": "c32b97606573840499ea70bfd063448149efa6bb",
+          "size": 6807
+        },
+        "tests/test_v2.py": {
+          "oid": "1b00eae9064cc55a95c6185253d0720be2d4f58f",
+          "size": 27715
         }
       },
       "coverage": {
         "strategy": "full",
         "analyzed_files": [
+          "scripts/advisories.json",
+          "scripts/analysis_v2.py",
+          "scripts/ci_failure.py",
           "scripts/config.json",
+          "scripts/conflicts.py",
           "scripts/control.py",
           "scripts/dashboard.py",
+          "scripts/freshness.py",
           "scripts/install-local-guards.ps1",
+          "scripts/js_syntax.cjs",
+          "scripts/persistence.py",
+          "scripts/publisher.py",
+          "scripts/refresh-now.ps1",
           "scripts/run-scheduled.ps1",
+          "scripts/schedule_v2.py",
           "scripts/scheduled_run.py",
-          "tests/test_control.py"
+          "scripts/tooling/package-lock.json",
+          "scripts/tooling/package.json",
+          "scripts/v2_engine.py",
+          "tests/test_control.py",
+          "tests/test_team_inspection.py",
+          "tests/test_v2.py"
         ],
         "reused_files": [],
         "deleted_files": [],
         "renamed_files": {},
-        "generated_excluded": 50,
-        "bytes_read": 66937
+        "generated_excluded": 90,
+        "bytes_read": 176269
       },
       "unverified": [
         "팀원 코드 실행·빌드·타입 검사",
@@ -2815,8 +3202,8 @@
     },
     "조예지": {
       "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
-      "checked_at": "2026-12-11T13:40:12+09:00",
-      "signature": "a16f2f577ba19effc6b2ccf27fe79d17ef6ed4bbaa83710472b5e205c4081168",
+      "checked_at": "2026-12-11T13:53:59+09:00",
+      "signature": "0705d8912f8960eb693e905bf05bb6c181e89d4ea00ccfcf382b3db76876f078",
       "status": "no-code",
       "files": 1,
       "code_files": 0,
@@ -2830,9 +3217,11 @@
         "duplicate_files": 0,
         "js_ts_syntax": 0,
         "generated_type_imports": 0,
+        "declared_node_modules_imports": 0,
         "dependency_policy": 0,
         "advisory_versions": 0,
-        "bun_lockfiles": 0
+        "bun_lockfiles": 0,
+        "lock_parser_failures": 0
       },
       "skipped": [],
       "changed_files": [],
@@ -3101,6 +3490,70 @@
       "first_seen": "2026-12-11T13:39:32+09:00",
       "last_seen": "2026-12-11T13:39:32+09:00",
       "resolved_at": null
+    },
+    {
+      "id": "515968301b7468bb",
+      "branch": "백수민",
+      "sha": "0240d54bcd9910735fcc3c261970a18d0b3688c2",
+      "path": "bun.lock",
+      "line": 1,
+      "type": "lock-parser-unavailable",
+      "message": "신뢰 JSONC 파서 출력/실행 실패; lockfile 구문 오류로 단정하지 않음",
+      "severity": "info",
+      "cause": "정적 분석에서 규칙 일치",
+      "suggestion": "보고서의 근거를 확인하고 lockfile과 의존성을 함께 갱신",
+      "verification": "검토 필요",
+      "evidence": "git blob a016e2552b748878ece33a78d2614388f4dc125c at 0240d54bcd9910735fcc3c261970a18d0b3688c2:bun.lock; parsed 2026-12-11T13:50:01+09:00; scanner 2.1.1",
+      "status": "dismissed",
+      "anchor": "ec15891645fd1bdcf6526110",
+      "priority": "P4",
+      "confidence": "review",
+      "location_history": [
+        {
+          "sha": "0240d54bcd9910735fcc3c261970a18d0b3688c2",
+          "path": "bun.lock",
+          "line": 1
+        }
+      ],
+      "branch_presence": "present",
+      "first_seen": "2026-12-11T13:50:01+09:00",
+      "last_seen": "2026-12-11T13:50:01+09:00",
+      "resolved_at": null,
+      "resolution_sha": "0240d54bcd9910735fcc3c261970a18d0b3688c2",
+      "resolution": "검사기 출력 전송 문제 복구; 팀원 소스 수정 아님",
+      "dismissed_at": "2026-12-11T13:55:22+09:00"
+    },
+    {
+      "id": "0fbec1066f04a0a9",
+      "branch": "이가흔",
+      "sha": "93075ab104c1990ee35a44e60b91926bd3b75243",
+      "path": "bun.lock",
+      "line": 1,
+      "type": "lock-parser-unavailable",
+      "message": "신뢰 JSONC 파서 출력/실행 실패; lockfile 구문 오류로 단정하지 않음",
+      "severity": "info",
+      "cause": "정적 분석에서 규칙 일치",
+      "suggestion": "보고서의 근거를 확인하고 lockfile과 의존성을 함께 갱신",
+      "verification": "검토 필요",
+      "evidence": "git blob 1173591981b9230772e0fb21a141cd775a8964d7 at 93075ab104c1990ee35a44e60b91926bd3b75243:bun.lock; parsed 2026-12-11T13:50:01+09:00; scanner 2.1.1",
+      "status": "dismissed",
+      "anchor": "ec15891645fd1bdcf6526110",
+      "priority": "P4",
+      "confidence": "review",
+      "location_history": [
+        {
+          "sha": "93075ab104c1990ee35a44e60b91926bd3b75243",
+          "path": "bun.lock",
+          "line": 1
+        }
+      ],
+      "branch_presence": "present",
+      "first_seen": "2026-12-11T13:50:01+09:00",
+      "last_seen": "2026-12-11T13:50:01+09:00",
+      "resolved_at": null,
+      "resolution_sha": "93075ab104c1990ee35a44e60b91926bd3b75243",
+      "resolution": "검사기 출력 전송 문제 복구; 팀원 소스 수정 아님",
+      "dismissed_at": "2026-12-11T13:55:22+09:00"
     }
   ],
   "runs": [
@@ -3849,6 +4302,406 @@
       "force_full_rescan": true,
       "persistent_cache_used": false,
       "finished_at": "2026-12-11T13:40:23+09:00"
+    },
+    {
+      "started_at": "2026-12-11T13:50:01+09:00",
+      "mode": "static-only-v2",
+      "source": "real-remote",
+      "checked": [
+        "main",
+        "박경은",
+        "박윤우",
+        "백수민",
+        "변지현",
+        "신선혜",
+        "안지민",
+        "이가흔",
+        "장경준선배",
+        "조예지"
+      ],
+      "cached": [],
+      "status": "success",
+      "file_coverage": {
+        "main": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "박경은": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "박윤우": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "백수민": {
+          "strategy": "full",
+          "analyzed_files": [
+            "bun.lock",
+            "index.html",
+            "metadata.json",
+            "package-lock.json",
+            "package.json",
+            "server.ts",
+            "src/App.tsx",
+            "src/components/KakaoPlaceMap.tsx",
+            "src/index.css",
+            "src/lib/coordiDbBridge.ts",
+            "src/main.tsx",
+            "src/types/coordinate.ts",
+            "src/types/kakao.d.ts",
+            "src/vite-env.d.ts",
+            "tsconfig.json",
+            "vite.config.ts"
+          ],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 302293
+        },
+        "변지현": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "신선혜": {
+          "strategy": "full",
+          "analyzed_files": [
+            "body-info-form/.oxlintrc.json",
+            "body-info-form/index.html",
+            "body-info-form/package-lock.json",
+            "body-info-form/package.json",
+            "body-info-form/src/App.css",
+            "body-info-form/src/App.jsx",
+            "body-info-form/src/components/BodyFigure.css",
+            "body-info-form/src/components/BodyFigure.jsx",
+            "body-info-form/src/components/BodyInfoForm.css",
+            "body-info-form/src/components/BodyInfoForm.jsx",
+            "body-info-form/src/constants/body.js",
+            "body-info-form/src/index.css",
+            "body-info-form/src/main.jsx",
+            "body-info-form/src/utils/bodySize.js",
+            "body-info-form/vite.config.js"
+          ],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 98544
+        },
+        "안지민": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "이가흔": {
+          "strategy": "full",
+          "analyzed_files": [
+            "bun.lock",
+            "metadata.json",
+            "next-env.d.ts",
+            "next.config.mjs",
+            "package.json",
+            "postcss.config.mjs",
+            "scripts/dev.mjs",
+            "src/App.tsx",
+            "src/app/auth/page.tsx",
+            "src/app/coordi/page.tsx",
+            "src/app/globals.css",
+            "src/app/history/page.tsx",
+            "src/app/layout.tsx",
+            "src/app/page.tsx",
+            "src/app/preference/page.tsx",
+            "src/app/profile/page.tsx",
+            "src/app/wardrobe/page.tsx",
+            "src/components/CardIllustrations.tsx",
+            "src/components/Navbar.tsx",
+            "src/components/NextAppShell.tsx",
+            "src/types/routes.ts",
+            "src/views/AuthPage.tsx",
+            "src/views/CoordiHistoryPage.tsx",
+            "src/views/CoordiPage.tsx",
+            "src/views/HomePage.tsx",
+            "src/views/PreferencePage.tsx",
+            "src/views/ProfilePage.tsx",
+            "src/views/WardrobePage.tsx",
+            "tsconfig.json"
+          ],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 145973
+        },
+        "장경준선배": {
+          "strategy": "full",
+          "analyzed_files": [
+            "scripts/advisories.json",
+            "scripts/analysis_v2.py",
+            "scripts/ci_failure.py",
+            "scripts/config.json",
+            "scripts/conflicts.py",
+            "scripts/control.py",
+            "scripts/dashboard.py",
+            "scripts/freshness.py",
+            "scripts/install-local-guards.ps1",
+            "scripts/js_syntax.cjs",
+            "scripts/persistence.py",
+            "scripts/publisher.py",
+            "scripts/refresh-now.ps1",
+            "scripts/run-scheduled.ps1",
+            "scripts/schedule_v2.py",
+            "scripts/scheduled_run.py",
+            "scripts/tooling/package-lock.json",
+            "scripts/tooling/package.json",
+            "scripts/v2_engine.py",
+            "tests/test_control.py",
+            "tests/test_team_inspection.py",
+            "tests/test_v2.py"
+          ],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 90,
+          "bytes_read": 176269
+        },
+        "조예지": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        }
+      },
+      "force_full_rescan": true,
+      "persistent_cache_used": false,
+      "finished_at": "2026-12-11T13:50:15+09:00"
+    },
+    {
+      "started_at": "2026-12-11T13:53:59+09:00",
+      "mode": "static-only-v2",
+      "source": "real-remote",
+      "checked": [
+        "main",
+        "박경은",
+        "박윤우",
+        "백수민",
+        "변지현",
+        "신선혜",
+        "안지민",
+        "이가흔",
+        "장경준선배",
+        "조예지"
+      ],
+      "cached": [],
+      "status": "success",
+      "file_coverage": {
+        "main": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "박경은": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "박윤우": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "백수민": {
+          "strategy": "full",
+          "analyzed_files": [
+            "bun.lock",
+            "index.html",
+            "metadata.json",
+            "package-lock.json",
+            "package.json",
+            "server.ts",
+            "src/App.tsx",
+            "src/components/KakaoPlaceMap.tsx",
+            "src/index.css",
+            "src/lib/coordiDbBridge.ts",
+            "src/main.tsx",
+            "src/types/coordinate.ts",
+            "src/types/kakao.d.ts",
+            "src/vite-env.d.ts",
+            "tsconfig.json",
+            "vite.config.ts"
+          ],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 302293
+        },
+        "변지현": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "신선혜": {
+          "strategy": "full",
+          "analyzed_files": [
+            "body-info-form/.oxlintrc.json",
+            "body-info-form/index.html",
+            "body-info-form/package-lock.json",
+            "body-info-form/package.json",
+            "body-info-form/src/App.css",
+            "body-info-form/src/App.jsx",
+            "body-info-form/src/components/BodyFigure.css",
+            "body-info-form/src/components/BodyFigure.jsx",
+            "body-info-form/src/components/BodyInfoForm.css",
+            "body-info-form/src/components/BodyInfoForm.jsx",
+            "body-info-form/src/constants/body.js",
+            "body-info-form/src/index.css",
+            "body-info-form/src/main.jsx",
+            "body-info-form/src/utils/bodySize.js",
+            "body-info-form/vite.config.js"
+          ],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 98544
+        },
+        "안지민": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "이가흔": {
+          "strategy": "full",
+          "analyzed_files": [
+            "bun.lock",
+            "metadata.json",
+            "next-env.d.ts",
+            "next.config.mjs",
+            "package.json",
+            "postcss.config.mjs",
+            "scripts/dev.mjs",
+            "src/App.tsx",
+            "src/app/auth/page.tsx",
+            "src/app/coordi/page.tsx",
+            "src/app/globals.css",
+            "src/app/history/page.tsx",
+            "src/app/layout.tsx",
+            "src/app/page.tsx",
+            "src/app/preference/page.tsx",
+            "src/app/profile/page.tsx",
+            "src/app/wardrobe/page.tsx",
+            "src/components/CardIllustrations.tsx",
+            "src/components/Navbar.tsx",
+            "src/components/NextAppShell.tsx",
+            "src/types/routes.ts",
+            "src/views/AuthPage.tsx",
+            "src/views/CoordiHistoryPage.tsx",
+            "src/views/CoordiPage.tsx",
+            "src/views/HomePage.tsx",
+            "src/views/PreferencePage.tsx",
+            "src/views/ProfilePage.tsx",
+            "src/views/WardrobePage.tsx",
+            "tsconfig.json"
+          ],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 145973
+        },
+        "장경준선배": {
+          "strategy": "full",
+          "analyzed_files": [
+            "scripts/advisories.json",
+            "scripts/analysis_v2.py",
+            "scripts/ci_failure.py",
+            "scripts/config.json",
+            "scripts/conflicts.py",
+            "scripts/control.py",
+            "scripts/dashboard.py",
+            "scripts/freshness.py",
+            "scripts/install-local-guards.ps1",
+            "scripts/js_syntax.cjs",
+            "scripts/persistence.py",
+            "scripts/publisher.py",
+            "scripts/refresh-now.ps1",
+            "scripts/run-scheduled.ps1",
+            "scripts/schedule_v2.py",
+            "scripts/scheduled_run.py",
+            "scripts/tooling/package-lock.json",
+            "scripts/tooling/package.json",
+            "scripts/v2_engine.py",
+            "tests/test_control.py",
+            "tests/test_team_inspection.py",
+            "tests/test_v2.py"
+          ],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 90,
+          "bytes_read": 176269
+        },
+        "조예지": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        }
+      },
+      "force_full_rescan": true,
+      "persistent_cache_used": false,
+      "finished_at": "2026-12-11T13:54:11+09:00"
     }
   ],
   "events": [
@@ -3986,17 +4839,47 @@
       "at": "2026-12-11T13:43:40+09:00",
       "actor": "script",
       "message": "자동화 자체 테스트 종료 코드 0"
+    },
+    {
+      "at": "2026-12-11T13:49:31+09:00",
+      "actor": "script",
+      "message": "자동화 자체 테스트 종료 코드 1"
+    },
+    {
+      "at": "2026-12-11T13:50:15+09:00",
+      "actor": "script",
+      "message": "V2 원격 정적 검사 10개 / SHA 재사용 0개; 팀원 코드 실행 없음"
+    },
+    {
+      "at": "2026-12-11T13:52:52+09:00",
+      "actor": "script",
+      "message": "자동화 자체 테스트 종료 코드 1"
+    },
+    {
+      "at": "2026-12-11T13:53:51+09:00",
+      "actor": "script",
+      "message": "자동화 자체 테스트 종료 코드 0"
+    },
+    {
+      "at": "2026-12-11T13:54:11+09:00",
+      "actor": "script",
+      "message": "V2 원격 정적 검사 10개 / SHA 재사용 0개; 팀원 코드 실행 없음"
+    },
+    {
+      "at": "2026-12-11T13:55:21+09:00",
+      "actor": "script",
+      "message": "자동화 자체 테스트 종료 코드 0"
     }
   ],
   "tests": {
-    "at": "2026-12-11T13:43:40+09:00",
+    "at": "2026-12-11T13:55:21+09:00",
     "command": "python -m unittest discover -s tests -v",
     "returncode": 0,
-    "count": 80,
-    "evidence": "docs/evidence/tests-20261211-134340.txt",
+    "count": 83,
+    "evidence": "docs/evidence/tests-20261211-135521.txt",
     "scope": "격리 fixture·자동화 자체 테스트; 팀원 코드 실행 아님"
   },
-  "rendered_at": "2026-12-11T13:45:27+09:00",
+  "rendered_at": "2026-12-11T13:55:27+09:00",
   "remote_audits": [],
   "remote_heads": {
     "main": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -4007,10 +4890,10 @@
     "신선혜": "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8",
     "안지민": "206709f2221b00d024949db2b7a4daf9500948bb",
     "이가흔": "93075ab104c1990ee35a44e60b91926bd3b75243",
-    "장경준선배": "bd41be8e114424d40affd5577a47839ae8117d5c",
+    "장경준선배": "3c37e671fb898d3424679947f54f37338c783b88",
     "조예지": "206709f2221b00d024949db2b7a4daf9500948bb"
   },
-  "inventory_at": "2026-12-11T13:40:12+09:00",
+  "inventory_at": "2026-12-11T13:53:59+09:00",
   "deployment": {
     "publication": "pending",
     "actions": {
@@ -4029,7 +4912,7 @@
     "status": "approved-current-publication",
     "remote_push_approved": true,
     "external_runner_created": false,
-    "tests": 70
+    "tests": 83
   },
   "branch_events": [],
   "conflicts": {
@@ -4042,7 +4925,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T13:40:18+09:00",
+      "checked_at": "2026-12-11T13:54:06+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -4056,7 +4939,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "0240d54bcd9910735fcc3c261970a18d0b3688c2"
       ],
-      "checked_at": "2026-12-11T13:40:19+09:00",
+      "checked_at": "2026-12-11T13:54:06+09:00",
       "status": "unrelated-history",
       "paths": [],
       "base": null,
@@ -4078,7 +4961,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T13:40:19+09:00",
+      "checked_at": "2026-12-11T13:54:06+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -4092,7 +4975,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8"
       ],
-      "checked_at": "2026-12-11T13:40:19+09:00",
+      "checked_at": "2026-12-11T13:54:06+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -4108,7 +4991,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T13:40:19+09:00",
+      "checked_at": "2026-12-11T13:54:06+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -4122,7 +5005,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "93075ab104c1990ee35a44e60b91926bd3b75243"
       ],
-      "checked_at": "2026-12-11T13:40:19+09:00",
+      "checked_at": "2026-12-11T13:54:07+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -4136,9 +5019,9 @@
       ],
       "shas": [
         "206709f2221b00d024949db2b7a4daf9500948bb",
-        "bd41be8e114424d40affd5577a47839ae8117d5c"
+        "3c37e671fb898d3424679947f54f37338c783b88"
       ],
-      "checked_at": "2026-12-11T13:40:19+09:00",
+      "checked_at": "2026-12-11T13:54:07+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -4154,7 +5037,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T13:40:19+09:00",
+      "checked_at": "2026-12-11T13:54:07+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -4168,7 +5051,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "0240d54bcd9910735fcc3c261970a18d0b3688c2"
       ],
-      "checked_at": "2026-12-11T13:40:19+09:00",
+      "checked_at": "2026-12-11T13:54:07+09:00",
       "status": "unrelated-history",
       "paths": [],
       "base": null,
@@ -4190,7 +5073,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T13:40:19+09:00",
+      "checked_at": "2026-12-11T13:54:07+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -4204,7 +5087,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8"
       ],
-      "checked_at": "2026-12-11T13:40:19+09:00",
+      "checked_at": "2026-12-11T13:54:07+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -4220,7 +5103,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T13:40:19+09:00",
+      "checked_at": "2026-12-11T13:54:07+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -4234,7 +5117,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "93075ab104c1990ee35a44e60b91926bd3b75243"
       ],
-      "checked_at": "2026-12-11T13:40:20+09:00",
+      "checked_at": "2026-12-11T13:54:07+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -4248,9 +5131,9 @@
       ],
       "shas": [
         "206709f2221b00d024949db2b7a4daf9500948bb",
-        "bd41be8e114424d40affd5577a47839ae8117d5c"
+        "3c37e671fb898d3424679947f54f37338c783b88"
       ],
-      "checked_at": "2026-12-11T13:40:20+09:00",
+      "checked_at": "2026-12-11T13:54:08+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -4266,7 +5149,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T13:40:20+09:00",
+      "checked_at": "2026-12-11T13:54:08+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -4280,7 +5163,7 @@
         "0240d54bcd9910735fcc3c261970a18d0b3688c2",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T13:40:20+09:00",
+      "checked_at": "2026-12-11T13:54:08+09:00",
       "status": "unrelated-history",
       "paths": [],
       "base": null,
@@ -4302,7 +5185,7 @@
         "0240d54bcd9910735fcc3c261970a18d0b3688c2",
         "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8"
       ],
-      "checked_at": "2026-12-11T13:40:20+09:00",
+      "checked_at": "2026-12-11T13:54:08+09:00",
       "status": "unrelated-history",
       "paths": [],
       "base": null,
@@ -4324,7 +5207,7 @@
         "0240d54bcd9910735fcc3c261970a18d0b3688c2",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T13:40:20+09:00",
+      "checked_at": "2026-12-11T13:54:08+09:00",
       "status": "unrelated-history",
       "paths": [],
       "base": null,
@@ -4346,7 +5229,7 @@
         "0240d54bcd9910735fcc3c261970a18d0b3688c2",
         "93075ab104c1990ee35a44e60b91926bd3b75243"
       ],
-      "checked_at": "2026-12-11T13:40:20+09:00",
+      "checked_at": "2026-12-11T13:54:08+09:00",
       "status": "unrelated-history",
       "paths": [],
       "base": null,
@@ -4376,9 +5259,9 @@
       ],
       "shas": [
         "0240d54bcd9910735fcc3c261970a18d0b3688c2",
-        "bd41be8e114424d40affd5577a47839ae8117d5c"
+        "3c37e671fb898d3424679947f54f37338c783b88"
       ],
-      "checked_at": "2026-12-11T13:40:20+09:00",
+      "checked_at": "2026-12-11T13:54:08+09:00",
       "status": "unrelated-history",
       "paths": [],
       "base": null,
@@ -4402,7 +5285,7 @@
         "0240d54bcd9910735fcc3c261970a18d0b3688c2",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T13:40:21+09:00",
+      "checked_at": "2026-12-11T13:54:08+09:00",
       "status": "unrelated-history",
       "paths": [],
       "base": null,
@@ -4424,7 +5307,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8"
       ],
-      "checked_at": "2026-12-11T13:40:21+09:00",
+      "checked_at": "2026-12-11T13:54:08+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -4440,7 +5323,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T13:40:21+09:00",
+      "checked_at": "2026-12-11T13:54:08+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -4454,7 +5337,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "93075ab104c1990ee35a44e60b91926bd3b75243"
       ],
-      "checked_at": "2026-12-11T13:40:21+09:00",
+      "checked_at": "2026-12-11T13:54:09+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -4468,9 +5351,9 @@
       ],
       "shas": [
         "206709f2221b00d024949db2b7a4daf9500948bb",
-        "bd41be8e114424d40affd5577a47839ae8117d5c"
+        "3c37e671fb898d3424679947f54f37338c783b88"
       ],
-      "checked_at": "2026-12-11T13:40:21+09:00",
+      "checked_at": "2026-12-11T13:54:09+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -4486,7 +5369,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T13:40:21+09:00",
+      "checked_at": "2026-12-11T13:54:09+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -4500,7 +5383,7 @@
         "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T13:40:21+09:00",
+      "checked_at": "2026-12-11T13:54:09+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -4516,7 +5399,7 @@
         "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8",
         "93075ab104c1990ee35a44e60b91926bd3b75243"
       ],
-      "checked_at": "2026-12-11T13:40:21+09:00",
+      "checked_at": "2026-12-11T13:54:09+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -4530,9 +5413,9 @@
       ],
       "shas": [
         "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8",
-        "bd41be8e114424d40affd5577a47839ae8117d5c"
+        "3c37e671fb898d3424679947f54f37338c783b88"
       ],
-      "checked_at": "2026-12-11T13:40:22+09:00",
+      "checked_at": "2026-12-11T13:54:09+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -4548,7 +5431,7 @@
         "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T13:40:22+09:00",
+      "checked_at": "2026-12-11T13:54:10+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -4564,7 +5447,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "93075ab104c1990ee35a44e60b91926bd3b75243"
       ],
-      "checked_at": "2026-12-11T13:40:22+09:00",
+      "checked_at": "2026-12-11T13:54:10+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -4578,9 +5461,9 @@
       ],
       "shas": [
         "206709f2221b00d024949db2b7a4daf9500948bb",
-        "bd41be8e114424d40affd5577a47839ae8117d5c"
+        "3c37e671fb898d3424679947f54f37338c783b88"
       ],
-      "checked_at": "2026-12-11T13:40:22+09:00",
+      "checked_at": "2026-12-11T13:54:10+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -4596,7 +5479,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T13:40:22+09:00",
+      "checked_at": "2026-12-11T13:54:10+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -4608,9 +5491,9 @@
       ],
       "shas": [
         "93075ab104c1990ee35a44e60b91926bd3b75243",
-        "bd41be8e114424d40affd5577a47839ae8117d5c"
+        "3c37e671fb898d3424679947f54f37338c783b88"
       ],
-      "checked_at": "2026-12-11T13:40:22+09:00",
+      "checked_at": "2026-12-11T13:54:10+09:00",
       "status": "conflict",
       "paths": [
         "README.md"
@@ -4628,7 +5511,7 @@
         "93075ab104c1990ee35a44e60b91926bd3b75243",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T13:40:23+09:00",
+      "checked_at": "2026-12-11T13:54:10+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -4641,10 +5524,10 @@
         "조예지"
       ],
       "shas": [
-        "bd41be8e114424d40affd5577a47839ae8117d5c",
+        "3c37e671fb898d3424679947f54f37338c783b88",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T13:40:23+09:00",
+      "checked_at": "2026-12-11T13:54:11+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
