@@ -233,9 +233,9 @@
   {
     "id": "V2-15",
     "priority": "P2",
-    "status": "active",
-    "title": "V2 원격 반영·자동 게시 활성화 승인",
-    "evidence": "docs/raw/TEAM_SCAN_APPROVAL.md — current one-time publication approved"
+    "status": "done",
+    "title": "승인된 V2 원격 반영 및 Actions 실제 검수",
+    "evidence": "docs/evidence/team-actions.json; docs/evidence/github-publication.json; https://github.com/parksunsu0113/MyStyle/actions/runs/48716855516"
   },
   {
     "id": "SCAN-01",
@@ -254,8 +254,8 @@
   {
     "id": "SCAN-03",
     "priority": "P1",
-    "status": "active",
+    "status": "done",
     "title": "승인된 원본 반영·GitHub 화면·Actions·SHA 검수",
-    "evidence": "docs/TEAM_INSPECTION.md; tests/test_team_inspection.py"
+    "evidence": "docs/evidence/team-actions.json; docs/evidence/github-publication.json; https://github.com/parksunsu0113/MyStyle/actions/runs/48716855516"
   }
 ]

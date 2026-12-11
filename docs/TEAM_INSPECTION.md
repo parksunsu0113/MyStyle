@@ -254,3 +254,7 @@ TypeScript 파서는 고정 5.9.3이며 팀원 package의 TypeScript 7.0.2를 �
 [전체 재검사·검증 원장](evidence/team-inspection-verification.json): 기존 70개에 신규 13개를 더한 **83개 테스트 통과**, actionlint 종료 코드 0. 원격 10개 full, cached=[], reused_files=[]를 검증했다. 이전 34개 테스트 파일은 보존했다.
 
 첫 Actions 48715627532는 80개 테스트와 검사 실행이 성공했지만 artifact의 Bun JSONC 출력 절단 및 검사기 문자열 오탐이 확인됐다. 대용량 출력 flush 완료 후 종료하도록 수정하고 파서 전송 실패를 소스 구문 오류와 분리했다. Python 명령 규칙은 AST 호출을 확인하고, 선언된 설치 모듈 경로를 구분했다. 200KB 이상 응답·전송 실패·규칙 문자열 회귀 검증을 추가했다. 이는 검사기 보정이며 팀원 코드를 수정하거나 팀원 오류가 해결됐다는 뜻이 아니다.
+
+## 원본 반영 후 실제 검수
+
+[Actions 48716855516](https://github.com/parksunsu0113/MyStyle/actions/runs/48716855516): 원본 `0a89c8c`에서 **83개 테스트 통과**, 캐시 없는 10개 전체 검사 완료. artifact를 별도로 내려받아 Bun 350개 잠금 버전 분석, JS·TS 40개 검사, 미해결 5개 모두 AI 정적 검토 후보임을 확인했다. 자동 게시 job과 schedule 복구 step은 이번 push event에서 실행하지 않았다. GitHub 실제 화면은 light/dark 데스크톱·390px 모바일에서 SVG 이미지 8개 로드 및 가로 넘침 없음으로 검수했다. 최종 증빙 갱신 commit도 같은 대상에만 반영하고 재확인한다.

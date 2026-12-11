@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-11T13:55:23+09:00",
+  "at": "2026-12-11T13:57:00+09:00",
   "scope": {
     "repository": "parksunsu0113/MyStyle",
     "branch": "장경준선배",
-    "head": "3c37e671fb898d3424679947f54f37338c783b88",
+    "head": "0a89c8ca1edd81855a160d4b7eea949e01ca4732",
     "remote": "https://github.com/parksunsu0113/MyStyle.git",
     "protection": "로컬 검사·push 차단 / 서버 보호 설정 미검증"
   },
@@ -28,12 +28,12 @@
     "신선혜": "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8",
     "안지민": "206709f2221b00d024949db2b7a4daf9500948bb",
     "이가흔": "93075ab104c1990ee35a44e60b91926bd3b75243",
-    "장경준선배": "3c37e671fb898d3424679947f54f37338c783b88",
+    "장경준선배": "0a89c8ca1edd81855a160d4b7eea949e01ca4732",
     "조예지": "206709f2221b00d024949db2b7a4daf9500948bb"
   },
   "protected_remote_heads_unchanged": true,
   "full_scan": {
-    "started_at": "2026-12-11T13:53:59+09:00",
+    "started_at": "2026-12-11T13:55:46+09:00",
     "mode": "static-only-v2",
     "source": "real-remote",
     "checked": [
@@ -215,8 +215,8 @@
         "reused_files": [],
         "deleted_files": [],
         "renamed_files": {},
-        "generated_excluded": 90,
-        "bytes_read": 176269
+        "generated_excluded": 109,
+        "bytes_read": 181179
       },
       "조예지": {
         "strategy": "full",
@@ -230,7 +230,7 @@
     },
     "force_full_rescan": true,
     "persistent_cache_used": false,
-    "finished_at": "2026-12-11T13:54:11+09:00"
+    "finished_at": "2026-12-11T13:55:58+09:00"
   },
   "team_counts": {
     "백수민": {
@@ -319,8 +319,8 @@
     "stderr": ""
   },
   "freshness": {
-    "checked_at": "2026-12-11T13:55:23+09:00",
-    "last_inventory_at": "2026-12-11T13:53:59+09:00",
+    "checked_at": "2026-12-11T13:57:01+09:00",
+    "last_inventory_at": "2026-12-11T13:55:46+09:00",
     "age_hours": 0.02,
     "changed_refs": [],
     "ignored_self_report_changes": [],

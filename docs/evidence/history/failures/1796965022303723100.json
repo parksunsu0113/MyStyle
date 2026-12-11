@@ -1,0 +1,6 @@
+{
+  "at": "2026-12-11T13:57:02+09:00",
+  "operation": "control",
+  "error": "KeyError",
+  "message": "'actor'"
+}

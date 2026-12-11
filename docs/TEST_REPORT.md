@@ -1,7 +1,7 @@
 # 실제 테스트 결과
 
 <!-- CONTROL:CENTER:START -->
-갱신: 2026-12-11T13:55:27+09:00
+갱신: 2026-12-11T13:57:34+09:00
 
 팀원 코드는 실행하지 않았습니다. 아래 결과는 자동화 자체의 격리 fixture 테스트입니다.
 
@@ -16,5 +16,5 @@
 
 [실제 stdout/stderr 증빙](evidence/tests-20261211-135521.txt)
 
-GitHub 원격 README·SVG: 미검증. 모바일 실기기·웹 Codex 설정·서버 브랜치 보호: 미검증. 로컬 시각 검수는 evidence/visual-review.json 참조.
+GitHub 원격 README·SVG: 게시 검수 완료 (evidence/github-publication.json 참조). 모바일 실기기·웹 Codex 설정·서버 브랜치 보호: 미검증. 로컬 시각 검수는 evidence/visual-review.json 참조.
 <!-- CONTROL:CENTER:END -->

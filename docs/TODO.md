@@ -1,7 +1,7 @@
 # 작업 목록
 
 <!-- CONTROL:CENTER:START -->
-갱신: 2026-12-11T13:55:27+09:00
+갱신: 2026-12-11T13:57:34+09:00
 
 | ID | 우선순위 | 상태 | 작업 | 근거·조건 |
 | --- | --- | --- | --- | --- |
@@ -38,8 +38,8 @@
 | V2-12 | P1 | 완료 | 문서 생성 rollback | docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py |
 | V2-13 | P1 | 완료 | 신규 회귀 테스트 | docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py |
 | V2-14 | P1 | 완료 | 자동 커밋 루프 방지 | docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py |
-| V2-15 | P2 | 진행 | V2 원격 반영·자동 게시 활성화 승인 | docs/raw/TEAM_SCAN_APPROVAL.md — current one-time publication approved |
+| V2-15 | P2 | 완료 | 승인된 V2 원격 반영 및 Actions 실제 검수 | docs/evidence/team-actions.json; docs/evidence/github-publication.json; https://github.com/parksunsu0113/MyStyle/actions/runs/48716855516 |
 | SCAN-01 | P1 | 완료 | 최신 원격 전체 재검사·실제 기능/의존성 검토 | docs/TEAM_INSPECTION.md; tests/test_team_inspection.py |
 | SCAN-02 | P1 | 완료 | 공통 조상·선언 파일·Bun·생성 타입 회귀 검증 | docs/TEAM_INSPECTION.md; tests/test_team_inspection.py |
-| SCAN-03 | P1 | 진행 | 승인된 원본 반영·GitHub 화면·Actions·SHA 검수 | docs/TEAM_INSPECTION.md; tests/test_team_inspection.py |
+| SCAN-03 | P1 | 완료 | 승인된 원본 반영·GitHub 화면·Actions·SHA 검수 | docs/evidence/team-actions.json; docs/evidence/github-publication.json; https://github.com/parksunsu0113/MyStyle/actions/runs/48716855516 |
 <!-- CONTROL:CENTER:END -->
