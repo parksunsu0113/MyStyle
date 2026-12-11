@@ -11,14 +11,14 @@ MyStyle 팀원들이 올린 코드를 **자동으로 읽고 문제를 찾아 보
 
 |  | 팀원 브랜치 | 상태 | 확인할 문제 | 코드 파일 | 마지막 검사 |
 | --- | --- | --- | --- | --- | --- |
-| 🔴 | 백수민 | 중요한 문제 있음 | 3건 | 11 | 12/11 19:52 |
-| 🟡 | 신선혜 | 확인할 문제 있음 | 1건 | 12 | 12/11 19:52 |
-| 🟡 | 이가흔 | 확인할 문제 있음 | 1건 | 25 | 12/11 19:52 |
-| 🟢 | 장경준선배 | 문제 없음 | — | 24 | 12/11 22:02 |
-| ⚪ | 박윤우 | 아직 코드 없음 | — | 0 | 12/11 19:52 |
-| ⚪ | 변지현 | 아직 코드 없음 | — | 0 | 12/11 19:52 |
-| ⚪ | 안지민 | 아직 코드 없음 | — | 0 | 12/11 19:52 |
-| ⚪ | 조예지 | 아직 코드 없음 | — | 0 | 12/11 19:52 |
+| 🔴 | 백수민 | 중요한 문제 있음 | 3건 | 11 | 12/11 23:02 |
+| 🟡 | 신선혜 | 확인할 문제 있음 | 1건 | 12 | 12/11 23:02 |
+| 🟡 | 이가흔 | 확인할 문제 있음 | 1건 | 25 | 12/11 23:02 |
+| 🟢 | 장경준선배 | 문제 없음 | — | 24 | 12/11 23:02 |
+| ⚪ | 박윤우 | 아직 코드 없음 | — | 0 | 12/11 23:02 |
+| ⚪ | 변지현 | 아직 코드 없음 | — | 0 | 12/11 23:02 |
+| ⚪ | 안지민 | 아직 코드 없음 | — | 0 | 12/11 23:02 |
+| ⚪ | 조예지 | 아직 코드 없음 | — | 0 | 12/11 23:02 |
 
 🔴 중요한 문제 · 🟡 확인할 문제 · 🟢 문제 없음 · ⚪ 아직 코드 없음 · 🔵 새 커밋, 다음 검사 대기
 
@@ -48,7 +48,7 @@ MyStyle 팀원들이 올린 코드를 **자동으로 읽고 문제를 찾아 보
 | 오전 9시 · 오후 6시 전체 검사 | 5분 확인 중 해당 시각이 되면 전체 검사로 전환 |
 | 검사 결과 → 이 화면 자동 반영 | 켜짐 · 검증 대기 |
 | 작업 브랜치 | `박경은` (결과는 이 브랜치에만 기록) |
-| 이 화면 갱신 시각 | 2026-12-11T23:01:36+09:00 |
+| 이 화면 갱신 시각 | 2026-12-11T23:02:56+09:00 |
 
 <p><strong>● PUBLISHED</strong> · <code>READ ONLY SCAN</code> · <code>ACTIONS VERIFIED</code> · <code>SCHEDULE VERIFYING</code></p>
 
@@ -56,7 +56,7 @@ MyStyle 팀원들이 올린 코드를 **자동으로 읽고 문제를 찾아 보
 <details>
 <summary><b>운영 기록 자세히 보기</b> (작업 원장 · 활동 로그 · 커밋 · 보고서 링크)</summary>
 
-> 이 표는 이전 관제센터 형식의 상세 기록입니다. 마지막 원격 검사: 2026-12-11T22:02:46+09:00. 정시 예약 상태: 별도 Controller 생성 / 실제 예약 검증 중.
+> 이 표는 이전 관제센터 형식의 상세 기록입니다. 마지막 원격 검사: 2026-12-11T23:02:56+09:00. 정시 예약 상태: 별도 Controller 생성 / 실제 예약 검증 중.
 
 ### 운영 상태
 
@@ -67,8 +67,8 @@ MyStyle 팀원들이 올린 코드를 **자동으로 읽고 문제를 찾아 보
 | 작업 수 | 전체 46 · 완료 42 · 진행 0 · 대기 4 · 실패 0 |
 | 팀원 브랜치 | 전체 8 · 검사 8 · 정적 정상 1 · 코드 없음 4 |
 | 오류·검토 항목 | 발견 5 · 해결 0 · 미해결 5 |
-| 실제 테스트 | 113개 / 종료 코드 0 / 2026-12-11T22:54:17+09:00 (자동화 fixture 테스트) |
-| 오늘 검사 | 13 |
+| 실제 테스트 | 114개 / 종료 코드 0 / 2026-12-11T23:02:52+09:00 (자동화 fixture 테스트) |
+| 오늘 검사 | 14 |
 | 다음 검사 | 실제 예약 없음 / 설정상 후보 2026-12-12T09:00:00+09:00 |
 | 브랜치 보호 | 로컬 안전장치 설치 / GitHub 서버 보호 설정 미검증·변경 없음 |
 | 다음 작업 | 09시·18시 KST 정시 실행 환경 연결 |
@@ -77,22 +77,22 @@ MyStyle 팀원들이 올린 코드를 **자동으로 읽고 문제를 찾아 보
 
 ### 최근 7일 검사 수 (숫자)
 
-12/05: 0 · 12/06: 0 · 12/07: 0 · 12/08: 0 · 12/09: 0 · 12/10: 5 · 12/11: 13
+12/05: 0 · 12/06: 0 · 12/07: 0 · 12/08: 0 · 12/09: 0 · 12/10: 5 · 12/11: 14
 
 ### 최근 활동
 
 ```text
-2026-12-11T19:46:40+09:00 [AI] Controller partial verification: original 98 retained + 7 regressions (105), controller 17. Git recovery, protected history, stop and web notifications verified; schedule events 0, owner auth/automatic publication pending.
-2026-12-11T19:52:54+09:00 [script] V2 원격 정적 검사 10개 / SHA 재사용 0개; 팀원 코드 실행 없음
 2026-12-11T21:29:39+09:00 [AI] Final evidence: source Actions 105 and Controller 17 passed; full real-remote rescan without cache. Permanent Git recovery, stop, web notification verified. Scheduled events remain 0; original owner policy HTTP403 and Secrets empty. Operational completion remains pending.
 2026-12-11T22:02:44+09:00 [script] 자동화 자체 테스트 종료 코드 0
 2026-12-11T22:02:46+09:00 [script] V2 원격 정적 검사 2개 / SHA 재사용 8개; 팀원 코드 실행 없음
 2026-12-11T22:54:17+09:00 [script] 자동화 자체 테스트 종료 코드 0
+2026-12-11T23:02:52+09:00 [script] 자동화 자체 테스트 종료 코드 0
+2026-12-11T23:02:56+09:00 [script] V2 원격 정적 검사 10개 / SHA 재사용 0개; 팀원 코드 실행 없음
 ```
 
-최근 기준 커밋: `35409bc3bfdfcd59c9aadb8ce0419821b35c200b` — fix: make unmet publish-mode gates fail visibly instead of silently skipping
+최근 기준 커밋: `7487b8fd2bed5474615033747fd4d6227a99748e` — style: proportional card widths and larger dashboard text
 
-로컬 변경 파일: `assets/dashboard/branches-dark.svg`, `assets/dashboard/branches-light.svg`, `assets/dashboard/findings-dark.svg`, `assets/dashboard/findings-light.svg`, `assets/dashboard/history-dark.svg`, `assets/dashboard/history-light.svg`, `assets/dashboard/progress-dark.svg`, `assets/dashboard/progress-light.svg`, `assets/dashboard/runner-dark.svg`, `assets/dashboard/runner-light.svg`, `assets/dashboard/runs-dark.svg`, `assets/dashboard/runs-light.svg` 외 6개. 전체 목록은 `git status --short --untracked-files=all`로 확인합니다.
+로컬 변경 파일: `README.md`, `assets/dashboard/history-dark.svg`, `assets/dashboard/history-light.svg`, `assets/dashboard/progress-dark.svg`, `assets/dashboard/progress-light.svg`, `assets/dashboard/runs-dark.svg`, `assets/dashboard/runs-light.svg`, `assets/dashboard/tests-dark.svg`, `assets/dashboard/tests-light.svg`, `docs/AI_COMPACT.md`, `docs/BRANCH_REPORT.md`, `docs/ERROR_LOG.md` 외 10개. 전체 목록은 `git status --short --untracked-files=all`로 확인합니다.
 
 ### 주요 문서·명령
 
@@ -116,7 +116,7 @@ python scripts/control.py verify
 
 [5분 운영 개선 · 외부 실행 권한·비용](docs/OPERATIONS_REPORT.md) — 별도 Controller: 별도 Controller 생성 / 실제 예약 검증 중; [구축 검증](docs/CONTROLLER_REPORT.md).
 
-보고서 게시 설정: **ON — 실제 실행 검증은 별도** · 검사 정책: `28bac86968c9`
+보고서 게시 설정: **ON — 실제 실행 검증은 별도** · 검사 정책: `9b22abb091a4`
 
 </details>
 <!-- CONTROL:CENTER:END -->
