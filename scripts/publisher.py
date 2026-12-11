@@ -57,6 +57,10 @@ def export_bundle(root, destination):
     untracked_sources = [p for p in git(root,"ls-files","--others","--exclude-standard","-z").split("\0") if p.startswith(("scripts/","tests/",".github/"))]
     manifest = {"schema": 2, "repository": REPOSITORY, "branch": BRANCH, "source_head": git(root, "rev-parse", "HEAD").strip(),
                 "trusted_source_clean": not source_changes and not untracked_sources, "run_key": key, "created_at": now(), "files": files}
+    state = read_json(root / 'docs/evidence/state.json', {})
+    if state.get('operations', {}).get('report_policy') == 'semantic-v1':
+        from operations import result_digest
+        manifest['operations_result_digest'] = result_digest(state)
     destination.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(destination, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         archive.writestr("manifest.json", json.dumps(manifest, ensure_ascii=False))
@@ -129,6 +133,13 @@ def publish(root, bundle, approved_sha):
     before = remote_heads(root)
     if before[BRANCH] != current:
         raise RuntimeError("원격에 새 작업 존재; 자동 rebase/force 금지")
+    if manifest.get('operations_result_digest'):
+        from operations import result_digest
+        incoming = json.loads(files['docs/evidence/state.json'])
+        if manifest['operations_result_digest'] != result_digest(incoming):
+            raise RuntimeError('운영 결과 digest 불일치')
+        if result_digest(incoming) == result_digest(read_json(root / 'docs/evidence/state.json', {})):
+            return {'status': 'no-change', 'reason': 'Observation-only change; no report commit', 'run_key': manifest['run_key']}
     receipts_path = root / "docs/evidence/published-runs.json"
     receipts = read_json(receipts_path, {"runs": {}})
     if manifest["run_key"] in receipts["runs"]:

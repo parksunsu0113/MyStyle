@@ -1,0 +1,35 @@
+# REVIEW TEMPLATE ONLY. Not active in MyStyle. Copy to a separately approved
+# controller repository's default branch only after environment authorization.
+name: MyStyle approved external clock
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: mystyle-external-clock
+  cancel-in-progress: false
+jobs:
+  dispatch:
+    if: vars.MYSTYLE_CONTROLLER_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Dispatch the original permitted branch only
+        env:
+          GH_TOKEN: ${{ secrets.MYSTYLE_DISPATCH_TOKEN }}
+          PUBLISH_APPROVED: ${{ vars.MYSTYLE_ALLOW_REPORT_PUBLISH == 'true' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Token: selected MyStyle repository, Actions:write, Metadata:read.
+          # No Contents:write needed by this controller. MyStyle's separate
+          # remote_publish_enabled gate also remains false until approved.
+          for delay in 1 2 4; do
+            if gh workflow run control-center.yml --repo parksunsu0113/MyStyle \
+              --ref '장경준선배' -f scan_mode=auto -f publish_results="$PUBLISH_APPROVED"; then
+              exit 0
+            fi
+            sleep "$delay"
+          done
+          exit 1

@@ -1,22 +1,22 @@
 # 읽기 전용 브랜치 검사
 
 <!-- CONTROL:CENTER:START -->
-갱신: 2026-12-11T13:57:34+09:00
+갱신: 2026-12-11T14:16:07+09:00
 
-원격 목록 조회: 2026-12-11T13:55:46+09:00. main과 작업 브랜치는 팀원 수에서 제외합니다.
+원격 목록 조회: 2026-12-11T14:14:57+09:00. main과 작업 브랜치는 팀원 수에서 제외합니다.
 
 | 브랜치 | 구분 | SHA | 상태 | 검사 시각 | 코드 수 |
 | --- | --- | --- | --- | --- | --- |
-| main | 기준 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-11T13:55:46+09:00 | 0 |
-| 박경은 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-11T13:55:46+09:00 | 0 |
-| 박윤우 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-11T13:55:46+09:00 | 0 |
-| 백수민 | 팀원 | 0240d54bcd99 | 검토 항목 발견 | 2026-12-11T13:55:46+09:00 | 11 |
-| 변지현 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-11T13:55:46+09:00 | 0 |
-| 신선혜 | 팀원 | 551d2f0ebc15 | 검토 항목 발견 | 2026-12-11T13:55:46+09:00 | 12 |
-| 안지민 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-11T13:55:46+09:00 | 0 |
-| 이가흔 | 팀원 | 93075ab104c1 | 검토 항목 발견 | 2026-12-11T13:55:46+09:00 | 25 |
-| 장경준선배 | 작업 | 0a89c8ca1edd | 정적 규칙 통과 | 2026-12-11T13:55:46+09:00 | 18 |
-| 조예지 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-11T13:55:46+09:00 | 0 |
+| main | 기준 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-11T14:14:57+09:00 | 0 |
+| 박경은 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-11T14:14:57+09:00 | 0 |
+| 박윤우 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-11T14:14:57+09:00 | 0 |
+| 백수민 | 팀원 | 0240d54bcd99 | 검토 항목 발견 | 2026-12-11T14:14:57+09:00 | 11 |
+| 변지현 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-11T14:14:57+09:00 | 0 |
+| 신선혜 | 팀원 | 551d2f0ebc15 | 검토 항목 발견 | 2026-12-11T14:14:57+09:00 | 12 |
+| 안지민 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-11T14:14:57+09:00 | 0 |
+| 이가흔 | 팀원 | 93075ab104c1 | 검토 항목 발견 | 2026-12-11T14:14:57+09:00 | 25 |
+| 장경준선배 | 작업 | fdfb00465880 | 정적 규칙 통과 | 2026-12-11T14:14:57+09:00 | 18 |
+| 조예지 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-11T14:14:57+09:00 | 0 |
 
 ## main
 
@@ -142,16 +142,16 @@
 
 ## 장경준선배
 
-- SHA: `0a89c8ca1edd81855a160d4b7eea949e01ca4732`
-- 커밋: fix: flush Bun parser output and verify static scan regressions
-- 파일 158 / 코드 파일 18
-- 변경 파일: README.md, assets/dashboard/history-dark.svg, assets/dashboard/history-light.svg, assets/dashboard/runs-dark.svg, assets/dashboard/runs-light.svg, assets/dashboard/tests-dark.svg, assets/dashboard/tests-light.svg, docs/AI_COMPACT.md, docs/BRANCH_REPORT.md, docs/ERROR_LOG.md, docs/TEAM_INSPECTION.md, docs/TEST_REPORT.md, docs/TODO.md, docs/WORKING_SUMMARY.md, docs/daily/2026-12-11.md, docs/evidence/dashboard.json, docs/evidence/file-manifest.json, docs/evidence/history/states/05c2580a602fec18e1f1193d9488db76291a7f84bd3f659573edcf146610ca54.json, docs/evidence/history/states/26451a8cc1737571c67dbc287410679672f0fe5ed0b5b9cf71d359baa97f8928.json, docs/evidence/history/states/46c1a1326e628bdff6f9814f6563fd570555e2f2f2ecb20c06786099f1063060.json, docs/evidence/history/states/6b687af46926e10c7e7b8565f9bd43caa0a73f840e405e6247db98e8cd2fa772.json, docs/evidence/history/states/8fe090c9612766536322166a503f5c2fe96d09b6911c6c04fb2b0f2cdd681718.json, docs/evidence/history/states/b18fe57a8d29fb4b9546328588f3e6e123980975d45295e244e5f06d219629a6.json, docs/evidence/history/states/b51cbd10e8f5f139a5016babce0f1588d4ca33338160c37ce3590bc95014b5f0.json, docs/evidence/history/states/bf830ac41b3455594909bd9d19afde1fac72355c29dff50f9a13a9198adb8dd3.json, docs/evidence/history/states/d4db61a0ee1edf15647abb6294eeb14a2f9caf16017bc3042fafe3fcf2907054.json, docs/evidence/history/states/d5876b571a1bd91ff1f3a9b1b8defa0a369c71acdfdbb7b94521ab6ec5701f0f.json, docs/evidence/history/states/e38d4f388b893981f5db446986d0cfded463d8810df87046cd7d5031be7d2ace.json, docs/evidence/history/states/e4b2f6afdbd9bbb262f2e2d2e80a7444c0f47440f3d6b6629a4be587efed024f.json, docs/evidence/history/states/ed14dd4440d17a61193d0e855a67f63bf08162d5dc5a1d98ae9a8ea6d4c54063.json, docs/evidence/history/states/f05ca49301bfe6d3b0a7e5b74bdc48569feb2687cd4bc42facd5ab547091dc37.json, docs/evidence/history/states/fd516a4b6eb8a7a28bece92d88b0577293c13a6a3cb744ce0e1263d23593847c.json, docs/evidence/pre-push.json, docs/evidence/state.json, docs/evidence/team-inspection-verification.json, docs/evidence/tests-20261211-134931.txt, docs/evidence/tests-20261211-135252.txt, docs/evidence/tests-20261211-135351.txt, docs/evidence/tests-20261211-135521.txt, scripts/analysis_v2.py, scripts/control.py, scripts/js_syntax.cjs, scripts/v2_engine.py, tests/test_team_inspection.py (이전 검사 기준; 최초 검사는 전체 목록)
+- SHA: `fdfb004658802f511158b14480e6c01547838f01`
+- 커밋: docs: record verified team scans and V2 Actions evidence
+- 파일 170 / 코드 파일 18
+- 변경 파일: README.md, assets/dashboard/history-dark.svg, assets/dashboard/history-light.svg, assets/dashboard/progress-dark.svg, assets/dashboard/progress-light.svg, assets/dashboard/runs-dark.svg, assets/dashboard/runs-light.svg, assets/dashboard/tasks-dark.svg, assets/dashboard/tasks-light.svg, docs/AI_COMPACT.md, docs/BRANCH_REPORT.md, docs/ERROR_LOG.md, docs/TEAM_INSPECTION.md, docs/TEST_REPORT.md, docs/TODO.md, docs/WORKING_SUMMARY.md, docs/daily/2026-12-11.md, docs/evidence/actions-48716855516.log, docs/evidence/dashboard.json, docs/evidence/file-manifest.json, docs/evidence/github-desktop-dark.png, docs/evidence/github-desktop-light.png, docs/evidence/github-mobile-dark.png, docs/evidence/github-publication.json, docs/evidence/history/failures/1796965022303723100.json, docs/evidence/history/failures/1796965030790839200.json, docs/evidence/history/states/00fc4cff684d6e7f7df99785818ffd92353faa91ca5f5440808e048363b4f5ec.json, docs/evidence/history/states/45b376b278068b0e6d172689e9bd0273b45f606364e116f0a3efc7864bc8e106.json, docs/evidence/history/states/47b526b774043f26ebf5d93ea170c89e71757f2cae81125c116895199901e335.json, docs/evidence/history/states/7b89f9abe1e80012679b4ae0dfc8095ade75eae34598077c81e7ebaa4d372fe6.json, docs/evidence/history/states/a7434161005de2afd3e7352770550a6623447cb2c78903974a8e9fb94bee880c.json, docs/evidence/history/states/cde579c3beeff08283107ca4d9bc53d8f059a52748bfed3dc61d5269f5cc9118.json, docs/evidence/history/transactions/1796965022028136600.json, docs/evidence/history/transactions/1796965030525356300.json, docs/evidence/pre-push.json, docs/evidence/state.json, docs/evidence/tasks.json, docs/evidence/team-actions.json, docs/evidence/team-inspection-verification.json (이전 검사 기준; 최초 검사는 전체 목록)
 - 실행 규칙: {&quot;python_syntax&quot;: 14, &quot;json_syntax&quot;: 4, &quot;relative_imports&quot;: 0, &quot;dependency_manifests&quot;: 1, &quot;conflict_markers&quot;: 18, &quot;security_patterns&quot;: 18, &quot;duplicate_files&quot;: 0, &quot;js_ts_syntax&quot;: 1, &quot;generated_type_imports&quot;: 0, &quot;declared_node_modules_imports&quot;: 0, &quot;dependency_policy&quot;: 1, &quot;advisory_versions&quot;: 2, &quot;bun_lockfiles&quot;: 0, &quot;lock_parser_failures&quot;: 0}
 - 제한·건너뜀: 없음
 - 격리 3-way 충돌 경로: README.md (작업 디렉터리 merge 미실행)
 - 미검증: 팀원 코드 실행·빌드·타입 검사 / 오프라인 목록 밖 취약점 / 의미 기반 중복 / 런타임 병합 호환성
 
-증분 검사 범위: {&quot;strategy&quot;: &quot;full&quot;, &quot;analyzed_files&quot;: [&quot;scripts/advisories.json&quot;, &quot;scripts/analysis_v2.py&quot;, &quot;scripts/ci_failure.py&quot;, &quot;scripts/config.json&quot;, &quot;scripts/conflicts.py&quot;, &quot;scripts/control.py&quot;, &quot;scripts/dashboard.py&quot;, &quot;scripts/freshness.py&quot;, &quot;scripts/install-local-guards.ps1&quot;, &quot;scripts/js_syntax.cjs&quot;, &quot;scripts/persistence.py&quot;, &quot;scripts/publisher.py&quot;, &quot;scripts/refresh-now.ps1&quot;, &quot;scripts/run-scheduled.ps1&quot;, &quot;scripts/schedule_v2.py&quot;, &quot;scripts/scheduled_run.py&quot;, &quot;scripts/tooling/package-lock.json&quot;, &quot;scripts/tooling/package.json&quot;, &quot;scripts/v2_engine.py&quot;, &quot;tests/test_control.py&quot;, &quot;tests/test_team_inspection.py&quot;, &quot;tests/test_v2.py&quot;], &quot;reused_files&quot;: [], &quot;deleted_files&quot;: [], &quot;renamed_files&quot;: {}, &quot;generated_excluded&quot;: 109, &quot;bytes_read&quot;: 181179}
+증분 검사 범위: {&quot;strategy&quot;: &quot;full&quot;, &quot;analyzed_files&quot;: [&quot;scripts/advisories.json&quot;, &quot;scripts/analysis_v2.py&quot;, &quot;scripts/ci_failure.py&quot;, &quot;scripts/config.json&quot;, &quot;scripts/conflicts.py&quot;, &quot;scripts/control.py&quot;, &quot;scripts/dashboard.py&quot;, &quot;scripts/freshness.py&quot;, &quot;scripts/install-local-guards.ps1&quot;, &quot;scripts/js_syntax.cjs&quot;, &quot;scripts/persistence.py&quot;, &quot;scripts/publisher.py&quot;, &quot;scripts/refresh-now.ps1&quot;, &quot;scripts/run-scheduled.ps1&quot;, &quot;scripts/schedule_v2.py&quot;, &quot;scripts/scheduled_run.py&quot;, &quot;scripts/tooling/package-lock.json&quot;, &quot;scripts/tooling/package.json&quot;, &quot;scripts/v2_engine.py&quot;, &quot;tests/test_control.py&quot;, &quot;tests/test_team_inspection.py&quot;, &quot;tests/test_v2.py&quot;], &quot;reused_files&quot;: [], &quot;deleted_files&quot;: [], &quot;renamed_files&quot;: {}, &quot;generated_excluded&quot;: 121, &quot;bytes_read&quot;: 181179}
 
 ## 조예지
 
@@ -172,40 +172,40 @@
 
 | 브랜치 쌍 | 결과 | 충돌·이력 단절 시 겹침 경로 | 검사 시각 |
 | --- | --- | --- | --- |
-| 박경은 / 박윤우 | identical | 없음 | 2026-12-11T13:55:54+09:00 |
-| 박경은 / 백수민 | unrelated-history | README.md | 2026-12-11T13:55:54+09:00 |
-| 박경은 / 변지현 | identical | 없음 | 2026-12-11T13:55:54+09:00 |
-| 박경은 / 신선혜 | clean-text-merge | 없음 | 2026-12-11T13:55:54+09:00 |
-| 박경은 / 안지민 | identical | 없음 | 2026-12-11T13:55:54+09:00 |
-| 박경은 / 이가흔 | clean-text-merge | 없음 | 2026-12-11T13:55:55+09:00 |
-| 박경은 / 장경준선배 | clean-text-merge | 없음 | 2026-12-11T13:55:55+09:00 |
-| 박경은 / 조예지 | identical | 없음 | 2026-12-11T13:55:55+09:00 |
-| 박윤우 / 백수민 | unrelated-history | README.md | 2026-12-11T13:55:55+09:00 |
-| 박윤우 / 변지현 | identical | 없음 | 2026-12-11T13:55:55+09:00 |
-| 박윤우 / 신선혜 | clean-text-merge | 없음 | 2026-12-11T13:55:55+09:00 |
-| 박윤우 / 안지민 | identical | 없음 | 2026-12-11T13:55:55+09:00 |
-| 박윤우 / 이가흔 | clean-text-merge | 없음 | 2026-12-11T13:55:55+09:00 |
-| 박윤우 / 장경준선배 | clean-text-merge | 없음 | 2026-12-11T13:55:55+09:00 |
-| 박윤우 / 조예지 | identical | 없음 | 2026-12-11T13:55:55+09:00 |
-| 백수민 / 변지현 | unrelated-history | README.md | 2026-12-11T13:55:56+09:00 |
-| 백수민 / 신선혜 | unrelated-history | README.md | 2026-12-11T13:55:56+09:00 |
-| 백수민 / 안지민 | unrelated-history | README.md | 2026-12-11T13:55:56+09:00 |
-| 백수민 / 이가흔 | unrelated-history | README.md, bun.lock, metadata.json, package.json, src/App.tsx, tsconfig.json | 2026-12-11T13:55:56+09:00 |
-| 백수민 / 장경준선배 | unrelated-history | .gitignore, README.md | 2026-12-11T13:55:56+09:00 |
-| 백수민 / 조예지 | unrelated-history | README.md | 2026-12-11T13:55:56+09:00 |
-| 변지현 / 신선혜 | clean-text-merge | 없음 | 2026-12-11T13:55:56+09:00 |
-| 변지현 / 안지민 | identical | 없음 | 2026-12-11T13:55:56+09:00 |
-| 변지현 / 이가흔 | clean-text-merge | 없음 | 2026-12-11T13:55:57+09:00 |
-| 변지현 / 장경준선배 | clean-text-merge | 없음 | 2026-12-11T13:55:57+09:00 |
-| 변지현 / 조예지 | identical | 없음 | 2026-12-11T13:55:57+09:00 |
-| 신선혜 / 안지민 | clean-text-merge | 없음 | 2026-12-11T13:55:57+09:00 |
-| 신선혜 / 이가흔 | clean-text-merge | 없음 | 2026-12-11T13:55:57+09:00 |
-| 신선혜 / 장경준선배 | clean-text-merge | 없음 | 2026-12-11T13:55:57+09:00 |
-| 신선혜 / 조예지 | clean-text-merge | 없음 | 2026-12-11T13:55:57+09:00 |
-| 안지민 / 이가흔 | clean-text-merge | 없음 | 2026-12-11T13:55:58+09:00 |
-| 안지민 / 장경준선배 | clean-text-merge | 없음 | 2026-12-11T13:55:58+09:00 |
-| 안지민 / 조예지 | identical | 없음 | 2026-12-11T13:55:58+09:00 |
-| 이가흔 / 장경준선배 | conflict | README.md | 2026-12-11T13:55:58+09:00 |
-| 이가흔 / 조예지 | clean-text-merge | 없음 | 2026-12-11T13:55:58+09:00 |
-| 장경준선배 / 조예지 | clean-text-merge | 없음 | 2026-12-11T13:55:58+09:00 |
+| 박경은 / 박윤우 | identical | 없음 | 2026-12-11T14:15:04+09:00 |
+| 박경은 / 백수민 | unrelated-history | README.md | 2026-12-11T14:15:04+09:00 |
+| 박경은 / 변지현 | identical | 없음 | 2026-12-11T14:15:04+09:00 |
+| 박경은 / 신선혜 | clean-text-merge | 없음 | 2026-12-11T14:15:05+09:00 |
+| 박경은 / 안지민 | identical | 없음 | 2026-12-11T14:15:05+09:00 |
+| 박경은 / 이가흔 | clean-text-merge | 없음 | 2026-12-11T14:15:05+09:00 |
+| 박경은 / 장경준선배 | clean-text-merge | 없음 | 2026-12-11T14:15:05+09:00 |
+| 박경은 / 조예지 | identical | 없음 | 2026-12-11T14:15:05+09:00 |
+| 박윤우 / 백수민 | unrelated-history | README.md | 2026-12-11T14:15:05+09:00 |
+| 박윤우 / 변지현 | identical | 없음 | 2026-12-11T14:15:05+09:00 |
+| 박윤우 / 신선혜 | clean-text-merge | 없음 | 2026-12-11T14:15:05+09:00 |
+| 박윤우 / 안지민 | identical | 없음 | 2026-12-11T14:15:05+09:00 |
+| 박윤우 / 이가흔 | clean-text-merge | 없음 | 2026-12-11T14:15:05+09:00 |
+| 박윤우 / 장경준선배 | clean-text-merge | 없음 | 2026-12-11T14:15:06+09:00 |
+| 박윤우 / 조예지 | identical | 없음 | 2026-12-11T14:15:06+09:00 |
+| 백수민 / 변지현 | unrelated-history | README.md | 2026-12-11T14:15:06+09:00 |
+| 백수민 / 신선혜 | unrelated-history | README.md | 2026-12-11T14:15:06+09:00 |
+| 백수민 / 안지민 | unrelated-history | README.md | 2026-12-11T14:15:06+09:00 |
+| 백수민 / 이가흔 | unrelated-history | README.md, bun.lock, metadata.json, package.json, src/App.tsx, tsconfig.json | 2026-12-11T14:15:06+09:00 |
+| 백수민 / 장경준선배 | unrelated-history | .gitignore, README.md | 2026-12-11T14:15:06+09:00 |
+| 백수민 / 조예지 | unrelated-history | README.md | 2026-12-11T14:15:06+09:00 |
+| 변지현 / 신선혜 | clean-text-merge | 없음 | 2026-12-11T14:15:07+09:00 |
+| 변지현 / 안지민 | identical | 없음 | 2026-12-11T14:15:07+09:00 |
+| 변지현 / 이가흔 | clean-text-merge | 없음 | 2026-12-11T14:15:07+09:00 |
+| 변지현 / 장경준선배 | clean-text-merge | 없음 | 2026-12-11T14:15:07+09:00 |
+| 변지현 / 조예지 | identical | 없음 | 2026-12-11T14:15:07+09:00 |
+| 신선혜 / 안지민 | clean-text-merge | 없음 | 2026-12-11T14:15:07+09:00 |
+| 신선혜 / 이가흔 | clean-text-merge | 없음 | 2026-12-11T14:15:07+09:00 |
+| 신선혜 / 장경준선배 | clean-text-merge | 없음 | 2026-12-11T14:15:08+09:00 |
+| 신선혜 / 조예지 | clean-text-merge | 없음 | 2026-12-11T14:15:08+09:00 |
+| 안지민 / 이가흔 | clean-text-merge | 없음 | 2026-12-11T14:15:08+09:00 |
+| 안지민 / 장경준선배 | clean-text-merge | 없음 | 2026-12-11T14:15:08+09:00 |
+| 안지민 / 조예지 | identical | 없음 | 2026-12-11T14:15:08+09:00 |
+| 이가흔 / 장경준선배 | conflict | README.md | 2026-12-11T14:15:08+09:00 |
+| 이가흔 / 조예지 | clean-text-merge | 없음 | 2026-12-11T14:15:08+09:00 |
+| 장경준선배 / 조예지 | clean-text-merge | 없음 | 2026-12-11T14:15:09+09:00 |
 <!-- CONTROL:CENTER:END -->

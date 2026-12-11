@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import time
+import uuid
 
 
 def redact(value):
@@ -20,7 +21,7 @@ def redact(value):
 
 def journal(root, category, data):
     from control import atomic, now
-    path = Path(root) / "docs/evidence/history" / category / f"{time.time_ns()}.json"
+    path = Path(root) / "docs/evidence/history" / category / f"{time.time_ns()}-{uuid.uuid4().hex}.json"
     # Never store exception source text, credentials or arbitrary code snippets.
     clean = {k: redact(v) if k in {"error", "message", "reason"} else v for k, v in data.items()}
     atomic(path, {"at": now(), **clean})

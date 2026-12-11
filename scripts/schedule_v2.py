@@ -87,7 +87,7 @@ def run_due(root, config, stamp=None, executor=None, sleep=time.sleep):
             log = root / "docs/evidence/history/scheduler-output" / f"{time.time_ns()}.log"
             log.parent.mkdir(parents=True, exist_ok=True)
             with log.open("w", encoding="utf-8") as stream:
-                result = subprocess.run([sys.executable, str(root / "scripts/control.py"), "inspect", "--attempts", "1"],
+                result = subprocess.run([sys.executable, str(root / "scripts/control.py"), "inspect", "--rescan", "--attempts", "1"],
                                         cwd=root, stdout=stream, stderr=subprocess.STDOUT, timeout=config["timeout_seconds"] + 120,
                                         env={**os.environ, "PYTHONIOENCODING": "utf-8"})
             if result.returncode:

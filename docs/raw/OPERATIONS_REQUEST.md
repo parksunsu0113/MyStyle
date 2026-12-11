@@ -1,0 +1,1 @@
+2026-12-11 운영 개선 시작. 이번 요청의 원본 장경준선배 게시 대상 제한과 앞선 원본 반영 승인에 따라 검증된 코드·문서는 지정 branch에 일회성 반영하고 Actions를 확인한다. 외부 생성·상시 게시 권한/비용은 먼저 보고했으며 별도 활성화 승인은 받지 않았다. remote_publish_enabled=false 유지; 외부 환경 생성·예약 연결·상시 Push는 미실행. main/팀원 읽기 전용. Issue·PR·Merge·force 금지. docs/OPERATIONS_REPORT.md 참조.

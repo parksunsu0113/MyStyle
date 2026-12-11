@@ -1,0 +1,123 @@
+{
+  "at": "2026-12-11T14:15:11+09:00",
+  "repository": "parksunsu0113/MyStyle",
+  "branch": "장경준선배",
+  "before": {
+    "main": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "박경은": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "박윤우": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "백수민": "0240d54bcd9910735fcc3c261970a18d0b3688c2",
+    "변지현": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "신선혜": "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8",
+    "안지민": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "이가흔": "93075ab104c1990ee35a44e60b91926bd3b75243",
+    "장경준선배": "fdfb004658802f511158b14480e6c01547838f01",
+    "조예지": "206709f2221b00d024949db2b7a4daf9500948bb"
+  },
+  "current_remote_heads": {
+    "main": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "박경은": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "박윤우": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "백수민": "0240d54bcd9910735fcc3c261970a18d0b3688c2",
+    "변지현": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "신선혜": "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8",
+    "안지민": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "이가흔": "93075ab104c1990ee35a44e60b91926bd3b75243",
+    "장경준선배": "fdfb004658802f511158b14480e6c01547838f01",
+    "조예지": "206709f2221b00d024949db2b7a4daf9500948bb"
+  },
+  "local_tests": {
+    "at": "2026-12-11T14:13:59+09:00",
+    "command": "python -m unittest discover -s tests -v",
+    "returncode": 0,
+    "count": 98,
+    "evidence": "docs/evidence/tests-20261211-141359.txt",
+    "scope": "격리 fixture·자동화 자체 테스트; 팀원 코드 실행 아님"
+  },
+  "original_83_tests_unchanged": true,
+  "new_tests": 15,
+  "full_tick": {
+    "status": "scanned",
+    "mode": "full",
+    "changed_refs": [],
+    "checked": [
+      "main",
+      "박경은",
+      "박윤우",
+      "백수민",
+      "변지현",
+      "신선혜",
+      "안지민",
+      "이가흔",
+      "장경준선배",
+      "조예지"
+    ],
+    "cached": [],
+    "slots": [],
+    "report_changed": false,
+    "result_digest": "e27fcf63103ec99a8884b2de1553faf74e0608c7c67e76abeb4032c09ab757fa",
+    "remote_write": false
+  },
+  "unchanged_poll": {
+    "status": "no-change",
+    "mode": "poll-only",
+    "changed_refs": [],
+    "checked": [],
+    "cached": [],
+    "slots": [],
+    "report_changed": false,
+    "result_digest": "e27fcf63103ec99a8884b2de1553faf74e0608c7c67e76abeb4032c09ab757fa",
+    "remote_write": false
+  },
+  "automatic_no_result_report_bytes_unchanged": true,
+  "actionlint_returncode": 0,
+  "source_sha256": {
+    "scripts/analysis_v2.py": "10859a62f6aecb73a793f1e2ba89c7e0cfbebd100848938e9fb8e9c0e54c2f9a",
+    "scripts/checkpoint_io.py": "fbd70e911107146cef969630f5d7f49f2ba200ae0648f9a35e4c250559804c5e",
+    "scripts/ci_failure.py": "48b5ec9b3e273c706610371048d2097d787403ae96abf8144e7b3cb1d4adb6cb",
+    "scripts/conflicts.py": "0a04db554ca35d293c5314c8bdc3dc91354d2a5cf4fef29340f7dda37dd0bb8e",
+    "scripts/control.py": "88277ed98ae6689a8e02c40442e729c3f160b8f4d6b7ff414c56ef58e04c95c5",
+    "scripts/dashboard.py": "1ee27b189166e831482cc5ebc43d6484be9577e932c40d79383354958a1298b6",
+    "scripts/freshness.py": "4f26fe0ddc04dc5e1ce12d8da15180646c95cdb3b6245e831242be9a38d63a75",
+    "scripts/operations.py": "1f5bbc0bf87f284ba046f6217e0c1947ef83c53ebe2df330abcce289aa937811",
+    "scripts/persistence.py": "f38678b37711d761328164e9623fd9e615c81b753ea28a3157e5eb92dd39d7b3",
+    "scripts/publisher.py": "bf991784d03e5801bd9713d74e794f9d380d0ce15e0d4f4fe17bb6611c4c9677",
+    "scripts/scheduled_run.py": "541dad1bce0e791032d521f322de806e4f540fe74e3f36608a173ecc879c32f3",
+    "scripts/schedule_v2.py": "79e0788b77f211f09b19e439e32b034986bd121ff2759c521e8716c1891161a4",
+    "scripts/v2_engine.py": "d3ea4223485b513dd8e5947d466273e2765083a75fc909954e9f528a0cab9667",
+    "scripts/js_syntax.cjs": "0e7aa4f708925e567b7192698ed3b531e235defa688dea8effa69ea3442d1fcb",
+    "scripts/advisories.json": "56b0e2fc7ac3ed0c867cbb24afd7dd9c0b4314a8c807a76d8d94636ba23face9",
+    "scripts/config.json": "ffec42dc8c4db744c4d2bec04ec8977b09aeb44ab099ccaea3d66cbc9d7f2149",
+    "tests/test_control.py": "2874b5fcf0bf43b8380b893978785eec85df831ae18be0b913589f37af8bc4d8",
+    "tests/test_operations.py": "5f61bf5fded34f6e0a2004a7b1cdda19807d3d16e781e6dd285f7b43d902cb20",
+    "tests/test_team_inspection.py": "5f98f28391060d7f2dcaddeae88b5a91c5e6692dddc135fb67a2b9260170cb4a",
+    "tests/test_v2.py": "21f23ec113e7125dad5723c652f1d08067dd8cc7fc3e315c543cf548d6764b95",
+    ".github/workflows/control-center.yml": "9f86199e0a841198ac0c6092a0dea17cded14cb0c15beccf508fc123af47ee08"
+  },
+  "previous_remote_annotations": [
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/parksunsu0113/MyStyle/blob/fdfb004658802f511158b14480e6c01547838f01/.github",
+      "start_line": 5,
+      "start_column": null,
+      "end_line": 5,
+      "end_column": null,
+      "annotation_level": "warning",
+      "title": "",
+      "message": "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/",
+      "raw_details": ""
+    }
+  ],
+  "node24_pins": {
+    "checkout": "d23441a48e516b6c34aea4fa41551a30e30af803",
+    "upload-artifact": "b7c566a772e6b6bfb58ed0dc250532a479d7789f",
+    "download-artifact": "37930b1c2abaa49bbe596cd826c3c89aef350131"
+  },
+  "checkpoint_compressed_bytes": 33037,
+  "estimated_2day_576_checkpoints_bytes": 19029312,
+  "remote_publish_enabled": false,
+  "external_environment_created": false,
+  "team_code_executed": false,
+  "source_publication": "pending",
+  "remote_node24_runtime_verified": false
+}

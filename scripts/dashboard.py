@@ -173,6 +173,8 @@ AI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제
         readme += "\n[V2 개선·검증 보고서](docs/V2_REPORT.md)\n"
     if (root / 'docs/TEAM_INSPECTION.md').exists():
         readme += '\n[팀원 최신 전체 검사·기능 분석](docs/TEAM_INSPECTION.md) · [갱신 지연 해결안](docs/REFRESH_PLAN.md)\n'
+    if (root / 'docs/OPERATIONS_REPORT.md').exists():
+        readme += '\n[5분 운영 개선 · 외부 실행 권한·비용](docs/OPERATIONS_REPORT.md) — 외부 clock 미생성 / 상시 자동 Push 비활성.\n'
     if deployment:
         original = f"원격 반영 없이 로컬에서 완성된 상태입니다. GitHub에서 이 화면을 보려면 사용자 승인 후 `{BRANCH}`에 반영해야 합니다."
         publication_text = "V2 로컬 변경 / 승인 대기 (V1 게시 이력 보존)" if v2_local else "게시 확인 완료" if published else "사용자 승인 후 반영 진행 중"
@@ -186,6 +188,8 @@ AI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제
     statuses = {"done": "완료", "active": "진행", "waiting": "대기", "failed": "실패"}
     managed(root / "docs/TODO.md", "작업 목록", common + table(["ID", "우선순위", "상태", "작업", "근거·조건"], [[t['id'], t['priority'], statuses[t['status']], t['title'], t['evidence']] for t in tasks]))
     summary = common + f"- 저장소: `{REPOSITORY}` / 브랜치: `{BRANCH}`\n- 현재 작업: {'; '.join(active) or '진행 중인 로컬 작업 없음'}\n- 완료 {m['done']}/{m['total']}; 진행 {m['active']}; 대기 {m['waiting']}; 실패 {m['failed']}\n- 다음 작업: {task_next}\n- 마지막 원격 검사: {latest}\n- 예약 실행 환경: {runner_status}\n- 원격 반영: {'원본 지정 branch 게시 확인' if published else '승인된 반영 진행 중' if deployment else '수행 안 함'}\n- Actions: {actions_text}\n- Issue / PR / Merge: 수행 안 함\n- 검증 범위: [테스트 보고서](TEST_REPORT.md), [브랜치 보고서](BRANCH_REPORT.md)\n"
+    if (root / 'docs/OPERATIONS_REPORT.md').exists():
+        summary += '\n운영 개선: [권한·비용·검증](OPERATIONS_REPORT.md). 외부 실행 환경 생성·상시 Push 활성화는 승인 대기. `remote_publish_enabled=false` 유지.\n'
     if v2_local:
         summary = summary.replace("원격 반영: 승인된 반영 진행 중", "원격 반영: V2 미게시·승인 대기 / V1 게시 이력 보존")
         summary += "\nV2 로컬 구현은 원격 미반영. remote_publish_enabled=false. Push 및 외부 환경 생성 승인 없음. V1 게시 승인을 V2에 재사용하지 않는다.\n\nV2 모듈: v2_engine(증분·추적), analysis_v2/TypeScript(정적 파서), conflicts(격리 merge-tree), persistence(영구 이력·rollback), schedule_v2(누락 복구), publisher(기본 비활성 게시). [V2 보고서](V2_REPORT.md).\n"

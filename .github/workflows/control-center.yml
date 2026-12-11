@@ -11,6 +11,11 @@ on:
       - 'docs/**'
   workflow_dispatch:
     inputs:
+      scan_mode:
+        description: 'auto: poll SHA / incremental; full: force all branches'
+        type: choice
+        options: [auto, full]
+        default: auto
       publish_results:
         description: 'Explicitly approve report push for this run (also requires remote_publish_enabled=true)'
         type: boolean
@@ -20,6 +25,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: mystyle-control-center
@@ -39,7 +45,7 @@ jobs:
       EXPECTED_BRANCH: 장경준선배
     steps:
       - name: Checkout the permitted branch only
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, node24
         with:
           repository: parksunsu0113/MyStyle
           ref: 장경준선배
@@ -69,12 +75,23 @@ jobs:
       - name: Test automation using isolated fixtures
         run: python3 scripts/control.py verify
 
-      - name: Inspect remote branches without executing their code
-        run: python3 scripts/control.py inspect --rescan
+      - name: Restore durable polling checkpoint from this workflow only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/checkpoint_io.py
 
-      - name: Recover missed KST observation slots
-        if: github.event_name == 'schedule'
-        run: python3 scripts/scheduled_run.py
+      - name: Poll all remote SHAs and inspect changed branches or due KST slots
+        id: operations
+        env:
+          FORCE_FULL: ${{ github.event_name == 'push' || inputs.scan_mode == 'full' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$FORCE_FULL" = true ]; then
+            python3 scripts/operations.py --full
+          else
+            python3 scripts/operations.py
+          fi
 
       - name: Persist CI failure summary
         if: failure()
@@ -82,7 +99,7 @@ jobs:
 
       - name: Export validated report bundle
         id: bundle
-        if: always()
+        if: success() && steps.operations.outputs.report_changed == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -91,12 +108,21 @@ jobs:
 
       - name: Preserve report bundle for explicitly approved publication
         if: steps.bundle.outputs.ready == 'true'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6, node24
         with:
           name: mystyle-v2-bundle-${{ github.run_id }}-${{ github.run_attempt }}
           path: .control/report-bundle.zip
           include-hidden-files: true
-          retention-days: 14
+          retention-days: 2
+
+      - name: Preserve checkpoint even when results did not change or a retry failed
+        if: always() && hashFiles('.control/operations-checkpoint.json') != ''
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6, node24
+        with:
+          name: mystyle-operations-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .control/operations-checkpoint.json
+          include-hidden-files: true
+          retention-days: 2
 
       - name: Publish truthful run summary
         if: always()
@@ -109,12 +135,14 @@ jobs:
             echo 'V2 reports persist in Git only after separately approved publication.'
             echo 'The scan job has contents:read. Publication defaults OFF and requires two explicit gates.'
             echo '09:00 / 18:00 KST schedule is BLOCKED while the workflow is absent from default branch main.'
+            echo 'External 5-minute dispatch is prepared but not provisioned. auto checks SHAs; due KST slots force full scans.'
+            echo 'No-change observations do not update reports or create commits. Checkpoints expire after 2 days; loss safely forces full bootstrap.'
             echo 'Team member code is read as Git objects and is never executed.'
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Preserve generated reports and test evidence
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: failure() || steps.operations.outputs.report_changed == 'true'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6, node24
         with:
           name: mystyle-control-center-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
@@ -122,7 +150,7 @@ jobs:
             docs/
             assets/dashboard/
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 2
 
   publish-approved-reports:
     needs: inspect
@@ -133,14 +161,14 @@ jobs:
       contents: write
     steps:
       - name: Checkout current permitted branch without retained credentials
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, node24
         with:
           repository: parksunsu0113/MyStyle
           ref: 장경준선배
           fetch-depth: 0
           persist-credentials: false
       - name: Download reports from this run only
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7, node24
         with:
           name: mystyle-v2-bundle-${{ github.run_id }}-${{ github.run_attempt }}
           path: .control/download

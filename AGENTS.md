@@ -43,6 +43,8 @@
 
 ## V2 현재 승인 경계
 
+2026-12-11 운영 개선 요청: 기존 83개를 유지하고 5분 조회·증분/정시 전체 검사·Node24 경고 수정을 검증해 원본 장경준선배만 게시 대상으로 유지한다. 현재 코드·문서 일회성 반영과 상시 자동 게시 활성화는 구분한다. 외부 환경 생성·상시 Push는 권한/비용 선보고 및 별도 승인 전까지 수행하지 않는다. remote_publish_enabled=false. docs/OPERATIONS_REPORT.md와 docs/raw/OPERATIONS_REQUEST.md 참조. 아래 과거 미게시 문구는 당시 단계의 기록이며 현재 운영 연결 완료를 의미하지 않는다.
+
 2026-12-11 후속 승인: 현재 V2 구현과 실제 팀원 코드 전체 재검사 결과를 원본 장경준선배에만 일반 Push한다. 아래 12/10의 미게시 제약은 이번 단발 반영에 한해 해제됐다. main·팀원 branch 수정, 강제 Push, Issue·PR·Merge는 계속 금지다. 상시 자동 Push·외부 환경 생성은 승인받지 않았다. remote_publish_enabled=false를 유지한다. 기록은 docs/raw/TEAM_SCAN_APPROVAL.md 참조.
 
 - V2는 로컬 구현·테스트만 승인됐다. 이전 V1 게시 승인을 재사용하지 않는다. V2 Push·Issue·PR·Merge·외부 실행 환경 생성은 승인 전 금지한다.
