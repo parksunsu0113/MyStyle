@@ -187,6 +187,30 @@ jobs:
           PYTHONIOENCODING: utf-8
         run: python3 scripts/publisher.py publish --bundle .control/download/report-bundle.zip --approved-source-sha "$APPROVED_SOURCE_SHA"
 
+  controller-gate-check:
+    # 게시 모드 요청이 조건 불충족으로 조용히 skipped 되는 것을 막는다. 어떤 조건이 틀렸는지 적고 실패로 표시한다.
+    if: github.repository == 'parksunsu0113/MyStyle' && github.event_name == 'workflow_dispatch' && inputs.controller_mode == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Explain controller publication gates
+        env:
+          REF: ${{ github.ref }}
+          PUBLISH: ${{ inputs.publish_results }}
+          EXPECTED: ${{ inputs.expected_sha }}
+          OWNER_VAR: ${{ vars.MYSTYLE_OWNER_POLICY_CONFIRMED }}
+        shell: bash
+        run: |
+          set -uo pipefail
+          echo "ref=$REF publish_results=$PUBLISH expected_sha=$EXPECTED owner_variable=${OWNER_VAR:-<unset>}" | tee -a "$GITHUB_STEP_SUMMARY"
+          ok=true
+          [ "$REF" = "refs/heads/박경은" ] || { echo '::error::게시 요청 ref가 박경은이 아님'; ok=false; }
+          [ "$PUBLISH" = "true" ] || { echo '::error::publish_results가 true가 아님'; ok=false; }
+          [ -n "$EXPECTED" ] || { echo '::error::expected_sha가 비어 있음'; ok=false; }
+          [ "$OWNER_VAR" = "true" ] || { echo '::error::저장소 변수 MYSTYLE_OWNER_POLICY_CONFIRMED가 true로 보이지 않음'; ok=false; }
+          "$ok"
+
   controller-publication:
     if: github.repository == 'parksunsu0113/MyStyle' && github.ref == 'refs/heads/박경은' && github.event_name == 'workflow_dispatch' && inputs.controller_mode == true && inputs.publish_results == true && vars.MYSTYLE_OWNER_POLICY_CONFIRMED == 'true'
     permissions:

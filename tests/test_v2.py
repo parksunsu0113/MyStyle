@@ -607,6 +607,15 @@ class BranchHandoverTests(unittest.TestCase):
             with self.assertRaises(PermissionError):
                 controller_policy.enforce({"controller_gate_required": True})
 
+    def test_publish_mode_gate_failures_are_visible_not_silently_skipped(self):
+        text = (HANDOVER_ROOT / ".github/workflows/control-center.yml").read_text(encoding="utf-8")
+        self.assertIn("controller-gate-check:", text)
+        block = text.split("controller-gate-check:", 1)[1].split("\n  controller-publication:", 1)[0]
+        self.assertIn("inputs.controller_mode == true", block)
+        self.assertIn("permissions: {}", block)
+        self.assertIn("MYSTYLE_OWNER_POLICY_CONFIRMED", block)
+        self.assertIn('"$ok"', block)
+
 
 if __name__ == "__main__":
     unittest.main()
