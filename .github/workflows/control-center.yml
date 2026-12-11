@@ -4,7 +4,7 @@ name: MyStyle AI Control Center
 # These UTC times correspond to 09:00 and 18:00 Asia/Seoul; inactive on this branch.
 on:
   push:
-    branches: ['장경준선배']
+    branches: ['박경은']
     paths-ignore:
       - 'README.md'
       - 'assets/dashboard/**'
@@ -41,7 +41,7 @@ concurrency:
 
 jobs:
   inspect:
-    if: github.repository == 'parksunsu0113/MyStyle' && github.actor != 'github-actions[bot]' && inputs.controller_mode != true && (github.ref == 'refs/heads/장경준선배' || github.event_name == 'schedule')
+    if: github.repository == 'parksunsu0113/MyStyle' && github.actor != 'github-actions[bot]' && inputs.controller_mode != true && (github.ref == 'refs/heads/박경은' || github.event_name == 'schedule')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     outputs:
@@ -50,13 +50,13 @@ jobs:
     env:
       PYTHONIOENCODING: utf-8
       EXPECTED_REPOSITORY: parksunsu0113/MyStyle
-      EXPECTED_BRANCH: 장경준선배
+      EXPECTED_BRANCH: 박경은
     steps:
       - name: Checkout the permitted branch only
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, node24
         with:
           repository: parksunsu0113/MyStyle
-          ref: 장경준선배
+          ref: 박경은
           fetch-depth: 0
           persist-credentials: false
           submodules: false
@@ -139,7 +139,7 @@ jobs:
           {
             echo '## MyStyle branch inspection'
             echo 'Repository: parksunsu0113/MyStyle'
-            echo 'Working branch: 장경준선배'
+            echo 'Working branch: 박경은'
             echo 'V2 reports persist in Git only after separately approved publication.'
             echo 'The scan job has contents:read. Publication defaults OFF and requires two explicit gates.'
             echo '09:00 / 18:00 KST schedule is BLOCKED while the workflow is absent from default branch main.'
@@ -162,7 +162,7 @@ jobs:
 
   publish-approved-reports:
     needs: inspect
-    if: always() && github.repository == 'parksunsu0113/MyStyle' && github.ref == 'refs/heads/장경준선배' && github.event_name == 'workflow_dispatch' && inputs.publish_results == true && needs.inspect.outputs.bundle_ready == 'true'
+    if: always() && github.repository == 'parksunsu0113/MyStyle' && github.ref == 'refs/heads/박경은' && github.event_name == 'workflow_dispatch' && inputs.publish_results == true && needs.inspect.outputs.bundle_ready == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
@@ -172,7 +172,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, node24
         with:
           repository: parksunsu0113/MyStyle
-          ref: 장경준선배
+          ref: 박경은
           fetch-depth: 0
           persist-credentials: false
       - name: Download reports from this run only
@@ -188,7 +188,7 @@ jobs:
         run: python3 scripts/publisher.py publish --bundle .control/download/report-bundle.zip --approved-source-sha "$APPROVED_SOURCE_SHA"
 
   controller-publication:
-    if: github.repository == 'parksunsu0113/MyStyle' && github.ref == 'refs/heads/장경준선배' && github.event_name == 'workflow_dispatch' && inputs.controller_mode == true && inputs.publish_results == true && vars.MYSTYLE_OWNER_POLICY_CONFIRMED == 'true'
+    if: github.repository == 'parksunsu0113/MyStyle' && github.ref == 'refs/heads/박경은' && github.event_name == 'workflow_dispatch' && inputs.controller_mode == true && inputs.publish_results == true && vars.MYSTYLE_OWNER_POLICY_CONFIRMED == 'true'
     permissions:
       contents: write
     uses: ./.github/workflows/controller-publish.yml

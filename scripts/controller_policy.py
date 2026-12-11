@@ -3,13 +3,15 @@ import json
 from urllib.request import Request, urlopen
 import base64
 
+from control import BRANCH, REPOSITORY
+
 CONTROLLER='jgj1020/MyStyle-Controller'
 
 
 def permitted(policy):
     return (policy.get('controller_repository')==CONTROLLER
-            and policy.get('source_repository')=='parksunsu0113/MyStyle'
-            and policy.get('source_branch')=='장경준선배'
+            and policy.get('source_repository')==REPOSITORY
+            and policy.get('source_branch')==BRANCH
             and policy.get('enabled') is True
             and policy.get('publish_enabled') is True
             and policy.get('owner_policy_confirmed') is True)

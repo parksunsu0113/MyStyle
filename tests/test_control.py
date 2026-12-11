@@ -199,7 +199,7 @@ class RepositoryTests(unittest.TestCase):
 
     def test_scope_guard_and_wrong_target(self):
         self.assertEqual(c.guard(self.root)["branch"], c.BRANCH)
-        for branch in ("main", "other", "장경준선배/other"):
+        for branch in ("main", "other", f"{c.BRANCH}/other", "장경준선배"):
             with self.assertRaises(RuntimeError):
                 c.guard(self.root, branch)
 

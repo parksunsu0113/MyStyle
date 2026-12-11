@@ -1,7 +1,7 @@
 # 작업 목록
 
 <!-- CONTROL:CENTER:START -->
-갱신: 2026-12-11T21:29:42+09:00
+갱신: 2026-12-11T22:02:46+09:00
 
 | ID | 우선순위 | 상태 | 작업 | 근거·조건 |
 | --- | --- | --- | --- | --- |
@@ -49,4 +49,6 @@
 | CTL-02 | P1 | 완료 | 영구 이력·checkpoint 만료 복구·무변경 억제 | Git checkpoint recovery probe 48759539599; protected history full run 48760862834; event chain verified; docs/CONTROLLER_REPORT.md |
 | CTL-03 | P1 | 완료 | 실패 감지·알림·중지 스위치 | Global stop 48724846192; failure probe 48724897015; watchdog 48724943258; GitHub web inbox ci_activity received; email/webhook not verified |
 | CTL-04 | P1 | 대기 | 소유자 정책·Secret·자동 게시 실제 검증 | Original policy HTTP 403; Secret names []; original owner variable absent; native publish gate skipped in run 48758718387 |
+| HND-01 | P1 | 완료 | 작업 브랜치 인계: 장경준선배 → 박경은 | 박경은 fast-forward 206709f→8240d6f (no force); BRANCH/config/workflows/controller_policy retargeted; tests 111 pass (105 kept + 6 BranchHandoverTests); guard OK on 박경은; docs/HANDOVER.md |
+| HND-02 | P1 | 대기 | 5분 예약 실행 원인 확인·복구 (사용자 소유 Clock 필요) | jgj1020 Controller history last 2026-12-11T10:50Z; watchdog 17,47 schedule also silent → schedule events not firing there; Controller owned by previous worker |
 <!-- CONTROL:CENTER:END -->

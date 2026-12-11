@@ -306,5 +306,19 @@
     "status": "waiting",
     "title": "소유자 정책·Secret·자동 게시 실제 검증",
     "evidence": "Original policy HTTP 403; Secret names []; original owner variable absent; native publish gate skipped in run 48758718387"
+  },
+  {
+    "id": "HND-01",
+    "priority": "P1",
+    "status": "done",
+    "title": "작업 브랜치 인계: 장경준선배 → 박경은",
+    "evidence": "박경은 fast-forward 206709f→8240d6f (no force); BRANCH/config/workflows/controller_policy retargeted; tests 111 pass (105 kept + 6 BranchHandoverTests); guard OK on 박경은; docs/HANDOVER.md"
+  },
+  {
+    "id": "HND-02",
+    "priority": "P1",
+    "status": "waiting",
+    "title": "5분 예약 실행 원인 확인·복구 (사용자 소유 Clock 필요)",
+    "evidence": "jgj1020 Controller history last 2026-12-11T10:50Z; watchdog 17,47 schedule also silent → schedule events not firing there; Controller owned by previous worker"
   }
 ]

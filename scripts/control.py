@@ -18,7 +18,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "parksunsu0113/MyStyle"
-BRANCH = "장경준선배"
+BRANCH = "박경은"
 SCANNER = "2.3.0"
 KST = timezone(timedelta(hours=9))
 CODE_EXT = {".py", ".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".mts", ".cts", ".java", ".kt", ".go", ".rs", ".c", ".cpp", ".cs", ".vue", ".svelte", ".html", ".css", ".sh", ".ps1"}

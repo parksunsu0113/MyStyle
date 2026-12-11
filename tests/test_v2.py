@@ -20,6 +20,7 @@ import dashboard as d
 import analysis_v2 as a
 import persistence as p
 import publisher
+import controller_policy
 import schedule_v2 as schedule
 import v2_engine as engine
 from conflicts import merge_pair
@@ -530,6 +531,52 @@ class MergeAndPublicationTests(unittest.TestCase):
             return {n.name:ast.dump(n,include_attributes=False) for n in ast.parse(text).body if isinstance(n,ast.FunctionDef)}
         for name in ("svg","picture","table"):
             self.assertEqual(functions(old)[name],functions(current)[name],name)
+
+
+HANDOVER_WORK = "박경은"
+HANDOVER_PREVIOUS = "장경준선배"
+HANDOVER_ROOT = Path(__file__).resolve().parents[1]
+
+
+class BranchHandoverTests(unittest.TestCase):
+    def test_work_branch_is_park_gyeongeun(self):
+        self.assertEqual(c.BRANCH, HANDOVER_WORK)
+        self.assertEqual(c.REPOSITORY, "parksunsu0113/MyStyle")
+
+    def test_config_scope_matches_and_is_validated(self):
+        config = c.configuration(HANDOVER_ROOT)
+        self.assertEqual(config["branch"], HANDOVER_WORK)
+        self.assertFalse(config["remote_publish_enabled"], "자동 게시는 기본 OFF 유지")
+
+    def test_workflows_only_reference_work_branch(self):
+        for name in ("control-center.yml", "controller-publish.yml"):
+            text = (HANDOVER_ROOT / ".github/workflows" / name).read_text(encoding="utf-8")
+            self.assertNotIn(HANDOVER_PREVIOUS, text, name)
+            self.assertIn(f"refs/heads/{HANDOVER_WORK}", text, name)
+            self.assertNotIn("refs/heads/main", text, name)
+
+    def test_control_center_push_trigger_targets_work_branch_only(self):
+        text = (HANDOVER_ROOT / ".github/workflows/control-center.yml").read_text(encoding="utf-8")
+        self.assertIn(f"branches: ['{HANDOVER_WORK}']", text)
+
+    def test_controller_policy_requires_work_branch(self):
+        base = {"controller_repository": controller_policy.CONTROLLER,
+                "source_repository": c.REPOSITORY, "enabled": True,
+                "publish_enabled": True, "owner_policy_confirmed": True}
+        self.assertTrue(controller_policy.permitted({**base, "source_branch": HANDOVER_WORK}))
+        self.assertFalse(controller_policy.permitted({**base, "source_branch": HANDOVER_PREVIOUS}))
+        self.assertFalse(controller_policy.permitted({**base, "source_branch": "main"}))
+        self.assertFalse(controller_policy.permitted({**base, "source_branch": HANDOVER_WORK, "publish_enabled": False}))
+
+    def test_previous_work_branch_is_counted_as_read_only_team_branch(self):
+        heads = {"main": "m", HANDOVER_WORK: "w", HANDOVER_PREVIOUS: "p", "백수민": "b"}
+        state = {"remote_heads": heads, "findings": [], "runs": [],
+                 "branches": {HANDOVER_PREVIOUS: {"sha": "p", "status": "static-clean"},
+                              "백수민": {"sha": "b", "status": "no-code"},
+                              HANDOVER_WORK: {"sha": "w", "status": "static-clean"}}}
+        m = d.metrics(state, [])
+        self.assertEqual(m["team_branches"], 2)  # 장경준선배 + 백수민, main·박경은 제외
+        self.assertEqual(m["checked"], 2)
 
 
 if __name__ == "__main__":
