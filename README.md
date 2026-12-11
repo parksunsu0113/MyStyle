@@ -46,9 +46,9 @@ MyStyle 팀원들이 올린 코드를 **자동으로 읽고 문제를 찾아 보
 | --- | --- |
 | 5분마다 새 코드 확인 | 확인 중 — 시계: [parksunsu0113/MyStyle-Clock](https://github.com/parksunsu0113/MyStyle-Clock) |
 | 오전 9시 · 오후 6시 전체 검사 | 5분 확인 중 해당 시각이 되면 전체 검사로 전환 |
-| 검사 결과 → 이 화면 자동 반영 | 켜짐 · 검증 대기 |
+| 검사 결과 → 이 화면 자동 반영 | 작동 중 |
 | 작업 브랜치 | `박경은` (결과는 이 브랜치에만 기록) |
-| 이 화면 갱신 시각 | 2026-12-11T23:02:56+09:00 |
+| 이 화면 갱신 시각 | 2026-12-11T23:04:41+09:00 |
 
 <p><strong>● PUBLISHED</strong> · <code>READ ONLY SCAN</code> · <code>ACTIONS VERIFIED</code> · <code>SCHEDULE VERIFYING</code></p>
 
@@ -64,7 +64,7 @@ MyStyle 팀원들이 올린 코드를 **자동으로 읽고 문제를 찾아 보
 | --- | --- |
 | AI 자동화 | GitHub Actions push 검사 성공 / 지속 AI 세션 미연결 |
 | 현재 작업 | 진행 중인 로컬 작업 없음 |
-| 작업 수 | 전체 46 · 완료 42 · 진행 0 · 대기 4 · 실패 0 |
+| 작업 수 | 전체 49 · 완료 45 · 진행 0 · 대기 4 · 실패 0 |
 | 팀원 브랜치 | 전체 8 · 검사 8 · 정적 정상 1 · 코드 없음 4 |
 | 오류·검토 항목 | 발견 5 · 해결 0 · 미해결 5 |
 | 실제 테스트 | 114개 / 종료 코드 0 / 2026-12-11T23:02:52+09:00 (자동화 fixture 테스트) |
@@ -73,7 +73,7 @@ MyStyle 팀원들이 올린 코드를 **자동으로 읽고 문제를 찾아 보
 | 브랜치 보호 | 로컬 안전장치 설치 / GitHub 서버 보호 설정 미검증·변경 없음 |
 | 다음 작업 | 09시·18시 KST 정시 실행 환경 연결 |
 
-작업 원장 기준 전체 진행률: **91%**. 대기·진행 항목은 [작업 목록](docs/TODO.md)을 따릅니다.
+작업 원장 기준 전체 진행률: **92%**. 대기·진행 항목은 [작업 목록](docs/TODO.md)을 따릅니다.
 
 ### 최근 7일 검사 수 (숫자)
 
@@ -90,9 +90,9 @@ MyStyle 팀원들이 올린 코드를 **자동으로 읽고 문제를 찾아 보
 2026-12-11T23:02:56+09:00 [script] V2 원격 정적 검사 10개 / SHA 재사용 0개; 팀원 코드 실행 없음
 ```
 
-최근 기준 커밋: `7487b8fd2bed5474615033747fd4d6227a99748e` — style: proportional card widths and larger dashboard text
+최근 기준 커밋: `a7d12eaca9bf8b060bd3eac0d8d36c4e308a0bb8` — chore(control-center): reports 70e21dd30da8 [skip ci]
 
-로컬 변경 파일: `README.md`, `assets/dashboard/history-dark.svg`, `assets/dashboard/history-light.svg`, `assets/dashboard/progress-dark.svg`, `assets/dashboard/progress-light.svg`, `assets/dashboard/runs-dark.svg`, `assets/dashboard/runs-light.svg`, `assets/dashboard/tests-dark.svg`, `assets/dashboard/tests-light.svg`, `docs/AI_COMPACT.md`, `docs/BRANCH_REPORT.md`, `docs/ERROR_LOG.md` 외 10개. 전체 목록은 `git status --short --untracked-files=all`로 확인합니다.
+로컬 변경 파일: `assets/dashboard/tasks-dark.svg`, `assets/dashboard/tasks-light.svg`, `docs/HANDOVER.md`, `docs/evidence/state.json`, `docs/evidence/tasks.json`, `scripts/tooling/node_modules`. 전체 목록은 `git status --short --untracked-files=all`로 확인합니다.
 
 ### 주요 문서·명령
 

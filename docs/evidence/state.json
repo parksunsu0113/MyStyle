@@ -8397,7 +8397,7 @@
     "evidence": "docs/evidence/tests-20261211-230252.txt",
     "scope": "격리 fixture·자동화 자체 테스트; 팀원 코드 실행 아님"
   },
-  "rendered_at": "2026-12-11T23:02:56+09:00",
+  "rendered_at": "2026-12-11T23:04:41+09:00",
   "remote_audits": [],
   "remote_heads": {
     "main": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -9892,9 +9892,10 @@
     "manual_dispatch_verified": true,
     "manual_dispatch_evidence": "https://github.com/parksunsu0113/MyStyle-Clock/actions/runs/48793309483 -> https://github.com/parksunsu0113/MyStyle/actions/runs/48793329849",
     "scheduled_run_verified": false,
-    "scheduled_run_note": "2026-12-11T13:17Z push 이후 관찰 중 schedule 이벤트 0건",
-    "automatic_publish_verified": false,
+    "scheduled_run_note": "2026-12-11T13:17Z push 이후 2026-12-11T14:04Z까지 schedule 이벤트 0건 (수동 실행만 성공)",
+    "automatic_publish_verified": true,
     "stop_switch": "MyStyle-Clock control.json (main)",
-    "recorded_at": "2026-12-11T23:05:00+09:00"
+    "recorded_at": "2026-12-11T23:04:17+09:00",
+    "automatic_publish_evidence": "clock 2026-12-11T14:02Z -> MyStyle run https://github.com/parksunsu0113/MyStyle/actions/runs/48798105918 published a7d12ea (allowlisted docs only); rerun https://github.com/parksunsu0113/MyStyle/actions/runs/48798280502 no-change, remote_write=false"
   }
 }

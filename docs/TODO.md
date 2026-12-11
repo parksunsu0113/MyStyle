@@ -1,7 +1,7 @@
 # 작업 목록
 
 <!-- CONTROL:CENTER:START -->
-갱신: 2026-12-11T23:02:56+09:00
+갱신: 2026-12-11T23:04:41+09:00
 
 | ID | 우선순위 | 상태 | 작업 | 근거·조건 |
 | --- | --- | --- | --- | --- |
@@ -50,5 +50,8 @@
 | CTL-03 | P1 | 완료 | 실패 감지·알림·중지 스위치 | Global stop 48724846192; failure probe 48724897015; watchdog 48724943258; GitHub web inbox ci_activity received; email/webhook not verified |
 | CTL-04 | P1 | 대기 | 소유자 정책·Secret·자동 게시 실제 검증 | Original policy HTTP 403; Secret names []; original owner variable absent; native publish gate skipped in run 48758718387 |
 | HND-01 | P1 | 완료 | 작업 브랜치 인계: 장경준선배 → 박경은 | 박경은 fast-forward 206709f→8240d6f (no force); BRANCH/config/workflows/controller_policy retargeted; tests 111 pass (105 kept + 6 BranchHandoverTests); guard OK on 박경은; docs/HANDOVER.md |
-| HND-02 | P1 | 대기 | 5분 예약 실행 원인 확인·복구 (사용자 소유 Clock 필요) | jgj1020 Controller history last 2026-12-11T10:50Z; watchdog 17,47 schedule also silent → schedule events not firing there; Controller owned by previous worker |
+| HND-02 | P1 | 대기 | 5분 예약 실행 실제 발생 확인 (MyStyle-Clock) | Clock 수동 실행→검사→자동 반영 연쇄는 검증. schedule 이벤트는 13:17Z~14:04Z 0건으로 미검증 |
+| HND-03 | P1 | 완료 | 검사 결과 → 박경은 대시보드 자동 반영 | MyStyle-Clock control.json stop switch; owner variable; run 48798105918 published a7d12ea (allowlisted files only); rerun 48798280502 no-change; main·teammate SHAs unchanged |
+| HND-04 | P1 | 완료 | 대시보드 UI 개편 (쉬운 말·단순한 구성) | scripts/dashboard.py simple_assets/simple_readme; 16 SVG names kept; legacy helpers kept; GitHub 박경은 README rendering checked in browser |
+| HND-05 | P2 | 완료 | 게시 조건 미충족 시 조용한 skip 대신 실패·원인 표시 | control-center.yml controller-gate-check; found trailing newline in owner variable (run 48797489476) |
 <!-- CONTROL:CENTER:END -->

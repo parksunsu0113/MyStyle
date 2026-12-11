@@ -18,10 +18,10 @@
 | 2 | 5분 자동 실행 원인 확인·해결 | 진행 중 | 새 시계 저장소 연결·수동 연쇄 실행 확인. **schedule 이벤트 자체는 아직 미확인** |
 | 3 | 09시·18시 전체 검사 확인 | 진행 전 | 예약 이벤트 자체가 발생하지 않아 미검증 |
 | 4 | GitHub App/Secret 인증 | 완료(디스패치 범위) | 소유자가 MyStyle 단일 저장소·Actions:write fine-grained 토큰을 Clock Secret `MYSTYLE_DISPATCH_TOKEN`에 직접 등록. 값은 채팅·파일에 없음 |
-| 5 | 감지→검사→대시보드 갱신 연결 | 진행 전 | 자동 게시 OFF 유지 |
+| 5 | 감지→검사→대시보드 갱신 연결 | 완료(수동 tick 기준) | 시계→검사→`박경은` 자동 커밋 a7d12ea, 재실행 무변경 억제 확인. 5분 자동 발생은 #2에 종속 |
 | 6 | 재시도·복구·알림 검증 | 진행 전 | |
 | 7 | 검사 기능 개선 | 진행 전 | |
-| 8 | 회귀 테스트 | 진행 중 | BranchHandoverTests 6개 추가 |
+| 8 | 회귀 테스트 | 진행 중 | BranchHandoverTests 9개 추가 (총 114) |
 
 ## 인계 변경 (2026-12-11)
 
@@ -69,3 +69,29 @@ GitHub Actions 실제 확인: 커밋 43f9f7d push로 [run 48788167516](https://g
 
 - 디스패치 실행은 checkpoint artifact가 꺼져 있어(`MYSTYLE_ALLOW_TEMP_ARTIFACTS` 미설정) 실행 간 기억이 없다. 커밋된 `state.json`만 기준이 되므로 팀원 push 뒤 매 tick이 같은 변경을 다시 검사하고, 결과는 게시되지 않아 대시보드가 갱신되지 않는다 → 작업 5에서 `박경은` 자동 게시와 함께 해결 필요.
 - `control-center.yml` 실행 요약 문구가 "5분 dispatch 미구성·schedule 차단" 상태로 남아 있다 → 실제 상태로 수정 필요.
+
+## 자동 반영 연결 (2026-12-11 23:04 KST)
+
+- `controller_policy.py` 중지 스위치 위치를 `parksunsu0113/MyStyle-Clock` `control.json`(main)으로 변경, `GH_TOKEN`이 있으면 인증 조회(공유 runner 익명 한도 회피). `config.json` `remote_publish_enabled=true`, gate 필수 유지.
+- 시계는 `control.json`의 publish 허용 시 `controller_mode=true, expected_sha=<박경은 현재 head>, publish_results=true`로 요청한다.
+- 소유자가 MyStyle 저장소 변수 `MYSTYLE_OWNER_POLICY_CONFIRMED=true`를 직접 설정했다(세션 프록시는 변수 API 거부). 첫 값에 줄바꿈이 붙어 조건이 불충족됐고, 새 `controller-gate-check` job이 이를 실패로 드러냈다(run 48797489476). 소유자가 값을 다시 입력했다.
+
+| 확인 | 근거 | 결과 |
+| --- | --- | --- |
+| 게시 모드 실행 | [48798105918](https://github.com/parksunsu0113/MyStyle/actions/runs/48798105918) | gate·정확 SHA·테스트 114·검사·게시 성공 |
+| 자동 커밋 | `a7d12ea` (MyStyle Automation, `[skip ci]`) | README·SVG·docs·evidence만 변경, 코드 변경 없음 |
+| 무변경 억제 | [48798280502](https://github.com/parksunsu0113/MyStyle/actions/runs/48798280502) | `no-change`, `remote_write=false`, 새 커밋 없음 |
+| 다른 브랜치 | ls-remote | main 206709f, 장경준선배 8240d6f, 팀원 SHA 불변 |
+
+## 대시보드 개편
+
+- 상단: 한 문장 상태 배너 + 팀원 브랜치 상태 막대, 핵심 카드 3개(확인할 문제·검사한 브랜치·오늘 검사), 팀원별 상태표(🔴🟡🟢⚪🔵), 쉬운 말 문제 목록, 7일 그래프, 자동화 상태.
+- 이전 운영 표·활동 로그·커밋·보고서 링크는 README 하단 "운영 기록 자세히 보기" 접기 안에 그대로 보존.
+- SVG 파일명 8종×라이트/다크(16개)와 `svg/picture/table/assets/controller_label` 함수 보존. 새 함수 `simple_assets`, `simple_readme`, `team_view`, `automation_view`.
+- GitHub `박경은` README 실제 렌더링을 브라우저로 확인. 카드 폭은 비율(32%)로 지정해 좁은 화면에서도 한 줄 3개.
+
+## 남은 일·발견
+
+- **5분 schedule 미발생**: 시계 push(13:17Z) 이후 50분 가까이 schedule 이벤트 0건. 수동 실행은 매번 성공. 원인 조사 필요.
+- **증빙 용량**: 게시 1회에 `docs/evidence/history/states/*.json` 약 4만 줄이 추가됐다. 5분 주기에서 결과가 자주 바뀌면 저장소가 빠르게 커질 수 있다 → 보존 정책 개선 필요(작업 7).
+- 디스패치 토큰 만료 시 시계가 error로 실패한다(재발급 필요). 알림 수신 경로(작업 6)는 미검증.
