@@ -1,13 +1,13 @@
 # MyStyle AI Control Center
 
 <!-- CONTROL:CENTER:START -->
-<p><strong>● LOCAL READY</strong> · <code>READ ONLY SCAN</code> · <code>ACTIONS PENDING</code> · <code>SCHEDULE VERIFYING</code></p>
+<p><strong>● PUBLISHED</strong> · <code>READ ONLY SCAN</code> · <code>ACTIONS VERIFIED</code> · <code>SCHEDULE VERIFYING</code></p>
 
 AI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제센터
 
 **저장소:** `parksunsu0113/MyStyle` · **작업 브랜치:** `장경준선배`
 
-> 이 화면은 실행되는 앱이 아닌 저장소 스냅샷입니다. **문서 갱신: 2026-12-11T14:58:15+09:00** · 마지막 원격 검사: 2026-12-11T14:53:25+09:00. 이후 변경은 자동 반영되지 않습니다. 정시 예약 상태: 별도 Controller 생성 / 실제 예약 검증 중.
+> 이 화면은 실행되는 앱이 아닌 저장소 스냅샷입니다. **문서 갱신: 2026-12-11T15:05:14+09:00** · 마지막 원격 검사: 2026-12-11T15:04:19+09:00. 이후 변경은 자동 반영되지 않습니다. 정시 예약 상태: 별도 Controller 생성 / 실제 예약 검증 중.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/tasks-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/tasks-light.svg"><img alt="완료·전체 작업 수" src="assets/dashboard/tasks-light.svg" width="280"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/branches-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/branches-light.svg"><img alt="실제 팀원 브랜치 검사 수" src="assets/dashboard/branches-light.svg" width="280"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/findings-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/findings-light.svg"><img alt="미해결 오류·검토 항목 수" src="assets/dashboard/findings-light.svg" width="280"></picture>
 
@@ -19,13 +19,13 @@ AI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제
 
 | 항목 | 실제 기록 |
 | --- | --- |
-| AI 자동화 | GitHub Actions 실행 검증 대기 / 지속 AI 세션 미연결 |
+| AI 자동화 | GitHub Actions push 검사 성공 / 지속 AI 세션 미연결 |
 | 현재 작업 | 공개 Controller·5분 예약·증분/정시 검사; 영구 이력·checkpoint 만료 복구·무변경 억제; 실패 감지·알림·중지 스위치 |
 | 작업 수 | 전체 44 · 완료 39 · 진행 3 · 대기 2 · 실패 0 |
 | 팀원 브랜치 | 전체 8 · 검사 8 · 정적 정상 0 · 코드 없음 5 |
 | 오류·검토 항목 | 발견 5 · 해결 0 · 미해결 5 |
 | 실제 테스트 | 104개 / 종료 코드 0 / 2026-12-11T14:56:28+09:00 (자동화 fixture 테스트) |
-| 오늘 검사 | 9 |
+| 오늘 검사 | 10 |
 | 다음 검사 | 실제 예약 없음 / 설정상 후보 2026-12-11T18:00:00+09:00 |
 | 브랜치 보호 | 로컬 안전장치 설치 / GitHub 서버 보호 설정 미검증·변경 없음 |
 | 다음 작업 | 09시·18시 KST 정시 실행 환경 연결 |
@@ -44,7 +44,7 @@ AI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제
 | 신선혜 | 검토 항목 발견 | 551d2f0e |
 | 안지민 | 코드 없음 | 206709f2 |
 | 이가흔 | 검토 항목 발견 | 93075ab1 |
-| 장경준선배 | 정적 규칙 통과 | ddc55a85 |
+| 장경준선배 | 정적 규칙 통과 | d88d85e2 |
 | 조예지 | 코드 없음 | 206709f2 |
 
 
@@ -55,22 +55,22 @@ AI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/history-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/history-light.svg"><img alt="최근 7일 실제 원격 검사 실행 횟수" src="assets/dashboard/history-light.svg" width="860"></picture>
 
-12/05: 0 · 12/06: 0 · 12/07: 0 · 12/08: 0 · 12/09: 0 · 12/10: 5 · 12/11: 9
+12/05: 0 · 12/06: 0 · 12/07: 0 · 12/08: 0 · 12/09: 0 · 12/10: 5 · 12/11: 10
 
 ## 최근 활동
 
 ```text
-2026-12-11T14:21:45+09:00 [script] 자동화 자체 테스트 종료 코드 0
 2026-12-11T14:22:43+09:00 [AI] 운영 개선 원본 반영·Actions 48719425329: 98 tests, full 10, Node20 warning absent; external clock/standing push OFF
 2026-12-11T14:50:34+09:00 [script] 자동화 자체 테스트 종료 코드 0
 2026-12-11T14:53:25+09:00 [script] V2 원격 정적 검사 10개 / SHA 재사용 0개; 팀원 코드 실행 없음
 2026-12-11T14:56:28+09:00 [script] 자동화 자체 테스트 종료 코드 0
 2026-12-11T14:58:12+09:00 [AI] Controller public repository created; original 98 retained + 6 regressions passed (104); controller 16 passed. Owner policy/Secret/publication unverified.
+2026-12-11T15:04:19+09:00 [script] V2 원격 정적 검사 10개 / SHA 재사용 0개; 팀원 코드 실행 없음
 ```
 
-최근 기준 커밋: `ddc55a85fdf7f11756c2a88e88d18707cf7ed7ad` — fix: preserve current metadata across polling checkpoint restores
+최근 기준 커밋: `d88d85e28d1aa73211eaddb025d82e71fabbe40e` — feat: add guarded artifact-free controller publication and readiness states
 
-로컬 변경 파일: `.github/workflows/control-center.yml`, `AGENTS.md`, `README.md`, `assets/dashboard/history-dark.svg`, `assets/dashboard/history-light.svg`, `assets/dashboard/progress-dark.svg`, `assets/dashboard/progress-light.svg`, `assets/dashboard/runner-dark.svg`, `assets/dashboard/runner-light.svg`, `assets/dashboard/runs-dark.svg`, `assets/dashboard/runs-light.svg`, `assets/dashboard/tasks-dark.svg` 외 35개. 전체 목록은 `git status --short --untracked-files=all`로 확인합니다.
+로컬 변경 파일: `.github/workflows/control-center.yml`, `.github/workflows/controller-publish.yml`, `README.md`, `assets/dashboard/history-dark.svg`, `assets/dashboard/history-light.svg`, `assets/dashboard/runs-dark.svg`, `assets/dashboard/runs-light.svg`, `docs/AI_COMPACT.md`, `docs/BRANCH_REPORT.md`, `docs/CONTROLLER_REPORT.md`, `docs/ERROR_LOG.md`, `docs/TEST_REPORT.md` 외 11개. 전체 목록은 `git status --short --untracked-files=all`로 확인합니다.
 
 ## 주요 문서
 
@@ -84,7 +84,7 @@ python scripts/control.py inspect
 python scripts/control.py verify
 ```
 
-원본 저장소 `parksunsu0113/MyStyle`의 `장경준선배` 게시 상태: 사용자 승인 후 반영 진행 중. 외부 실행 상태: 별도 Controller 생성 / 실제 예약 검증 중. 원본 main은 변경하지 않았습니다.
+원본 저장소 `parksunsu0113/MyStyle`의 `장경준선배` 게시 상태: 게시 확인 완료. 외부 실행 상태: 별도 Controller 생성 / 실제 예약 검증 중. 원본 main은 변경하지 않았습니다.
 
 [최종 구축 보고서](docs/FINAL_REPORT.md) · [로컬 화면 미리보기](docs/evidence/README.preview.html)
 
@@ -93,4 +93,6 @@ python scripts/control.py verify
 [팀원 최신 전체 검사·기능 분석](docs/TEAM_INSPECTION.md) · [갱신 지연 해결안](docs/REFRESH_PLAN.md)
 
 [5분 운영 개선 · 외부 실행 권한·비용](docs/OPERATIONS_REPORT.md) — 별도 Controller: 별도 Controller 생성 / 실제 예약 검증 중; [구축 검증](docs/CONTROLLER_REPORT.md).
+
+[실제 GitHub Actions 실행 결과](https://github.com/parksunsu0113/MyStyle/actions/runs/48724684693) · 검증 결과: success
 <!-- CONTROL:CENTER:END -->

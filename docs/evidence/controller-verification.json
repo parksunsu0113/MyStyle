@@ -47,8 +47,8 @@
   "owner_policy_verified": false,
   "scheduled_event_verified": false,
   "automatic_publish_verified": false,
-  "notification_receipt_verified": false,
-  "stop_switch_verified": false,
+  "notification_receipt_verified": true,
+  "stop_switch_verified": true,
   "permanent_checkpoint_restore_verified": false,
   "additional_paid_services_created": false,
   "new_artifact_uploads_enabled": false,
@@ -78,5 +78,294 @@
     "tests/test_v2.py": "21f23ec113e7125dad5723c652f1d08067dd8cc7fc3e315c543cf548d6764b95",
     ".github/workflows/control-center.yml": "adcedc8865a7e8b7a8bff958bc31bea6a7a160b9267d10397a5e16e241a36746",
     ".github/workflows/controller-publish.yml": "08379bc8c2b177c323c3546bca01009d44b668cf61effae41454b9627eb4c4fc"
-  }
+  },
+  "source_run": {
+    "conclusion": "success",
+    "databaseId": 48724684693,
+    "headSha": "d88d85e28d1aa73211eaddb025d82e71fabbe40e",
+    "jobs": [
+      {
+        "completedAt": "2026-12-11T05:58:52Z",
+        "conclusion": "success",
+        "databaseId": 149779238231,
+        "name": "inspect",
+        "startedAt": "2026-12-11T05:58:36Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-11T05:58:37Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-11T05:58:36Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T05:58:38Z",
+            "conclusion": "success",
+            "name": "Checkout the permitted branch only",
+            "number": 2,
+            "startedAt": "2026-12-11T05:58:37Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T05:58:38Z",
+            "conclusion": "success",
+            "name": "Check event scope and exact push commit",
+            "number": 3,
+            "startedAt": "2026-12-11T05:58:38Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T05:58:38Z",
+            "conclusion": "success",
+            "name": "Record exact trusted source commit",
+            "number": 4,
+            "startedAt": "2026-12-11T05:58:38Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T05:58:39Z",
+            "conclusion": "success",
+            "name": "Install pinned trusted parser without lifecycle scripts",
+            "number": 5,
+            "startedAt": "2026-12-11T05:58:38Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T05:58:47Z",
+            "conclusion": "success",
+            "name": "Test automation using isolated fixtures",
+            "number": 6,
+            "startedAt": "2026-12-11T05:58:39Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T05:58:48Z",
+            "conclusion": "success",
+            "name": "Restore durable polling checkpoint from this workflow only",
+            "number": 7,
+            "startedAt": "2026-12-11T05:58:47Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T05:58:50Z",
+            "conclusion": "success",
+            "name": "Poll all remote SHAs and inspect changed branches or due KST slots",
+            "number": 8,
+            "startedAt": "2026-12-11T05:58:48Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T05:58:50Z",
+            "conclusion": "skipped",
+            "name": "Persist CI failure summary",
+            "number": 9,
+            "startedAt": "2026-12-11T05:58:50Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T05:58:50Z",
+            "conclusion": "skipped",
+            "name": "Export validated report bundle",
+            "number": 10,
+            "startedAt": "2026-12-11T05:58:50Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T05:58:50Z",
+            "conclusion": "skipped",
+            "name": "Preserve report bundle for explicitly approved publication",
+            "number": 11,
+            "startedAt": "2026-12-11T05:58:50Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T05:58:50Z",
+            "conclusion": "skipped",
+            "name": "Preserve checkpoint even when results did not change or a retry failed",
+            "number": 12,
+            "startedAt": "2026-12-11T05:58:50Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T05:58:50Z",
+            "conclusion": "success",
+            "name": "Publish truthful run summary",
+            "number": 13,
+            "startedAt": "2026-12-11T05:58:50Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T05:58:50Z",
+            "conclusion": "skipped",
+            "name": "Preserve generated reports and test evidence",
+            "number": 14,
+            "startedAt": "2026-12-11T05:58:50Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T05:58:50Z",
+            "conclusion": "success",
+            "name": "Post Checkout the permitted branch only",
+            "number": 28,
+            "startedAt": "2026-12-11T05:58:50Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T05:58:50Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 29,
+            "startedAt": "2026-12-11T05:58:50Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/parksunsu0113/MyStyle/actions/runs/48724684693/job/149779238231"
+      },
+      {
+        "completedAt": "2026-12-11T05:58:52Z",
+        "conclusion": "skipped",
+        "databaseId": 149779359437,
+        "name": "publish-approved-reports",
+        "startedAt": "2026-12-11T05:58:52Z",
+        "status": "completed",
+        "steps": [],
+        "url": "https://github.com/parksunsu0113/MyStyle/actions/runs/48724684693/job/149779359437"
+      }
+    ],
+    "url": "https://github.com/parksunsu0113/MyStyle/actions/runs/48724684693"
+  },
+  "source_artifact_count": 0,
+  "controller_first_readonly_run": {
+    "conclusion": "success",
+    "databaseId": 48724723586,
+    "event": "workflow_dispatch",
+    "headSha": "d89772e80a6a1ad4169737104b2f87fce6f9b10f",
+    "jobs": [
+      {
+        "completedAt": "2026-12-11T05:59:21Z",
+        "conclusion": "success",
+        "databaseId": 149779393461,
+        "name": "controller",
+        "startedAt": "2026-12-11T05:58:59Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-11T05:59:01Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-11T05:59:00Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T05:59:02Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "number": 2,
+            "startedAt": "2026-12-11T05:59:01Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T05:59:02Z",
+            "conclusion": "success",
+            "name": "Verify controller regression tests",
+            "number": 3,
+            "startedAt": "2026-12-11T05:59:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T05:59:03Z",
+            "conclusion": "success",
+            "name": "Select optional renewable App authentication without exposing credentials",
+            "number": 4,
+            "startedAt": "2026-12-11T05:59:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T05:59:03Z",
+            "conclusion": "skipped",
+            "name": "Create an owner-installed repository-limited renewable token",
+            "number": 5,
+            "startedAt": "2026-12-11T05:59:03Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T05:59:19Z",
+            "conclusion": "success",
+            "name": "Observe, persist history and request owner-approved publication",
+            "number": 6,
+            "startedAt": "2026-12-11T05:59:03Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T05:59:19Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "number": 12,
+            "startedAt": "2026-12-11T05:59:19Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T05:59:19Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 13,
+            "startedAt": "2026-12-11T05:59:19Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724723586/job/149779393461"
+      }
+    ],
+    "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724723586"
+  },
+  "stop_run": {
+    "conclusion": "skipped",
+    "databaseId": 48724846192,
+    "jobs": [
+      {
+        "completedAt": "2026-12-11T06:00:00Z",
+        "conclusion": "skipped",
+        "databaseId": 149779795585,
+        "name": "controller",
+        "startedAt": "2026-12-11T06:00:00Z",
+        "status": "completed",
+        "steps": [],
+        "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724846192/job/149779795585"
+      }
+    ],
+    "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724846192"
+  },
+  "stop_history_head_before": "a48f75a8ed2ffe4e13bdf4b2170c624b260c5ffd",
+  "stop_history_head_after": "a48f75a8ed2ffe4e13bdf4b2170c624b260c5ffd",
+  "alert_probe": {
+    "conclusion": "failure",
+    "databaseId": 48724897015,
+    "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724897015"
+  },
+  "watchdog_probe": {
+    "conclusion": "failure",
+    "databaseId": 48724943258,
+    "event": "workflow_run",
+    "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724943258"
+  },
+  "github_web_notification_received": true,
+  "notification_scope": "GitHub inbox ci_activity API; email and external webhook not verified",
+  "github_notifications": [
+    {
+      "id": "28062272726",
+      "reason": "ci_activity",
+      "title": "MyStyle Controller Watchdog workflow run failed for controller branch",
+      "updated_at": "2026-12-11T06:01:14Z"
+    },
+    {
+      "id": "28062268910",
+      "reason": "ci_activity",
+      "title": "MyStyle Controller workflow run failed for controller branch",
+      "updated_at": "2026-12-11T06:00:57Z"
+    }
+  ],
+  "direct_new_workflow_dispatch": "HTTP 404 on default branch; use registered control-center workflow with reusable artifact-free job instead"
 }

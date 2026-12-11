@@ -1,5 +1,13 @@
 name: MyStyle owner-approved controller publication
 on:
+  workflow_call:
+    inputs:
+      expected_sha:
+        required: true
+        type: string
+      publish_results:
+        type: boolean
+        default: false
   workflow_dispatch:
     inputs:
       expected_sha:
@@ -11,7 +19,7 @@ on:
         default: false
 permissions: {}
 concurrency:
-  group: mystyle-control-center
+  group: mystyle-controller-native-publication
   cancel-in-progress: false
 jobs:
   publish:

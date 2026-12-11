@@ -11,6 +11,14 @@ on:
       - 'docs/**'
   workflow_dispatch:
     inputs:
+      controller_mode:
+        description: 'Use the owner-gated artifact-free reusable publication job'
+        type: boolean
+        default: false
+      expected_sha:
+        description: 'Exact source head for controller publication'
+        type: string
+        default: ''
       scan_mode:
         description: 'auto: poll SHA / incremental; full: force all branches'
         type: choice
@@ -33,7 +41,7 @@ concurrency:
 
 jobs:
   inspect:
-    if: github.repository == 'parksunsu0113/MyStyle' && github.actor != 'github-actions[bot]' && (github.ref == 'refs/heads/장경준선배' || github.event_name == 'schedule')
+    if: github.repository == 'parksunsu0113/MyStyle' && github.actor != 'github-actions[bot]' && inputs.controller_mode != true && (github.ref == 'refs/heads/장경준선배' || github.event_name == 'schedule')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     outputs:
@@ -178,3 +186,12 @@ jobs:
           APPROVED_SOURCE_SHA: ${{ needs.inspect.outputs.source_head }}
           PYTHONIOENCODING: utf-8
         run: python3 scripts/publisher.py publish --bundle .control/download/report-bundle.zip --approved-source-sha "$APPROVED_SOURCE_SHA"
+
+  controller-publication:
+    if: github.repository == 'parksunsu0113/MyStyle' && github.ref == 'refs/heads/장경준선배' && github.event_name == 'workflow_dispatch' && inputs.controller_mode == true && inputs.publish_results == true && vars.MYSTYLE_OWNER_POLICY_CONFIRMED == 'true'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/controller-publish.yml
+    with:
+      expected_sha: ${{ inputs.expected_sha }}
+      publish_results: true

@@ -1,0 +1,404 @@
+inspect	Set up job	﻿2026-12-11T05:58:36.7876958Z Current runner version: '2.338.2'
+inspect	Set up job	2026-12-11T05:58:36.7894290Z ##[group]Runner Image Provisioner
+inspect	Set up job	2026-12-11T05:58:36.7895043Z Hosted Compute Agent
+inspect	Set up job	2026-12-11T05:58:36.7895470Z Version: 20261111.635
+inspect	Set up job	2026-12-11T05:58:36.7895911Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+inspect	Set up job	2026-12-11T05:58:36.7896347Z Build Date: 2026-11-11T01:49:01Z
+inspect	Set up job	2026-12-11T05:58:36.7896789Z Worker ID: {00f35d73-f676-42c7-92e0-5b55dce32cc1}
+inspect	Set up job	2026-12-11T05:58:36.7897210Z Region: eastus2
+inspect	Set up job	2026-12-11T05:58:36.7897540Z Cloud: Azure
+inspect	Set up job	2026-12-11T05:58:36.7897948Z ##[endgroup]
+inspect	Set up job	2026-12-11T05:58:36.7898776Z ##[group]Operating System
+inspect	Set up job	2026-12-11T05:58:36.7899187Z Ubuntu
+inspect	Set up job	2026-12-11T05:58:36.7899507Z 26.04.1
+inspect	Set up job	2026-12-11T05:58:36.7899811Z LTS
+inspect	Set up job	2026-12-11T05:58:36.7900206Z ##[endgroup]
+inspect	Set up job	2026-12-11T05:58:36.7900536Z ##[group]Runner Image
+inspect	Set up job	2026-12-11T05:58:36.7900927Z Image: ubuntu-26.04
+inspect	Set up job	2026-12-11T05:58:36.7901283Z Version: 20261129.15.1
+inspect	Set up job	2026-12-11T05:58:36.7901896Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+inspect	Set up job	2026-12-11T05:58:36.7902970Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+inspect	Set up job	2026-12-11T05:58:36.7903558Z ##[endgroup]
+inspect	Set up job	2026-12-11T05:58:36.7904288Z ##[group]GITHUB_TOKEN Permissions
+inspect	Set up job	2026-12-11T05:58:36.7905617Z Actions: read
+inspect	Set up job	2026-12-11T05:58:36.7905981Z Contents: read
+inspect	Set up job	2026-12-11T05:58:36.7906336Z Metadata: read
+inspect	Set up job	2026-12-11T05:58:36.7906715Z ##[endgroup]
+inspect	Set up job	2026-12-11T05:58:36.7908403Z Secret source: Actions
+inspect	Set up job	2026-12-11T05:58:36.7908998Z Cache mode: write
+inspect	Set up job	2026-12-11T05:58:36.7909534Z Prepare workflow directory
+inspect	Set up job	2026-12-11T05:58:36.8187512Z Prepare all required actions
+inspect	Set up job	2026-12-11T05:58:36.8242978Z Getting action download info
+inspect	Set up job	2026-12-11T05:58:37.1066350Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+inspect	Set up job	2026-12-11T05:58:37.1691207Z Download action repository 'actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f' (SHA:b7c566a772e6b6bfb58ed0dc250532a479d7789f)
+inspect	Set up job	2026-12-11T05:58:37.3280504Z Complete job name: inspect
+inspect	Checkout the permitted branch only	﻿2026-12-11T05:58:37.3827451Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.3827993Z with:
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.3828250Z   repository: parksunsu0113/MyStyle
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.3828549Z   ref: 장경준선배
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.3828790Z   fetch-depth: 0
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.3829047Z   persist-credentials: false
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.3829331Z   submodules: false
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.3831230Z   token: ***
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.3831472Z   ssh-strict: true
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.3831718Z   ssh-user: git
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.3831956Z   clean: true
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.3832211Z   sparse-checkout-cone-mode: true
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.3832513Z   fetch-tags: false
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.3832769Z   show-progress: true
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.3833024Z   lfs: false
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.3833268Z   set-safe-directory: true
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.3833560Z   allow-unsafe-pr-checkout: false
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.3833908Z env:
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.3834144Z   PYTHONIOENCODING: utf-8
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.3835019Z   EXPECTED_REPOSITORY: parksunsu0113/MyStyle
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.3835557Z   EXPECTED_BRANCH: 장경준선배
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.3835967Z ##[endgroup]
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.5726709Z Syncing repository: parksunsu0113/MyStyle
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.5729153Z ##[group]Getting Git version info
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.5730208Z Working directory is '/home/runner/work/MyStyle/MyStyle'
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.5731774Z [command]/usr/bin/git version
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.5732638Z git version 2.56.1
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.5743068Z ##[endgroup]
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.5755619Z Temporarily overriding HOME='/home/runner/work/_temp/1249d1b8-6b83-4881-99c1-abb4afa3b16a' before making global git config changes
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.5757750Z Adding repository directory to the temporary git global config as a safe directory
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.5759668Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/MyStyle/MyStyle
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.5817663Z Deleting the contents of '/home/runner/work/MyStyle/MyStyle'
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.5820579Z ##[group]Determining repository object format
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8261052Z ##[endgroup]
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8264433Z ##[group]Initializing the repository
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8265830Z [command]/usr/bin/git init /home/runner/work/MyStyle/MyStyle
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8349196Z hint: Using 'master' as the name for the initial branch. This default branch name
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8350811Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8352210Z hint: to use in all of your new repositories, which will suppress this warning,
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8353474Z hint: call:
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8354251Z hint:
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8357289Z hint: 	git config --global init.defaultBranch <name>
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8358503Z hint:
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8359698Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8361663Z hint: 'development'. The just-created branch can be renamed via this command:
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8363243Z hint:
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8363793Z hint: 	git branch -m <name>
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8364414Z hint:
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8365454Z hint: Disable this message with "git config set advice.defaultBranchName false"
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8366889Z Initialized empty Git repository in /home/runner/work/MyStyle/MyStyle/.git/
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8403352Z [command]/usr/bin/git remote add origin https://github.com/parksunsu0113/MyStyle
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8453516Z ##[endgroup]
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8455276Z ##[group]Disabling automatic garbage collection
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8456705Z [command]/usr/bin/git config --local gc.auto 0
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8495148Z ##[endgroup]
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8496533Z ##[group]Setting up auth
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8497660Z Removing SSH command configuration
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8500901Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8538509Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8878077Z Removing HTTP extra header
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8884817Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.8920191Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.9132706Z Removing includeIf entries pointing to credentials config files
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.9137791Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.9169541Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.9390947Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-003590f7-7a6d-4cf4-9291-ff23a1922db1.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.9425550Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/MyStyle/MyStyle/.git.path /home/runner/work/_temp/git-credentials-003590f7-7a6d-4cf4-9291-ff23a1922db1.config
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.9454990Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/MyStyle/MyStyle/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-003590f7-7a6d-4cf4-9291-ff23a1922db1.config
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.9485504Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-003590f7-7a6d-4cf4-9291-ff23a1922db1.config
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.9514058Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-003590f7-7a6d-4cf4-9291-ff23a1922db1.config
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.9540071Z ##[endgroup]
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.9540987Z ##[group]Fetching the repository
+inspect	Checkout the permitted branch only	2026-12-11T05:58:37.9545679Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.6683480Z From https://github.com/parksunsu0113/MyStyle
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.6684770Z  * [new branch]      main       -> origin/main
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.6685647Z  * [new branch]      박경은  -> origin/박경은
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.6686022Z  * [new branch]      박윤우  -> origin/박윤우
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.6686315Z  * [new branch]      백수민  -> origin/백수민
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.6686623Z  * [new branch]      변지현  -> origin/변지현
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.6686903Z  * [new branch]      신선혜  -> origin/신선혜
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.6687197Z  * [new branch]      안지민  -> origin/안지민
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.6687494Z  * [new branch]      이가흔  -> origin/이가흔
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.6687784Z  * [new branch]      장경준선배 -> origin/장경준선배
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.6688066Z  * [new branch]      조예지  -> origin/조예지
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.6691224Z ##[endgroup]
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.6691921Z ##[group]Determining the checkout info
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.6694202Z [command]/usr/bin/git branch --list --remote origin/장경준선배
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.6721902Z   origin/장경준선배
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.6725723Z ##[endgroup]
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.6728737Z [command]/usr/bin/git sparse-checkout disable
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.6810140Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.6838001Z ##[group]Checking out the ref
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.6840159Z [command]/usr/bin/git checkout --progress --force -B 장경준선배 refs/remotes/origin/장경준선배
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7116758Z Switched to a new branch '장경준선배'
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7120466Z branch '장경준선배' set up to track 'origin/장경준선배'.
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7130789Z ##[endgroup]
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7175802Z [command]/usr/bin/git log -1 --format=%H
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7249035Z d88d85e28d1aa73211eaddb025d82e71fabbe40e
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7252220Z ##[group]Removing auth
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7252745Z Removing SSH command configuration
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7253464Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7255590Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7472706Z Removing HTTP extra header
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7475547Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7505850Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7722483Z Removing includeIf entries pointing to credentials config files
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7724480Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7753895Z includeif.gitdir:/home/runner/work/MyStyle/MyStyle/.git.path
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7754559Z includeif.gitdir:/home/runner/work/MyStyle/MyStyle/.git/worktrees/*.path
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7755102Z includeif.gitdir:/github/workspace/.git.path
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7755450Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7761856Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/MyStyle/MyStyle/.git.path
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7786102Z /home/runner/work/_temp/git-credentials-003590f7-7a6d-4cf4-9291-ff23a1922db1.config
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7793072Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/MyStyle/MyStyle/.git.path /home/runner/work/_temp/git-credentials-003590f7-7a6d-4cf4-9291-ff23a1922db1.config
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7826969Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/MyStyle/MyStyle/.git/worktrees/*.path
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7848736Z /home/runner/work/_temp/git-credentials-003590f7-7a6d-4cf4-9291-ff23a1922db1.config
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7855310Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/MyStyle/MyStyle/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-003590f7-7a6d-4cf4-9291-ff23a1922db1.config
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7910629Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7933262Z /github/runner_temp/git-credentials-003590f7-7a6d-4cf4-9291-ff23a1922db1.config
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7938100Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-003590f7-7a6d-4cf4-9291-ff23a1922db1.config
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7967609Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7989108Z /github/runner_temp/git-credentials-003590f7-7a6d-4cf4-9291-ff23a1922db1.config
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.7993976Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-003590f7-7a6d-4cf4-9291-ff23a1922db1.config
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.8022845Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.8238306Z Removing credentials config '/home/runner/work/_temp/git-credentials-003590f7-7a6d-4cf4-9291-ff23a1922db1.config'
+inspect	Checkout the permitted branch only	2026-12-11T05:58:38.8245262Z ##[endgroup]
+inspect	Check event scope and exact push commit	﻿2026-12-11T05:58:38.8428800Z ##[group]Run set -euo pipefail
+inspect	Check event scope and exact push commit	2026-12-11T05:58:38.8429190Z ^[[36;1mset -euo pipefail^[[0m
+inspect	Check event scope and exact push commit	2026-12-11T05:58:38.8429498Z ^[[36;1mtest "$GITHUB_REPOSITORY" = "$EXPECTED_REPOSITORY"^[[0m
+inspect	Check event scope and exact push commit	2026-12-11T05:58:38.8429858Z ^[[36;1mtest "$(git branch --show-current)" = "$EXPECTED_BRANCH"^[[0m
+inspect	Check event scope and exact push commit	2026-12-11T05:58:38.8430178Z ^[[36;1mif [ "$GITHUB_EVENT_NAME" = push ]; then^[[0m
+inspect	Check event scope and exact push commit	2026-12-11T05:58:38.8430487Z ^[[36;1m  test "$(git rev-parse HEAD)" = "$GITHUB_SHA"^[[0m
+inspect	Check event scope and exact push commit	2026-12-11T05:58:38.8430765Z ^[[36;1mfi^[[0m
+inspect	Check event scope and exact push commit	2026-12-11T05:58:38.8431047Z ^[[36;1mgit config --local remote.origin.pushurl DISABLED_BY_MYSTYLE^[[0m
+inspect	Check event scope and exact push commit	2026-12-11T05:58:38.8431400Z ^[[36;1mpython3 scripts/control.py guard^[[0m
+inspect	Check event scope and exact push commit	2026-12-11T05:58:38.8462820Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+inspect	Check event scope and exact push commit	2026-12-11T05:58:38.8463150Z env:
+inspect	Check event scope and exact push commit	2026-12-11T05:58:38.8463380Z   PYTHONIOENCODING: utf-8
+inspect	Check event scope and exact push commit	2026-12-11T05:58:38.8463649Z   EXPECTED_REPOSITORY: parksunsu0113/MyStyle
+inspect	Check event scope and exact push commit	2026-12-11T05:58:38.8463923Z   EXPECTED_BRANCH: 장경준선배
+inspect	Check event scope and exact push commit	2026-12-11T05:58:38.8464163Z ##[endgroup]
+inspect	Check event scope and exact push commit	2026-12-11T05:58:38.8986799Z {
+inspect	Check event scope and exact push commit	2026-12-11T05:58:38.8987266Z   "repository": "parksunsu0113/MyStyle",
+inspect	Check event scope and exact push commit	2026-12-11T05:58:38.8987930Z   "branch": "장경준선배",
+inspect	Check event scope and exact push commit	2026-12-11T05:58:38.8988228Z   "head": "d88d85e28d1aa73211eaddb025d82e71fabbe40e",
+inspect	Check event scope and exact push commit	2026-12-11T05:58:38.8988583Z   "remote": "https://github.com/parksunsu0113/MyStyle",
+inspect	Check event scope and exact push commit	2026-12-11T05:58:38.8988979Z   "protection": "로컬 검사·push 차단 / 서버 보호 설정 미검증"
+inspect	Check event scope and exact push commit	2026-12-11T05:58:38.8989246Z }
+inspect	Record exact trusted source commit	﻿2026-12-11T05:58:38.9068535Z ##[group]Run echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+inspect	Record exact trusted source commit	2026-12-11T05:58:38.9068923Z ^[[36;1mecho "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"^[[0m
+inspect	Record exact trusted source commit	2026-12-11T05:58:38.9095950Z shell: /usr/bin/bash -e {0}
+inspect	Record exact trusted source commit	2026-12-11T05:58:38.9096190Z env:
+inspect	Record exact trusted source commit	2026-12-11T05:58:38.9096409Z   PYTHONIOENCODING: utf-8
+inspect	Record exact trusted source commit	2026-12-11T05:58:38.9096660Z   EXPECTED_REPOSITORY: parksunsu0113/MyStyle
+inspect	Record exact trusted source commit	2026-12-11T05:58:38.9096926Z   EXPECTED_BRANCH: 장경준선배
+inspect	Record exact trusted source commit	2026-12-11T05:58:38.9097149Z ##[endgroup]
+inspect	Install pinned trusted parser without lifecycle scripts	﻿2026-12-11T05:58:38.9191571Z ##[group]Run npm ci --prefix scripts/tooling --ignore-scripts --no-audit --no-fund
+inspect	Install pinned trusted parser without lifecycle scripts	2026-12-11T05:58:38.9192004Z ^[[36;1mnpm ci --prefix scripts/tooling --ignore-scripts --no-audit --no-fund^[[0m
+inspect	Install pinned trusted parser without lifecycle scripts	2026-12-11T05:58:38.9217236Z shell: /usr/bin/bash -e {0}
+inspect	Install pinned trusted parser without lifecycle scripts	2026-12-11T05:58:38.9217470Z env:
+inspect	Install pinned trusted parser without lifecycle scripts	2026-12-11T05:58:38.9217680Z   PYTHONIOENCODING: utf-8
+inspect	Install pinned trusted parser without lifecycle scripts	2026-12-11T05:58:38.9217933Z   EXPECTED_REPOSITORY: parksunsu0113/MyStyle
+inspect	Install pinned trusted parser without lifecycle scripts	2026-12-11T05:58:38.9218196Z   EXPECTED_BRANCH: 장경준선배
+inspect	Install pinned trusted parser without lifecycle scripts	2026-12-11T05:58:38.9218419Z ##[endgroup]
+inspect	Install pinned trusted parser without lifecycle scripts	2026-12-11T05:58:39.6730516Z 
+inspect	Install pinned trusted parser without lifecycle scripts	2026-12-11T05:58:39.6731120Z added 1 package in 561ms
+inspect	Test automation using isolated fixtures	﻿2026-12-11T05:58:39.7090406Z ##[group]Run python3 scripts/control.py verify
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:39.7090769Z ^[[36;1mpython3 scripts/control.py verify^[[0m
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:39.7118974Z shell: /usr/bin/bash -e {0}
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:39.7119124Z env:
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:39.7119249Z   PYTHONIOENCODING: utf-8
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:39.7119405Z   EXPECTED_REPOSITORY: parksunsu0113/MyStyle
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:39.7119570Z   EXPECTED_BRANCH: 장경준선배
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:39.7119710Z ##[endgroup]
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2047624Z 동일 예약 구간 이미 완료
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2048140Z test_conflict_marker (test_control.AnalyzerTests.test_conflict_marker) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2048679Z test_dedup_resolved_reopened (test_control.AnalyzerTests.test_dedup_resolved_reopened) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2049210Z test_duplicate_file (test_control.AnalyzerTests.test_duplicate_file) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2049636Z test_json_syntax (test_control.AnalyzerTests.test_json_syntax) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2050120Z test_missing_relative_import (test_control.AnalyzerTests.test_missing_relative_import) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2050773Z test_nearest_package (test_control.AnalyzerTests.test_nearest_package) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2051276Z test_no_code_is_not_normal (test_control.AnalyzerTests.test_no_code_is_not_normal) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2051803Z test_python_parent_import (test_control.AnalyzerTests.test_python_parent_import) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2052346Z test_python_relative_import (test_control.AnalyzerTests.test_python_relative_import) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2052940Z test_python_syntax_never_executes (test_control.AnalyzerTests.test_python_syntax_never_executes) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2053601Z test_relative_import_resolves_index (test_control.AnalyzerTests.test_relative_import_resolves_index) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2054188Z test_secrets_are_redacted (test_control.AnalyzerTests.test_secrets_are_redacted) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2054929Z test_undeclared_dependency_and_builtin (test_control.AnalyzerTests.test_undeclared_dependency_and_builtin) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2055504Z test_valid_python (test_control.AnalyzerTests.test_valid_python) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2055945Z test_active_lock_cannot_be_recovered (test_control.PersistenceTests.test_active_lock_cannot_be_recovered) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2056343Z test_atomic_and_backup_recovery (test_control.PersistenceTests.test_atomic_and_backup_recovery) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2056765Z test_corrupt_state_does_not_destroy_backup (test_control.PersistenceTests.test_corrupt_state_does_not_destroy_backup) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2057266Z test_lock_blocks_concurrent_and_cleans_after_failure (test_control.PersistenceTests.test_lock_blocks_concurrent_and_cleans_after_failure) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2057730Z test_managed_preserves_human_notes (test_control.PersistenceTests.test_managed_preserves_human_notes) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2058162Z test_unmanaged_document_is_not_overwritten (test_control.PersistenceTests.test_unmanaged_document_is_not_overwritten) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2058654Z test_initial_no_code_and_cache_without_checkout (test_control.RepositoryTests.test_initial_no_code_and_cache_without_checkout) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2059103Z test_main_and_other_checkout_blocked (test_control.RepositoryTests.test_main_and_other_checkout_blocked) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2059577Z test_new_commit_detection_error_report_and_resolution (test_control.RepositoryTests.test_new_commit_detection_error_report_and_resolution) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2060063Z test_render_metrics_links_svg_and_history (test_control.RepositoryTests.test_render_metrics_links_svg_and_history) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2060479Z test_scope_guard_and_wrong_target (test_control.RepositoryTests.test_scope_guard_and_wrong_target) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2060864Z test_size_limit_marks_partial (test_control.RepositoryTests.test_size_limit_marks_partial) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2061299Z test_timeout_does_not_publish_partial_state (test_control.RepositoryTests.test_timeout_does_not_publish_partial_state) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2061986Z test_unexpected_remote_and_subdirectory_blocked (test_control.RepositoryTests.test_unexpected_remote_and_subdirectory_blocked) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2062554Z test_wrong_remote_and_push_url_blocked (test_control.RepositoryTests.test_wrong_remote_and_push_url_blocked) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2062902Z test_next_kst_slot (test_control.ScheduleTests.test_next_kst_slot) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2063175Z test_scheduler_due (test_control.ScheduleTests.test_scheduler_due) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2063574Z test_scheduler_failure_is_retryable_and_logs_preserved (test_control.ScheduleTests.test_scheduler_failure_is_retryable_and_logs_preserved) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2064069Z test_scheduler_success_is_not_repeated (test_control.ScheduleTests.test_scheduler_success_is_not_repeated) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2064473Z test_scheduler_timeout_releases_lock (test_control.ScheduleTests.test_scheduler_timeout_releases_lock) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2065455Z test_disabled_original_configuration_stops_before_any_scan (test_controller_operations.ControllerIntegrationRegressions.test_disabled_original_configuration_stops_before_any_scan) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2066242Z test_expired_temporary_checkpoint_bootstraps_safely (test_controller_operations.ControllerIntegrationRegressions.test_expired_temporary_checkpoint_bootstraps_safely) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2066956Z test_legacy_manual_publisher_fixture_does_not_need_controller_network (test_controller_operations.ControllerIntegrationRegressions.test_legacy_manual_publisher_fixture_does_not_need_controller_network) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2067710Z test_pending_checkpoint_reports_publish_without_reexecuting_scan (test_controller_operations.ControllerIntegrationRegressions.test_pending_checkpoint_reports_publish_without_reexecuting_scan) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2068420Z test_stop_switch_requires_literal_true_and_original_scope (test_controller_operations.ControllerIntegrationRegressions.test_stop_switch_requires_literal_true_and_original_scope) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2069062Z test_unavailable_stop_switch_fails_closed (test_controller_operations.ControllerIntegrationRegressions.test_unavailable_stop_switch_fails_closed) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2069619Z test_0900_and_1800_slots_force_full_and_deduplicate (test_operations.OperationsTests.test_0900_and_1800_slots_force_full_and_deduplicate) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2070209Z test_checkpoint_provenance_excludes_other_branches_forks_and_workflows (test_operations.OperationsTests.test_checkpoint_provenance_excludes_other_branches_forks_and_workflows) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2070860Z test_corrupt_checkpoint_recovers_backup_and_wrong_scope_is_rejected (test_operations.OperationsTests.test_corrupt_checkpoint_recovers_backup_and_wrong_scope_is_rejected) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2071431Z test_delayed_poll_recovers_missing_full_slots_once (test_operations.OperationsTests.test_delayed_poll_recovers_missing_full_slots_once) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2071930Z test_document_failure_rolls_back_then_recovers (test_operations.OperationsTests.test_document_failure_rolls_back_then_recovers) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2072451Z test_failure_budget_persists_across_process_ticks (test_operations.OperationsTests.test_failure_budget_persists_across_process_ticks) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2072992Z test_new_commit_checks_only_changed_branch_incrementally (test_operations.OperationsTests.test_new_commit_checks_only_changed_branch_incrementally) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2073530Z test_new_deleted_and_renamed_refs_change_results (test_operations.OperationsTests.test_new_deleted_and_renamed_refs_change_results) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2074043Z test_observation_only_bundle_cannot_create_a_commit (test_operations.OperationsTests.test_observation_only_bundle_cannot_create_a_commit) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2074546Z test_own_report_commit_is_not_a_refresh_loop (test_operations.OperationsTests.test_own_report_commit_is_not_a_refresh_loop) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2075332Z test_result_digest_ignores_times_and_own_report_sha_but_detects_real_error (test_operations.OperationsTests.test_result_digest_ignores_times_and_own_report_sha_but_detects_real_error) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2076173Z test_retry_journals_do_not_overwrite_when_clock_resolution_collides (test_operations.OperationsTests.test_retry_journals_do_not_overwrite_when_clock_resolution_collides) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2076783Z test_scan_failure_retries_without_corrupting_previous_state (test_operations.OperationsTests.test_scan_failure_retries_without_corrupting_previous_state) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2077379Z test_source_policy_change_invalidates_checkpoint_and_forces_full (test_operations.OperationsTests.test_source_policy_change_invalidates_checkpoint_and_forces_full) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2077970Z test_unchanged_poll_does_not_render_or_mutate_any_report (test_operations.OperationsTests.test_unchanged_poll_does_not_render_or_mutate_any_report) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2078548Z test_bad_object_is_not_falsely_classified_as_unrelated (test_team_inspection.ActualUploadRegressions.test_bad_object_is_not_falsely_classified_as_unrelated) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2079132Z test_bun_jsonc_lockfile_is_not_reported_missing (test_team_inspection.ActualUploadRegressions.test_bun_jsonc_lockfile_is_not_reported_missing) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2079703Z test_declaration_file_import_is_a_real_resolved_file (test_team_inspection.ActualUploadRegressions.test_declaration_file_import_is_a_real_resolved_file) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2080300Z test_freshness_detects_new_commit_without_writing_state (test_team_inspection.ActualUploadRegressions.test_freshness_detects_new_commit_without_writing_state) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2080904Z test_freshness_does_not_loop_on_own_report_only_commit (test_team_inspection.ActualUploadRegressions.test_freshness_does_not_loop_on_own_report_only_commit) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2081504Z test_large_bun_jsonc_response_is_fully_flushed_on_pipes (test_team_inspection.ActualUploadRegressions.test_large_bun_jsonc_response_is_fully_flushed_on_pipes) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2082163Z test_manual_static_review_is_not_resolved_by_unrelated_scanner_rules (test_team_inspection.ActualUploadRegressions.test_manual_static_review_is_not_resolved_by_unrelated_scanner_rules) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2082846Z test_next_generated_types_are_reported_as_unverified_not_missing (test_team_inspection.ActualUploadRegressions.test_next_generated_types_are_reported_as_unverified_not_missing) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2083491Z test_parser_transport_failure_is_not_a_team_syntax_error (test_team_inspection.ActualUploadRegressions.test_parser_transport_failure_is_not_a_team_syntax_error) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2084116Z test_python_rule_literals_are_not_executed_commands (test_team_inspection.ActualUploadRegressions.test_python_rule_literals_are_not_executed_commands) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2084877Z test_rescan_bypasses_branch_and_conflict_caches (test_team_inspection.ActualUploadRegressions.test_rescan_bypasses_branch_and_conflict_caches) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2085450Z test_rule_correction_is_not_counted_as_teammate_bug_fix (test_team_inspection.ActualUploadRegressions.test_rule_correction_is_not_counted_as_teammate_bug_fix) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2086060Z test_unrelated_root_full_scan_continues_without_checkout (test_team_inspection.ActualUploadRegressions.test_unrelated_root_full_scan_continues_without_checkout) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2086619Z test_ambiguous_equal_sha_is_not_claimed_rename (test_v2.IncrementalAndTrackingTests.test_ambiguous_equal_sha_is_not_claimed_rename) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2087151Z test_branch_create_delete_rename_candidate_and_history (test_v2.IncrementalAndTrackingTests.test_branch_create_delete_rename_candidate_and_history) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2087715Z test_changed_file_only_and_reused_file_issue_retained (test_v2.IncrementalAndTrackingTests.test_changed_file_only_and_reused_file_issue_retained) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2088251Z test_deleted_target_rechecks_unchanged_importer (test_v2.IncrementalAndTrackingTests.test_deleted_target_rechecks_unchanged_importer) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2088930Z test_manifest_change_invalidates_import_checks (test_v2.IncrementalAndTrackingTests.test_manifest_change_invalidates_import_checks) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2089460Z test_moved_line_and_renamed_file_keep_issue_identity (test_v2.IncrementalAndTrackingTests.test_moved_line_and_renamed_file_keep_issue_identity) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2089997Z test_partial_parser_failure_does_not_resolve_issue (test_v2.IncrementalAndTrackingTests.test_partial_parser_failure_does_not_resolve_issue) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2090496Z test_priority_and_reopen_keep_first_seen (test_v2.IncrementalAndTrackingTests.test_priority_and_reopen_keep_first_seen) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2091032Z test_approved_fixture_publish_uses_only_normal_exact_refspec (test_v2.MergeAndPublicationTests.test_approved_fixture_publish_uses_only_normal_exact_refspec) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2091588Z test_byte_identical_bundle_creates_no_empty_commit (test_v2.MergeAndPublicationTests.test_byte_identical_bundle_creates_no_empty_commit) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2092077Z test_existing_design_function_preserved (test_v2.MergeAndPublicationTests.test_existing_design_function_preserved) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2092552Z test_no_approval_performs_no_network_or_commit (test_v2.MergeAndPublicationTests.test_no_approval_performs_no_network_or_commit) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2093072Z test_real_conflict_paths_and_no_custom_driver_execution (test_v2.MergeAndPublicationTests.test_real_conflict_paths_and_no_custom_driver_execution) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2093598Z test_report_allowlist_and_workflow_loop_guards (test_v2.MergeAndPublicationTests.test_report_allowlist_and_workflow_loop_guards) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2094100Z test_report_bundle_scope_and_hash_validation (test_v2.MergeAndPublicationTests.test_report_bundle_scope_and_hash_validation) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2094790Z test_same_file_disjoint_edits_merge_cleanly_without_checkout (test_v2.MergeAndPublicationTests.test_same_file_disjoint_edits_merge_cleanly_without_checkout) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2095364Z test_stale_source_bundle_and_remote_race_are_preserved (test_v2.MergeAndPublicationTests.test_stale_source_bundle_and_remote_race_are_preserved) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2095877Z test_tampered_bundle_rejected_before_writes (test_v2.MergeAndPublicationTests.test_tampered_bundle_rejected_before_writes) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2096348Z test_credential_and_tls_rules_redact_values (test_v2.ParserAndSecurityTests.test_credential_and_tls_rules_redact_values) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2096803Z test_js_security_ast_ignores_quoted_code (test_v2.ParserAndSecurityTests.test_js_security_ast_ignores_quoted_code) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2097254Z test_js_source_and_lifecycle_never_execute (test_v2.ParserAndSecurityTests.test_js_source_and_lifecycle_never_execute) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2097698Z test_js_ts_tsx_valid_and_invalid_syntax (test_v2.ParserAndSecurityTests.test_js_ts_tsx_valid_and_invalid_syntax) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2098180Z test_lifecycle_unpinned_lockfile_and_known_advisory (test_v2.ParserAndSecurityTests.test_lifecycle_unpinned_lockfile_and_known_advisory) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2098657Z test_missing_and_inconsistent_lockfile (test_v2.ParserAndSecurityTests.test_missing_and_inconsistent_lockfile) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2099156Z test_mjs_imports_are_checked_but_comments_are_not_imports (test_v2.ParserAndSecurityTests.test_mjs_imports_are_checked_but_comments_are_not_imports) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2099685Z test_parser_does_not_receive_secret_environment (test_v2.ParserAndSecurityTests.test_parser_does_not_receive_secret_environment) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2100125Z test_parser_failure_is_explicit (test_v2.ParserAndSecurityTests.test_parser_failure_is_explicit) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2100520Z test_patched_version_and_python_pin (test_v2.ParserAndSecurityTests.test_patched_version_and_python_pin) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2100929Z test_active_and_dead_pid_locks (test_v2.SchedulingAndPersistenceTests.test_active_and_dead_pid_locks) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2101557Z test_catchup_horizon_and_bootstrap_are_bounded (test_v2.SchedulingAndPersistenceTests.test_catchup_horizon_and_bootstrap_are_bounded) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2102125Z test_failure_exhaustion_persists_and_stops_polling (test_v2.SchedulingAndPersistenceTests.test_failure_exhaustion_persists_and_stops_polling) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2102668Z test_interrupted_transaction_recovers_on_next_run (test_v2.SchedulingAndPersistenceTests.test_interrupted_transaction_recovers_on_next_run) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2103232Z test_journal_scrubs_credentials_and_snapshot_is_immutable (test_v2.SchedulingAndPersistenceTests.test_journal_scrubs_credentials_and_snapshot_is_immutable) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2103785Z test_late_document_failure_restores_entire_set (test_v2.SchedulingAndPersistenceTests.test_late_document_failure_restores_entire_set) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2104292Z test_late_invocation_recovers_both_kst_slots (test_v2.SchedulingAndPersistenceTests.test_late_invocation_recovers_both_kst_slots) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2105053Z test_restart_retries_then_deduplicates_completed_slots (test_v2.SchedulingAndPersistenceTests.test_restart_retries_then_deduplicates_completed_slots) ... ok
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2105377Z 
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2105476Z ----------------------------------------------------------------------
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2105696Z Ran 104 tests in 7.263s
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2105782Z 
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2105838Z OK
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2105899Z 
+inspect	Test automation using isolated fixtures	2026-12-11T05:58:47.2106051Z 문서·SVG·통계·링크 검증 통과
+inspect	Restore durable polling checkpoint from this workflow only	﻿2026-12-11T05:58:47.2169538Z ##[group]Run python3 scripts/checkpoint_io.py
+inspect	Restore durable polling checkpoint from this workflow only	2026-12-11T05:58:47.2169765Z ^[[36;1mpython3 scripts/checkpoint_io.py^[[0m
+inspect	Restore durable polling checkpoint from this workflow only	2026-12-11T05:58:47.2197220Z shell: /usr/bin/bash -e {0}
+inspect	Restore durable polling checkpoint from this workflow only	2026-12-11T05:58:47.2197366Z env:
+inspect	Restore durable polling checkpoint from this workflow only	2026-12-11T05:58:47.2197487Z   PYTHONIOENCODING: utf-8
+inspect	Restore durable polling checkpoint from this workflow only	2026-12-11T05:58:47.2197645Z   EXPECTED_REPOSITORY: parksunsu0113/MyStyle
+inspect	Restore durable polling checkpoint from this workflow only	2026-12-11T05:58:47.2197813Z   EXPECTED_BRANCH: 장경준선배
+inspect	Restore durable polling checkpoint from this workflow only	2026-12-11T05:58:47.2199278Z   GH_TOKEN: ***
+inspect	Restore durable polling checkpoint from this workflow only	2026-12-11T05:58:47.2199412Z ##[endgroup]
+inspect	Restore durable polling checkpoint from this workflow only	2026-12-11T05:58:48.5806723Z {"status": "restored", "run_id": 48720560940}
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	﻿2026-12-11T05:58:48.5940862Z ##[group]Run set -euo pipefail
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:48.5941075Z ^[[36;1mset -euo pipefail^[[0m
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:48.5941226Z ^[[36;1mif [ "$FORCE_FULL" = true ]; then^[[0m
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:48.5941412Z ^[[36;1m  python3 scripts/operations.py --full^[[0m
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:48.5941577Z ^[[36;1melse^[[0m
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:48.5941709Z ^[[36;1m  python3 scripts/operations.py^[[0m
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:48.5941867Z ^[[36;1mfi^[[0m
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:48.5969133Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:48.5969323Z env:
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:48.5969453Z   PYTHONIOENCODING: utf-8
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:48.5969606Z   EXPECTED_REPOSITORY: parksunsu0113/MyStyle
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:48.5969774Z   EXPECTED_BRANCH: 장경준선배
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:48.5969905Z   FORCE_FULL: true
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:48.5970027Z ##[endgroup]
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:50.6150404Z {
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:50.6150714Z   "status": "scanned",
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:50.6151023Z   "mode": "full",
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:50.6151228Z   "changed_refs": [
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:50.6151697Z     "장경준선배"
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:50.6151921Z   ],
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:50.6152082Z   "checked": [
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:50.6152260Z     "main",
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:50.6152445Z     "박경은",
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:50.6152624Z     "박윤우",
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:50.6152800Z     "백수민",
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:50.6152982Z     "변지현",
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:50.6153160Z     "신선혜",
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:50.6153334Z     "안지민",
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:50.6153510Z     "이가흔",
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:50.6153694Z     "장경준선배",
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:50.6153881Z     "조예지"
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:50.6154040Z   ],
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:50.6154207Z   "cached": [],
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:50.6154380Z   "slots": [],
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:50.6154731Z   "report_changed": true,
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:50.6155118Z   "result_digest": "ec14fab20210cbf129e07b7ca55ef4ce132de97af486e2a8f1bee45c65f7d97a",
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:50.6155523Z   "remote_write": false
+inspect	Poll all remote SHAs and inspect changed branches or due KST slots	2026-12-11T05:58:50.6155720Z }
+inspect	Publish truthful run summary	﻿2026-12-11T05:58:50.6741776Z ##[group]Run {
+inspect	Publish truthful run summary	2026-12-11T05:58:50.6741977Z ^[[36;1m{^[[0m
+inspect	Publish truthful run summary	2026-12-11T05:58:50.6742117Z ^[[36;1m  echo '## MyStyle branch inspection'^[[0m
+inspect	Publish truthful run summary	2026-12-11T05:58:50.6742318Z ^[[36;1m  echo 'Repository: parksunsu0113/MyStyle'^[[0m
+inspect	Publish truthful run summary	2026-12-11T05:58:50.6742508Z ^[[36;1m  echo 'Working branch: 장경준선배'^[[0m
+inspect	Publish truthful run summary	2026-12-11T05:58:50.6742780Z ^[[36;1m  echo 'V2 reports persist in Git only after separately approved publication.'^[[0m
+inspect	Publish truthful run summary	2026-12-11T05:58:50.6743133Z ^[[36;1m  echo 'The scan job has contents:read. Publication defaults OFF and requires two explicit gates.'^[[0m
+inspect	Publish truthful run summary	2026-12-11T05:58:50.6743509Z ^[[36;1m  echo '09:00 / 18:00 KST schedule is BLOCKED while the workflow is absent from default branch main.'^[[0m
+inspect	Publish truthful run summary	2026-12-11T05:58:50.6743922Z ^[[36;1m  echo 'External 5-minute dispatch is prepared but not provisioned. auto checks SHAs; due KST slots force full scans.'^[[0m
+inspect	Publish truthful run summary	2026-12-11T05:58:50.6744404Z ^[[36;1m  echo 'Controller history is durable Git storage. Temporary artifact/cache uploads default OFF to avoid additional storage charges.'^[[0m
+inspect	Publish truthful run summary	2026-12-11T05:58:50.6745094Z ^[[36;1m  echo 'Team member code is read as Git objects and is never executed.'^[[0m
+inspect	Publish truthful run summary	2026-12-11T05:58:50.6745321Z ^[[36;1m} >> "$GITHUB_STEP_SUMMARY"^[[0m
+inspect	Publish truthful run summary	2026-12-11T05:58:50.6773141Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+inspect	Publish truthful run summary	2026-12-11T05:58:50.6773335Z env:
+inspect	Publish truthful run summary	2026-12-11T05:58:50.6773460Z   PYTHONIOENCODING: utf-8
+inspect	Publish truthful run summary	2026-12-11T05:58:50.6773620Z   EXPECTED_REPOSITORY: parksunsu0113/MyStyle
+inspect	Publish truthful run summary	2026-12-11T05:58:50.6773790Z   EXPECTED_BRANCH: 장경준선배
+inspect	Publish truthful run summary	2026-12-11T05:58:50.6773927Z ##[endgroup]
+inspect	Post Checkout the permitted branch only	﻿2026-12-11T05:58:50.6901613Z Post job cleanup.
+inspect	Post Checkout the permitted branch only	2026-12-11T05:58:50.7487613Z [command]/usr/bin/git version
+inspect	Post Checkout the permitted branch only	2026-12-11T05:58:50.7514898Z git version 2.56.1
+inspect	Post Checkout the permitted branch only	2026-12-11T05:58:50.7543537Z Temporarily overriding HOME='/home/runner/work/_temp/503cde00-5901-40f3-9d5b-1e07b009afce' before making global git config changes
+inspect	Post Checkout the permitted branch only	2026-12-11T05:58:50.7544277Z Adding repository directory to the temporary git global config as a safe directory
+inspect	Post Checkout the permitted branch only	2026-12-11T05:58:50.7547945Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/MyStyle/MyStyle
+inspect	Post Checkout the permitted branch only	2026-12-11T05:58:50.7581129Z Removing SSH command configuration
+inspect	Post Checkout the permitted branch only	2026-12-11T05:58:50.7586033Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+inspect	Post Checkout the permitted branch only	2026-12-11T05:58:50.7621721Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+inspect	Post Checkout the permitted branch only	2026-12-11T05:58:50.7881443Z Removing HTTP extra header
+inspect	Post Checkout the permitted branch only	2026-12-11T05:58:50.7886739Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+inspect	Post Checkout the permitted branch only	2026-12-11T05:58:50.7949886Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+inspect	Post Checkout the permitted branch only	2026-12-11T05:58:50.8223838Z Removing includeIf entries pointing to credentials config files
+inspect	Post Checkout the permitted branch only	2026-12-11T05:58:50.8232889Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+inspect	Post Checkout the permitted branch only	2026-12-11T05:58:50.8292964Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+inspect	Complete job	﻿2026-12-11T05:58:50.8726439Z Evaluate and set job outputs
+inspect	Complete job	2026-12-11T05:58:50.8731563Z Set output 'source_head'
+inspect	Complete job	2026-12-11T05:58:50.8733014Z Cleaning up orphan processes

@@ -57,3 +57,11 @@ Controller 구독은 subscribed=true로 설정했다. GitHub 개인 Actions 이�
 | 실제 09시·18시 시각의 정밀 검사 | 미검증 — 슬롯 계산/복구는 회귀로 검증 |
 
 결과 JSON·run URL·branch SHA는 `evidence/controller-verification.json`에 동기화한다. 미검증 행은 증빙이 생긴 뒤에만 완료 처리한다.
+
+## 첫 실제 검증
+
+- 원본 [104개 Actions 통과](https://github.com/parksunsu0113/MyStyle/actions/runs/48724684693), artifact 0개.
+- Controller [첫 읽기 실행](https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724723586) 성공: 원본 104개·Controller 16개, 전체 branch 검사와 Git history 기록.
+- [중지 시험](https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724846192)은 job/runner가 skipped였고 history SHA가 그대로였다. 스위치는 true로 복원했다.
+- [명시적 실패 probe](https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724897015)와 [독립 Watchdog](https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724943258)의 실패 감지 및 GitHub 웹 알림함 ci_activity 도착을 API로 확인했다. 이메일/외부 webhook 수신은 미검증이다. 이 probe는 팀원 코드 오류가 아니다.
+- 신규 게시 전용 파일 직접 dispatch는 default main에 없어 HTTP 404였다. main을 변경하지 않고 기존 등록된 control-center workflow의 controller_mode가 로컬 재사용 workflow를 호출하게 구성했다. 원본 소유자 variable/config/stop gate는 그대로 유지한다.

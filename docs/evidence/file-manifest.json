@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-11T14:58:16+09:00",
+  "at": "2026-12-11T15:05:14+09:00",
   "modified_existing": [
     "README.md"
   ],
@@ -56,6 +56,7 @@
     "docs/evidence/actions-48554611041.log",
     "docs/evidence/actions-48716855516.log",
     "docs/evidence/actions-48719425329.log",
+    "docs/evidence/actions-48724684693.log",
     "docs/evidence/controller-verification.json",
     "docs/evidence/dashboard-desktop-dark.png",
     "docs/evidence/dashboard-desktop-light.png",
@@ -80,6 +81,7 @@
     "docs/evidence/history/states/05c2580a602fec18e1f1193d9488db76291a7f84bd3f659573edcf146610ca54.json",
     "docs/evidence/history/states/173d166fb1f1dd749f4fd70d8a69514634e0c96fe0c86d91d98b78aa9a4b0c04.json",
     "docs/evidence/history/states/1868dec76eb87128895a461adb76c153d2fc4acea3536419840db1d422f6b8dd.json",
+    "docs/evidence/history/states/1fbc459d37a67439cff9ed1ef462c7b1972511c7dc3b31df6e36ddda312a7fda.json",
     "docs/evidence/history/states/212ae99ab04c03dbd3255d270fec8d6716ac7f8996ec58936793df9188f19f78.json",
     "docs/evidence/history/states/22e002fcd6d5b5d03fdd8f91f03e1ca9a2c3acfc0d35a3e2cb743a56f5722d53.json",
     "docs/evidence/history/states/26451a8cc1737571c67dbc287410679672f0fe5ed0b5b9cf71d359baa97f8928.json",
@@ -99,7 +101,9 @@
     "docs/evidence/history/states/5652de4f9bcf514676893c350154be2d609498fe77e707d6ae280c3156471e15.json",
     "docs/evidence/history/states/61726199986ecfcc46aed68c078cdc5892748a292816132d5f87aef1c8d6ce3e.json",
     "docs/evidence/history/states/642644c24e42d7fbdb176a80581c5ffc00cafafcdd7594aaaef92f6237aa991e.json",
+    "docs/evidence/history/states/6a503033fafca8b5887f29fe3e4a392c654671e7ba19eb2595f90287cd4b5ccc.json",
     "docs/evidence/history/states/6b687af46926e10c7e7b8565f9bd43caa0a73f840e405e6247db98e8cd2fa772.json",
+    "docs/evidence/history/states/714dad9b5154f8973d16b52b2c780af644308a3acff9ad3c23b51c61889ddd56.json",
     "docs/evidence/history/states/75174dbf2249f55e5c14223423622ee01cbb4f359745ec7d322edcafeebfae69.json",
     "docs/evidence/history/states/76724b841b4a6d77fced4ea53f264491636add62c06211bbd5b26e0623a81a50.json",
     "docs/evidence/history/states/7b89f9abe1e80012679b4ae0dfc8095ade75eae34598077c81e7ebaa4d372fe6.json",
@@ -114,6 +118,7 @@
     "docs/evidence/history/states/9b52a6aec3d2efc719e219748542903dc467f92ee3b1bf58f2fce3a8bc0f259a.json",
     "docs/evidence/history/states/9d685473163917df1defe6f45a06e5e5bf34f24fcc27c3d2cb4c9f109cdddb17.json",
     "docs/evidence/history/states/9de12fb717158397cba05bd8d0bb68bbc89427b0a6889e8bcaadda408e0e89fa.json",
+    "docs/evidence/history/states/a07420199bf01396578cdcc99d8644c5c014cd92e68fde9528dc8cb241ddd1a9.json",
     "docs/evidence/history/states/a35de2741f09f891cf70fbf0dbb1e8dce49d132c7f6e106e6e3d9656df29b1e4.json",
     "docs/evidence/history/states/a7434161005de2afd3e7352770550a6623447cb2c78903974a8e9fb94bee880c.json",
     "docs/evidence/history/states/b18fe57a8d29fb4b9546328588f3e6e123980975d45295e244e5f06d219629a6.json",
@@ -126,6 +131,7 @@
     "docs/evidence/history/states/ca6819879dd31cbae3a14e676f13c9abee9a3ae6123eba742d269fd68d0ee40c.json",
     "docs/evidence/history/states/ccaf41b61ff35a6ba3f04903ed2293b2365ac4d06bcca02f999bec1ddca3ab2f.json",
     "docs/evidence/history/states/cde579c3beeff08283107ca4d9bc53d8f059a52748bfed3dc61d5269f5cc9118.json",
+    "docs/evidence/history/states/cfba1146bb5ff7dec55d96c6dd4ed604aa990111f31f13b47676c3a655bb48e9.json",
     "docs/evidence/history/states/d3e51a9044b466845ad10af2f3642d478a3fd0bb21473e23cefdaa35b2a55fce.json",
     "docs/evidence/history/states/d49148da425d760c25833ca5057a3586d8d8202a156e410f06b73a861ea25f2d.json",
     "docs/evidence/history/states/d4db61a0ee1edf15647abb6294eeb14a2f9caf16017bc3042fafe3fcf2907054.json",
