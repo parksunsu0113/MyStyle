@@ -31,9 +31,10 @@ export const bmiToFat = (bmi) => clamp(1 + (bmi - 21) * 0.045, 0.75, 1.6);
  * 키·몸무게·성별로 "보통 이 정도"인 치수(cm)를 추정한다. 직접 정하기 전 기본값이자 그림의 기준 체형.
  * 정확한 통계식이 아니라 그림·슬라이더 기본값용 대략적인 값.
  *   기준(BMI 21, 키 167cm): 어깨너비 남 44 / 여 38.5, 허벅지둘레 남 52 / 여 54,
- *                          가슴둘레 남 92 / 여 84, 허리둘레 남 78 / 여 68
+ *                          가슴둘레 남 92 / 여 84, 허리둘레 남 78 / 여 68, 팔둘레 남 29 / 여 26
+ *   신발 사이즈(mm)는 키에 비례: 남 키×1.53, 여 키×1.46 (남 173cm → 265, 여 161cm → 235), 5mm 단위로 반올림
  *   BMI가 오르면 허리가 가슴보다 더 빨리 늘어남(지수 0.9 vs 0.55)
- * @returns {{ shoulderWidth: number, thigh: number, chest: number, waist: number }} 정수 cm (LIMITS 범위 안)
+ * @returns {{ shoulderWidth, thigh, chest, waist, arm, shoeSize }} 정수 (cm, 신발만 mm. LIMITS 범위 안)
  */
 export function estimateMeasures(input) {
   const { h, bmi } = resolveBody(input);
@@ -45,6 +46,8 @@ export function estimateMeasures(input) {
     thigh: lerp(52, 54, f) * Math.sqrt(hF) * bmiF ** 0.75,
     chest: lerp(92, 84, f) * bmiF ** 0.55 * Math.sqrt(hF),
     waist: lerp(78, 68, f) * bmiF ** 0.9 * Math.sqrt(hF),
+    arm: lerp(29, 26, f) * bmiF ** 0.8 * Math.sqrt(hF),
+    shoeSize: Math.round((lerp(1.53, 1.46, f) * h) / 5) * 5,
   };
   const out = {};
   for (const [key, v] of Object.entries(raw)) {

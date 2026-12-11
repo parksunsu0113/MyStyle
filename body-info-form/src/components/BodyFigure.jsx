@@ -14,6 +14,8 @@
  *   - chest     : 가슴둘레 cm → 추정값(estimateMeasures)보다 크면 가슴 폭이 넓어지고 팔이 바깥으로 밀림
  *   - waist     : 허리둘레 cm → 추정값보다 크면 허리가 두꺼워짐
  *                 (추정값과 같으면 키·몸무게로 그린 기본 체형 그대로. 몸 위에 점선 타원으로 위치 표시)
+ *   - arm       : 팔둘레 cm → 추정값보다 크면 팔(위팔·아래팔)이 두꺼워짐
+ *   - shoeSize  : 신발 사이즈 mm → 추정값보다 크면 발이 커짐
  *   키·몸무게가 비었거나 범위 밖(입력 중)이면 기본 체형(BMI 21)으로 그린다.
  *
  * [그리는 방법]
@@ -170,9 +172,10 @@ function useSmooth(target) {
  * @param {{f:number, fat:number, sh:number, lo:number, cr:number, wr:number}} p
  *   f: 여성스러움 0(남)~1(여), fat: 몸 두께 배율(1=보통), sh: 어깨 0~1, lo: 하체 0~1
  *   cr / wr: 가슴·허리둘레 배율 (입력한 둘레 ÷ 추정 둘레, 1 = 기본 체형)
+ *   ar / fr: 팔둘레·신발 사이즈 배율 (위와 같은 방식)
  * 모든 너비 값은 "중심선에서 한쪽까지의 거리"(반폭)이다.
  */
-function buildShape({ f, fat, sh, lo, cr = 1, wr = 1 }) {
+function buildShape({ f, fat, sh, lo, cr = 1, wr = 1, ar = 1, fr = 1 }) {
   const nw = 8 + (fat - 1) * 6; // 목 반폭
   const sw = lerp(47, 40, f) * lerp(0.82, 1.18, sh) + (fat - 1) * 8; // 어깨 반폭
   const wa = lerp(29, 23, f) * fat * wr; // 허리 반폭 (여자일수록 잘록, 허리둘레 반영)
@@ -181,7 +184,7 @@ function buildShape({ f, fat, sh, lo, cr = 1, wr = 1 }) {
   const ch = sw - 13 + chestDelta; // 가슴 반폭 (CHEST_Y 위치)
   const hp = lerp(31, 37, f) * (1 + (fat - 1) * 0.7) * lerp(0.88, 1.15, lo); // 골반 반폭
 
-  const ua = 13 * (0.6 + 0.4 * fat); // 위팔 두께
+  const ua = 13 * (0.6 + 0.4 * fat) * ar; // 위팔 두께 (팔둘레 반영)
   const fa = ua * 0.8; // 아래팔 두께
 
   const legScale = (0.7 + 0.3 * fat) * lerp(0.85, 1.2, lo); // 하체 슬라이더 + 체중 반영
@@ -278,7 +281,7 @@ function buildShape({ f, fat, sh, lo, cr = 1, wr = 1 }) {
     (Math.atan2(-(wristX - elbowX), ARM_Y.wrist - ARM_Y.elbow) * 180) / Math.PI;
   // 손·발 크기: 몸이 두꺼울수록 살짝 커짐
   const handScale = clamp(fa / 10.4, 0.9, 1.25) * 1.05;
-  const footScale = clamp(0.9 + 0.1 * fat, 0.95, 1.1);
+  const footScale = clamp(0.9 + 0.1 * fat, 0.95, 1.1) * fr; // 신발 사이즈 반영
 
   return { torso, leg, arm, wristX, ankleX, handAngle, handScale, footScale, ch, wa };
 }
@@ -292,6 +295,8 @@ function buildShape({ f, fat, sh, lo, cr = 1, wr = 1 }) {
  * @param {number} [props.thigh]    허벅지둘레 cm (없으면 추정값)
  * @param {number} [props.chest]    가슴둘레 cm (없으면 추정값)
  * @param {number} [props.waist]    허리둘레 cm (없으면 추정값)
+ * @param {number} [props.arm]      팔둘레 cm (없으면 추정값)
+ * @param {number} [props.shoeSize] 신발 사이즈 mm (없으면 추정값)
  */
 export default function BodyFigure({
   height = null,
@@ -301,6 +306,8 @@ export default function BodyFigure({
   thigh,
   chest,
   waist,
+  arm,
+  shoeSize,
 }) {
   // ── 1) 입력값 정리: 비었거나 입력 중인 값은 기본값으로 ──
   const { h, bmi, hasHeight, hasWeight } = resolveBody({ gender, height, weight }); // 몸무게 없으면 BMI 21
@@ -309,6 +316,8 @@ export default function BodyFigure({
   const est = estimateMeasures(body);
   const cr = clamp((chest ?? est.chest) / est.chest, 0.75, 1.35); // 그림이 무너지지 않게 변형 폭 제한 (데이터는 입력값 그대로)
   const wr = clamp((waist ?? est.waist) / est.waist, 0.7, 1.7);
+  const ar = clamp((arm ?? est.arm) / est.arm, 0.6, 1.8);
+  const fr = clamp((shoeSize ?? est.shoeSize) / est.shoeSize, 0.8, 1.3);
   // 어깨·하체: cm → 그림 파라미터 (추정값이면 0.5)
   const sh = shapeParam(body, 'shoulderWidth', shoulderWidth ?? est.shoulderWidth);
   const lo = shapeParam(body, 'thigh', thigh ?? est.thigh);
@@ -322,11 +331,13 @@ export default function BodyFigure({
       lo,
       cr,
       wr,
+      ar,
+      fr,
       s: clamp(h, 100, 215) / 200, // 키 → 크기 배율 (그림이 화면을 벗어나지 않게 제한)
       maleHair: gender === 'male' ? 1 : 0,
       femaleHair: gender === 'female' ? 1 : 0,
     }),
-    [gender, bmi, sh, lo, h, cr, wr],
+    [gender, bmi, sh, lo, h, cr, wr, ar, fr],
   );
 
   // ── 3) 애니메이션 적용된 현재값으로 좌표 계산 ──

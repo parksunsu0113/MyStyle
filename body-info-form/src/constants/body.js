@@ -7,11 +7,13 @@
 export const LIMITS = {
   height: { min: 50, max: 250, unit: 'cm' },
   weight: { min: 10, max: 300, unit: 'kg' },
-  // 아래 4개: 슬라이더·cm 입력칸 범위 (직접 입력한 값도 이 범위 안이어야 반영됨)
+  // 아래 치수들: 슬라이더·직접 입력칸 범위 (직접 입력한 값도 이 범위 안이어야 반영됨)
   shoulderWidth: { min: 25, max: 70, unit: 'cm' }, // 어깨너비
   thigh: { min: 40, max: 200, unit: 'cm' }, // 허벅지둘레
   chest: { min: 60, max: 200, unit: 'cm' }, // 가슴둘레
   waist: { min: 50, max: 250, unit: 'cm' }, // 허리둘레
+  arm: { min: 15, max: 60, unit: 'cm' }, // 팔둘레 (위팔 가장 굵은 곳)
+  shoeSize: { min: 200, max: 320, unit: 'mm', step: 5 }, // 신발 사이즈 (슬라이더는 5mm 간격, 직접 입력은 1mm 단위)
 };
 
 /** 성별을 입력하지 않았거나 키가 비었을 때 쓰는 기본 키 */
@@ -24,6 +26,7 @@ export const DEFAULT_HEIGHT = { male: 173, female: 161, '': 167 };
 export const GIRTH_SLIDERS = [
   { name: 'chest', label: '가슴둘레' },
   { name: 'waist', label: '허리둘레' },
+  { name: 'arm', label: '팔둘레' },
 ];
 
 /**
@@ -47,5 +50,5 @@ export const SHAPE_SLIDERS = [
 ];
 
 
-/** 직접 정하지 않으면 추정값을 쓰는 cm 치수 4개 (폼 state·넘기는 데이터의 키 이름) */
-export const MEASURE_KEYS = ['shoulderWidth', 'thigh', 'chest', 'waist'];
+/** 직접 정하지 않으면 추정값을 쓰는 치수들 (폼 state·넘기는 데이터의 키 이름). 단위는 LIMITS 참고 */
+export const MEASURE_KEYS = ['shoulderWidth', 'thigh', 'chest', 'waist', 'arm', 'shoeSize'];

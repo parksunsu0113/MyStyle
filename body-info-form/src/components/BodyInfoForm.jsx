@@ -23,7 +23,9 @@
  *     thigh: number,            // 허벅지둘레 cm (40~200)
  *     chest: number,            // 가슴둘레 cm (60~200)
  *     waist: number,            // 허리둘레 cm (50~250)
- *     // ↑ 4개 모두 직접 정하지 않았으면 키·몸무게·성별로 추정한 값 (estimateMeasures)
+ *     arm: number,              // 팔둘레 cm (15~60)
+ *     shoeSize: number,         // 신발 사이즈 mm (200~320)
+ *     // ↑ 6개 모두 직접 정하지 않았으면 키·몸무게·성별로 추정한 값 (estimateMeasures)
  *   }
  *
  * [동작 요약]
@@ -75,7 +77,7 @@ function validate({ height, weight, gender }) {
 
 /**
  * form state(문자열 포함) → 바깥으로 넘길 데이터(숫자)로 변환. 빈 칸은 null.
- * 치수 4개(MEASURE_KEYS)는 직접 정하지 않았으면(null) 키·몸무게·성별로 추정한 값을 넣는다.
+ * 치수(MEASURE_KEYS)는 직접 정하지 않았으면(null) 키·몸무게·성별로 추정한 값을 넣는다.
  */
 function toData(form) {
   const data = {
@@ -96,7 +98,7 @@ function toData(form) {
  */
 export default function BodyInfoForm({ onChange, onSubmit, initialValues = {} }) {
   // 입력값 state — 키·몸무게는 문자열
-  // 치수 4개(어깨너비·허벅지둘레·가슴둘레·허리둘레)는 cm 숫자. null = 아직 직접 안 정함 → 추정값 사용
+  // 치수(MEASURE_KEYS: 어깨너비·허벅지둘레·가슴둘레·허리둘레·팔둘레·신발 사이즈)는 숫자. null = 아직 직접 안 정함 → 추정값 사용
   const [form, setForm] = useState(() => {
     const init = {
       height: initialValues.height?.toString() ?? '',
@@ -147,17 +149,18 @@ export default function BodyInfoForm({ onChange, onSubmit, initialValues = {} })
   // touched 된 필드에 에러가 있을 때만 에러 메시지 문자열을 반환 (없으면 falsy)
   const showError = (name) => touched[name] && errors[name];
 
-  /** cm 입력칸에 입력 중인 값이 범위 밖이면 에러 문구 (입력 도중 자릿수가 모자라면 아직 표시 안 함) */
+  /** 치수 입력칸에 입력 중인 값이 범위 밖이면 에러 문구 (입력 도중 자릿수가 모자라면 아직 표시 안 함) */
   const draftError = (key, min, max) => {
+    const { unit } = LIMITS[key];
     const draft = drafts[key];
     if (!draft) return null;
     const n = Number(draft);
     const tooSmall = n < min && draft.length >= String(min).length;
-    return n > max || tooSmall ? `${min}~${max}cm 사이로 입력해 주세요.` : null;
+    return n > max || tooSmall ? `${min}~${max}${unit} 사이로 입력해 주세요.` : null;
   };
 
   /**
-   * 슬라이더 옆 cm 입력칸 (어깨너비·허벅지둘레·가슴둘레·허리둘레 공통)
+   * 슬라이더 옆 치수 입력칸 (모든 치수 공통, 단위는 LIMITS[key].unit)
    * - 숫자(정수 3자리까지)만 입력 가능. 범위 안의 값이 되면 바로 apply(cm)로 반영 → 슬라이더·그림이 따라 움직임
    * - 포커스가 빠지거나 Enter를 누르면 입력 중 글자를 지우고 실제 값을 보여 줌 (범위 밖 값은 버려짐)
    */
@@ -168,7 +171,7 @@ export default function BodyInfoForm({ onChange, onSubmit, initialValues = {} })
         className="body-form__measure-input"
         type="text"
         inputMode="numeric"
-        aria-label={`${label} 직접 입력 (cm)`}
+        aria-label={`${label} 직접 입력 (${LIMITS[key].unit})`}
         aria-invalid={!!draftError(key, min, max)}
         value={drafts[key] ?? String(value)}
         onFocus={(e) => e.target.select()}
@@ -187,7 +190,7 @@ export default function BodyInfoForm({ onChange, onSubmit, initialValues = {} })
           }
         }}
       />
-      cm
+      {LIMITS[key].unit}
     </span>
   );
 
@@ -206,7 +209,7 @@ export default function BodyInfoForm({ onChange, onSubmit, initialValues = {} })
    * reverse: true면 왼쪽이 큰 값 (스케치의 어깨넓이·하체 굵기: 왼쪽 = 넓음/두꺼움)
    */
   const measureRange = (name, reverse = false) => {
-    const { min, max } = LIMITS[name];
+    const { min, max, step = 1 } = LIMITS[name];
     const flip = (v) => (reverse ? min + max - v : v);
     return (
       <input
@@ -215,6 +218,7 @@ export default function BodyInfoForm({ onChange, onSubmit, initialValues = {} })
         type="range"
         min={min}
         max={max}
+        step={step}
         value={flip(data[name])}
         onChange={(e) => setField(name, flip(Number(e.target.value)))}
       />
@@ -304,7 +308,7 @@ export default function BodyInfoForm({ onChange, onSubmit, initialValues = {} })
         );
       })}
 
-      {/* ── 둘레 슬라이더(가슴둘레, 허리둘레): 오른쪽에 cm 값 표시 ──
+      {/* ── 둘레 슬라이더(가슴둘레, 허리둘레, 팔둘레): 오른쪽에 cm 값 표시 ──
           직접 움직이기 전에는 키·몸무게로 추정한 값을 보여 주고 "추정" 표시를 붙임.
           한 번 움직이거나 cm를 직접 입력하면 그 값으로 고정되고, "자동" 버튼을 누르면 다시 추정값으로 돌아감 */}
       <div className="body-form__slider-box">
@@ -327,6 +331,28 @@ export default function BodyInfoForm({ onChange, onSubmit, initialValues = {} })
           );
         })}
       </div>
+
+      {/* ── 신발 사이즈(mm): 슬라이더는 5mm 간격, 입력칸에는 1mm 단위로 직접 입력 가능 ── */}
+      {(() => {
+        const { min, max } = LIMITS.shoeSize;
+        const error = draftError('shoeSize', min, max);
+        return (
+          <div className="body-form__slider-box">
+            <div className="body-form__girth-head">
+              <label className="body-form__label" htmlFor="shoeSize">신발 사이즈</label>
+              <span className="body-form__girth-value">
+                {autoControl('shoeSize')}
+                {measureInput({
+                  key: 'shoeSize', label: '신발 사이즈', value: data.shoeSize, min, max,
+                  apply: (mm) => setField('shoeSize', mm),
+                })}
+              </span>
+            </div>
+            {measureRange('shoeSize')}
+            {error && <p className="body-form__error">{error}</p>}
+          </div>
+        );
+      })()}
 
       {/* 모든 값이 유효해야 활성화 */}
       <button type="submit" className="body-form__submit" disabled={!isValid}>
