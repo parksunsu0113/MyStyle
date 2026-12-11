@@ -1,0 +1,59 @@
+# GitHub Controller 무인 운영 — 실제 검증 원장
+
+2026-12-11 KST. 사용자가 별도 공개 GitHub Controller 생성, 5분 감지, 증분/정시 전체 검사, 관리 문서 자동 게시, 영구 이력·알림·중지 검증을 요청했다. 미검증은 완료로 표시하지 않는다.
+
+## 권한과 현재 차단점
+
+[jgj1020/MyStyle-Controller](https://github.com/jgj1020/MyStyle-Controller)는 이번 요청으로 생성했다. jgj1020은 Controller admin이며 원본 MyStyle에는 push=true, admin=false다. 원본 Actions 정책 API 두 개는 HTTP 403으로 거절됐다. 원본 저장소 변수 조회 결과는 빈 목록이다. 원본 소유자의 확인과 Secret 등록 여부를 사용자에게 요청했으며 아직 확인되지 않았다.
+
+PC 로그인에 쓰는 광범위한 OAuth token을 Secret으로 복사하지 않는다. 외부 협업자 fine-grained PAT의 제약 때문에 소유자 발급 인증 또는 MyStyle에만 설치한 GitHub App을 권장한다. App ID와 private key는 각각 `MYSTYLE_APP_ID`, `MYSTYLE_APP_PRIVATE_KEY` Secret으로 등록하면 Node24 공식 액션이 실행마다 단기 token을 발급한다. App 설치·Secret 등록·소유자 확인은 임의로 대신하지 않았다.
+
+상시 게시에 필요한 확인은 다음과 같다.
+
+1. 소유자가 원본 장경준선배 관리 문서의 자동 게시와 Actions contents:write를 허용했는지 확인.
+2. 소유자가 원본 repo variable `MYSTYLE_OWNER_POLICY_CONFIRMED=true`를 설정. 이 job gate를 Controller 측 token으로 우회하지 않는다.
+3. Controller에 MyStyle Actions:write·Metadata:read 인증을 Secret으로 연결. 직접 token은 `MYSTYLE_DISPATCH_TOKEN`; App 방식은 위 두 Secret. App/token의 원본 Contents:write는 필요하지 않다.
+4. 확인 후에만 원본 `remote_publish_enabled=true`, Controller `control.json`의 publish_enabled/owner_policy_confirmed 및 repository variable `MYSTYLE_PUBLISH_ENABLED=true`를 함께 활성화. 현재는 모두 비활성/미설정이다.
+5. 실제 Controller scheduled event → 원본 전용 workflow → 관리 문서 commit → protected SHA 비교를 통과해야 자동 게시 완료로 변경.
+
+## 비용 방지
+
+Controller는 공개 저장소·고정 `ubuntu-latest`만 사용한다. job 할당 전 공개 여부를 확인하고 런타임에도 원본/Controller public을 검증한다. 유료/large runner, artifact/cache 업로드, 유료 외부 서비스는 사용하지 않는다. 이력은 Controller `history` branch의 Git 객체다. 원본의 임시 artifact 경로도 `MYSTYLE_ALLOW_TEMP_ARTIFACTS=true`일 때만 허용하고 기본은 OFF이며, 현재 해당 변수는 없다. 새 자동 게시 전용 workflow는 artifact 단계 자체가 없다.
+
+[GitHub 공식 과금](https://docs.github.com/en/billing/concepts/product-billing/github-actions): 공개 표준 runner는 무료이고 artifact 저장은 별도다. 계정의 기존 사용료·다른 저장소의 비용을 없앤다는 의미가 아니다. 저장소/플랫폼 사용 제한, GitHub 장애·공개 저장소 장기 비활동 schedule 비활성화 한계는 남는다.
+
+## 운영과 보존
+
+- Controller default/code branch는 `controller`, 영구 상태는 `history`. 원본 main 및 팀원 branch는 생성·수정·push하지 않는다.
+- `*/5 * * * *`가 모든 원격 SHA를 읽는다. 신규/변경 branch만 증분 검사하고 KST 09/18 슬롯에는 강제 전체 정적 검사한다. 누락은 다음 tick에서 현재 코드로 복구하며 과거에 실행했다고 표시하지 않는다.
+- 원본 scripts/tests/.github tree hash를 고정해 검토되지 않은 자동화 소스는 실행 전에 차단한다. 팀원은 Git 객체로만 읽고 빌드·설치·실행하지 않는다.
+- SHA 변경 없는 poll은 문서 및 Controller history commit을 만들지 않는다. 실제 검사·실패·복구·게시 결과는 hash chain으로 잇는 불변 JSON 사건과 checkpoint로 기록한다.
+- checkpoint는 매 runner가 Controller Git에서 복원한다. 임시 artifact 만료에 의존하지 않는다. Git checkpoint도 없거나 손상된 경우 실패를 기록하고, 원본의 게시된 state를 기준으로 전체 검사하는 복구 경로를 사용한다. Git 저장소 삭제·관리자 강제 이력 파괴는 이 애플리케이션이 복원할 수 없다.
+- 원본 게시 전용 workflow는 원본의 native GITHUB_TOKEN만 사용한다. 외부 인증은 dispatch 권한만 가진다. 원본 URL·대상 branch·expected SHA·관리 파일 allowlist·원격 동시 변경을 확인하며 force/rebase/merge는 하지 않는다.
+- 원본 publisher는 Controller의 공개 stop policy를 게시 직전과 push 재시도 직전에 재확인한다. stop policy 조회 실패·scope 불일치·소유자 확인 누락은 fail closed다.
+
+## 실패 감지·알림·중지
+
+Controller 실패는 `history`에 원인·run URL을 기록하고 GitHub Actions error annotation/실패 상태로 알린다. 별도 Watchdog는 Controller 실패·취소·timeout 및 25분 이상 관측 지연을 검사하고 alert key로 중복을 억제한다. 복구도 별도 사건으로 기록한다. 같은 GitHub 플랫폼 전체 장애는 이 내부 Watchdog만으로 완전히 탐지할 수 없다.
+
+Controller 구독은 subscribed=true로 설정했다. GitHub 개인 Actions 이메일/웹 수신 설정은 별도이며 수신 확인 전에는 완료가 아니다. 선택한 Slack/Discord webhook은 `MYSTYLE_ALERT_WEBHOOK` Secret에 연결할 수 있다. HTTP ACK와 사람의 실제 수신은 구분한다. 현재 webhook은 제공되지 않았다.
+
+중지 스위치: `MYSTYLE_CONTROLLER_ENABLED=false`는 다음 job을 할당하지 않는다. `control.json.enabled=false`는 진행 중 안전 경계에서 중지한다. `MYSTYLE_PUBLISH_ENABLED=false` 또는 `control.json.publish_enabled=false`는 게시만 중지한다. 실행 중 run 취소도 가능하다. 원본 자체의 publish gate와 소유자 변수는 별도다.
+
+## 검증 상태
+
+| 검사 | 현재 상태 |
+| --- | --- |
+| 기존 원본 98개 보존 + 신규 6개 | 로컬 104개 통과 |
+| Controller 회귀 | 로컬 16개 통과 |
+| 공개 표준 runner·무 artifact 구성 | 구현 및 actionlint 검증 |
+| 실제 scheduled event | 미검증 — Controller 배포 후 관찰 |
+| 실제 원격 전체/증분 검사 | 배포 후 run/coverage 확인 예정 |
+| Git 영구 checkpoint 복원 | 로컬 회귀 통과, 실제 새 runner 검증 예정 |
+| 중지 스위치 실제 실행 | 미검증 |
+| 실패 감지·알림 발생 | 로컬 회귀 통과, 실제 probe 예정 |
+| 이메일/웹/웹훅 실제 수신 | 미검증 — 수신 설정/확인 필요 |
+| 원본 상시 자동 게시 | 차단 — 소유자 확인·Secret·원본 gate 미설정 |
+| 실제 09시·18시 시각의 정밀 검사 | 미검증 — 슬롯 계산/복구는 회귀로 검증 |
+
+결과 JSON·run URL·branch SHA는 `evidence/controller-verification.json`에 동기화한다. 미검증 행은 증빙이 생긴 뒤에만 완료 처리한다.

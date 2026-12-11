@@ -278,5 +278,33 @@
     "status": "done",
     "title": "외부 실행 권한·비용·승인 경계 보고",
     "evidence": "docs/OPERATIONS_REPORT.md; docs/evidence/operations-verification.json; https://github.com/parksunsu0113/MyStyle/actions/runs/48719425329"
+  },
+  {
+    "id": "CTL-01",
+    "priority": "P1",
+    "status": "active",
+    "title": "공개 Controller·5분 예약·증분/정시 검사",
+    "evidence": "docs/CONTROLLER_REPORT.md; docs/evidence/controller-verification.json"
+  },
+  {
+    "id": "CTL-02",
+    "priority": "P1",
+    "status": "active",
+    "title": "영구 이력·checkpoint 만료 복구·무변경 억제",
+    "evidence": "docs/CONTROLLER_REPORT.md; docs/evidence/controller-verification.json"
+  },
+  {
+    "id": "CTL-03",
+    "priority": "P1",
+    "status": "active",
+    "title": "실패 감지·알림·중지 스위치",
+    "evidence": "docs/CONTROLLER_REPORT.md; docs/evidence/controller-verification.json"
+  },
+  {
+    "id": "CTL-04",
+    "priority": "P1",
+    "status": "waiting",
+    "title": "소유자 정책·Secret·자동 게시 실제 검증",
+    "evidence": "Owner Actions policy HTTP 403; owner confirmation and original variable/Secret missing; docs/CONTROLLER_REPORT.md"
   }
 ]

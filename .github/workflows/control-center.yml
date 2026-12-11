@@ -99,7 +99,7 @@ jobs:
 
       - name: Export validated report bundle
         id: bundle
-        if: success() && steps.operations.outputs.report_changed == 'true'
+        if: success() && steps.operations.outputs.report_changed == 'true' && vars.MYSTYLE_ALLOW_TEMP_ARTIFACTS == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -116,7 +116,7 @@ jobs:
           retention-days: 2
 
       - name: Preserve checkpoint even when results did not change or a retry failed
-        if: always() && hashFiles('.control/operations-checkpoint.json') != ''
+        if: always() && hashFiles('.control/operations-checkpoint.json') != '' && vars.MYSTYLE_ALLOW_TEMP_ARTIFACTS == 'true'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6, node24
         with:
           name: mystyle-operations-${{ github.run_id }}-${{ github.run_attempt }}
@@ -136,12 +136,12 @@ jobs:
             echo 'The scan job has contents:read. Publication defaults OFF and requires two explicit gates.'
             echo '09:00 / 18:00 KST schedule is BLOCKED while the workflow is absent from default branch main.'
             echo 'External 5-minute dispatch is prepared but not provisioned. auto checks SHAs; due KST slots force full scans.'
-            echo 'No-change observations do not update reports or create commits. Checkpoints expire after 2 days; loss safely forces full bootstrap.'
+            echo 'Controller history is durable Git storage. Temporary artifact/cache uploads default OFF to avoid additional storage charges.'
             echo 'Team member code is read as Git objects and is never executed.'
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Preserve generated reports and test evidence
-        if: failure() || steps.operations.outputs.report_changed == 'true'
+        if: (failure() || steps.operations.outputs.report_changed == 'true') && vars.MYSTYLE_ALLOW_TEMP_ARTIFACTS == 'true'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6, node24
         with:
           name: mystyle-control-center-${{ github.run_id }}-${{ github.run_attempt }}

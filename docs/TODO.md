@@ -1,7 +1,7 @@
 # 작업 목록
 
 <!-- CONTROL:CENTER:START -->
-갱신: 2026-12-11T14:22:46+09:00
+갱신: 2026-12-11T14:58:15+09:00
 
 | ID | 우선순위 | 상태 | 작업 | 근거·조건 |
 | --- | --- | --- | --- | --- |
@@ -45,4 +45,8 @@
 | OPS-01 | P1 | 완료 | 5분 SHA 감지·증분/정시 전체 검사·무변경 억제 | docs/OPERATIONS_REPORT.md; docs/evidence/operations-verification.json; https://github.com/parksunsu0113/MyStyle/actions/runs/48719425329 |
 | OPS-02 | P1 | 완료 | Node24 Actions 고정 및 운영 회귀 검증 | docs/OPERATIONS_REPORT.md; docs/evidence/operations-verification.json; https://github.com/parksunsu0113/MyStyle/actions/runs/48719425329 |
 | OPS-03 | P1 | 완료 | 외부 실행 권한·비용·승인 경계 보고 | docs/OPERATIONS_REPORT.md; docs/evidence/operations-verification.json; https://github.com/parksunsu0113/MyStyle/actions/runs/48719425329 |
+| CTL-01 | P1 | 진행 | 공개 Controller·5분 예약·증분/정시 검사 | docs/CONTROLLER_REPORT.md; docs/evidence/controller-verification.json |
+| CTL-02 | P1 | 진행 | 영구 이력·checkpoint 만료 복구·무변경 억제 | docs/CONTROLLER_REPORT.md; docs/evidence/controller-verification.json |
+| CTL-03 | P1 | 진행 | 실패 감지·알림·중지 스위치 | docs/CONTROLLER_REPORT.md; docs/evidence/controller-verification.json |
+| CTL-04 | P1 | 대기 | 소유자 정책·Secret·자동 게시 실제 검증 | Owner Actions policy HTTP 403; owner confirmation and original variable/Secret missing; docs/CONTROLLER_REPORT.md |
 <!-- CONTROL:CENTER:END -->

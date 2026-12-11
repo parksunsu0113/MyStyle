@@ -56,20 +56,33 @@ def svg(body, width, height, dark, label):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{escape(label, quote=True)}"><title>{escape(label)}</title><style>{style}</style>{body}</svg>\n'
 
 
+def controller_label(state):
+    delivery=state.get('controller_delivery',{})
+    if delivery.get('scheduled_run_verified') and delivery.get('automatic_publish_verified'):
+        return 'ONLINE','Schedule and publication verified','5분 Controller / 예약·자동 게시 검증 완료','SCHEDULE ONLINE'
+    if delivery.get('scheduled_run_verified'):
+        return '5MIN READ','Clock verified · publish pending','5분 Controller 예약 확인 / 원본 자동 게시 미검증','CONTROLLER READ ONLY'
+    if delivery.get('repository_created'):
+        return 'VERIFYING','Controller created · awaiting schedule','별도 Controller 생성 / 실제 예약 검증 중','SCHEDULE VERIFYING'
+    return None
+
+
 def assets(root, state, m):
     folder = root / "assets/dashboard"
     folder.mkdir(parents=True, exist_ok=True)
     deployment = state.get("deployment", {})
     blocked = deployment.get("schedule", {}).get("status") == "blocked-default-branch"
+    controller=controller_label(state)
     progress_caption = "APPROVED BRANCH PUBLISHED · SCHEDULE BLOCKED BY DEFAULT BRANCH" if deployment.get("publication") == "published" else "LOCAL IMPLEMENTATION · REMOTE PUBLISH AND SCHEDULER PENDING"
     if state.get("v2", {}).get("remote_push_approved") is False:
         progress_caption = "V2 LOCAL VALIDATION · REMOTE PUBLISH DISABLED"
+    if controller:progress_caption=controller[1].upper()
     cards = [("tasks", "TASKS COMPLETED", f"{m['done']} / {m['total']}", f"{m['active']} active · {m['waiting']} waiting · {m['failed']} failed"),
              ("branches", "TEAM BRANCHES INSPECTED", f"{m['checked']} / {m['team_branches']}", f"{m['no_code']} no code · {m['normal']} static clean"),
              ("findings", "OPEN FINDINGS", str(m["unresolved"]), f"{m['errors']} detected · {m['resolved']} resolved"),
              ("tests", "AUTOMATION TEST CASES", str(m["test_count"]) if m["test_count"] is not None else "—", "PASSED" if state.get("tests") and state["tests"]["returncode"] == 0 else "NOT VERIFIED / FAILED"),
              ("runs", "INSPECTION RUNS TODAY", str(m["today_runs"]), "KST · recorded remote inspections"),
-             ("runner", "SCHEDULED RUNNER", "BLOCKED" if blocked else "OFFLINE", "Default branch policy · main unchanged" if blocked else "09:00 / 18:00 KST · not connected")]
+             ("runner", "SCHEDULED RUNNER", controller[0] if controller else "BLOCKED" if blocked else "OFFLINE", controller[1] if controller else "Default branch policy · main unchanged" if blocked else "09:00 / 18:00 KST · not connected")]
     for dark in (False, True):
         theme = "dark" if dark else "light"
         for name, label, value, subtitle in cards:
@@ -108,7 +121,10 @@ def _render(root, state, config):
         published = False
         actions_ok = False
     schedule_blocked = deployment.get("schedule", {}).get("status") == "blocked-default-branch"
+    controller=controller_label(state)
     runner_status = "예약 차단: 기본 branch main에 workflow 없음 / main 수정 금지" if schedule_blocked else "미연결"
+    if controller:runner_status=controller[2]
+    runner_badge=controller[3] if controller else 'SCHEDULE BLOCKED' if schedule_blocked else 'LOCAL PUSH GUARD'
     actions_text = "GitHub Actions push 검사 성공" if actions_ok else "GitHub Actions 실행 검증 대기" if deployment else "스크립트 수동 실행 가능"
     if v2_local:
         actions_text = "V2 로컬 검증 / 원격 Actions는 V1 실행 기록"
@@ -126,7 +142,7 @@ def _render(root, state, config):
     links = " · ".join(f"[{label}](docs/{file}.md)" for label, file in [("현재 상태", "WORKING_SUMMARY"), ("작업 목록", "TODO"), ("브랜치", "BRANCH_REPORT"), ("오류", "ERROR_LOG"), ("테스트", "TEST_REPORT"), ("자동화 실행", "AUTOMATION"), ("다음 AI 인계", "AI_COMPACT")])
     tests = state.get("tests")
     test_text = f"{tests['count']}개 / 종료 코드 {tests['returncode']} / {tests['at']} (자동화 fixture 테스트)" if tests else "미실행"
-    readme = f"""<p><strong>● {'PUBLISHED' if published else 'LOCAL READY'}</strong> · <code>READ ONLY SCAN</code> · <code>{'ACTIONS VERIFIED' if actions_ok else 'ACTIONS PENDING' if deployment else 'SCHEDULE OFFLINE'}</code> · <code>{'SCHEDULE BLOCKED' if schedule_blocked else 'LOCAL PUSH GUARD'}</code></p>
+    readme = f"""<p><strong>● {'PUBLISHED' if published else 'LOCAL READY'}</strong> · <code>READ ONLY SCAN</code> · <code>{'ACTIONS VERIFIED' if actions_ok else 'ACTIONS PENDING' if deployment else 'SCHEDULE OFFLINE'}</code> · <code>{runner_badge}</code></p>
 
 AI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제센터
 
@@ -175,10 +191,15 @@ AI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제
         readme += '\n[팀원 최신 전체 검사·기능 분석](docs/TEAM_INSPECTION.md) · [갱신 지연 해결안](docs/REFRESH_PLAN.md)\n'
     if (root / 'docs/OPERATIONS_REPORT.md').exists():
         readme += '\n[5분 운영 개선 · 외부 실행 권한·비용](docs/OPERATIONS_REPORT.md) — 외부 clock 미생성 / 상시 자동 Push 비활성.\n'
+    if controller:
+        readme=readme.replace('외부 clock 미생성 / 상시 자동 Push 비활성.','별도 Controller: '+runner_status+'; [구축 검증](docs/CONTROLLER_REPORT.md).')
+        if state['controller_delivery'].get('scheduled_run_verified'):
+            readme=readme.replace('실제 예약 없음 / 설정상 후보','Controller 5분 조회 / 정밀 검사 후보')
     if deployment:
         original = f"원격 반영 없이 로컬에서 완성된 상태입니다. GitHub에서 이 화면을 보려면 사용자 승인 후 `{BRANCH}`에 반영해야 합니다."
         publication_text = "V2 로컬 변경 / 승인 대기 (V1 게시 이력 보존)" if v2_local else "게시 확인 완료" if published else "사용자 승인 후 반영 진행 중"
         readme = readme.replace(original, f"원본 저장소 `{REPOSITORY}`의 `{BRANCH}` 게시 상태: {publication_text}. 정시 예약은 기본 branch 제약으로 차단되어 있습니다.")
+        if controller:readme=readme.replace('정시 예약은 기본 branch 제약으로 차단되어 있습니다.','외부 실행 상태: '+runner_status+'. 원본 main은 변경하지 않았습니다.')
         if action.get("run_url"):
             readme += f"\n[실제 GitHub Actions 실행 결과]({action['run_url']}) · 검증 결과: {cell(action['status'])}\n"
     if v2_local:
@@ -190,10 +211,13 @@ AI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제
     summary = common + f"- 저장소: `{REPOSITORY}` / 브랜치: `{BRANCH}`\n- 현재 작업: {'; '.join(active) or '진행 중인 로컬 작업 없음'}\n- 완료 {m['done']}/{m['total']}; 진행 {m['active']}; 대기 {m['waiting']}; 실패 {m['failed']}\n- 다음 작업: {task_next}\n- 마지막 원격 검사: {latest}\n- 예약 실행 환경: {runner_status}\n- 원격 반영: {'원본 지정 branch 게시 확인' if published else '승인된 반영 진행 중' if deployment else '수행 안 함'}\n- Actions: {actions_text}\n- Issue / PR / Merge: 수행 안 함\n- 검증 범위: [테스트 보고서](TEST_REPORT.md), [브랜치 보고서](BRANCH_REPORT.md)\n"
     if (root / 'docs/OPERATIONS_REPORT.md').exists():
         summary += '\n운영 개선: [권한·비용·검증](OPERATIONS_REPORT.md). 외부 실행 환경 생성·상시 Push 활성화는 승인 대기. `remote_publish_enabled=false` 유지.\n'
+    if controller:
+        summary += '\n현재 Controller 승인: 별도 공개 환경 생성·무인 운영 요청을 받음. '+runner_status+'. 원본 소유자 정책/Secret/자동 게시 실제 검증은 [구축 보고서](CONTROLLER_REPORT.md)를 따른다.\n'
+        summary=summary.replace('외부 실행 환경 생성·상시 Push 활성화는 승인 대기.','외부 환경 생성은 승인됨. 소유자 정책·Secret 연결 확인 전 자동 게시 비활성.')
     if v2_local:
         summary = summary.replace("원격 반영: 승인된 반영 진행 중", "원격 반영: V2 미게시·승인 대기 / V1 게시 이력 보존")
         summary += "\nV2 로컬 구현은 원격 미반영. remote_publish_enabled=false. Push 및 외부 환경 생성 승인 없음. V1 게시 승인을 V2에 재사용하지 않는다.\n\nV2 모듈: v2_engine(증분·추적), analysis_v2/TypeScript(정적 파서), conflicts(격리 merge-tree), persistence(영구 이력·rollback), schedule_v2(누락 복구), publisher(기본 비활성 게시). [V2 보고서](V2_REPORT.md).\n"
-    if state.get('inspection_approval'):
+    if state.get('inspection_approval') and not controller:
         summary += '\n2026-12-11 사용자 승인: 현재 V2·팀원 전체 검사 결과를 원본 장경준선배에만 일반 push. main·팀원 branch는 읽기 전용. Issue·PR·Merge·강제 push·외부 환경 생성·상시 자동 push는 승인하지 않음. [최신 검사](TEAM_INSPECTION.md), [갱신 지연 해결안](REFRESH_PLAN.md).\n'
     managed(root / "docs/WORKING_SUMMARY.md", "현재 작업 상태", summary)
     managed(root / "docs/AI_COMPACT.md", "다음 AI 세션 인계", summary + "\n먼저 AGENTS.md와 TODO.md를 읽고 guard 실행. 원장 state.json·tasks.json을 근거로 작업. GitHub 기본 브랜치는 main이며 웹 Codex 기준 브랜치 설정은 이 로컬 세션에서 확인 불가. 웹 세션에서는 장경준선배인지 별도 확인. 서버 보호 설정 미검증. 팀원 코드는 실행하지 않음.\n")

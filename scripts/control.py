@@ -19,7 +19,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "parksunsu0113/MyStyle"
 BRANCH = "장경준선배"
-SCANNER = "2.2.0"
+SCANNER = "2.3.0"
 KST = timezone(timedelta(hours=9))
 CODE_EXT = {".py", ".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".mts", ".cts", ".java", ".kt", ".go", ".rs", ".c", ".cpp", ".cs", ".vue", ".svelte", ".html", ".css", ".sh", ".ps1"}
 URLS = {f"https://github.com/{REPOSITORY}", f"https://github.com/{REPOSITORY}.git", f"git@github.com:{REPOSITORY}.git", f"ssh://git@github.com/{REPOSITORY}.git"}

@@ -122,6 +122,8 @@ def publish(root, bundle, approved_sha):
     # Both gates are required. This task leaves the configuration gate false.
     if not config.get("remote_publish_enabled") or not approved_sha:
         raise PermissionError("원격 게시 비활성: 설정 활성화와 사용자의 정확한 source SHA 승인 필요")
+    from controller_policy import enforce
+    enforce(config)
     current = git(root, "rev-parse", "HEAD").strip()
     manifest, files = read_bundle(bundle)
     if approved_sha != current or manifest["source_head"] != current:
@@ -163,6 +165,7 @@ def publish(root, bundle, approved_sha):
     committed = git(root, "rev-parse", "HEAD").strip()
     url = f"https://github.com/{REPOSITORY}.git"
     def push_once():
+        enforce(config) # A running job observes a newly activated stop switch before each push.
         heads = remote_heads(root)
         if heads[BRANCH] == committed:
             return

@@ -179,7 +179,9 @@ def tick(root, config, stamp=None, force_full=False, scanner=inspect_v2, heads_r
                 raise
         else:
             run = None
-        changed = should_scan and result_digest(state) != result_digest(published)
+        # A restored checkpoint can contain a successful scan that has not been
+        # published yet. Its pending reports still need rendering without a rescan.
+        changed = result_digest(state) != result_digest(published)
         if should_scan:
             audit.append({'at': c.now(), 'status': 'scanned', 'mode': 'full' if full else 'incremental',
                           'slots': slots, 'attempts': attempted, 'report_changed': bool(changed)})
@@ -190,6 +192,7 @@ def tick(root, config, stamp=None, force_full=False, scanner=inspect_v2, heads_r
             state['operations_audit'] = audit
             state['operations'] = {'report_policy': 'semantic-v1', 'result_digest': result_digest(state),
                                    'mode': 'full' if full else 'incremental', 'poll_interval_minutes': 5,
+                                   'source_signature': signature,
                                    'runner_connected': False, 'standing_publish_enabled': bool(config.get('remote_publish_enabled'))}
             def render_once():
                 try:
