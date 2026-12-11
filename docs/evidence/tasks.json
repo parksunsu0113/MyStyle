@@ -109,7 +109,7 @@
     "priority": "P2",
     "status": "waiting",
     "title": "09시·18시 KST 정시 실행 환경 연결",
-    "evidence": "원본 기본 branch main 제약으로 차단; 외부 스케줄러 또는 별도 controller 필요"
+    "evidence": "External GitHub Controller created; actual scheduled event not observed; source main unchanged; CTL-01/CTL-04 pending"
   },
   {
     "id": "T17",
@@ -282,29 +282,29 @@
   {
     "id": "CTL-01",
     "priority": "P1",
-    "status": "active",
+    "status": "waiting",
     "title": "공개 Controller·5분 예약·증분/정시 검사",
-    "evidence": "docs/CONTROLLER_REPORT.md; docs/evidence/controller-verification.json"
+    "evidence": "Controller/Clock active on default branch but schedule event query returned 0; docs/CONTROLLER_REPORT.md"
   },
   {
     "id": "CTL-02",
     "priority": "P1",
-    "status": "active",
+    "status": "done",
     "title": "영구 이력·checkpoint 만료 복구·무변경 억제",
-    "evidence": "docs/CONTROLLER_REPORT.md; docs/evidence/controller-verification.json"
+    "evidence": "Git checkpoint recovery probe 48759539599; protected history full run 48760862834; event chain verified; docs/CONTROLLER_REPORT.md"
   },
   {
     "id": "CTL-03",
     "priority": "P1",
-    "status": "active",
+    "status": "done",
     "title": "실패 감지·알림·중지 스위치",
-    "evidence": "docs/CONTROLLER_REPORT.md; docs/evidence/controller-verification.json"
+    "evidence": "Global stop 48724846192; failure probe 48724897015; watchdog 48724943258; GitHub web inbox ci_activity received; email/webhook not verified"
   },
   {
     "id": "CTL-04",
     "priority": "P1",
     "status": "waiting",
     "title": "소유자 정책·Secret·자동 게시 실제 검증",
-    "evidence": "Owner Actions policy HTTP 403; owner confirmation and original variable/Secret missing; docs/CONTROLLER_REPORT.md"
+    "evidence": "Original policy HTTP 403; Secret names []; original owner variable absent; native publish gate skipped in run 48758718387"
   }
 ]

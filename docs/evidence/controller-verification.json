@@ -1,7 +1,10 @@
 {
-  "at": "2026-12-11T14:58:12+09:00",
-  "repository": "parksunsu0113/MyStyle",
-  "branch": "장경준선배",
+  "at": "2026-12-11T19:46:40+09:00",
+  "source_repository": "parksunsu0113/MyStyle",
+  "source_branch": "장경준선배",
+  "source_head": "005c44b3ba72f624da0265c5641a1bdf6930bc2a",
+  "controller_repository": "jgj1020/MyStyle-Controller",
+  "controller_code_head": "e0abe8a576e510b76ceb13f4d8d8d6250f604cd6",
   "before": {
     "main": "206709f2221b00d024949db2b7a4daf9500948bb",
     "박경은": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -14,7 +17,7 @@
     "장경준선배": "ddc55a85fdf7f11756c2a88e88d18707cf7ed7ad",
     "조예지": "206709f2221b00d024949db2b7a4daf9500948bb"
   },
-  "current_heads": {
+  "after": {
     "main": "206709f2221b00d024949db2b7a4daf9500948bb",
     "박경은": "206709f2221b00d024949db2b7a4daf9500948bb",
     "박윤우": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -23,222 +26,194 @@
     "신선혜": "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8",
     "안지민": "206709f2221b00d024949db2b7a4daf9500948bb",
     "이가흔": "93075ab104c1990ee35a44e60b91926bd3b75243",
-    "장경준선배": "ddc55a85fdf7f11756c2a88e88d18707cf7ed7ad",
+    "장경준선배": "005c44b3ba72f624da0265c5641a1bdf6930bc2a",
     "조예지": "206709f2221b00d024949db2b7a4daf9500948bb"
   },
-  "original_98_unchanged": true,
-  "source_tests": {
-    "at": "2026-12-11T14:56:28+09:00",
-    "command": "python -m unittest discover -s tests -v",
-    "returncode": 0,
-    "count": 104,
-    "evidence": "docs/evidence/tests-20261211-145628.txt",
-    "scope": "격리 fixture·자동화 자체 테스트; 팀원 코드 실행 아님"
-  },
-  "controller_tests": {
-    "count": 16,
-    "scope": "local fixtures",
-    "returncode": 0
-  },
-  "actionlint_returncode": 0,
-  "controller_created": true,
-  "controller_repository": "jgj1020/MyStyle-Controller",
-  "owner_policy_api_http": 403,
-  "owner_policy_verified": false,
-  "scheduled_event_verified": false,
-  "automatic_publish_verified": false,
-  "notification_receipt_verified": true,
-  "stop_switch_verified": true,
-  "permanent_checkpoint_restore_verified": false,
-  "additional_paid_services_created": false,
-  "new_artifact_uploads_enabled": false,
-  "remote_publish_enabled": false,
-  "source_sha256": {
-    "scripts/analysis_v2.py": "10859a62f6aecb73a793f1e2ba89c7e0cfbebd100848938e9fb8e9c0e54c2f9a",
-    "scripts/checkpoint_io.py": "fbd70e911107146cef969630f5d7f49f2ba200ae0648f9a35e4c250559804c5e",
-    "scripts/ci_failure.py": "48b5ec9b3e273c706610371048d2097d787403ae96abf8144e7b3cb1d4adb6cb",
-    "scripts/conflicts.py": "0a04db554ca35d293c5314c8bdc3dc91354d2a5cf4fef29340f7dda37dd0bb8e",
-    "scripts/control.py": "a303bb2e34366a2ba79e1f60a7ac98920355568393c34e2676b692f5062c278a",
-    "scripts/controller_policy.py": "62592f71810ee246a795a2a3fcb20b4445d4020dde37a7d05f76da3d8336aae2",
-    "scripts/controller_publish.py": "cb0d51c68e3f2c4bf89a4ce7faa819168c11848628e7d819386c4417a735beb3",
-    "scripts/dashboard.py": "6168d415579e3260b9b19f67ecadf29c87ea602bf85ff0360a99258bffd685d4",
-    "scripts/freshness.py": "4f26fe0ddc04dc5e1ce12d8da15180646c95cdb3b6245e831242be9a38d63a75",
-    "scripts/operations.py": "8b14800e3384ff7cc90f1307d905cdfe689a694b2b5bd830c8b43b4d7a554aaf",
-    "scripts/persistence.py": "f38678b37711d761328164e9623fd9e615c81b753ea28a3157e5eb92dd39d7b3",
-    "scripts/publisher.py": "582640cbef51325f0a125c1e81669fa366a1d4fa65c20fed0f2c821cca705389",
-    "scripts/scheduled_run.py": "541dad1bce0e791032d521f322de806e4f540fe74e3f36608a173ecc879c32f3",
-    "scripts/schedule_v2.py": "79e0788b77f211f09b19e439e32b034986bd121ff2759c521e8716c1891161a4",
-    "scripts/v2_engine.py": "d3ea4223485b513dd8e5947d466273e2765083a75fc909954e9f528a0cab9667",
-    "scripts/advisories.json": "56b0e2fc7ac3ed0c867cbb24afd7dd9c0b4314a8c807a76d8d94636ba23face9",
-    "scripts/config.json": "c14843f37e975ee22b420d24464f6495217a585cc5b32ffc158e3118fc6595a4",
-    "tests/test_control.py": "2874b5fcf0bf43b8380b893978785eec85df831ae18be0b913589f37af8bc4d8",
-    "tests/test_controller_operations.py": "cecf392d8834e55aef2e706a44b418083191a8e9ca44a8f56fbfa9a2b0b0287a",
-    "tests/test_operations.py": "e7d8afcb415f0c8090e89b5ebeb1a30d3d037edae9dce173f8f5d1ab6bc229c9",
-    "tests/test_team_inspection.py": "5f98f28391060d7f2dcaddeae88b5a91c5e6692dddc135fb67a2b9260170cb4a",
-    "tests/test_v2.py": "21f23ec113e7125dad5723c652f1d08067dd8cc7fc3e315c543cf548d6764b95",
-    ".github/workflows/control-center.yml": "adcedc8865a7e8b7a8bff958bc31bea6a7a160b9267d10397a5e16e241a36746",
-    ".github/workflows/controller-publish.yml": "08379bc8c2b177c323c3546bca01009d44b668cf61effae41454b9627eb4c4fc"
-  },
-  "source_run": {
+  "main_and_teammate_heads_unchanged": true,
+  "original_98_tests_unchanged": true,
+  "source_tests": 105,
+  "controller_tests": 17,
+  "source_ci": {
     "conclusion": "success",
-    "databaseId": 48724684693,
-    "headSha": "d88d85e28d1aa73211eaddb025d82e71fabbe40e",
+    "createdAt": "2026-12-11T06:06:17Z",
+    "databaseId": 48725672154,
+    "event": "push",
+    "headSha": "005c44b3ba72f624da0265c5641a1bdf6930bc2a",
     "jobs": [
       {
-        "completedAt": "2026-12-11T05:58:52Z",
+        "completedAt": "2026-12-11T06:06:43Z",
         "conclusion": "success",
-        "databaseId": 149779238231,
+        "databaseId": 149782460483,
         "name": "inspect",
-        "startedAt": "2026-12-11T05:58:36Z",
+        "startedAt": "2026-12-11T06:06:20Z",
         "status": "completed",
         "steps": [
           {
-            "completedAt": "2026-12-11T05:58:37Z",
+            "completedAt": "2026-12-11T06:06:22Z",
             "conclusion": "success",
             "name": "Set up job",
             "number": 1,
-            "startedAt": "2026-12-11T05:58:36Z",
+            "startedAt": "2026-12-11T06:06:21Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-12-11T05:58:38Z",
+            "completedAt": "2026-12-11T06:06:24Z",
             "conclusion": "success",
             "name": "Checkout the permitted branch only",
             "number": 2,
-            "startedAt": "2026-12-11T05:58:37Z",
+            "startedAt": "2026-12-11T06:06:22Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-12-11T05:58:38Z",
+            "completedAt": "2026-12-11T06:06:24Z",
             "conclusion": "success",
             "name": "Check event scope and exact push commit",
             "number": 3,
-            "startedAt": "2026-12-11T05:58:38Z",
+            "startedAt": "2026-12-11T06:06:24Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-12-11T05:58:38Z",
+            "completedAt": "2026-12-11T06:06:24Z",
             "conclusion": "success",
             "name": "Record exact trusted source commit",
             "number": 4,
-            "startedAt": "2026-12-11T05:58:38Z",
+            "startedAt": "2026-12-11T06:06:24Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-12-11T05:58:39Z",
+            "completedAt": "2026-12-11T06:06:25Z",
             "conclusion": "success",
             "name": "Install pinned trusted parser without lifecycle scripts",
             "number": 5,
-            "startedAt": "2026-12-11T05:58:38Z",
+            "startedAt": "2026-12-11T06:06:24Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-12-11T05:58:47Z",
+            "completedAt": "2026-12-11T06:06:36Z",
             "conclusion": "success",
             "name": "Test automation using isolated fixtures",
             "number": 6,
-            "startedAt": "2026-12-11T05:58:39Z",
+            "startedAt": "2026-12-11T06:06:25Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-12-11T05:58:48Z",
+            "completedAt": "2026-12-11T06:06:38Z",
             "conclusion": "success",
             "name": "Restore durable polling checkpoint from this workflow only",
             "number": 7,
-            "startedAt": "2026-12-11T05:58:47Z",
+            "startedAt": "2026-12-11T06:06:36Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-12-11T05:58:50Z",
+            "completedAt": "2026-12-11T06:06:40Z",
             "conclusion": "success",
             "name": "Poll all remote SHAs and inspect changed branches or due KST slots",
             "number": 8,
-            "startedAt": "2026-12-11T05:58:48Z",
+            "startedAt": "2026-12-11T06:06:38Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-12-11T05:58:50Z",
+            "completedAt": "2026-12-11T06:06:40Z",
             "conclusion": "skipped",
             "name": "Persist CI failure summary",
             "number": 9,
-            "startedAt": "2026-12-11T05:58:50Z",
+            "startedAt": "2026-12-11T06:06:40Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-12-11T05:58:50Z",
+            "completedAt": "2026-12-11T06:06:40Z",
             "conclusion": "skipped",
             "name": "Export validated report bundle",
             "number": 10,
-            "startedAt": "2026-12-11T05:58:50Z",
+            "startedAt": "2026-12-11T06:06:40Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-12-11T05:58:50Z",
+            "completedAt": "2026-12-11T06:06:40Z",
             "conclusion": "skipped",
             "name": "Preserve report bundle for explicitly approved publication",
             "number": 11,
-            "startedAt": "2026-12-11T05:58:50Z",
+            "startedAt": "2026-12-11T06:06:40Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-12-11T05:58:50Z",
+            "completedAt": "2026-12-11T06:06:40Z",
             "conclusion": "skipped",
             "name": "Preserve checkpoint even when results did not change or a retry failed",
             "number": 12,
-            "startedAt": "2026-12-11T05:58:50Z",
+            "startedAt": "2026-12-11T06:06:40Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-12-11T05:58:50Z",
+            "completedAt": "2026-12-11T06:06:40Z",
             "conclusion": "success",
             "name": "Publish truthful run summary",
             "number": 13,
-            "startedAt": "2026-12-11T05:58:50Z",
+            "startedAt": "2026-12-11T06:06:40Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-12-11T05:58:50Z",
+            "completedAt": "2026-12-11T06:06:40Z",
             "conclusion": "skipped",
             "name": "Preserve generated reports and test evidence",
             "number": 14,
-            "startedAt": "2026-12-11T05:58:50Z",
+            "startedAt": "2026-12-11T06:06:40Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-12-11T05:58:50Z",
+            "completedAt": "2026-12-11T06:06:40Z",
             "conclusion": "success",
             "name": "Post Checkout the permitted branch only",
             "number": 28,
-            "startedAt": "2026-12-11T05:58:50Z",
+            "startedAt": "2026-12-11T06:06:40Z",
             "status": "completed"
           },
           {
-            "completedAt": "2026-12-11T05:58:50Z",
+            "completedAt": "2026-12-11T06:06:41Z",
             "conclusion": "success",
             "name": "Complete job",
             "number": 29,
-            "startedAt": "2026-12-11T05:58:50Z",
+            "startedAt": "2026-12-11T06:06:40Z",
             "status": "completed"
           }
         ],
-        "url": "https://github.com/parksunsu0113/MyStyle/actions/runs/48724684693/job/149779238231"
+        "url": "https://github.com/parksunsu0113/MyStyle/actions/runs/48725672154/job/149782460483"
       },
       {
-        "completedAt": "2026-12-11T05:58:52Z",
+        "completedAt": "2026-12-11T06:06:17Z",
         "conclusion": "skipped",
-        "databaseId": 149779359437,
-        "name": "publish-approved-reports",
-        "startedAt": "2026-12-11T05:58:52Z",
+        "databaseId": 149782462472,
+        "name": "controller-publication",
+        "startedAt": "2026-12-11T06:06:18Z",
         "status": "completed",
         "steps": [],
-        "url": "https://github.com/parksunsu0113/MyStyle/actions/runs/48724684693/job/149779359437"
+        "url": "https://github.com/parksunsu0113/MyStyle/actions/runs/48725672154/job/149782462472"
+      },
+      {
+        "completedAt": "2026-12-11T06:06:43Z",
+        "conclusion": "skipped",
+        "databaseId": 149782644642,
+        "name": "publish-approved-reports",
+        "startedAt": "2026-12-11T06:06:44Z",
+        "status": "completed",
+        "steps": [],
+        "url": "https://github.com/parksunsu0113/MyStyle/actions/runs/48725672154/job/149782644642"
       }
     ],
-    "url": "https://github.com/parksunsu0113/MyStyle/actions/runs/48724684693"
+    "name": "MyStyle AI Control Center",
+    "status": "completed",
+    "url": "https://github.com/parksunsu0113/MyStyle/actions/runs/48725672154",
+    "artifact_count": 0,
+    "log_file": "actions-48725672154.log",
+    "log_has_104_tests": true,
+    "log_has_17_tests": false,
+    "log_has_git_restore": false,
+    "log_has_no_change": false,
+    "log_has_no_history_commit": false
   },
-  "source_artifact_count": 0,
-  "controller_first_readonly_run": {
+  "first_read": {
     "conclusion": "success",
+    "createdAt": "2026-12-11T05:58:53Z",
     "databaseId": 48724723586,
     "event": "workflow_dispatch",
     "headSha": "d89772e80a6a1ad4169737104b2f87fce6f9b10f",
@@ -319,11 +294,23 @@
         "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724723586/job/149779393461"
       }
     ],
-    "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724723586"
+    "name": "MyStyle Controller",
+    "status": "completed",
+    "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724723586",
+    "artifact_count": 0,
+    "log_file": "actions-48724723586.log",
+    "log_has_104_tests": false,
+    "log_has_17_tests": false,
+    "log_has_git_restore": false,
+    "log_has_no_change": false,
+    "log_has_no_history_commit": false
   },
-  "stop_run": {
+  "stop": {
     "conclusion": "skipped",
+    "createdAt": "2026-12-11T05:59:58Z",
     "databaseId": 48724846192,
+    "event": "workflow_dispatch",
+    "headSha": "d89772e80a6a1ad4169737104b2f87fce6f9b10f",
     "jobs": [
       {
         "completedAt": "2026-12-11T06:00:00Z",
@@ -336,24 +323,570 @@
         "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724846192/job/149779795585"
       }
     ],
-    "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724846192"
+    "name": "MyStyle Controller",
+    "status": "completed",
+    "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724846192",
+    "artifact_count": 0
   },
-  "stop_history_head_before": "a48f75a8ed2ffe4e13bdf4b2170c624b260c5ffd",
-  "stop_history_head_after": "a48f75a8ed2ffe4e13bdf4b2170c624b260c5ffd",
   "alert_probe": {
     "conclusion": "failure",
+    "createdAt": "2026-12-11T06:00:19Z",
     "databaseId": 48724897015,
-    "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724897015"
+    "event": "workflow_dispatch",
+    "headSha": "d89772e80a6a1ad4169737104b2f87fce6f9b10f",
+    "jobs": [
+      {
+        "completedAt": "2026-12-11T06:00:36Z",
+        "conclusion": "failure",
+        "databaseId": 149779940986,
+        "name": "controller",
+        "startedAt": "2026-12-11T06:00:23Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-11T06:00:24Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-11T06:00:23Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T06:00:29Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "number": 2,
+            "startedAt": "2026-12-11T06:00:24Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T06:00:29Z",
+            "conclusion": "success",
+            "name": "Verify controller regression tests",
+            "number": 3,
+            "startedAt": "2026-12-11T06:00:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T06:00:32Z",
+            "conclusion": "success",
+            "name": "Select optional renewable App authentication without exposing credentials",
+            "number": 4,
+            "startedAt": "2026-12-11T06:00:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T06:00:32Z",
+            "conclusion": "skipped",
+            "name": "Create an owner-installed repository-limited renewable token",
+            "number": 5,
+            "startedAt": "2026-12-11T06:00:32Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T06:00:34Z",
+            "conclusion": "failure",
+            "name": "Observe, persist history and request owner-approved publication",
+            "number": 6,
+            "startedAt": "2026-12-11T06:00:32Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T06:00:34Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "number": 12,
+            "startedAt": "2026-12-11T06:00:34Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T06:00:34Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 13,
+            "startedAt": "2026-12-11T06:00:34Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724897015/job/149779940986"
+      }
+    ],
+    "name": "MyStyle Controller",
+    "status": "completed",
+    "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724897015",
+    "artifact_count": 0,
+    "log_file": "actions-48724897015.log",
+    "log_has_104_tests": false,
+    "log_has_17_tests": false,
+    "log_has_git_restore": false,
+    "log_has_no_change": false,
+    "log_has_no_history_commit": false
   },
   "watchdog_probe": {
     "conclusion": "failure",
+    "createdAt": "2026-12-11T06:00:38Z",
     "databaseId": 48724943258,
     "event": "workflow_run",
-    "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724943258"
+    "headSha": "d89772e80a6a1ad4169737104b2f87fce6f9b10f",
+    "jobs": [
+      {
+        "completedAt": "2026-12-11T06:00:50Z",
+        "conclusion": "failure",
+        "databaseId": 149780075175,
+        "name": "watchdog",
+        "startedAt": "2026-12-11T06:00:41Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-11T06:00:42Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-11T06:00:42Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T06:00:44Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "number": 2,
+            "startedAt": "2026-12-11T06:00:42Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T06:00:48Z",
+            "conclusion": "failure",
+            "name": "Detect failed or missing Controller observations",
+            "number": 3,
+            "startedAt": "2026-12-11T06:00:44Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T06:00:49Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "number": 6,
+            "startedAt": "2026-12-11T06:00:48Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T06:00:49Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 7,
+            "startedAt": "2026-12-11T06:00:49Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724943258/job/149780075175"
+      }
+    ],
+    "name": "MyStyle Controller Watchdog",
+    "status": "completed",
+    "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724943258",
+    "artifact_count": 0,
+    "log_file": "actions-48724943258.log",
+    "log_has_104_tests": false,
+    "log_has_17_tests": false,
+    "log_has_git_restore": false,
+    "log_has_no_change": false,
+    "log_has_no_history_commit": false
   },
-  "github_web_notification_received": true,
-  "notification_scope": "GitHub inbox ci_activity API; email and external webhook not verified",
-  "github_notifications": [
+  "checkpoint_recovery_probe": {
+    "conclusion": "success",
+    "createdAt": "2026-12-11T10:00:48Z",
+    "databaseId": 48759539599,
+    "event": "workflow_dispatch",
+    "headSha": "b8cf6808cd1f92a4f6ed3720eb07c67590dd9211",
+    "jobs": [
+      {
+        "completedAt": "2026-12-11T10:01:12Z",
+        "conclusion": "success",
+        "databaseId": 149895694286,
+        "name": "controller",
+        "startedAt": "2026-12-11T10:01:01Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-11T10:01:02Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-11T10:01:01Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T10:01:04Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "number": 2,
+            "startedAt": "2026-12-11T10:01:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T10:01:05Z",
+            "conclusion": "success",
+            "name": "Verify controller regression tests",
+            "number": 3,
+            "startedAt": "2026-12-11T10:01:04Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T10:01:05Z",
+            "conclusion": "success",
+            "name": "Select optional renewable App authentication without exposing credentials",
+            "number": 4,
+            "startedAt": "2026-12-11T10:01:05Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T10:01:05Z",
+            "conclusion": "skipped",
+            "name": "Create an owner-installed repository-limited renewable token",
+            "number": 5,
+            "startedAt": "2026-12-11T10:01:05Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T10:01:10Z",
+            "conclusion": "success",
+            "name": "Observe, persist history and request owner-approved publication",
+            "number": 6,
+            "startedAt": "2026-12-11T10:01:05Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T10:01:10Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "number": 12,
+            "startedAt": "2026-12-11T10:01:10Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T10:01:11Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 13,
+            "startedAt": "2026-12-11T10:01:10Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48759539599/job/149895694286"
+      }
+    ],
+    "name": "MyStyle Controller",
+    "status": "completed",
+    "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48759539599",
+    "artifact_count": 0,
+    "log_file": "actions-48759539599.log",
+    "log_has_104_tests": false,
+    "log_has_17_tests": false,
+    "log_has_git_restore": true,
+    "log_has_no_change": true,
+    "log_has_no_history_commit": false
+  },
+  "protected_history_full_run": {
+    "conclusion": "success",
+    "createdAt": "2026-12-11T10:08:58Z",
+    "databaseId": 48760862834,
+    "event": "workflow_dispatch",
+    "headSha": "4b516cbe574f49a00bdb7caf3da9211adb2a1b78",
+    "jobs": [
+      {
+        "completedAt": "2026-12-11T10:09:14Z",
+        "conclusion": "success",
+        "databaseId": 149900131273,
+        "name": "controller",
+        "startedAt": "2026-12-11T10:09:01Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-11T10:09:03Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-11T10:09:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T10:09:04Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "number": 2,
+            "startedAt": "2026-12-11T10:09:03Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T10:09:04Z",
+            "conclusion": "success",
+            "name": "Verify controller regression tests",
+            "number": 3,
+            "startedAt": "2026-12-11T10:09:04Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T10:09:05Z",
+            "conclusion": "success",
+            "name": "Select optional renewable App authentication without exposing credentials",
+            "number": 4,
+            "startedAt": "2026-12-11T10:09:04Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T10:09:05Z",
+            "conclusion": "skipped",
+            "name": "Create an owner-installed repository-limited renewable token",
+            "number": 5,
+            "startedAt": "2026-12-11T10:09:05Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T10:09:13Z",
+            "conclusion": "success",
+            "name": "Observe, persist history and request owner-approved publication",
+            "number": 6,
+            "startedAt": "2026-12-11T10:09:05Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T10:09:13Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "number": 12,
+            "startedAt": "2026-12-11T10:09:13Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T10:09:13Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 13,
+            "startedAt": "2026-12-11T10:09:13Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48760862834/job/149900131273"
+      }
+    ],
+    "name": "MyStyle Controller",
+    "status": "completed",
+    "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48760862834",
+    "artifact_count": 0,
+    "log_file": "actions-48760862834.log",
+    "log_has_104_tests": false,
+    "log_has_17_tests": true,
+    "log_has_git_restore": true,
+    "log_has_no_change": false,
+    "log_has_no_history_commit": false
+  },
+  "clock_push_path": {
+    "conclusion": "success",
+    "createdAt": "2026-12-11T09:58:58Z",
+    "databaseId": 48759238990,
+    "event": "push",
+    "headSha": "badd31f25d36b9e0d7bc33600785f969299403c0",
+    "jobs": [
+      {
+        "completedAt": "2026-12-11T09:59:06Z",
+        "conclusion": "success",
+        "databaseId": 149894590267,
+        "name": "clock",
+        "startedAt": "2026-12-11T09:59:01Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-11T09:59:02Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-11T09:59:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T09:59:04Z",
+            "conclusion": "success",
+            "name": "Check public scope and live stop policy, then dispatch the fixed worker",
+            "number": 2,
+            "startedAt": "2026-12-11T09:59:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T09:59:04Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 3,
+            "startedAt": "2026-12-11T09:59:04Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48759238990/job/149894590267"
+      }
+    ],
+    "name": "MyStyle Five Minute Clock",
+    "status": "completed",
+    "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48759238990",
+    "artifact_count": 0,
+    "log_file": "actions-48759238990.log",
+    "log_has_104_tests": false,
+    "log_has_17_tests": false,
+    "log_has_git_restore": false,
+    "log_has_no_change": false,
+    "log_has_no_history_commit": false
+  },
+  "clock_child_no_change": {
+    "conclusion": "success",
+    "createdAt": "2026-12-11T09:59:04Z",
+    "databaseId": 48759253778,
+    "event": "workflow_dispatch",
+    "headSha": "badd31f25d36b9e0d7bc33600785f969299403c0",
+    "jobs": [
+      {
+        "completedAt": "2026-12-11T09:59:24Z",
+        "conclusion": "success",
+        "databaseId": 149894709850,
+        "name": "controller",
+        "startedAt": "2026-12-11T09:59:14Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-11T09:59:15Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-11T09:59:14Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T09:59:17Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "number": 2,
+            "startedAt": "2026-12-11T09:59:15Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T09:59:17Z",
+            "conclusion": "success",
+            "name": "Verify controller regression tests",
+            "number": 3,
+            "startedAt": "2026-12-11T09:59:17Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T09:59:17Z",
+            "conclusion": "success",
+            "name": "Select optional renewable App authentication without exposing credentials",
+            "number": 4,
+            "startedAt": "2026-12-11T09:59:17Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T09:59:17Z",
+            "conclusion": "skipped",
+            "name": "Create an owner-installed repository-limited renewable token",
+            "number": 5,
+            "startedAt": "2026-12-11T09:59:17Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T09:59:22Z",
+            "conclusion": "success",
+            "name": "Observe, persist history and request owner-approved publication",
+            "number": 6,
+            "startedAt": "2026-12-11T09:59:17Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T09:59:23Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+            "number": 12,
+            "startedAt": "2026-12-11T09:59:22Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-11T09:59:23Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 13,
+            "startedAt": "2026-12-11T09:59:23Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48759253778/job/149894709850"
+      }
+    ],
+    "name": "MyStyle Controller",
+    "status": "completed",
+    "url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48759253778",
+    "artifact_count": 0,
+    "log_file": "actions-48759253778.log",
+    "log_has_104_tests": false,
+    "log_has_17_tests": false,
+    "log_has_git_restore": true,
+    "log_has_no_change": true,
+    "log_has_no_history_commit": true
+  },
+  "original_owner_gate_probe": {
+    "conclusion": "skipped",
+    "createdAt": "2026-12-11T09:55:33Z",
+    "databaseId": 48758718387,
+    "event": "workflow_dispatch",
+    "headSha": "005c44b3ba72f624da0265c5641a1bdf6930bc2a",
+    "jobs": [
+      {
+        "completedAt": "2026-12-11T09:55:35Z",
+        "conclusion": "skipped",
+        "databaseId": 149892788807,
+        "name": "inspect",
+        "startedAt": "2026-12-11T09:55:36Z",
+        "status": "completed",
+        "steps": [],
+        "url": "https://github.com/parksunsu0113/MyStyle/actions/runs/48758718387/job/149892788807"
+      },
+      {
+        "completedAt": "2026-12-11T09:55:35Z",
+        "conclusion": "skipped",
+        "databaseId": 149892789568,
+        "name": "controller-publication",
+        "startedAt": "2026-12-11T09:55:36Z",
+        "status": "completed",
+        "steps": [],
+        "url": "https://github.com/parksunsu0113/MyStyle/actions/runs/48758718387/job/149892789568"
+      },
+      {
+        "completedAt": "2026-12-11T09:55:35Z",
+        "conclusion": "skipped",
+        "databaseId": 149892838966,
+        "name": "publish-approved-reports",
+        "startedAt": "2026-12-11T09:55:41Z",
+        "status": "completed",
+        "steps": [],
+        "url": "https://github.com/parksunsu0113/MyStyle/actions/runs/48758718387/job/149892838966"
+      }
+    ],
+    "name": "MyStyle AI Control Center",
+    "status": "completed",
+    "url": "https://github.com/parksunsu0113/MyStyle/actions/runs/48758718387",
+    "artifact_count": 0
+  },
+  "schedule_query_total": 0,
+  "scheduled_clock_verified": false,
+  "scheduled_proof": [],
+  "clock_workflow": {
+    "id": 449628024,
+    "node_id": "W_kwDOWPGwnM4azMd4",
+    "name": "MyStyle Five Minute Clock",
+    "path": ".github/workflows/clock.yml",
+    "state": "active",
+    "created_at": "2026-12-11T18:58:56.000+09:00",
+    "updated_at": "2026-12-11T18:58:57.000+09:00",
+    "url": "https://api.github.com/repos/jgj1020/MyStyle-Controller/actions/workflows/449628024",
+    "html_url": "https://github.com/jgj1020/MyStyle-Controller/blob/controller/.github/workflows/clock.yml",
+    "badge_url": "https://github.com/jgj1020/MyStyle-Controller/workflows/MyStyle%20Five%20Minute%20Clock/badge.svg"
+  },
+  "web_notifications": [
     {
       "id": "28062272726",
       "reason": "ci_activity",
@@ -367,5 +900,180 @@
       "updated_at": "2026-12-11T06:00:57Z"
     }
   ],
-  "direct_new_workflow_dispatch": "HTTP 404 on default branch; use registered control-center workflow with reusable artifact-free job instead"
+  "github_web_notification_received": true,
+  "email_or_external_webhook_received": false,
+  "history_head": "868a70fe1ccbb69deed3f765055a3ee9081869c7",
+  "event_chain_verified": 7,
+  "immutable_checkpoint_recovery_events": [
+    {
+      "at": "2026-12-11T10:01:06.582151+00:00",
+      "checkpoint_key": "c7a1c8ab86276b09f6b5e332e8b952a717da4b53a780e1ed8af0f76523a29ad3",
+      "checkpoint_recovery": "recovered-immutable-git-checkpoint",
+      "clock_run_id": "",
+      "previous_event": "06f199e35932f999941162505a551e095893656fd00a98148a81e9e67e664aaa",
+      "publication": {
+        "status": "not-needed",
+        "verified": false
+      },
+      "result": {
+        "cached": [],
+        "changed_refs": [],
+        "checked": [],
+        "mode": "poll-only",
+        "remote_write": false,
+        "report_changed": false,
+        "result_digest": "ec14fab20210cbf129e07b7ca55ef4ce132de97af486e2a8f1bee45c65f7d97a",
+        "slots": [],
+        "status": "no-change"
+      },
+      "run_url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48759539599",
+      "source_head": "005c44b3ba72f624da0265c5641a1bdf6930bc2a",
+      "status": "observed",
+      "trigger": "workflow_dispatch"
+    }
+  ],
+  "late_18_slot_recovery_events": [
+    {
+      "at": "2026-12-11T09:55:27.582436+00:00",
+      "checkpoint_key": "c7a1c8ab86276b09f6b5e332e8b952a717da4b53a780e1ed8af0f76523a29ad3",
+      "checkpoint_recovery": "current-git-checkpoint",
+      "previous_event": "e3f4fe351a3a1a335dd03be358311f7efc66b613bd686d0bc9ff9b6a732da36a",
+      "publication": {
+        "status": "not-needed",
+        "verified": false
+      },
+      "result": {
+        "cached": [],
+        "changed_refs": [],
+        "checked": [
+          "main",
+          "박경은",
+          "박윤우",
+          "백수민",
+          "변지현",
+          "신선혜",
+          "안지민",
+          "이가흔",
+          "장경준선배",
+          "조예지"
+        ],
+        "mode": "full",
+        "remote_write": false,
+        "report_changed": false,
+        "result_digest": "ec14fab20210cbf129e07b7ca55ef4ce132de97af486e2a8f1bee45c65f7d97a",
+        "slots": [
+          "2026-12-11T18"
+        ],
+        "status": "scanned"
+      },
+      "run_url": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48758680833",
+      "source_head": "005c44b3ba72f624da0265c5641a1bdf6930bc2a",
+      "status": "observed",
+      "trigger": "push"
+    }
+  ],
+  "history_status": {
+    "checkpoint_key": "05f69a734b4a7f802f4d3748565b78a1c8673d73dfc2db5c7204a984dcb6bab9",
+    "failure": null,
+    "health": "healthy",
+    "last_alert": {
+      "at": "2026-12-11T06:00:46.384027+00:00",
+      "controller_run": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724897015",
+      "reason": "Controller run failed: 48724897015",
+      "status": "watchdog-alert",
+      "watchdog_run": "https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724943258"
+    },
+    "last_alert_key": "48724897015:Controller run failed: 48724897015",
+    "last_event": "cce290b420a49defbd1bea7f50e53bfc8e5e1b75c72f38a3341f369cbc2477c8",
+    "last_failure": "2026-12-11T06:00:33.367211+00:00",
+    "last_observation": "2026-12-11T10:09:06.428635+00:00",
+    "last_result": {
+      "cached": [],
+      "changed_refs": [],
+      "checked": [
+        "main",
+        "박경은",
+        "박윤우",
+        "백수민",
+        "변지현",
+        "신선혜",
+        "안지민",
+        "이가흔",
+        "장경준선배",
+        "조예지"
+      ],
+      "mode": "full",
+      "remote_write": false,
+      "report_changed": false,
+      "result_digest": "ec14fab20210cbf129e07b7ca55ef4ce132de97af486e2a8f1bee45c65f7d97a",
+      "slots": [],
+      "status": "scanned"
+    },
+    "mode": "read-only",
+    "publication": {
+      "status": "not-needed",
+      "verified": false
+    }
+  },
+  "history_protection": {
+    "enforce_admins": {
+      "url": "https://api.github.com/repos/jgj1020/MyStyle-Controller/branches/history/protection/enforce_admins",
+      "enabled": true
+    },
+    "required_linear_history": {
+      "enabled": true
+    },
+    "allow_force_pushes": {
+      "enabled": false
+    },
+    "allow_deletions": {
+      "enabled": false
+    }
+  },
+  "checkpoint_valid": true,
+  "permanent_git_checkpoint_restored": true,
+  "new_artifact_upload_count": 0,
+  "controller_cache_count": 0,
+  "secret_names": [],
+  "original_variable_names": [],
+  "owner_policy_http": 403,
+  "owner_policy_verified": false,
+  "remote_publish_enabled": false,
+  "automatic_publish_verified": false,
+  "no_personal_oauth_token_copied": true,
+  "no_issues_prs_merges": true,
+  "no_force_push": true,
+  "local_source_tests": {
+    "at": "2026-12-11T19:43:35+09:00",
+    "command": "python -m unittest discover -s tests -v",
+    "returncode": 0,
+    "count": 105,
+    "evidence": "docs/evidence/tests-20261211-194335.txt",
+    "scope": "격리 fixture·자동화 자체 테스트; 팀원 코드 실행 아님"
+  },
+  "actual_publish_verified": false,
+  "fully_operational": false,
+  "pending": [
+    "actual scheduled Clock event",
+    "original owner policy confirmation",
+    "original owner variable",
+    "Controller authentication Secret",
+    "actual automatic managed-document commit"
+  ],
+  "source_after": {
+    "main": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "박경은": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "박윤우": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "백수민": "0240d54bcd9910735fcc3c261970a18d0b3688c2",
+    "변지현": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "신선혜": "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8",
+    "안지민": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "이가흔": "93075ab104c1990ee35a44e60b91926bd3b75243",
+    "장경준선배": "005c44b3ba72f624da0265c5641a1bdf6930bc2a",
+    "조예지": "206709f2221b00d024949db2b7a4daf9500948bb"
+  },
+  "original_98_unchanged": true,
+  "public_standard_runner_only": true,
+  "policy_changes_are_meaningful_results": true,
+  "no_empty_or_timestamp_only_auto_commits": true
 }

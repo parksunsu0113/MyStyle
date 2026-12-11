@@ -15,6 +15,23 @@ from test_v2 import workspace,raw,scan
 
 
 class ControllerIntegrationRegressions(unittest.TestCase):
+    def test_real_publication_policy_change_updates_reports_once(self):
+        with workspace() as root:
+            fixture=fixtures.OperationsTests()
+            state,heads=fixture.setup_tick(root)
+            state['inspection_policy']=ops.inspection_policy(root,fixtures.CONFIG)
+            c.atomic(root/'docs/evidence/state.json',state)
+            checkpoint=ops.load_checkpoint(root)
+            checkpoint['state']=state
+            ops.write_checkpoint(root,checkpoint)
+            config={**fixtures.CONFIG,'remote_publish_enabled':True,'controller_gate_required':True}
+            def forbidden(*a,**kw):self.fail('Same SHAs do not need another code scan')
+            result=ops.tick(root,config,stamp=fixtures.STAMP,heads_reader=lambda _:heads,scanner=forbidden)
+            self.assertTrue(result['report_changed'])
+            self.assertTrue(c.load(root)['inspection_policy']['remote_publish_enabled'])
+            again=ops.tick(root,config,stamp=fixtures.STAMP,heads_reader=lambda _:heads,scanner=forbidden)
+            self.assertFalse(again['report_changed'])
+
     def test_pending_checkpoint_reports_publish_without_reexecuting_scan(self):
         with workspace() as root:
             fixture=fixtures.OperationsTests()

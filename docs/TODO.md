@@ -1,7 +1,7 @@
 # 작업 목록
 
 <!-- CONTROL:CENTER:START -->
-갱신: 2026-12-11T15:05:14+09:00
+갱신: 2026-12-11T19:47:40+09:00
 
 | ID | 우선순위 | 상태 | 작업 | 근거·조건 |
 | --- | --- | --- | --- | --- |
@@ -20,7 +20,7 @@
 | T13 | P1 | 완료 | 작업 전후 원격 SHA 안전 비교 | docs/evidence/remote-safety.json |
 | T14 | P1 | 완료 | 최종 보고와 AI 인계 문서 동기화 | docs/FINAL_REPORT.md |
 | T15 | P2 | 완료 | 사용자 승인 후 지정 브랜치 원격 반영 | docs/evidence/github-actions.json, docs/evidence/github-publication.json |
-| T16 | P2 | 대기 | 09시·18시 KST 정시 실행 환경 연결 | 원본 기본 branch main 제약으로 차단; 외부 스케줄러 또는 별도 controller 필요 |
+| T16 | P2 | 대기 | 09시·18시 KST 정시 실행 환경 연결 | External GitHub Controller created; actual scheduled event not observed; source main unchanged; CTL-01/CTL-04 pending |
 | T17 | P1 | 완료 | 지정 브랜치 GitHub Actions 실제 실행 검증 | docs/evidence/github-actions.json, docs/evidence/github-publication.json |
 | T18 | P1 | 완료 | 원본 GitHub README·SVG 게시 검증 | docs/evidence/github-actions.json, docs/evidence/github-publication.json |
 | T19 | P1 | 완료 | 게시 후 main·팀원 SHA 불변 검증 | docs/evidence/github-actions.json, docs/evidence/github-publication.json |
@@ -45,8 +45,8 @@
 | OPS-01 | P1 | 완료 | 5분 SHA 감지·증분/정시 전체 검사·무변경 억제 | docs/OPERATIONS_REPORT.md; docs/evidence/operations-verification.json; https://github.com/parksunsu0113/MyStyle/actions/runs/48719425329 |
 | OPS-02 | P1 | 완료 | Node24 Actions 고정 및 운영 회귀 검증 | docs/OPERATIONS_REPORT.md; docs/evidence/operations-verification.json; https://github.com/parksunsu0113/MyStyle/actions/runs/48719425329 |
 | OPS-03 | P1 | 완료 | 외부 실행 권한·비용·승인 경계 보고 | docs/OPERATIONS_REPORT.md; docs/evidence/operations-verification.json; https://github.com/parksunsu0113/MyStyle/actions/runs/48719425329 |
-| CTL-01 | P1 | 진행 | 공개 Controller·5분 예약·증분/정시 검사 | docs/CONTROLLER_REPORT.md; docs/evidence/controller-verification.json |
-| CTL-02 | P1 | 진행 | 영구 이력·checkpoint 만료 복구·무변경 억제 | docs/CONTROLLER_REPORT.md; docs/evidence/controller-verification.json |
-| CTL-03 | P1 | 진행 | 실패 감지·알림·중지 스위치 | docs/CONTROLLER_REPORT.md; docs/evidence/controller-verification.json |
-| CTL-04 | P1 | 대기 | 소유자 정책·Secret·자동 게시 실제 검증 | Owner Actions policy HTTP 403; owner confirmation and original variable/Secret missing; docs/CONTROLLER_REPORT.md |
+| CTL-01 | P1 | 대기 | 공개 Controller·5분 예약·증분/정시 검사 | Controller/Clock active on default branch but schedule event query returned 0; docs/CONTROLLER_REPORT.md |
+| CTL-02 | P1 | 완료 | 영구 이력·checkpoint 만료 복구·무변경 억제 | Git checkpoint recovery probe 48759539599; protected history full run 48760862834; event chain verified; docs/CONTROLLER_REPORT.md |
+| CTL-03 | P1 | 완료 | 실패 감지·알림·중지 스위치 | Global stop 48724846192; failure probe 48724897015; watchdog 48724943258; GitHub web inbox ci_activity received; email/webhook not verified |
+| CTL-04 | P1 | 대기 | 소유자 정책·Secret·자동 게시 실제 검증 | Original policy HTTP 403; Secret names []; original owner variable absent; native publish gate skipped in run 48758718387 |
 <!-- CONTROL:CENTER:END -->

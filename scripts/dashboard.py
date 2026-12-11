@@ -191,6 +191,9 @@ AI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제
         readme += '\n[팀원 최신 전체 검사·기능 분석](docs/TEAM_INSPECTION.md) · [갱신 지연 해결안](docs/REFRESH_PLAN.md)\n'
     if (root / 'docs/OPERATIONS_REPORT.md').exists():
         readme += '\n[5분 운영 개선 · 외부 실행 권한·비용](docs/OPERATIONS_REPORT.md) — 외부 clock 미생성 / 상시 자동 Push 비활성.\n'
+    configured=config.get('remote_publish_enabled') is True
+    if state.get('inspection_policy'):
+        readme += '\n보고서 게시 설정: **'+('ON — 실제 실행 검증은 별도' if configured else 'OFF')+'** · 검사 정책: `'+cell(state['inspection_policy']['source_signature'][:12])+'`\n'
     if controller:
         readme=readme.replace('외부 clock 미생성 / 상시 자동 Push 비활성.','별도 Controller: '+runner_status+'; [구축 검증](docs/CONTROLLER_REPORT.md).')
         if state['controller_delivery'].get('scheduled_run_verified'):
@@ -211,6 +214,8 @@ AI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제
     summary = common + f"- 저장소: `{REPOSITORY}` / 브랜치: `{BRANCH}`\n- 현재 작업: {'; '.join(active) or '진행 중인 로컬 작업 없음'}\n- 완료 {m['done']}/{m['total']}; 진행 {m['active']}; 대기 {m['waiting']}; 실패 {m['failed']}\n- 다음 작업: {task_next}\n- 마지막 원격 검사: {latest}\n- 예약 실행 환경: {runner_status}\n- 원격 반영: {'원본 지정 branch 게시 확인' if published else '승인된 반영 진행 중' if deployment else '수행 안 함'}\n- Actions: {actions_text}\n- Issue / PR / Merge: 수행 안 함\n- 검증 범위: [테스트 보고서](TEST_REPORT.md), [브랜치 보고서](BRANCH_REPORT.md)\n"
     if (root / 'docs/OPERATIONS_REPORT.md').exists():
         summary += '\n운영 개선: [권한·비용·검증](OPERATIONS_REPORT.md). 외부 실행 환경 생성·상시 Push 활성화는 승인 대기. `remote_publish_enabled=false` 유지.\n'
+    if configured:
+        summary=summary.replace('`remote_publish_enabled=false` 유지.','`remote_publish_enabled=true` 설정됨; 실제 자동 게시 검증은 별도.')
     if controller:
         summary += '\n현재 Controller 승인: 별도 공개 환경 생성·무인 운영 요청을 받음. '+runner_status+'. 원본 소유자 정책/Secret/자동 게시 실제 검증은 [구축 보고서](CONTROLLER_REPORT.md)를 따른다.\n'
         summary=summary.replace('외부 실행 환경 생성·상시 Push 활성화는 승인 대기.','외부 환경 생성은 승인됨. 소유자 정책·Secret 연결 확인 전 자동 게시 비활성.')

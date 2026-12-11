@@ -22,7 +22,12 @@ def digest(value):
 
 def source_signature(root):
     paths = sorted(p for p in (root / 'scripts').glob('*') if p.suffix in {'.py', '.cjs', '.json'})
-    return digest({p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths})
+    return digest({p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest() for p in paths})
+
+
+def inspection_policy(root,config):
+    return {'source_signature':source_signature(root),'remote_publish_enabled':config.get('remote_publish_enabled') is True,
+            'controller_gate_required':config.get('controller_gate_required') is True}
 
 
 def result_digest(state):
@@ -40,7 +45,7 @@ def result_digest(state):
                  for v in state.get('conflicts', {}).values()]
     return digest({'heads': {b: sha for b, sha in state.get('remote_heads', {}).items() if b != c.BRANCH},
                    'branches': branches, 'findings': sorted(findings, key=lambda f: f['id']),
-                   'conflicts': sorted(conflicts, key=lambda v: str(v['branches']))})
+                   'conflicts': sorted(conflicts, key=lambda v: str(v['branches'])), 'inspection_policy':state.get('inspection_policy')})
 
 
 def write_checkpoint(root, data):
@@ -181,7 +186,13 @@ def tick(root, config, stamp=None, force_full=False, scanner=inspect_v2, heads_r
             run = None
         # A restored checkpoint can contain a successful scan that has not been
         # published yet. Its pending reports still need rendering without a rescan.
-        changed = result_digest(state) != result_digest(published)
+        state['inspection_policy']=inspection_policy(root,config)
+        baseline=published
+        if 'inspection_policy' not in published:
+            # Schema migration alone is neutral. Real deployments explicitly record
+            # the observed policy during setup; subsequent enable/disable changes count.
+            baseline={**published,'inspection_policy':state['inspection_policy']}
+        changed = result_digest(state) != result_digest(baseline)
         if should_scan:
             audit.append({'at': c.now(), 'status': 'scanned', 'mode': 'full' if full else 'incremental',
                           'slots': slots, 'attempts': attempted, 'report_changed': bool(changed)})
@@ -191,7 +202,7 @@ def tick(root, config, stamp=None, force_full=False, scanner=inspect_v2, heads_r
         if changed:
             state['operations_audit'] = audit
             state['operations'] = {'report_policy': 'semantic-v1', 'result_digest': result_digest(state),
-                                   'mode': 'full' if full else 'incremental', 'poll_interval_minutes': 5,
+                                   'mode': 'full' if full else 'incremental' if should_scan else 'report-only', 'poll_interval_minutes': 5,
                                    'source_signature': signature,
                                    'runner_connected': False, 'standing_publish_enabled': bool(config.get('remote_publish_enabled'))}
             def render_once():

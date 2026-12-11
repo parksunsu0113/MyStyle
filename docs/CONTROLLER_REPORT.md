@@ -44,8 +44,8 @@ Controller 구독은 subscribed=true로 설정했다. GitHub 개인 Actions 이�
 
 | 검사 | 현재 상태 |
 | --- | --- |
-| 기존 원본 98개 보존 + 신규 6개 | 로컬 104개 통과 |
-| Controller 회귀 | 로컬 16개 통과 |
+| 기존 원본 98개 보존 + 신규 7개 | 로컬 105개 통과 |
+| Controller 회귀 | 로컬 17개 통과 |
 | 공개 표준 runner·무 artifact 구성 | 구현 및 actionlint 검증 |
 | 실제 scheduled event | 미검증 — Controller 배포 후 관찰 |
 | 실제 원격 전체/증분 검사 | 배포 후 run/coverage 확인 예정 |
@@ -60,8 +60,34 @@ Controller 구독은 subscribed=true로 설정했다. GitHub 개인 Actions 이�
 
 ## 첫 실제 검증
 
-- 원본 [104개 Actions 통과](https://github.com/parksunsu0113/MyStyle/actions/runs/48724684693), artifact 0개.
-- Controller [첫 읽기 실행](https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724723586) 성공: 원본 104개·Controller 16개, 전체 branch 검사와 Git history 기록.
+- 원본 [당시 104개 Actions 통과](https://github.com/parksunsu0113/MyStyle/actions/runs/48724684693), artifact 0개.
+- Controller [첫 읽기 실행](https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724723586) 성공: 당시 원본 104개·Controller 16개, 전체 branch 검사와 Git history 기록.
 - [중지 시험](https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724846192)은 job/runner가 skipped였고 history SHA가 그대로였다. 스위치는 true로 복원했다.
 - [명시적 실패 probe](https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724897015)와 [독립 Watchdog](https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724943258)의 실패 감지 및 GitHub 웹 알림함 ci_activity 도착을 API로 확인했다. 이메일/외부 webhook 수신은 미검증이다. 이 probe는 팀원 코드 오류가 아니다.
 - 신규 게시 전용 파일 직접 dispatch는 default main에 없어 HTTP 404였다. main을 변경하지 않고 기존 등록된 control-center workflow의 controller_mode가 로컬 재사용 workflow를 호출하게 구성했다. 원본 소유자 variable/config/stop gate는 그대로 유지한다.
+
+## 최종 상태 — 전체 무인 운영 완료 아님
+
+원본의 기존 98개 파일/테스트를 변경하지 않고 신규 7개를 더한 105개가 로컬에서 통과했다. Controller는 17개다. 검사 정책 fingerprint와 게시 ON/OFF도 실제 결과 비교에 포함하며, 동일 정책·동일 진단의 반복 관측은 커밋하지 않는다. 이는 향후 owner 승인 후 실제 OFF→ON 설정 변경을 보고서에 자동 반영할 수 있게 한다. 현재 설정은 OFF다.
+
+| 기능 | 실측 결과 |
+| --- | --- |
+| 공개 cloud worker·전체 정적 검사 | 성공. main·팀원 원격 쓰기 없음 |
+| 임시 checkpoint 손실 후 Git 불변 snapshot 복원 | [실제 probe 성공](https://github.com/jgj1020/MyStyle-Controller/actions/runs/48759539599) |
+| history 보호 후 정상 FF 기록 | [전체 검사 성공](https://github.com/jgj1020/MyStyle-Controller/actions/runs/48760862834). No force/no deletion/linear/admin 적용 |
+| 무변경 재실행 | [실제 child](https://github.com/jgj1020/MyStyle-Controller/actions/runs/48759253778)에서 Git 복원·no-change·history commit=false |
+| 전역 중지 | [실제 run](https://github.com/jgj1020/MyStyle-Controller/actions/runs/48724846192) skipped, runner/이력 변경 없음. 스위치 복원됨 |
+| 실패 감지·GitHub 웹 알림 | probe·Watchdog 실패 및 ci_activity 알림함 도착 확인 |
+| 실제 5분 schedule | **미검증**. 조회 시점까지 repo 전체 event=schedule 0개 |
+| 정각 09시·18시 실행 | **미검증**. 18시 누락 슬롯은 18:55 push 실행에서 늦게 전체 검사하여 복구했음 |
+| 원본 자동 게시 | **미검증/차단**. [원본 gate 시험](https://github.com/parksunsu0113/MyStyle/actions/runs/48758718387) 전체 job skipped |
+| Source 인수 시험용 write | 수행하지 않음. owner/Secret gate를 우회하지 않음 |
+| 이메일·외부 webhook 수신 | 미검증. GitHub 웹 알림과 구분 |
+
+Clock은 `.github/workflows/clock.yml`에서 UTC `1-59/5 * * * *`와 `0 0,9 * * *`를 사용하고 native GITHUB_TOKEN Actions:write로 고정 worker를 호출한다. default branch=controller, public, non-fork, actor=jgj1020, workflow active, Actions enabled/all, cron actionlint 0을 확인했다. push/manual Clock→worker는 성공했지만 예약 이벤트가 생성된 증거는 없다. enable API, 기본 branch 재등록, 혼잡 분 회피 및 별도 Clock 분리 후에도 조회 결과 0이었다. 더 이상 수동 성공을 예약 성공으로 표시하지 않는다.
+
+GitHub 내부 예약 등록/발행의 정확한 원인은 이 API로 확정할 수 없다. [공식 문제 해결 문서](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows)는 지연·누락 가능성을 설명한다. [현재 유사 사례](https://github.com/orgs/community/discussions/215211)도 있으나 우리 저장소 원인 확정 근거로 삼지는 않는다. 필요 시 repo명·Clock workflow ID·default branch·active 상태·0 schedule API 증빙을 가지고 GitHub에 확인해야 한다. Issue/PR/Discussion/지원 메시지는 임의로 생성하지 않았다. GitHub 외부 clock/service도 추가 생성하지 않았다.
+
+현재 `MYSTYLE_CONTROLLER_ENABLED=true`, `MYSTYLE_PUBLISH_ENABLED=false`, policy publish_enabled/owner_policy_confirmed=false, 원본 remote_publish_enabled=false다. Controller Secret 목록은 비어 있고 원본 owner 확인 variable도 없다. 원본 정책 조회는 HTTP 403이다. 이 상태에서 전체 자동화나 자동 게시를 완료 처리할 수 없다. owner 확인·Secret 연결을 받은 뒤 gate를 함께 활성화하고 실제 문서 commit/파일 allowlist/SHA/무변경 억제를 재검증해야 한다.
+
+원본 main·8개 팀원 SHA 불변과 기존 원본 이력을 확인했다. 정확한 조회 시각·run·0 artifact/cache·Git chain·원본/Controller SHA는 [검증 JSON](evidence/controller-verification.json)을 따른다. Controller `health=healthy`는 마지막 worker 성공을 뜻하며 schedule/자동 게시 완료를 뜻하지 않는다.
