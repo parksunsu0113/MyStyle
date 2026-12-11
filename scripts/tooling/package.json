@@ -1,0 +1,7 @@
+{
+  "name": "mystyle-static-analysis-tooling",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Trusted parser only; never installs or executes team dependencies",
+  "dependencies": { "typescript": "5.9.3" }
+}

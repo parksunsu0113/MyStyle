@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-10T13:21:34.567Z",
+  "at": "2026-12-10T14:28:23.821Z",
   "method": "Local Markdown HTML + Chrome CDP; GitHub hosted rendering and physical mobile device unverified",
   "results": [
     {
@@ -43,7 +43,7 @@
       ],
       "theme": "light",
       "screenshot": "docs/evidence/dashboard-desktop-light.png",
-      "height": 3149
+      "height": 3309
     },
     {
       "name": "desktop-dark",
@@ -86,7 +86,7 @@
       ],
       "theme": "dark",
       "screenshot": "docs/evidence/dashboard-desktop-dark.png",
-      "height": 3149
+      "height": 3309
     },
     {
       "name": "mobile-light",
@@ -129,7 +129,7 @@
       ],
       "theme": "light",
       "screenshot": "docs/evidence/dashboard-mobile-light.png",
-      "height": 4212
+      "height": 4423
     },
     {
       "name": "mobile-dark",
@@ -172,7 +172,7 @@
       ],
       "theme": "dark",
       "screenshot": "docs/evidence/dashboard-mobile-dark.png",
-      "height": 4212
+      "height": 4423
     }
   ]
 }

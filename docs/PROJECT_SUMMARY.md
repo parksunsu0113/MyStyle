@@ -2,6 +2,10 @@
 
 MyStyle AI Control Center는 GitHub의 `장경준선배` 브랜치 README에서 보는 자동화 연습 관제센터다. 로그인·DB·서버·외부 API는 추가하지 않는다. Git/Python 3.10 이상만 필요하다.
 
+2026-12-11 현재 최신 작업은 실제 세 팀원 업로드를 캐시 없이 다시 검사하고 승인된 V2·검사 결과를 원본 장경준선배에만 반영하는 것이다. [최신 검사](TEAM_INSPECTION.md), [예약 미연결 해결안](REFRESH_PLAN.md)을 기준으로 한다. 아래 V2 로컬 단계와 V1 게시는 각각 당시 기록으로 구분한다.
+
+V2는 현재 로컬 미게시 상태다. JS/TS 정적 검사용으로 Node와 scripts/tooling의 고정 TypeScript 파서를 추가한다. 새 모듈은 analysis_v2.py, v2_engine.py, conflicts.py, persistence.py, schedule_v2.py, publisher.py다. 기존 V1 보고서·게시 이력과 V2 로컬 검증 결과를 구분한다. 현재 개선은 [V2 보고서](V2_REPORT.md) 참조.
+
 ```text
 MyStyle/
 ├── README.md                    # 생성된 관제 화면

@@ -5,5 +5,12 @@
   "timeout_seconds": 300,
   "max_files": 500,
   "max_blob_bytes": 524288,
-  "max_total_bytes": 8388608
+  "max_total_bytes": 8388608,
+  "retry_attempts": 3,
+  "retry_delay_seconds": 1,
+  "catchup_days": 7,
+  "max_catchup_slots": 14,
+  "max_slot_attempts": 6,
+  "max_conflict_pairs": 64,
+  "remote_publish_enabled": false
 }

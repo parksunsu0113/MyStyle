@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-10T23:24:30+09:00",
+  "tool": "actionlint 1.7.12",
+  "command": "actionlint -no-color .github/workflows/control-center.yml",
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "binary_sha256": "54ca21be3de4c7cfa26914aa8b61bd76bf573ef3caac5f80d110558cdf241718"
+}

@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-11T13:39:32+09:00",
+  "actor": "user",
+  "message": "2026-12-11 current V2 and full inspection publication approved only for original allowed branch",
+  "previous_deployment": {
+    "publication": "published",
+    "actions": {
+      "status": "success",
+      "run_url": "https://github.com/parksunsu0113/MyStyle/actions/runs/48554471586",
+      "run_id": 48554471586,
+      "verified_sha": "d508027194d91ece150edc1662d65bb2cc7ffd74",
+      "manual_run_url": "https://github.com/parksunsu0113/MyStyle/actions/runs/48554611041"
+    },
+    "schedule": {
+      "status": "blocked-default-branch",
+      "default_branch": "main",
+      "cron_utc": "0 0,9 * * *",
+      "reason": "schedule requires workflow on default branch; main changes prohibited"
+    },
+    "published_sha": "d508027194d91ece150edc1662d65bb2cc7ffd74",
+    "remote_preview_verified": true
+  }
+}

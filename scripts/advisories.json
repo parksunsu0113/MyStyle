@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-12-10",
+  "coverage": "Small, explicit offline rule set; not a complete or live vulnerability database. Exact release versions only.",
+  "entries": [
+    {"id":"GHSA-35jh-r3h4-6jhm","ecosystem":"npm","package":"lodash","introduced":[0,0,0],"fixed":[4,17,21],"severity":"high","url":"https://github.com/advisories/GHSA-35jh-r3h4-6jhm"},
+    {"id":"GHSA-r5fr-rjxr-66jc","ecosystem":"npm","package":"lodash","introduced":[4,0,0],"fixed":[4,18,1],"severity":"high","url":"https://github.com/lodash/lodash/security/advisories/GHSA-r5fr-rjxr-66jc"},
+    {"id":"GHSA-xvch-5gv4-984h","ecosystem":"npm","package":"minimist","introduced":[0,0,0],"fixed":[0,2,4],"severity":"critical","url":"https://github.com/advisories/GHSA-xvch-5gv4-984h"},
+    {"id":"GHSA-xvch-5gv4-984h","ecosystem":"npm","package":"minimist","introduced":[1,0,0],"fixed":[1,2,6],"severity":"critical","url":"https://github.com/advisories/GHSA-xvch-5gv4-984h"},
+    {"id":"GHSA-9wx4-h78v-vm56","ecosystem":"PyPI","package":"requests","introduced":[0,0,0],"fixed":[2,32,0],"severity":"medium","url":"https://github.com/advisories/GHSA-9wx4-h78v-vm56"}
+  ]
+}

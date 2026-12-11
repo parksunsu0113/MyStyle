@@ -1,2 +1,4 @@
 # Preserve verbatim Actions logs, including timestamp-only lines with trailing spaces.
 docs/evidence/actions-*.log -whitespace
+# Snapshot filenames are SHA256 of their canonical LF bytes on every platform.
+docs/evidence/history/states/*.json text eol=lf

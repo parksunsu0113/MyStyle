@@ -1,0 +1,1738 @@
+{
+  "branch_events": [],
+  "branches": {
+    "main": {
+      "changed_files": [],
+      "checked_at": "2026-12-10T22:56:43+09:00",
+      "checks": {
+        "advisory_versions": 0,
+        "conflict_markers": 0,
+        "dependency_manifests": 0,
+        "dependency_policy": 0,
+        "duplicate_files": 0,
+        "js_ts_syntax": 0,
+        "json_syntax": 0,
+        "python_syntax": 0,
+        "relative_imports": 0,
+        "security_patterns": 0
+      },
+      "code_files": 0,
+      "commit": "Initial commit",
+      "coverage": {
+        "analyzed_files": [],
+        "bytes_read": 0,
+        "deleted_files": [],
+        "generated_excluded": 0,
+        "renamed_files": {},
+        "reused_files": [],
+        "strategy": "full"
+      },
+      "file_blobs": {
+        "README.md": {
+          "oid": "9ce10458fca584f1741226e748dd63f87a40ce12",
+          "size": 74
+        }
+      },
+      "file_results": {},
+      "files": 1,
+      "possible_conflicts": [],
+      "previous_sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "signature": "7b5e7706cf270532ed52e7f627ba08f974ee223743d4f5cdea0bdce08d25b54e",
+      "skipped": [],
+      "status": "no-code",
+      "unverified": [
+        "팀원 코드 실행·빌드·타입 검사",
+        "오프라인 목록 밖 취약점",
+        "의미 기반 중복",
+        "런타임 병합 호환성"
+      ]
+    },
+    "박경은": {
+      "changed_files": [],
+      "checked_at": "2026-12-10T22:56:43+09:00",
+      "checks": {
+        "advisory_versions": 0,
+        "conflict_markers": 0,
+        "dependency_manifests": 0,
+        "dependency_policy": 0,
+        "duplicate_files": 0,
+        "js_ts_syntax": 0,
+        "json_syntax": 0,
+        "python_syntax": 0,
+        "relative_imports": 0,
+        "security_patterns": 0
+      },
+      "code_files": 0,
+      "commit": "Initial commit",
+      "coverage": {
+        "analyzed_files": [],
+        "bytes_read": 0,
+        "deleted_files": [],
+        "generated_excluded": 0,
+        "renamed_files": {},
+        "reused_files": [],
+        "strategy": "full"
+      },
+      "file_blobs": {
+        "README.md": {
+          "oid": "9ce10458fca584f1741226e748dd63f87a40ce12",
+          "size": 74
+        }
+      },
+      "file_results": {},
+      "files": 1,
+      "possible_conflicts": [],
+      "previous_sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "signature": "7b5e7706cf270532ed52e7f627ba08f974ee223743d4f5cdea0bdce08d25b54e",
+      "skipped": [],
+      "status": "no-code",
+      "unverified": [
+        "팀원 코드 실행·빌드·타입 검사",
+        "오프라인 목록 밖 취약점",
+        "의미 기반 중복",
+        "런타임 병합 호환성"
+      ]
+    },
+    "박윤우": {
+      "changed_files": [],
+      "checked_at": "2026-12-10T22:56:43+09:00",
+      "checks": {
+        "advisory_versions": 0,
+        "conflict_markers": 0,
+        "dependency_manifests": 0,
+        "dependency_policy": 0,
+        "duplicate_files": 0,
+        "js_ts_syntax": 0,
+        "json_syntax": 0,
+        "python_syntax": 0,
+        "relative_imports": 0,
+        "security_patterns": 0
+      },
+      "code_files": 0,
+      "commit": "Initial commit",
+      "coverage": {
+        "analyzed_files": [],
+        "bytes_read": 0,
+        "deleted_files": [],
+        "generated_excluded": 0,
+        "renamed_files": {},
+        "reused_files": [],
+        "strategy": "full"
+      },
+      "file_blobs": {
+        "README.md": {
+          "oid": "9ce10458fca584f1741226e748dd63f87a40ce12",
+          "size": 74
+        }
+      },
+      "file_results": {},
+      "files": 1,
+      "possible_conflicts": [],
+      "previous_sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "signature": "7b5e7706cf270532ed52e7f627ba08f974ee223743d4f5cdea0bdce08d25b54e",
+      "skipped": [],
+      "status": "no-code",
+      "unverified": [
+        "팀원 코드 실행·빌드·타입 검사",
+        "오프라인 목록 밖 취약점",
+        "의미 기반 중복",
+        "런타임 병합 호환성"
+      ]
+    },
+    "백수민": {
+      "changed_files": [],
+      "checked_at": "2026-12-10T22:56:43+09:00",
+      "checks": {
+        "advisory_versions": 0,
+        "conflict_markers": 0,
+        "dependency_manifests": 0,
+        "dependency_policy": 0,
+        "duplicate_files": 0,
+        "js_ts_syntax": 0,
+        "json_syntax": 0,
+        "python_syntax": 0,
+        "relative_imports": 0,
+        "security_patterns": 0
+      },
+      "code_files": 0,
+      "commit": "Initial commit",
+      "coverage": {
+        "analyzed_files": [],
+        "bytes_read": 0,
+        "deleted_files": [],
+        "generated_excluded": 0,
+        "renamed_files": {},
+        "reused_files": [],
+        "strategy": "full"
+      },
+      "file_blobs": {
+        "README.md": {
+          "oid": "9ce10458fca584f1741226e748dd63f87a40ce12",
+          "size": 74
+        }
+      },
+      "file_results": {},
+      "files": 1,
+      "possible_conflicts": [],
+      "previous_sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "signature": "7b5e7706cf270532ed52e7f627ba08f974ee223743d4f5cdea0bdce08d25b54e",
+      "skipped": [],
+      "status": "no-code",
+      "unverified": [
+        "팀원 코드 실행·빌드·타입 검사",
+        "오프라인 목록 밖 취약점",
+        "의미 기반 중복",
+        "런타임 병합 호환성"
+      ]
+    },
+    "변지현": {
+      "changed_files": [],
+      "checked_at": "2026-12-10T22:56:43+09:00",
+      "checks": {
+        "advisory_versions": 0,
+        "conflict_markers": 0,
+        "dependency_manifests": 0,
+        "dependency_policy": 0,
+        "duplicate_files": 0,
+        "js_ts_syntax": 0,
+        "json_syntax": 0,
+        "python_syntax": 0,
+        "relative_imports": 0,
+        "security_patterns": 0
+      },
+      "code_files": 0,
+      "commit": "Initial commit",
+      "coverage": {
+        "analyzed_files": [],
+        "bytes_read": 0,
+        "deleted_files": [],
+        "generated_excluded": 0,
+        "renamed_files": {},
+        "reused_files": [],
+        "strategy": "full"
+      },
+      "file_blobs": {
+        "README.md": {
+          "oid": "9ce10458fca584f1741226e748dd63f87a40ce12",
+          "size": 74
+        }
+      },
+      "file_results": {},
+      "files": 1,
+      "possible_conflicts": [],
+      "previous_sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "signature": "7b5e7706cf270532ed52e7f627ba08f974ee223743d4f5cdea0bdce08d25b54e",
+      "skipped": [],
+      "status": "no-code",
+      "unverified": [
+        "팀원 코드 실행·빌드·타입 검사",
+        "오프라인 목록 밖 취약점",
+        "의미 기반 중복",
+        "런타임 병합 호환성"
+      ]
+    },
+    "신선혜": {
+      "changed_files": [],
+      "checked_at": "2026-12-10T22:56:43+09:00",
+      "checks": {
+        "advisory_versions": 0,
+        "conflict_markers": 0,
+        "dependency_manifests": 0,
+        "dependency_policy": 0,
+        "duplicate_files": 0,
+        "js_ts_syntax": 0,
+        "json_syntax": 0,
+        "python_syntax": 0,
+        "relative_imports": 0,
+        "security_patterns": 0
+      },
+      "code_files": 0,
+      "commit": "Initial commit",
+      "coverage": {
+        "analyzed_files": [],
+        "bytes_read": 0,
+        "deleted_files": [],
+        "generated_excluded": 0,
+        "renamed_files": {},
+        "reused_files": [],
+        "strategy": "full"
+      },
+      "file_blobs": {
+        "README.md": {
+          "oid": "9ce10458fca584f1741226e748dd63f87a40ce12",
+          "size": 74
+        }
+      },
+      "file_results": {},
+      "files": 1,
+      "possible_conflicts": [],
+      "previous_sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "signature": "7b5e7706cf270532ed52e7f627ba08f974ee223743d4f5cdea0bdce08d25b54e",
+      "skipped": [],
+      "status": "no-code",
+      "unverified": [
+        "팀원 코드 실행·빌드·타입 검사",
+        "오프라인 목록 밖 취약점",
+        "의미 기반 중복",
+        "런타임 병합 호환성"
+      ]
+    },
+    "안지민": {
+      "changed_files": [],
+      "checked_at": "2026-12-10T22:56:43+09:00",
+      "checks": {
+        "advisory_versions": 0,
+        "conflict_markers": 0,
+        "dependency_manifests": 0,
+        "dependency_policy": 0,
+        "duplicate_files": 0,
+        "js_ts_syntax": 0,
+        "json_syntax": 0,
+        "python_syntax": 0,
+        "relative_imports": 0,
+        "security_patterns": 0
+      },
+      "code_files": 0,
+      "commit": "Initial commit",
+      "coverage": {
+        "analyzed_files": [],
+        "bytes_read": 0,
+        "deleted_files": [],
+        "generated_excluded": 0,
+        "renamed_files": {},
+        "reused_files": [],
+        "strategy": "full"
+      },
+      "file_blobs": {
+        "README.md": {
+          "oid": "9ce10458fca584f1741226e748dd63f87a40ce12",
+          "size": 74
+        }
+      },
+      "file_results": {},
+      "files": 1,
+      "possible_conflicts": [],
+      "previous_sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "signature": "7b5e7706cf270532ed52e7f627ba08f974ee223743d4f5cdea0bdce08d25b54e",
+      "skipped": [],
+      "status": "no-code",
+      "unverified": [
+        "팀원 코드 실행·빌드·타입 검사",
+        "오프라인 목록 밖 취약점",
+        "의미 기반 중복",
+        "런타임 병합 호환성"
+      ]
+    },
+    "이가흔": {
+      "changed_files": [],
+      "checked_at": "2026-12-10T22:56:43+09:00",
+      "checks": {
+        "advisory_versions": 0,
+        "conflict_markers": 0,
+        "dependency_manifests": 0,
+        "dependency_policy": 0,
+        "duplicate_files": 0,
+        "js_ts_syntax": 0,
+        "json_syntax": 0,
+        "python_syntax": 0,
+        "relative_imports": 0,
+        "security_patterns": 0
+      },
+      "code_files": 0,
+      "commit": "Initial commit",
+      "coverage": {
+        "analyzed_files": [],
+        "bytes_read": 0,
+        "deleted_files": [],
+        "generated_excluded": 0,
+        "renamed_files": {},
+        "reused_files": [],
+        "strategy": "full"
+      },
+      "file_blobs": {
+        "README.md": {
+          "oid": "9ce10458fca584f1741226e748dd63f87a40ce12",
+          "size": 74
+        }
+      },
+      "file_results": {},
+      "files": 1,
+      "possible_conflicts": [],
+      "previous_sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "signature": "7b5e7706cf270532ed52e7f627ba08f974ee223743d4f5cdea0bdce08d25b54e",
+      "skipped": [],
+      "status": "no-code",
+      "unverified": [
+        "팀원 코드 실행·빌드·타입 검사",
+        "오프라인 목록 밖 취약점",
+        "의미 기반 중복",
+        "런타임 병합 호환성"
+      ]
+    },
+    "장경준선배": {
+      "changed_files": [
+        ".gitattributes",
+        "AGENTS.md",
+        "README.md",
+        "assets/dashboard/history-dark.svg",
+        "assets/dashboard/history-light.svg",
+        "assets/dashboard/progress-dark.svg",
+        "assets/dashboard/progress-light.svg",
+        "assets/dashboard/runs-dark.svg",
+        "assets/dashboard/runs-light.svg",
+        "assets/dashboard/tasks-dark.svg",
+        "assets/dashboard/tasks-light.svg",
+        "docs/AI_COMPACT.md",
+        "docs/AUTOMATION.md",
+        "docs/BRANCH_REPORT.md",
+        "docs/CHANGELOG.md",
+        "docs/ERROR_LOG.md",
+        "docs/FINAL_REPORT.md",
+        "docs/PROJECT_SUMMARY.md",
+        "docs/TEST_REPORT.md",
+        "docs/TODO.md",
+        "docs/WORKING_SUMMARY.md",
+        "docs/archive/final-verification.local.json",
+        "docs/archive/remote-safety.before-publish.json",
+        "docs/daily/2026-12-10.md",
+        "docs/evidence/README.preview.html",
+        "docs/evidence/actions-48554471586.log",
+        "docs/evidence/actions-48554611041.log",
+        "docs/evidence/dashboard-desktop-dark.png",
+        "docs/evidence/dashboard-desktop-light.png",
+        "docs/evidence/dashboard-mobile-dark.png",
+        "docs/evidence/dashboard-mobile-light.png",
+        "docs/evidence/dashboard.json",
+        "docs/evidence/file-manifest.json",
+        "docs/evidence/final-verification.json",
+        "docs/evidence/github-actions.json",
+        "docs/evidence/github-desktop-dark.png",
+        "docs/evidence/github-desktop-light.png",
+        "docs/evidence/github-mobile-dark.png",
+        "docs/evidence/github-publication.json",
+        "docs/evidence/pre-push.json",
+        "docs/evidence/remote-safety.json",
+        "docs/evidence/state.json",
+        "docs/evidence/tasks.json",
+        "docs/evidence/tests-20261210-222112.txt",
+        "docs/evidence/visual-review.json",
+        "scripts/dashboard.py"
+      ],
+      "checked_at": "2026-12-10T22:56:43+09:00",
+      "checks": {
+        "advisory_versions": 0,
+        "conflict_markers": 6,
+        "dependency_manifests": 0,
+        "dependency_policy": 0,
+        "duplicate_files": 0,
+        "js_ts_syntax": 0,
+        "json_syntax": 1,
+        "python_syntax": 4,
+        "relative_imports": 0,
+        "security_patterns": 6
+      },
+      "code_files": 6,
+      "commit": "docs: record verified GitHub publication and scheduled-run limitation",
+      "coverage": {
+        "analyzed_files": [
+          "scripts/config.json",
+          "scripts/control.py",
+          "scripts/dashboard.py",
+          "scripts/install-local-guards.ps1",
+          "scripts/run-scheduled.ps1",
+          "scripts/scheduled_run.py",
+          "tests/test_control.py"
+        ],
+        "bytes_read": 66937,
+        "deleted_files": [],
+        "generated_excluded": 50,
+        "renamed_files": {},
+        "reused_files": [],
+        "strategy": "full"
+      },
+      "file_blobs": {
+        ".control-hooks/pre-push": {
+          "oid": "333390b8448cabed85dac23927480ce8a10ddb50",
+          "size": 127
+        },
+        ".gitattributes": {
+          "oid": "21741c65c0e5a98093374f69f27fe64c6e9c9c2a",
+          "size": 127
+        },
+        ".github/workflows/control-center.yml": {
+          "oid": "c46fd93afb5cab11c062ebcde6f348be0dfc6398",
+          "size": 2753
+        },
+        ".gitignore": {
+          "oid": "ba86051669eda359acddd0829f9e1b04de8f1451",
+          "size": 82
+        },
+        "AGENTS.md": {
+          "oid": "97da310879d2181e517d4eeb67bff7d660eeb750",
+          "size": 4240
+        },
+        "README.md": {
+          "oid": "9c2e8bb7dc1a9242a84a38c00fd80bce04dfee82",
+          "size": 7216
+        },
+        "assets/dashboard/branches-dark.svg": {
+          "oid": "c048cd4eb0f91d498e9f61c7836bc347ade19535",
+          "size": 753
+        },
+        "assets/dashboard/branches-light.svg": {
+          "oid": "18c1d30231546c3f6b5c32225603d01a64a48dc6",
+          "size": 753
+        },
+        "assets/dashboard/findings-dark.svg": {
+          "oid": "1c35b901e525df0b3d781da329ca570fe0b94888",
+          "size": 708
+        },
+        "assets/dashboard/findings-light.svg": {
+          "oid": "d86e662b42fe2f6594738a3423a4af2e53280227",
+          "size": 708
+        },
+        "assets/dashboard/history-dark.svg": {
+          "oid": "77b24f7ad987f36e4732f9fca643982d29822d86",
+          "size": 2289
+        },
+        "assets/dashboard/history-light.svg": {
+          "oid": "52fbdc4c8eb69a0391a0b06da99b49d73df9809c",
+          "size": 2289
+        },
+        "assets/dashboard/progress-dark.svg": {
+          "oid": "a07adadea6072c6191d51a0b85ca985be9b56e0e",
+          "size": 833
+        },
+        "assets/dashboard/progress-light.svg": {
+          "oid": "2f59e830cc994afa372c44fb3399bee439262704",
+          "size": 833
+        },
+        "assets/dashboard/runner-dark.svg": {
+          "oid": "93fee167607b7d6c9a22de3f197b75269c3446fe",
+          "size": 750
+        },
+        "assets/dashboard/runner-light.svg": {
+          "oid": "32903ffb24d5ee705128ad2de49103bf5958de5f",
+          "size": 750
+        },
+        "assets/dashboard/runs-dark.svg": {
+          "oid": "002fae92f60cc0dfbfe2400b3071765af3a0b443",
+          "size": 742
+        },
+        "assets/dashboard/runs-light.svg": {
+          "oid": "93cb756252a98c1f9cb3bbc8c1340e6bfb739615",
+          "size": 742
+        },
+        "assets/dashboard/tasks-dark.svg": {
+          "oid": "c68aa26075b207408e1bbfc817747537634d6022",
+          "size": 741
+        },
+        "assets/dashboard/tasks-light.svg": {
+          "oid": "2ba643b820690a293446e7f35e95a2a5f3b530ec",
+          "size": 741
+        },
+        "assets/dashboard/tests-dark.svg": {
+          "oid": "cb7c79cb4771b4e08711c3a74d96c56e793d0781",
+          "size": 717
+        },
+        "assets/dashboard/tests-light.svg": {
+          "oid": "46dbd24454e2368eff93062fb1211e1af211925a",
+          "size": 717
+        },
+        "docs/AI_COMPACT.md": {
+          "oid": "e31450618168f8c0d758f0e2f66aa9c1397d3836",
+          "size": 1073
+        },
+        "docs/AUTOMATION.md": {
+          "oid": "26a34346b57ad78600f17cf0900c28ba945e46bf",
+          "size": 9281
+        },
+        "docs/BRANCH_REPORT.md": {
+          "oid": "f1fe0d8a6c95f762002bcff95a083e464ff2f62b",
+          "size": 10570
+        },
+        "docs/CHANGELOG.md": {
+          "oid": "3774c2e07861fcfbcdf73a81996c1ab3a7b1d1e5",
+          "size": 1285
+        },
+        "docs/DECISIONS.md": {
+          "oid": "0a3e5b026f8ec59ca1b192f85e086b9514275a9c",
+          "size": 1242
+        },
+        "docs/ERROR_LOG.md": {
+          "oid": "ef79f396dd8e794db33ecec8592a379da41d33e3",
+          "size": 478
+        },
+        "docs/FINAL_REPORT.md": {
+          "oid": "531bb7680adf21699083e2a55e95b2d9e3bbb541",
+          "size": 6002
+        },
+        "docs/KNOWLEDGE.md": {
+          "oid": "c6df7a653eeee83aea7263fb05d4c52b5d10030a",
+          "size": 1091
+        },
+        "docs/PROJECT_SUMMARY.md": {
+          "oid": "6d87753019491d994a7ff0500d42907d9eb4a305",
+          "size": 1991
+        },
+        "docs/TEST_REPORT.md": {
+          "oid": "3ca222ccc2290adb904baf84be04a75913110b39",
+          "size": 830
+        },
+        "docs/TODO.md": {
+          "oid": "7d3e6026408874a7977710c32386c50e3ef752a0",
+          "size": 2437
+        },
+        "docs/WORKING_SUMMARY.md": {
+          "oid": "855f07d58e57d2c7413e960b7cef833665958489",
+          "size": 725
+        },
+        "docs/archive/FINAL_REPORT.local-2026-12-10.md": {
+          "oid": "f3e1b72928075e63cee77727434112d00383fa27",
+          "size": 8242
+        },
+        "docs/archive/FINAL_REPORT.local-2026-12-10.original.txt": {
+          "oid": "b74e075e4bf03990030e915d5f1541353cab7cbb",
+          "size": 8200
+        },
+        "docs/archive/README.initial.md": {
+          "oid": "9ce10458fca584f1741226e748dd63f87a40ce12",
+          "size": 74
+        },
+        "docs/archive/final-verification.local.json": {
+          "oid": "a3be86a4c11cf8a174128f92e9637ca6209ccc04",
+          "size": 1692
+        },
+        "docs/archive/remote-safety.before-publish.json": {
+          "oid": "5b5fcb7d0f3dbb1448fa560abc419d45f3d390c1",
+          "size": 2391
+        },
+        "docs/daily/2026-12-10.md": {
+          "oid": "0e5bd7ff69e8ca5a2269297ef6a03d47e114886a",
+          "size": 515
+        },
+        "docs/evidence/README.preview.html": {
+          "oid": "fdb41e1be774c6f690d8c67e5273ccc1f27c4e78",
+          "size": 10170
+        },
+        "docs/evidence/actions-48554471586.log": {
+          "oid": "97e14ea0fa0c799441a388ddfb9bab45020fa137",
+          "size": 37677
+        },
+        "docs/evidence/actions-48554611041.log": {
+          "oid": "fdf932b9b8ae9453444ccc7a36c91cf5c6681141",
+          "size": 37672
+        },
+        "docs/evidence/dashboard-desktop-dark.png": {
+          "oid": "0ac69875fd79ab3f919b887e338898ad7efd0db9",
+          "size": 214578
+        },
+        "docs/evidence/dashboard-desktop-light.png": {
+          "oid": "9c84f0c87a192be40e809b7dd87640bd85f7a14d",
+          "size": 213827
+        },
+        "docs/evidence/dashboard-light.png": {
+          "oid": "9755a1c567c7e18a4c6dca01dd7e5719d0a363cb",
+          "size": 132941
+        },
+        "docs/evidence/dashboard-mobile-dark.png": {
+          "oid": "8d4fdddef0540520f328f03fd5d60b4bc4abb0d1",
+          "size": 181870
+        },
+        "docs/evidence/dashboard-mobile-light.png": {
+          "oid": "135c20b2a84e92b92a2fa66e23cd5d353b9883f0",
+          "size": 180528
+        },
+        "docs/evidence/dashboard.json": {
+          "oid": "e9d18a07e271288d9294313ec90bfc9996987492",
+          "size": 469
+        },
+        "docs/evidence/file-manifest.json": {
+          "oid": "74d7e232008de7314b468945a389b53bdaa69708",
+          "size": 3053
+        },
+        "docs/evidence/final-verification.json": {
+          "oid": "1b5a7032fb0b6e18df306b2e3a25c2d16d73daec",
+          "size": 1732
+        },
+        "docs/evidence/github-actions.json": {
+          "oid": "d2cd27a2ef72bfcbfc248225b81ba434052e670e",
+          "size": 10835
+        },
+        "docs/evidence/github-desktop-dark.png": {
+          "oid": "df0eabf083aae726ee95119d4a8f1a1180c2ece3",
+          "size": 281155
+        },
+        "docs/evidence/github-desktop-light.png": {
+          "oid": "515a5e9a97ab76ad3dd6177a1eeeaa459a48f743",
+          "size": 281476
+        },
+        "docs/evidence/github-mobile-dark.png": {
+          "oid": "3d0a74f502e4a5b31c9f65e26062d188d4a38236",
+          "size": 256582
+        },
+        "docs/evidence/github-publication.json": {
+          "oid": "4eac7bcf30f07831330eab3ede5c3dc216848463",
+          "size": 20365
+        },
+        "docs/evidence/pre-push.json": {
+          "oid": "5503744136bf3b9df8680df587f45854101e6cd0",
+          "size": 943
+        },
+        "docs/evidence/remote-before.json": {
+          "oid": "28a6f76485055b3a35b8ccb59c20cd639eaa64d5",
+          "size": 736
+        },
+        "docs/evidence/remote-safety.json": {
+          "oid": "d1e130236a890e5267ce673287737746c2c011ac",
+          "size": 1611
+        },
+        "docs/evidence/state.json": {
+          "oid": "65e1e4e893bb0bcd17c2cedce2c6ad953e47d751",
+          "size": 17679
+        },
+        "docs/evidence/tasks.json": {
+          "oid": "f62f585ec5bdc745aeb0d3dec8e57a1d78ccdb22",
+          "size": 3726
+        },
+        "docs/evidence/tests-20261210-220402.txt": {
+          "oid": "1ffbfe54cd1baa5ca45deff27d865cb47bf90d73",
+          "size": 2280
+        },
+        "docs/evidence/tests-20261210-220514.txt": {
+          "oid": "67a0464cb6edb0176303d7c21e432f7fd8120d24",
+          "size": 2554
+        },
+        "docs/evidence/tests-20261210-220820.txt": {
+          "oid": "ea6789975a07829cfbac1b6755697ecd07d079ed",
+          "size": 2554
+        },
+        "docs/evidence/tests-20261210-220926.txt": {
+          "oid": "2391d1a7d519d91e79e196d426183900e869857d",
+          "size": 2554
+        },
+        "docs/evidence/tests-20261210-221449.txt": {
+          "oid": "e49fa6966e8bb1588ace43bcee2c30aed8c4a9c6",
+          "size": 2554
+        },
+        "docs/evidence/tests-20261210-221535.txt": {
+          "oid": "76564a140aa6ea25ace5a34720a28cacbd61d7f1",
+          "size": 2554
+        },
+        "docs/evidence/tests-20261210-222112.txt": {
+          "oid": "5bd8fdcc434bf4927e823bd552e2422ebff1d501",
+          "size": 2554
+        },
+        "docs/evidence/visual-review.json": {
+          "oid": "ce406d8c772d450d365edeee2916ad2c5e17b0a2",
+          "size": 7627
+        },
+        "docs/raw/IMPLEMENTATION.md": {
+          "oid": "fcc5626ea293e77541643bece26d04e16632b4a8",
+          "size": 2619
+        },
+        "docs/raw/PUBLISH_APPROVAL.md": {
+          "oid": "fda73f4ec4317ecb128c033e26ca30df7e739acc",
+          "size": 1459
+        },
+        "scripts/config.json": {
+          "oid": "6366575dd22753fa63008419261359017c84d07e",
+          "size": 212
+        },
+        "scripts/control.py": {
+          "oid": "6fb3846e359e552a86f1f6b0eb41ba8b1516106b",
+          "size": 25819
+        },
+        "scripts/dashboard.py": {
+          "oid": "1ba91a0c97392b5b27ed93a4bdebf839fc5715aa",
+          "size": 19174
+        },
+        "scripts/install-local-guards.ps1": {
+          "oid": "4c0ec6151d37131fdefa5cba007f8ce980095392",
+          "size": 592
+        },
+        "scripts/run-scheduled.ps1": {
+          "oid": "f21d9f24c9f2135c1aaba209b1bd385b0d37acc2",
+          "size": 267
+        },
+        "scripts/scheduled_run.py": {
+          "oid": "6d1bf956ee55f1987f1fe7050a98df890110e99a",
+          "size": 2546
+        },
+        "tests/test_control.py": {
+          "oid": "6509ec478672a5ab9ca6375c4753a5dc1c913df7",
+          "size": 18327
+        }
+      },
+      "file_results": {
+        "scripts/config.json": {
+          "checked_at": "2026-12-10T22:56:43+09:00",
+          "findings": [],
+          "oid": "6366575dd22753fa63008419261359017c84d07e",
+          "references": []
+        },
+        "scripts/control.py": {
+          "checked_at": "2026-12-10T22:56:43+09:00",
+          "findings": [],
+          "oid": "6fb3846e359e552a86f1f6b0eb41ba8b1516106b",
+          "references": []
+        },
+        "scripts/dashboard.py": {
+          "checked_at": "2026-12-10T22:56:43+09:00",
+          "findings": [],
+          "oid": "1ba91a0c97392b5b27ed93a4bdebf839fc5715aa",
+          "references": []
+        },
+        "scripts/install-local-guards.ps1": {
+          "checked_at": "2026-12-10T22:56:43+09:00",
+          "findings": [],
+          "oid": "4c0ec6151d37131fdefa5cba007f8ce980095392",
+          "references": []
+        },
+        "scripts/run-scheduled.ps1": {
+          "checked_at": "2026-12-10T22:56:43+09:00",
+          "findings": [],
+          "oid": "f21d9f24c9f2135c1aaba209b1bd385b0d37acc2",
+          "references": []
+        },
+        "scripts/scheduled_run.py": {
+          "checked_at": "2026-12-10T22:56:43+09:00",
+          "findings": [],
+          "oid": "6d1bf956ee55f1987f1fe7050a98df890110e99a",
+          "references": []
+        },
+        "tests/test_control.py": {
+          "checked_at": "2026-12-10T22:56:43+09:00",
+          "findings": [],
+          "oid": "6509ec478672a5ab9ca6375c4753a5dc1c913df7",
+          "references": []
+        }
+      },
+      "files": 78,
+      "possible_conflicts": [],
+      "previous_sha": "d508027194d91ece150edc1662d65bb2cc7ffd74",
+      "sha": "bd41be8e114424d40affd5577a47839ae8117d5c",
+      "signature": "7b5e7706cf270532ed52e7f627ba08f974ee223743d4f5cdea0bdce08d25b54e",
+      "skipped": [],
+      "status": "static-clean",
+      "unverified": [
+        "팀원 코드 실행·빌드·타입 검사",
+        "오프라인 목록 밖 취약점",
+        "의미 기반 중복",
+        "런타임 병합 호환성"
+      ]
+    },
+    "조예지": {
+      "changed_files": [],
+      "checked_at": "2026-12-10T22:56:43+09:00",
+      "checks": {
+        "advisory_versions": 0,
+        "conflict_markers": 0,
+        "dependency_manifests": 0,
+        "dependency_policy": 0,
+        "duplicate_files": 0,
+        "js_ts_syntax": 0,
+        "json_syntax": 0,
+        "python_syntax": 0,
+        "relative_imports": 0,
+        "security_patterns": 0
+      },
+      "code_files": 0,
+      "commit": "Initial commit",
+      "coverage": {
+        "analyzed_files": [],
+        "bytes_read": 0,
+        "deleted_files": [],
+        "generated_excluded": 0,
+        "renamed_files": {},
+        "reused_files": [],
+        "strategy": "full"
+      },
+      "file_blobs": {
+        "README.md": {
+          "oid": "9ce10458fca584f1741226e748dd63f87a40ce12",
+          "size": 74
+        }
+      },
+      "file_results": {},
+      "files": 1,
+      "possible_conflicts": [],
+      "previous_sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "signature": "7b5e7706cf270532ed52e7f627ba08f974ee223743d4f5cdea0bdce08d25b54e",
+      "skipped": [],
+      "status": "no-code",
+      "unverified": [
+        "팀원 코드 실행·빌드·타입 검사",
+        "오프라인 목록 밖 취약점",
+        "의미 기반 중복",
+        "런타임 병합 호환성"
+      ]
+    }
+  },
+  "conflicts": {
+    "박경은\u0000박윤우": {
+      "branches": [
+        "박경은",
+        "박윤우"
+      ],
+      "checked_at": "2026-12-10T22:56:45+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "박경은\u0000백수민": {
+      "branches": [
+        "박경은",
+        "백수민"
+      ],
+      "checked_at": "2026-12-10T22:56:45+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "박경은\u0000변지현": {
+      "branches": [
+        "박경은",
+        "변지현"
+      ],
+      "checked_at": "2026-12-10T22:56:45+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "박경은\u0000신선혜": {
+      "branches": [
+        "박경은",
+        "신선혜"
+      ],
+      "checked_at": "2026-12-10T22:56:45+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "박경은\u0000안지민": {
+      "branches": [
+        "박경은",
+        "안지민"
+      ],
+      "checked_at": "2026-12-10T22:56:45+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "박경은\u0000이가흔": {
+      "branches": [
+        "박경은",
+        "이가흔"
+      ],
+      "checked_at": "2026-12-10T22:56:45+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "박경은\u0000장경준선배": {
+      "base": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "branches": [
+        "박경은",
+        "장경준선배"
+      ],
+      "checked_at": "2026-12-10T22:56:45+09:00",
+      "method": "isolated-git-merge-tree",
+      "paths": [],
+      "runtime_compatibility": "unverified",
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "bd41be8e114424d40affd5577a47839ae8117d5c"
+      ],
+      "status": "clean-text-merge"
+    },
+    "박경은\u0000조예지": {
+      "branches": [
+        "박경은",
+        "조예지"
+      ],
+      "checked_at": "2026-12-10T22:56:45+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "박윤우\u0000백수민": {
+      "branches": [
+        "박윤우",
+        "백수민"
+      ],
+      "checked_at": "2026-12-10T22:56:45+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "박윤우\u0000변지현": {
+      "branches": [
+        "박윤우",
+        "변지현"
+      ],
+      "checked_at": "2026-12-10T22:56:45+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "박윤우\u0000신선혜": {
+      "branches": [
+        "박윤우",
+        "신선혜"
+      ],
+      "checked_at": "2026-12-10T22:56:45+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "박윤우\u0000안지민": {
+      "branches": [
+        "박윤우",
+        "안지민"
+      ],
+      "checked_at": "2026-12-10T22:56:45+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "박윤우\u0000이가흔": {
+      "branches": [
+        "박윤우",
+        "이가흔"
+      ],
+      "checked_at": "2026-12-10T22:56:45+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "박윤우\u0000장경준선배": {
+      "base": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "branches": [
+        "박윤우",
+        "장경준선배"
+      ],
+      "checked_at": "2026-12-10T22:56:46+09:00",
+      "method": "isolated-git-merge-tree",
+      "paths": [],
+      "runtime_compatibility": "unverified",
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "bd41be8e114424d40affd5577a47839ae8117d5c"
+      ],
+      "status": "clean-text-merge"
+    },
+    "박윤우\u0000조예지": {
+      "branches": [
+        "박윤우",
+        "조예지"
+      ],
+      "checked_at": "2026-12-10T22:56:46+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "백수민\u0000변지현": {
+      "branches": [
+        "백수민",
+        "변지현"
+      ],
+      "checked_at": "2026-12-10T22:56:46+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "백수민\u0000신선혜": {
+      "branches": [
+        "백수민",
+        "신선혜"
+      ],
+      "checked_at": "2026-12-10T22:56:46+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "백수민\u0000안지민": {
+      "branches": [
+        "백수민",
+        "안지민"
+      ],
+      "checked_at": "2026-12-10T22:56:46+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "백수민\u0000이가흔": {
+      "branches": [
+        "백수민",
+        "이가흔"
+      ],
+      "checked_at": "2026-12-10T22:56:46+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "백수민\u0000장경준선배": {
+      "base": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "branches": [
+        "백수민",
+        "장경준선배"
+      ],
+      "checked_at": "2026-12-10T22:56:46+09:00",
+      "method": "isolated-git-merge-tree",
+      "paths": [],
+      "runtime_compatibility": "unverified",
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "bd41be8e114424d40affd5577a47839ae8117d5c"
+      ],
+      "status": "clean-text-merge"
+    },
+    "백수민\u0000조예지": {
+      "branches": [
+        "백수민",
+        "조예지"
+      ],
+      "checked_at": "2026-12-10T22:56:46+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "변지현\u0000신선혜": {
+      "branches": [
+        "변지현",
+        "신선혜"
+      ],
+      "checked_at": "2026-12-10T22:56:46+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "변지현\u0000안지민": {
+      "branches": [
+        "변지현",
+        "안지민"
+      ],
+      "checked_at": "2026-12-10T22:56:46+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "변지현\u0000이가흔": {
+      "branches": [
+        "변지현",
+        "이가흔"
+      ],
+      "checked_at": "2026-12-10T22:56:46+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "변지현\u0000장경준선배": {
+      "base": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "branches": [
+        "변지현",
+        "장경준선배"
+      ],
+      "checked_at": "2026-12-10T22:56:46+09:00",
+      "method": "isolated-git-merge-tree",
+      "paths": [],
+      "runtime_compatibility": "unverified",
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "bd41be8e114424d40affd5577a47839ae8117d5c"
+      ],
+      "status": "clean-text-merge"
+    },
+    "변지현\u0000조예지": {
+      "branches": [
+        "변지현",
+        "조예지"
+      ],
+      "checked_at": "2026-12-10T22:56:46+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "신선혜\u0000안지민": {
+      "branches": [
+        "신선혜",
+        "안지민"
+      ],
+      "checked_at": "2026-12-10T22:56:46+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "신선혜\u0000이가흔": {
+      "branches": [
+        "신선혜",
+        "이가흔"
+      ],
+      "checked_at": "2026-12-10T22:56:46+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "신선혜\u0000장경준선배": {
+      "base": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "branches": [
+        "신선혜",
+        "장경준선배"
+      ],
+      "checked_at": "2026-12-10T22:56:46+09:00",
+      "method": "isolated-git-merge-tree",
+      "paths": [],
+      "runtime_compatibility": "unverified",
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "bd41be8e114424d40affd5577a47839ae8117d5c"
+      ],
+      "status": "clean-text-merge"
+    },
+    "신선혜\u0000조예지": {
+      "branches": [
+        "신선혜",
+        "조예지"
+      ],
+      "checked_at": "2026-12-10T22:56:46+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "안지민\u0000이가흔": {
+      "branches": [
+        "안지민",
+        "이가흔"
+      ],
+      "checked_at": "2026-12-10T22:56:46+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "안지민\u0000장경준선배": {
+      "base": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "branches": [
+        "안지민",
+        "장경준선배"
+      ],
+      "checked_at": "2026-12-10T22:56:46+09:00",
+      "method": "isolated-git-merge-tree",
+      "paths": [],
+      "runtime_compatibility": "unverified",
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "bd41be8e114424d40affd5577a47839ae8117d5c"
+      ],
+      "status": "clean-text-merge"
+    },
+    "안지민\u0000조예지": {
+      "branches": [
+        "안지민",
+        "조예지"
+      ],
+      "checked_at": "2026-12-10T22:56:46+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "이가흔\u0000장경준선배": {
+      "base": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "branches": [
+        "이가흔",
+        "장경준선배"
+      ],
+      "checked_at": "2026-12-10T22:56:47+09:00",
+      "method": "isolated-git-merge-tree",
+      "paths": [],
+      "runtime_compatibility": "unverified",
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "bd41be8e114424d40affd5577a47839ae8117d5c"
+      ],
+      "status": "clean-text-merge"
+    },
+    "이가흔\u0000조예지": {
+      "branches": [
+        "이가흔",
+        "조예지"
+      ],
+      "checked_at": "2026-12-10T22:56:47+09:00",
+      "method": "identical-commit",
+      "paths": [],
+      "shas": [
+        "206709f2221b00d024949db2b7a4daf9500948bb",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "identical"
+    },
+    "장경준선배\u0000조예지": {
+      "base": "206709f2221b00d024949db2b7a4daf9500948bb",
+      "branches": [
+        "장경준선배",
+        "조예지"
+      ],
+      "checked_at": "2026-12-10T22:56:47+09:00",
+      "method": "isolated-git-merge-tree",
+      "paths": [],
+      "runtime_compatibility": "unverified",
+      "shas": [
+        "bd41be8e114424d40affd5577a47839ae8117d5c",
+        "206709f2221b00d024949db2b7a4daf9500948bb"
+      ],
+      "status": "clean-text-merge"
+    }
+  },
+  "deployment": {
+    "actions": {
+      "manual_run_url": "https://github.com/parksunsu0113/MyStyle/actions/runs/48554611041",
+      "run_id": 48554471586,
+      "run_url": "https://github.com/parksunsu0113/MyStyle/actions/runs/48554471586",
+      "status": "success",
+      "verified_sha": "d508027194d91ece150edc1662d65bb2cc7ffd74"
+    },
+    "publication": "published",
+    "published_sha": "d508027194d91ece150edc1662d65bb2cc7ffd74",
+    "remote_preview_verified": true,
+    "schedule": {
+      "cron_utc": "0 0,9 * * *",
+      "default_branch": "main",
+      "reason": "schedule requires workflow on default branch; main changes prohibited",
+      "status": "blocked-default-branch"
+    }
+  },
+  "events": [
+    {
+      "actor": "AI",
+      "at": "2026-12-10T22:03:24+09:00",
+      "message": "지정 브랜치에서 로컬 관제센터 구현; 원격 소스 실행 경로 없음"
+    },
+    {
+      "actor": "script",
+      "at": "2026-12-10T22:03:27+09:00",
+      "message": "원격 정적 검사 10개 / 동일 커밋 재사용 0개"
+    },
+    {
+      "actor": "script",
+      "at": "2026-12-10T22:04:02+09:00",
+      "message": "자동화 자체 테스트 종료 코드 0"
+    },
+    {
+      "actor": "script",
+      "at": "2026-12-10T22:04:04+09:00",
+      "message": "원격 정적 검사 0개 / 동일 커밋 재사용 1개"
+    },
+    {
+      "actor": "script",
+      "at": "2026-12-10T22:05:14+09:00",
+      "message": "자동화 자체 테스트 종료 코드 0"
+    },
+    {
+      "actor": "script",
+      "at": "2026-12-10T22:08:20+09:00",
+      "message": "자동화 자체 테스트 종료 코드 0"
+    },
+    {
+      "actor": "AI",
+      "at": "2026-12-10T22:08:34+09:00",
+      "message": "로컬 구현·34개 자체 테스트·4개 화면 검수·원격 SHA 불변 확인; 원격 반영 및 runner 연결 대기"
+    },
+    {
+      "actor": "script",
+      "at": "2026-12-10T22:09:26+09:00",
+      "message": "자동화 자체 테스트 종료 코드 0"
+    },
+    {
+      "actor": "AI",
+      "at": "2026-12-10T22:13:22+09:00",
+      "message": "사용자 원격 반영 승인 확인; 지정 브랜치 게시와 Actions 실제 실행 검증 시작"
+    },
+    {
+      "actor": "script",
+      "at": "2026-12-10T22:14:49+09:00",
+      "message": "자동화 자체 테스트 종료 코드 0"
+    },
+    {
+      "actor": "script",
+      "at": "2026-12-10T22:15:35+09:00",
+      "message": "자동화 자체 테스트 종료 코드 0"
+    },
+    {
+      "actor": "script",
+      "at": "2026-12-10T22:18:55+09:00",
+      "message": "원격 정적 검사 1개 / 동일 커밋 재사용 9개"
+    },
+    {
+      "actor": "AI",
+      "at": "2026-12-10T22:19:24+09:00",
+      "message": "원본 지정 branch push·Actions push/수동 실행 성공·GitHub README/SVG 게시 확인; main·팀원 SHA 불변"
+    },
+    {
+      "actor": "script",
+      "at": "2026-12-10T22:21:12+09:00",
+      "message": "자동화 자체 테스트 종료 코드 0"
+    },
+    {
+      "actor": "AI",
+      "at": "2026-12-10T22:39:17+09:00",
+      "message": "V2 로컬 개선 시작; main·팀원 branch와 원격 반영 금지 유지"
+    },
+    {
+      "actor": "script",
+      "at": "2026-12-10T22:56:47+09:00",
+      "message": "V2 원격 정적 검사 10개 / SHA 재사용 0개; 팀원 코드 실행 없음"
+    },
+    {
+      "actor": "script",
+      "at": "2026-12-10T22:57:46+09:00",
+      "message": "V2 원격 정적 검사 0개 / SHA 재사용 10개; 팀원 코드 실행 없음"
+    },
+    {
+      "actor": "script",
+      "at": "2026-12-10T23:20:58+09:00",
+      "message": "자동화 자체 테스트 종료 코드 0"
+    }
+  ],
+  "findings": [],
+  "inventory_at": "2026-12-10T22:57:44+09:00",
+  "remote_audits": [],
+  "remote_heads": {
+    "main": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "박경은": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "박윤우": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "백수민": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "변지현": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "신선혜": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "안지민": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "이가흔": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "장경준선배": "bd41be8e114424d40affd5577a47839ae8117d5c",
+    "조예지": "206709f2221b00d024949db2b7a4daf9500948bb"
+  },
+  "rendered_at": "2026-12-10T22:57:46+09:00",
+  "runs": [
+    {
+      "cached": [],
+      "checked": [
+        "main",
+        "박경은",
+        "박윤우",
+        "백수민",
+        "변지현",
+        "신선혜",
+        "안지민",
+        "이가흔",
+        "장경준선배",
+        "조예지"
+      ],
+      "finished_at": "2026-12-10T22:03:27+09:00",
+      "mode": "static-only",
+      "source": "real-remote",
+      "started_at": "2026-12-10T22:03:24+09:00",
+      "status": "success"
+    },
+    {
+      "cached": [
+        "박경은"
+      ],
+      "checked": [],
+      "finished_at": "2026-12-10T22:04:04+09:00",
+      "mode": "static-only",
+      "source": "real-remote",
+      "started_at": "2026-12-10T22:04:03+09:00",
+      "status": "success"
+    },
+    {
+      "cached": [
+        "main",
+        "박경은",
+        "박윤우",
+        "백수민",
+        "변지현",
+        "신선혜",
+        "안지민",
+        "이가흔",
+        "조예지"
+      ],
+      "checked": [
+        "장경준선배"
+      ],
+      "finished_at": "2026-12-10T22:18:55+09:00",
+      "mode": "static-only",
+      "source": "real-remote",
+      "started_at": "2026-12-10T22:18:53+09:00",
+      "status": "success"
+    },
+    {
+      "cached": [],
+      "checked": [
+        "main",
+        "박경은",
+        "박윤우",
+        "백수민",
+        "변지현",
+        "신선혜",
+        "안지민",
+        "이가흔",
+        "장경준선배",
+        "조예지"
+      ],
+      "file_coverage": {
+        "main": {
+          "analyzed_files": [],
+          "bytes_read": 0,
+          "deleted_files": [],
+          "generated_excluded": 0,
+          "renamed_files": {},
+          "reused_files": [],
+          "strategy": "full"
+        },
+        "박경은": {
+          "analyzed_files": [],
+          "bytes_read": 0,
+          "deleted_files": [],
+          "generated_excluded": 0,
+          "renamed_files": {},
+          "reused_files": [],
+          "strategy": "full"
+        },
+        "박윤우": {
+          "analyzed_files": [],
+          "bytes_read": 0,
+          "deleted_files": [],
+          "generated_excluded": 0,
+          "renamed_files": {},
+          "reused_files": [],
+          "strategy": "full"
+        },
+        "백수민": {
+          "analyzed_files": [],
+          "bytes_read": 0,
+          "deleted_files": [],
+          "generated_excluded": 0,
+          "renamed_files": {},
+          "reused_files": [],
+          "strategy": "full"
+        },
+        "변지현": {
+          "analyzed_files": [],
+          "bytes_read": 0,
+          "deleted_files": [],
+          "generated_excluded": 0,
+          "renamed_files": {},
+          "reused_files": [],
+          "strategy": "full"
+        },
+        "신선혜": {
+          "analyzed_files": [],
+          "bytes_read": 0,
+          "deleted_files": [],
+          "generated_excluded": 0,
+          "renamed_files": {},
+          "reused_files": [],
+          "strategy": "full"
+        },
+        "안지민": {
+          "analyzed_files": [],
+          "bytes_read": 0,
+          "deleted_files": [],
+          "generated_excluded": 0,
+          "renamed_files": {},
+          "reused_files": [],
+          "strategy": "full"
+        },
+        "이가흔": {
+          "analyzed_files": [],
+          "bytes_read": 0,
+          "deleted_files": [],
+          "generated_excluded": 0,
+          "renamed_files": {},
+          "reused_files": [],
+          "strategy": "full"
+        },
+        "장경준선배": {
+          "analyzed_files": [
+            "scripts/config.json",
+            "scripts/control.py",
+            "scripts/dashboard.py",
+            "scripts/install-local-guards.ps1",
+            "scripts/run-scheduled.ps1",
+            "scripts/scheduled_run.py",
+            "tests/test_control.py"
+          ],
+          "bytes_read": 66937,
+          "deleted_files": [],
+          "generated_excluded": 50,
+          "renamed_files": {},
+          "reused_files": [],
+          "strategy": "full"
+        },
+        "조예지": {
+          "analyzed_files": [],
+          "bytes_read": 0,
+          "deleted_files": [],
+          "generated_excluded": 0,
+          "renamed_files": {},
+          "reused_files": [],
+          "strategy": "full"
+        }
+      },
+      "finished_at": "2026-12-10T22:56:47+09:00",
+      "mode": "static-only-v2",
+      "source": "real-remote",
+      "started_at": "2026-12-10T22:56:43+09:00",
+      "status": "success"
+    },
+    {
+      "cached": [
+        "main",
+        "박경은",
+        "박윤우",
+        "백수민",
+        "변지현",
+        "신선혜",
+        "안지민",
+        "이가흔",
+        "장경준선배",
+        "조예지"
+      ],
+      "checked": [],
+      "file_coverage": {},
+      "finished_at": "2026-12-10T22:57:46+09:00",
+      "mode": "static-only-v2",
+      "source": "real-remote",
+      "started_at": "2026-12-10T22:57:44+09:00",
+      "status": "success"
+    }
+  ],
+  "schema": 2,
+  "tests": {
+    "at": "2026-12-10T23:20:58+09:00",
+    "command": "python -m unittest discover -s tests -v",
+    "count": 70,
+    "evidence": "docs/evidence/tests-20261210-232058.txt",
+    "returncode": 0,
+    "scope": "격리 fixture·자동화 자체 테스트; 팀원 코드 실행 아님"
+  },
+  "v2": {
+    "external_runner_created": false,
+    "remote_push_approved": false,
+    "status": "local-work-in-progress"
+  }
+}

@@ -1,7 +1,7 @@
 # 작업 목록
 
 <!-- CONTROL:CENTER:START -->
-갱신: 2026-12-10T22:22:10+09:00
+갱신: 2026-12-11T13:45:27+09:00
 
 | ID | 우선순위 | 상태 | 작업 | 근거·조건 |
 | --- | --- | --- | --- | --- |
@@ -24,4 +24,22 @@
 | T17 | P1 | 완료 | 지정 브랜치 GitHub Actions 실제 실행 검증 | docs/evidence/github-actions.json, docs/evidence/github-publication.json |
 | T18 | P1 | 완료 | 원본 GitHub README·SVG 게시 검증 | docs/evidence/github-actions.json, docs/evidence/github-publication.json |
 | T19 | P1 | 완료 | 게시 후 main·팀원 SHA 불변 검증 | docs/evidence/github-actions.json, docs/evidence/github-publication.json |
+| V2-01 | P1 | 완료 | KST 예약·누락 복구 엔진 (상시 연결은 T16 대기) | docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py |
+| V2-02 | P1 | 완료 | README·SVG 자동 게시 경로 (기본 비활성) | docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py |
+| V2-03 | P1 | 완료 | 영구 상태·오류 이력 | docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py |
+| V2-04 | P1 | 완료 | 실패 재시도 및 원인 | docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py |
+| V2-05 | P1 | 완료 | JS·TS 문법 | docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py |
+| V2-06 | P1 | 완료 | 파일 단위 증분 검사 | docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py |
+| V2-07 | P1 | 완료 | 심각도·우선순위 | docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py |
+| V2-08 | P1 | 완료 | 팀원 실제 충돌 분석 | docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py |
+| V2-09 | P1 | 완료 | 보안·의존성 강화 | docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py |
+| V2-10 | P1 | 완료 | 오류 위치 이동 추적 | docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py |
+| V2-11 | P1 | 완료 | branch 수명 변화 | docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py |
+| V2-12 | P1 | 완료 | 문서 생성 rollback | docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py |
+| V2-13 | P1 | 완료 | 신규 회귀 테스트 | docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py |
+| V2-14 | P1 | 완료 | 자동 커밋 루프 방지 | docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py |
+| V2-15 | P2 | 진행 | V2 원격 반영·자동 게시 활성화 승인 | docs/raw/TEAM_SCAN_APPROVAL.md — current one-time publication approved |
+| SCAN-01 | P1 | 완료 | 최신 원격 전체 재검사·실제 기능/의존성 검토 | docs/TEAM_INSPECTION.md; tests/test_team_inspection.py |
+| SCAN-02 | P1 | 완료 | 공통 조상·선언 파일·Bun·생성 타입 회귀 검증 | docs/TEAM_INSPECTION.md; tests/test_team_inspection.py |
+| SCAN-03 | P1 | 진행 | 승인된 원본 반영·GitHub 화면·Actions·SHA 검수 | docs/TEAM_INSPECTION.md; tests/test_team_inspection.py |
 <!-- CONTROL:CENTER:END -->

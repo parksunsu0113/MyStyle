@@ -1,0 +1,71 @@
+{
+  "at": "2026-12-10T23:24:30+09:00",
+  "baseline_commit": "bd41be8e114424d40affd5577a47839ae8117d5c",
+  "svg_files": [
+    {
+      "file": "branches-dark.svg",
+      "layout_and_style_preserved": true
+    },
+    {
+      "file": "branches-light.svg",
+      "layout_and_style_preserved": true
+    },
+    {
+      "file": "findings-dark.svg",
+      "layout_and_style_preserved": true
+    },
+    {
+      "file": "findings-light.svg",
+      "layout_and_style_preserved": true
+    },
+    {
+      "file": "history-dark.svg",
+      "layout_and_style_preserved": true
+    },
+    {
+      "file": "history-light.svg",
+      "layout_and_style_preserved": true
+    },
+    {
+      "file": "progress-dark.svg",
+      "layout_and_style_preserved": true
+    },
+    {
+      "file": "progress-light.svg",
+      "layout_and_style_preserved": true
+    },
+    {
+      "file": "runner-dark.svg",
+      "layout_and_style_preserved": true
+    },
+    {
+      "file": "runner-light.svg",
+      "layout_and_style_preserved": true
+    },
+    {
+      "file": "runs-dark.svg",
+      "layout_and_style_preserved": true
+    },
+    {
+      "file": "runs-light.svg",
+      "layout_and_style_preserved": true
+    },
+    {
+      "file": "tasks-dark.svg",
+      "layout_and_style_preserved": true
+    },
+    {
+      "file": "tasks-light.svg",
+      "layout_and_style_preserved": true
+    },
+    {
+      "file": "tests-dark.svg",
+      "layout_and_style_preserved": true
+    },
+    {
+      "file": "tests-light.svg",
+      "layout_and_style_preserved": true
+    }
+  ],
+  "svg_picture_table_functions_unchanged": true
+}

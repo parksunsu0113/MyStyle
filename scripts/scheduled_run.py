@@ -53,7 +53,13 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
     try:
-        raise SystemExit(main())
+        # Keep main()/due_slot() as the V1 Python API for existing callers/tests.
+        # The supported executable entry point uses durable V2 catch-up semantics.
+        from schedule_v2 import run_due
+        guard(ROOT)
+        result = run_due(ROOT, configuration(ROOT))
+        print(__import__('json').dumps(result, ensure_ascii=False, indent=2))
+        raise SystemExit(0)
     except Exception as error:
         try:
             guard(ROOT)

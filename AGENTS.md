@@ -41,6 +41,18 @@
 - 커밋·push를 자동 생성하지 않는다. 로컬 hook은 우회 가능하므로 GitHub 서버 보호와 혼동하지 않는다.
 - 2026-12-10 후속 사용자 승인은 현재 관제센터 결과와 Actions 구성을 원본 장경준선배에 반영하는 범위다. 기록은 docs/raw/PUBLISH_APPROVAL.md. 현재 workflow는 읽기·artifact 저장만 수행하고 자동 commit/push하지 않는다. 향후 임의 변경에 대한 무기한 push 승인은 아니다.
 
+## V2 현재 승인 경계
+
+2026-12-11 후속 승인: 현재 V2 구현과 실제 팀원 코드 전체 재검사 결과를 원본 장경준선배에만 일반 Push한다. 아래 12/10의 미게시 제약은 이번 단발 반영에 한해 해제됐다. main·팀원 branch 수정, 강제 Push, Issue·PR·Merge는 계속 금지다. 상시 자동 Push·외부 환경 생성은 승인받지 않았다. remote_publish_enabled=false를 유지한다. 기록은 docs/raw/TEAM_SCAN_APPROVAL.md 참조.
+
+- V2는 로컬 구현·테스트만 승인됐다. 이전 V1 게시 승인을 재사용하지 않는다. V2 Push·Issue·PR·Merge·외부 실행 환경 생성은 승인 전 금지한다.
+- `remote_publish_enabled=false`를 유지한다. publisher의 plan/export는 로컬 작업이며 publish는 설정 활성화와 정확한 source SHA 승인이 모두 있어야 한다. 현재 작업에서 publish를 실행하지 않는다.
+- GitHub Actions의 V2 파일은 로컬 수정이며 원격 V2 실행은 미검증이다. main 변경 없이 GitHub schedule을 활성화했다고 표시하지 않는다.
+- 영구 원장은 docs/evidence/state.json, schedule.json 및 history/다. history는 append-only이며 생성 문서 실패 시에도 실패·재시도 증빙을 보존한다.
+- 렌더링은 persistence.transaction을 통해 수행한다. 원장·README·SVG·요약이 함께 검증돼야 하며 실패·프로세스 중단 시 마지막 정상 생성 파일을 복원한다.
+- 팀원 코드, npm/pip 설치 스크립트, tsconfig plugin, 사용자 지정 merge driver를 실행하지 않는다. 고정 TypeScript 파서와 격리 merge-tree만 사용한다.
+- 기존 테스트 파일은 보존하고 새 회귀 테스트는 tests/test_v2.py에 추가한다. 실제 팀원 검사, fixture 검증, 로컬 V2 변경과 원격 V1 기록을 구분한다.
+
 ## 명령
 
 ```powershell

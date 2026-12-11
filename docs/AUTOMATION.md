@@ -1,5 +1,39 @@
 # 자동화 실행 및 운영
 
+## V2 로컬 운영 — 원격 반영 및 외부 환경 생성 승인 없음
+
+V2의 현재 구현·검증·한계는 [V2 보고서](V2_REPORT.md)를 기준으로 한다. 아래 V1 게시 이력은 과거 기록이다. 기존 README 레이아웃·색·SVG 모양은 유지한다.
+
+```powershell
+npm ci --prefix scripts/tooling --ignore-scripts --no-audit --no-fund
+python scripts/control.py guard
+python scripts/control.py inspect
+python scripts/control.py verify
+python scripts/control.py render
+python scripts/publisher.py export
+python scripts/publisher.py plan
+```
+
+파서는 scripts/tooling/package-lock.json에 고정된 TypeScript 5.9.3만 로드한다. Node 자식 프로세스에 토큰·NODE_OPTIONS를 전달하지 않고, in-memory CompilerHost에서 syntactic diagnostics만 얻는다. 팀원 tsconfig·plugin·import·설치 스크립트는 실행하거나 로드하지 않는다. 파서가 없거나 실패하면 부분 검사로 표시하고 기존 오류를 해결 처리하지 않는다.
+
+실행 진입점 `python scripts/scheduled_run.py`는 마지막 구간의 10분 이내만 처리하던 V1과 달리 놓친 09시·18시 KST 구간을 복구한다. 상태는 docs/evidence/schedule.json에 저장하며 재시작 뒤에도 완료 구간을 재실행하지 않는다. 초기 이력이 없으면 가장 최근 구간부터 시작한다. 기본 최대 7일·14구간이며, 과거 구간을 과거 시각에 실행했다고 꾸미지 않고 실제 복구 시각의 현재 원격 코드를 한 번 검사해 구간을 묶어 기록한다.
+
+실패는 기본 3회 재시도·지수 지연으로 처리한다. 같은 구간은 누적 6회 실패 시 exhausted가 돼 무한 재시도를 막는다. 수동 복구 시 schedule.json의 해당 항목을 별도 보관하고 attempts/status를 검토한 뒤 명시적으로 재개해야 한다. 한도를 넘는 과거 시각은 unverified_before로 기록하며 자동으로 검사 완료 처리하지 않는다. 현재 상시 runner를 새로 만들거나 예약을 등록하지 않았다.
+
+설정 범위는 scripts/config.json에서 검증한다. `max_files`, `max_blob_bytes`, `max_total_bytes`, `max_conflict_pairs`, `catchup_days`, `max_catchup_slots`, `retry_attempts`, `max_slot_attempts`로 작업량을 제한한다. 한도·파서·merge 제한에 걸린 항목은 부분 검사/미검증이다.
+
+V2는 파일 Git blob OID·검사 정책·import 참조를 캐시한다. 변경 파일과 삭제된 참조의 importer를 다시 검사하고, package/lock/설정 변경 시 관련 검사를 보수적으로 넓힌다. 생성된 docs/evidence·archive·dashboard는 코드 검사 대상에서 제외해 자체 기록이 새 코드 오류를 만드는 순환을 줄인다. 전체 검사 `--rescan`도 유지한다.
+
+오류는 규칙·함수 맥락·문제 줄의 비가역 hash anchor로 기존 ID와 연결하며 위치 이력을 남긴다. Git 파일 rename을 함께 반영한다. 반복되는 동일 문장·대규모 재작성 등 모호한 경우까지 동일성을 보장하지 않는다. 원격 ref에는 rename 식별자가 없으므로 고유 동일 SHA의 삭제/생성 쌍만 rename-candidate로 표시한다.
+
+팀원 쌍은 별도의 로컬 bare 객체 DB와 원본 객체의 읽기 전용 alternate로 `git merge-tree`를 계산한다. 원본 작업 디렉터리를 전환하거나 팀원 코드를 실행하지 않는다. global/system Git 설정·사용자 merge driver·외부 attributes는 읽지 않는다. 실제 텍스트 충돌·add/delete/rename 충돌을 다루지만 실행상 의미 호환성은 검증하지 않는다.
+
+상태는 docs/evidence/history/states에 내용 hash별로 보존하고 attempts/failures/transactions/schedules에 실제 이력을 추가한다. Git에 승인된 결과가 반영되면 다음 Actions checkout이 이 원장을 이어받는다. 승인 전에는 로컬 파일이 영구 원장이며 CI artifact의 14일 보관을 영구 저장이라고 부르지 않는다.
+
+원장·README·SVG·관리 문서는 트랜잭션으로 교체한다. 실패하면 이전 정상 파일과 상태·로컬 복구 백업을 되돌리고, 다음 실행은 중단된 prepared 트랜잭션도 복구한다. 실패 이력은 되돌리지 않는다. 의도한 복구 파일의 hash가 맞지 않으면 덮어쓰지 않고 중단한다.
+
+자동 게시 경로는 현재 꺼져 있다. 미래에 사용자가 승인해 설정을 활성화하고 수동 workflow 입력으로 정확한 run의 결과를 승인한 경우, 읽기 전용 scan job의 bundle을 별도 write job이 검증한다. repository·branch·source SHA·경로 allowlist·파일 hash를 검사하고 원격에 동시 변경이 있으면 중단한다. 코드 파일은 자동 게시 대상이 아니다. 결과 receipt·중복 run key·변경 없음 검사·`[skip ci]`·보고서 paths-ignore·bot 제외로 무한 자동 commit/실행을 막는다. 실제 Push는 이번 V2 검증에서 수행하지 않았다.
+
 ## 2026-12-10 승인 후 GitHub Actions 구성
 
 사용자가 원본 저장소의 장경준선배 반영을 승인했다. 이전 로컬 단계 보고서는 archive/FINAL_REPORT.local-2026-12-10.md에 보존한다. 현재 게시·실행 결과는 FINAL_REPORT.md와 evidence/github-publication.json을 기준으로 한다.

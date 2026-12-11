@@ -5,7 +5,16 @@ name: MyStyle AI Control Center
 on:
   push:
     branches: ['장경준선배']
+    paths-ignore:
+      - 'README.md'
+      - 'assets/dashboard/**'
+      - 'docs/**'
   workflow_dispatch:
+    inputs:
+      publish_results:
+        description: 'Explicitly approve report push for this run (also requires remote_publish_enabled=true)'
+        type: boolean
+        default: false
   schedule:
     - cron: '0 0,9 * * *'
 
@@ -18,9 +27,12 @@ concurrency:
 
 jobs:
   inspect:
-    if: github.repository == 'parksunsu0113/MyStyle' && (github.ref == 'refs/heads/장경준선배' || github.event_name == 'schedule')
+    if: github.repository == 'parksunsu0113/MyStyle' && github.actor != 'github-actions[bot]' && (github.ref == 'refs/heads/장경준선배' || github.event_name == 'schedule')
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    outputs:
+      source_head: ${{ steps.source.outputs.sha }}
+      bundle_ready: ${{ steps.bundle.outputs.ready }}
     env:
       PYTHONIOENCODING: utf-8
       EXPECTED_REPOSITORY: parksunsu0113/MyStyle
@@ -47,11 +59,44 @@ jobs:
           git config --local remote.origin.pushurl DISABLED_BY_MYSTYLE
           python3 scripts/control.py guard
 
+      - name: Record exact trusted source commit
+        id: source
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Install pinned trusted parser without lifecycle scripts
+        run: npm ci --prefix scripts/tooling --ignore-scripts --no-audit --no-fund
+
       - name: Test automation using isolated fixtures
         run: python3 scripts/control.py verify
 
       - name: Inspect remote branches without executing their code
-        run: python3 scripts/control.py inspect
+        run: python3 scripts/control.py inspect --rescan
+
+      - name: Recover missed KST observation slots
+        if: github.event_name == 'schedule'
+        run: python3 scripts/scheduled_run.py
+
+      - name: Persist CI failure summary
+        if: failure()
+        run: python3 scripts/ci_failure.py
+
+      - name: Export validated report bundle
+        id: bundle
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/publisher.py export
+          echo 'ready=true' >> "$GITHUB_OUTPUT"
+
+      - name: Preserve report bundle for explicitly approved publication
+        if: steps.bundle.outputs.ready == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: mystyle-v2-bundle-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .control/report-bundle.zip
+          include-hidden-files: true
+          retention-days: 14
 
       - name: Publish truthful run summary
         if: always()
@@ -61,7 +106,8 @@ jobs:
             echo '## MyStyle branch inspection'
             echo 'Repository: parksunsu0113/MyStyle'
             echo 'Working branch: 장경준선배'
-            echo 'Reports are artifacts; this workflow never commits or pushes.'
+            echo 'V2 reports persist in Git only after separately approved publication.'
+            echo 'The scan job has contents:read. Publication defaults OFF and requires two explicit gates.'
             echo '09:00 / 18:00 KST schedule is BLOCKED while the workflow is absent from default branch main.'
             echo 'Team member code is read as Git objects and is never executed.'
           } >> "$GITHUB_STEP_SUMMARY"
@@ -77,3 +123,30 @@ jobs:
             assets/dashboard/
           if-no-files-found: error
           retention-days: 14
+
+  publish-approved-reports:
+    needs: inspect
+    if: always() && github.repository == 'parksunsu0113/MyStyle' && github.ref == 'refs/heads/장경준선배' && github.event_name == 'workflow_dispatch' && inputs.publish_results == true && needs.inspect.outputs.bundle_ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout current permitted branch without retained credentials
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: parksunsu0113/MyStyle
+          ref: 장경준선배
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Download reports from this run only
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: mystyle-v2-bundle-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .control/download
+      - name: Enforce source approval and gated single-branch publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPROVED_SOURCE_SHA: ${{ needs.inspect.outputs.source_head }}
+          PYTHONIOENCODING: utf-8
+        run: python3 scripts/publisher.py publish --bundle .control/download/report-bundle.zip --approved-source-sha "$APPROVED_SOURCE_SHA"

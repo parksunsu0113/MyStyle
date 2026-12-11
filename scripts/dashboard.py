@@ -21,7 +21,7 @@ def metrics(state, tasks):
     heads = state.get("remote_heads", {})
     team = {b for b in heads if b not in {"main", BRANCH}}
     checked = {b: v for b, v in state["branches"].items() if b in team and v["sha"] == heads[b]}
-    findings = state["findings"]
+    findings = [f for f in state["findings"] if f.get('status') != 'dismissed']
     return {"total": len(tasks), "done": counts["done"], "active": counts["active"], "waiting": counts["waiting"],
             "failed": counts["failed"], "progress": round(100 * counts["done"] / len(tasks)) if tasks else 0,
             "team_branches": len(team), "checked": len(checked), "normal": sum(v["status"] == "static-clean" for v in checked.values()),
@@ -62,6 +62,8 @@ def assets(root, state, m):
     deployment = state.get("deployment", {})
     blocked = deployment.get("schedule", {}).get("status") == "blocked-default-branch"
     progress_caption = "APPROVED BRANCH PUBLISHED · SCHEDULE BLOCKED BY DEFAULT BRANCH" if deployment.get("publication") == "published" else "LOCAL IMPLEMENTATION · REMOTE PUBLISH AND SCHEDULER PENDING"
+    if state.get("v2", {}).get("remote_push_approved") is False:
+        progress_caption = "V2 LOCAL VALIDATION · REMOTE PUBLISH DISABLED"
     cards = [("tasks", "TASKS COMPLETED", f"{m['done']} / {m['total']}", f"{m['active']} active · {m['waiting']} waiting · {m['failed']} failed"),
              ("branches", "TEAM BRANCHES INSPECTED", f"{m['checked']} / {m['team_branches']}", f"{m['no_code']} no code · {m['normal']} static clean"),
              ("findings", "OPEN FINDINGS", str(m["unresolved"]), f"{m['errors']} detected · {m['resolved']} resolved"),
@@ -93,7 +95,7 @@ def table(headers, rows):
     return "| " + " | ".join(headers) + " |\n| " + " | ".join("---" for _ in headers) + " |\n" + "\n".join("| " + " | ".join(cell(x) for x in row) + " |" for row in rows) + "\n"
 
 
-def render(root, state, config):
+def _render(root, state, config):
     tasks = read_json(root / "docs/evidence/tasks.json", [])
     m = metrics(state, tasks)
     stamp = now()
@@ -101,9 +103,15 @@ def render(root, state, config):
     published = deployment.get("publication") == "published"
     action = deployment.get("actions", {})
     actions_ok = action.get("status") == "success"
+    v2_local = state.get("v2", {}).get("remote_push_approved") is False
+    if v2_local:
+        published = False
+        actions_ok = False
     schedule_blocked = deployment.get("schedule", {}).get("status") == "blocked-default-branch"
     runner_status = "예약 차단: 기본 branch main에 workflow 없음 / main 수정 금지" if schedule_blocked else "미연결"
     actions_text = "GitHub Actions push 검사 성공" if actions_ok else "GitHub Actions 실행 검증 대기" if deployment else "스크립트 수동 실행 가능"
+    if v2_local:
+        actions_text = "V2 로컬 검증 / 원격 Actions는 V1 실행 기록"
     assets(root, state, m)
     heads = state.get("remote_heads", {})
     latest = state["runs"][-1]["finished_at"] if state["runs"] else "미검사"
@@ -161,26 +169,49 @@ AI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제
     readme += f"## 주요 문서\n\n{links}\n\n[프로젝트 개요](docs/PROJECT_SUMMARY.md) · [변경 이력](docs/CHANGELOG.md) · [지식](docs/KNOWLEDGE.md) · [결정](docs/DECISIONS.md) · [AI 규칙](AGENTS.md) · [원장](docs/evidence/state.json) · [대시보드 데이터](docs/evidence/dashboard.json)\n\n```powershell\npython scripts/control.py guard\npython scripts/control.py inspect\npython scripts/control.py verify\n```\n\n원격 반영 없이 로컬에서 완성된 상태입니다. GitHub에서 이 화면을 보려면 사용자 승인 후 `{BRANCH}`에 반영해야 합니다.\n"
     if (root / "docs/FINAL_REPORT.md").exists():
         readme += "\n[최종 구축 보고서](docs/FINAL_REPORT.md) · [로컬 화면 미리보기](docs/evidence/README.preview.html)\n"
+    if (root / "docs/V2_REPORT.md").exists():
+        readme += "\n[V2 개선·검증 보고서](docs/V2_REPORT.md)\n"
+    if (root / 'docs/TEAM_INSPECTION.md').exists():
+        readme += '\n[팀원 최신 전체 검사·기능 분석](docs/TEAM_INSPECTION.md) · [갱신 지연 해결안](docs/REFRESH_PLAN.md)\n'
     if deployment:
         original = f"원격 반영 없이 로컬에서 완성된 상태입니다. GitHub에서 이 화면을 보려면 사용자 승인 후 `{BRANCH}`에 반영해야 합니다."
-        readme = readme.replace(original, f"원본 저장소 `{REPOSITORY}`의 `{BRANCH}` 게시 상태: {'게시 확인 완료' if published else '사용자 승인 후 반영 진행 중'}. 정시 예약은 기본 branch 제약으로 차단되어 있습니다.")
+        publication_text = "V2 로컬 변경 / 승인 대기 (V1 게시 이력 보존)" if v2_local else "게시 확인 완료" if published else "사용자 승인 후 반영 진행 중"
+        readme = readme.replace(original, f"원본 저장소 `{REPOSITORY}`의 `{BRANCH}` 게시 상태: {publication_text}. 정시 예약은 기본 branch 제약으로 차단되어 있습니다.")
         if action.get("run_url"):
             readme += f"\n[실제 GitHub Actions 실행 결과]({action['run_url']}) · 검증 결과: {cell(action['status'])}\n"
+    if v2_local:
+        readme += "\n**V2는 로컬 변경이며 미게시 상태입니다.** 위 원격 실행 링크는 V1 이력입니다. 사용자 승인 전 Push·Issue·PR·Merge·외부 환경 생성은 금지합니다.\n"
     managed(root / "README.md", "MyStyle AI Control Center", readme)
     common = f"갱신: {stamp}\n\n"
     statuses = {"done": "완료", "active": "진행", "waiting": "대기", "failed": "실패"}
     managed(root / "docs/TODO.md", "작업 목록", common + table(["ID", "우선순위", "상태", "작업", "근거·조건"], [[t['id'], t['priority'], statuses[t['status']], t['title'], t['evidence']] for t in tasks]))
     summary = common + f"- 저장소: `{REPOSITORY}` / 브랜치: `{BRANCH}`\n- 현재 작업: {'; '.join(active) or '진행 중인 로컬 작업 없음'}\n- 완료 {m['done']}/{m['total']}; 진행 {m['active']}; 대기 {m['waiting']}; 실패 {m['failed']}\n- 다음 작업: {task_next}\n- 마지막 원격 검사: {latest}\n- 예약 실행 환경: {runner_status}\n- 원격 반영: {'원본 지정 branch 게시 확인' if published else '승인된 반영 진행 중' if deployment else '수행 안 함'}\n- Actions: {actions_text}\n- Issue / PR / Merge: 수행 안 함\n- 검증 범위: [테스트 보고서](TEST_REPORT.md), [브랜치 보고서](BRANCH_REPORT.md)\n"
+    if v2_local:
+        summary = summary.replace("원격 반영: 승인된 반영 진행 중", "원격 반영: V2 미게시·승인 대기 / V1 게시 이력 보존")
+        summary += "\nV2 로컬 구현은 원격 미반영. remote_publish_enabled=false. Push 및 외부 환경 생성 승인 없음. V1 게시 승인을 V2에 재사용하지 않는다.\n\nV2 모듈: v2_engine(증분·추적), analysis_v2/TypeScript(정적 파서), conflicts(격리 merge-tree), persistence(영구 이력·rollback), schedule_v2(누락 복구), publisher(기본 비활성 게시). [V2 보고서](V2_REPORT.md).\n"
+    if state.get('inspection_approval'):
+        summary += '\n2026-12-11 사용자 승인: 현재 V2·팀원 전체 검사 결과를 원본 장경준선배에만 일반 push. main·팀원 branch는 읽기 전용. Issue·PR·Merge·강제 push·외부 환경 생성·상시 자동 push는 승인하지 않음. [최신 검사](TEAM_INSPECTION.md), [갱신 지연 해결안](REFRESH_PLAN.md).\n'
     managed(root / "docs/WORKING_SUMMARY.md", "현재 작업 상태", summary)
     managed(root / "docs/AI_COMPACT.md", "다음 AI 세션 인계", summary + "\n먼저 AGENTS.md와 TODO.md를 읽고 guard 실행. 원장 state.json·tasks.json을 근거로 작업. GitHub 기본 브랜치는 main이며 웹 Codex 기준 브랜치 설정은 이 로컬 세션에서 확인 불가. 웹 세션에서는 장경준선배인지 별도 확인. 서버 보호 설정 미검증. 팀원 코드는 실행하지 않음.\n")
     branch_text = common + f"원격 목록 조회: {state.get('inventory_at', '미조회')}. main과 작업 브랜치는 팀원 수에서 제외합니다.\n\n" + table(["브랜치", "구분", "SHA", "상태", "검사 시각", "코드 수"], branch_rows)
     for name, b in state["branches"].items():
         branch_text += f"\n## {cell(name)}\n\n- SHA: `{b['sha']}`\n- 커밋: {cell(b['commit'])}\n- 파일 {b['files']} / 코드 파일 {b['code_files']}\n- 변경 파일: {', '.join(cell(x) for x in b['changed_files']) or '없음'} (이전 검사 기준; 최초 검사는 전체 목록)\n- 실행 규칙: {cell(json.dumps(b['checks'], ensure_ascii=False))}\n- 제한·건너뜀: {cell(', '.join(b['skipped']) or '없음')}\n- 변경 경로 겹침: {cell(', '.join(b['possible_conflicts']) or '없음')} (실제 merge 미실행)\n- 미검증: {cell(' / '.join(b['unverified']))}\n"
+        if b.get("coverage"):
+            branch_text += "\n증분 검사 범위: " + cell(json.dumps(b["coverage"], ensure_ascii=False)) + "\n"
+        review=state.get('team_analysis',{}).get(name)
+        if review:
+            branch_text += '\n기능·업로드 분석 (' + ('현재 SHA 확인' if review['sha']==b['sha'] else '새 SHA에 대해 재확인 필요') + '): ' + cell(' / '.join(review['features'])) + '\n\n미연동·한계: ' + cell(' / '.join(review['limitations'])) + '\n\n의존성·파일 상세: [최신 전체 검사](TEAM_INSPECTION.md).\n'
+    if state.get("conflicts"):
+        branch_text += "\n## V2 팀원 간 3-way merge 분석\n\n작업 디렉터리 전환 없이 별도 Git 객체 DB에서 계산합니다. clean-text-merge는 런타임 호환성 보증이 아닙니다. unrelated-history는 공통 조상이 없어 일반 3-way 병합을 판정할 수 없으며, 표시한 경로는 서로 다른 내용이 겹치는 통합 위험입니다.\n\n" + table(["브랜치 쌍", "결과", "충돌·이력 단절 시 겹침 경로", "검사 시각"], [[" / ".join(v["branches"]), v["status"], ", ".join(v["paths"] or v.get('different_content_paths',[])) or "없음", v["checked_at"]] for v in state["conflicts"].values()])
+    if state.get("branch_events"):
+        branch_text += "\n## 원격 branch 수명 이력\n\nrename-candidate는 고유한 동일 SHA 기반 추정이며 확정된 이름 변경이 아닙니다.\n\n" + table(["시각", "관측"], [[e["at"], json.dumps(e, ensure_ascii=False)] for e in state["branch_events"][-50:]])
+    if state.get("schema") == 2:
+        branch_text = branch_text.replace("변경 경로 겹침", "격리 3-way 충돌 경로").replace("(실제 merge 미실행)", "(작업 디렉터리 merge 미실행)")
     managed(root / "docs/BRANCH_REPORT.md", "읽기 전용 브랜치 검사", branch_text)
     error_text = common + "실제 원격 코드에서 발견된 항목만 이 문서에 집계합니다. 모의 오류는 테스트 증빙에만 존재합니다. 누락은 전체 검사 성공 시에만 해결로 전환합니다. 정적 미검출은 런타임 해결 검증이 아닙니다.\n"
     if not state["findings"]:
         error_text += "\n등록된 항목 없음. 코드가 없는 브랜치의 무결성을 보증하지 않습니다.\n"
-    for f in state["findings"]:
+    for f in sorted(state["findings"], key=lambda f:(f.get("priority", "P2"), f["branch"], f["path"], f["line"])):
         error_text += "\n## " + f["id"] + "\n\n" + table(["필드", "기록"], [[k, v] for k, v in f.items()])
     managed(root / "docs/ERROR_LOG.md", "오류·검토 항목", error_text)
     test_text = common + "팀원 코드는 실행하지 않았습니다. 아래 결과는 자동화 자체의 격리 fixture 테스트입니다.\n\n"
@@ -189,6 +220,8 @@ AI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제
     else:
         test_text += "미실행\n"
     test_text += "\nGitHub 원격 README·SVG: " + ("게시 검수 완료 (evidence/github-publication.json 참조)" if deployment.get("remote_preview_verified") else "미검증") + ". 모바일 실기기·웹 Codex 설정·서버 브랜치 보호: 미검증. 로컬 시각 검수는 evidence/visual-review.json 참조.\n"
+    if v2_local:
+        test_text += "\n위 GitHub 게시·Actions 증빙은 V1 이력입니다. V2는 원격에 올리지 않았고 원격 V2 실행·정시 실행·자동 Push는 미검증입니다. 실제 새 검증 근거는 [V2 보고서](V2_REPORT.md) 참조.\n"
     managed(root / "docs/TEST_REPORT.md", "실제 테스트 결과", test_text)
     day = datetime.now(KST).date().isoformat()
     day_runs = [r for r in state["runs"] if r["started_at"][:10] == day]
@@ -197,3 +230,13 @@ AI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제
     atomic(root / "docs/evidence/dashboard.json", {"updated_at": stamp, "metrics": m, "last_inspection": latest, "runner": "offline", "next_nominal": next_slot(config)})
     from control import save
     save(root, state)
+
+
+def render(root, state, config):
+    from persistence import transaction
+    from control import validate_generated
+    with transaction(root, state):
+        _render(root, state, config)
+        errors = validate_generated(root, state)
+        if errors:
+            raise RuntimeError("; ".join(errors))

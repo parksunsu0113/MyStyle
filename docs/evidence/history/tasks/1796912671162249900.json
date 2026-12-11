@@ -1,0 +1,478 @@
+{
+  "at": "2026-12-10T23:24:31+09:00",
+  "actor": "AI",
+  "reason": "V2 local verification passed; live activation remains pending",
+  "before": [
+    {
+      "id": "T01",
+      "priority": "P1",
+      "status": "done",
+      "title": "저장소·브랜치 확인 및 로컬 쓰기 안전장치",
+      "evidence": "scripts/control.py, .control-hooks/pre-push"
+    },
+    {
+      "id": "T02",
+      "priority": "P1",
+      "status": "done",
+      "title": "Markdown 문서 체계와 기존 README 보존",
+      "evidence": "docs/, docs/archive/README.initial.md"
+    },
+    {
+      "id": "T03",
+      "priority": "P1",
+      "status": "done",
+      "title": "실제 원격 브랜치 초기 조사",
+      "evidence": "docs/evidence/state.json: branches"
+    },
+    {
+      "id": "T04",
+      "priority": "P1",
+      "status": "done",
+      "title": "코드 비실행 정적 검사 엔진",
+      "evidence": "scripts/control.py: analyze"
+    },
+    {
+      "id": "T05",
+      "priority": "P1",
+      "status": "done",
+      "title": "신규 커밋 감지와 동일 SHA 캐시",
+      "evidence": "tests/test_control.py: RepositoryTests"
+    },
+    {
+      "id": "T06",
+      "priority": "P1",
+      "status": "done",
+      "title": "오류 보고·중복 방지·해결 상태 추적",
+      "evidence": "tests/test_control.py: AnalyzerTests, RepositoryTests"
+    },
+    {
+      "id": "T07",
+      "priority": "P1",
+      "status": "done",
+      "title": "작업 원장과 Markdown 상태 동기화",
+      "evidence": "scripts/dashboard.py: render"
+    },
+    {
+      "id": "T08",
+      "priority": "P1",
+      "status": "done",
+      "title": "라이트·다크 SVG 카드·진행률·7일 그래프",
+      "evidence": "assets/dashboard/"
+    },
+    {
+      "id": "T09",
+      "priority": "P1",
+      "status": "done",
+      "title": "잠금·제한시간·로그·백업 복구",
+      "evidence": "tests/test_control.py: PersistenceTests"
+    },
+    {
+      "id": "T10",
+      "priority": "P1",
+      "status": "done",
+      "title": "KST 09시·18시 외부 예약 진입점",
+      "evidence": "scripts/scheduled_run.py, scripts/run-scheduled.ps1"
+    },
+    {
+      "id": "T11",
+      "priority": "P1",
+      "status": "done",
+      "title": "격리 fixture 전체 자동화 테스트",
+      "evidence": "docs/TEST_REPORT.md"
+    },
+    {
+      "id": "T12",
+      "priority": "P1",
+      "status": "done",
+      "title": "로컬 README 시각 검수와 링크·수치 검증",
+      "evidence": "docs/evidence/visual-review.json"
+    },
+    {
+      "id": "T13",
+      "priority": "P1",
+      "status": "done",
+      "title": "작업 전후 원격 SHA 안전 비교",
+      "evidence": "docs/evidence/remote-safety.json"
+    },
+    {
+      "id": "T14",
+      "priority": "P1",
+      "status": "done",
+      "title": "최종 보고와 AI 인계 문서 동기화",
+      "evidence": "docs/FINAL_REPORT.md"
+    },
+    {
+      "id": "T15",
+      "priority": "P2",
+      "status": "done",
+      "title": "사용자 승인 후 지정 브랜치 원격 반영",
+      "evidence": "docs/evidence/github-actions.json, docs/evidence/github-publication.json"
+    },
+    {
+      "id": "T16",
+      "priority": "P2",
+      "status": "waiting",
+      "title": "09시·18시 KST 정시 실행 환경 연결",
+      "evidence": "원본 기본 branch main 제약으로 차단; 외부 스케줄러 또는 별도 controller 필요"
+    },
+    {
+      "id": "T17",
+      "priority": "P1",
+      "status": "done",
+      "title": "지정 브랜치 GitHub Actions 실제 실행 검증",
+      "evidence": "docs/evidence/github-actions.json, docs/evidence/github-publication.json"
+    },
+    {
+      "id": "T18",
+      "priority": "P1",
+      "status": "done",
+      "title": "원본 GitHub README·SVG 게시 검증",
+      "evidence": "docs/evidence/github-actions.json, docs/evidence/github-publication.json"
+    },
+    {
+      "id": "T19",
+      "priority": "P1",
+      "status": "done",
+      "title": "게시 후 main·팀원 SHA 불변 검증",
+      "evidence": "docs/evidence/github-actions.json, docs/evidence/github-publication.json"
+    },
+    {
+      "id": "V2-01",
+      "priority": "P1",
+      "status": "active",
+      "title": "예약 누락 복구",
+      "evidence": "docs/V2_REPORT.md (검증 후 기록)"
+    },
+    {
+      "id": "V2-02",
+      "priority": "P1",
+      "status": "active",
+      "title": "README·SVG 자동 게시 준비",
+      "evidence": "docs/V2_REPORT.md (검증 후 기록)"
+    },
+    {
+      "id": "V2-03",
+      "priority": "P1",
+      "status": "active",
+      "title": "영구 상태·오류 이력",
+      "evidence": "docs/V2_REPORT.md (검증 후 기록)"
+    },
+    {
+      "id": "V2-04",
+      "priority": "P1",
+      "status": "active",
+      "title": "실패 재시도 및 원인",
+      "evidence": "docs/V2_REPORT.md (검증 후 기록)"
+    },
+    {
+      "id": "V2-05",
+      "priority": "P1",
+      "status": "active",
+      "title": "JS·TS 문법",
+      "evidence": "docs/V2_REPORT.md (검증 후 기록)"
+    },
+    {
+      "id": "V2-06",
+      "priority": "P1",
+      "status": "active",
+      "title": "파일 단위 증분 검사",
+      "evidence": "docs/V2_REPORT.md (검증 후 기록)"
+    },
+    {
+      "id": "V2-07",
+      "priority": "P1",
+      "status": "active",
+      "title": "심각도·우선순위",
+      "evidence": "docs/V2_REPORT.md (검증 후 기록)"
+    },
+    {
+      "id": "V2-08",
+      "priority": "P1",
+      "status": "active",
+      "title": "팀원 실제 충돌 분석",
+      "evidence": "docs/V2_REPORT.md (검증 후 기록)"
+    },
+    {
+      "id": "V2-09",
+      "priority": "P1",
+      "status": "active",
+      "title": "보안·의존성 강화",
+      "evidence": "docs/V2_REPORT.md (검증 후 기록)"
+    },
+    {
+      "id": "V2-10",
+      "priority": "P1",
+      "status": "active",
+      "title": "오류 위치 이동 추적",
+      "evidence": "docs/V2_REPORT.md (검증 후 기록)"
+    },
+    {
+      "id": "V2-11",
+      "priority": "P1",
+      "status": "active",
+      "title": "branch 수명 변화",
+      "evidence": "docs/V2_REPORT.md (검증 후 기록)"
+    },
+    {
+      "id": "V2-12",
+      "priority": "P1",
+      "status": "active",
+      "title": "문서 생성 rollback",
+      "evidence": "docs/V2_REPORT.md (검증 후 기록)"
+    },
+    {
+      "id": "V2-13",
+      "priority": "P1",
+      "status": "active",
+      "title": "신규 회귀 테스트",
+      "evidence": "docs/V2_REPORT.md (검증 후 기록)"
+    },
+    {
+      "id": "V2-14",
+      "priority": "P1",
+      "status": "active",
+      "title": "자동 커밋 루프 방지",
+      "evidence": "docs/V2_REPORT.md (검증 후 기록)"
+    }
+  ],
+  "after": [
+    {
+      "id": "T01",
+      "priority": "P1",
+      "status": "done",
+      "title": "저장소·브랜치 확인 및 로컬 쓰기 안전장치",
+      "evidence": "scripts/control.py, .control-hooks/pre-push"
+    },
+    {
+      "id": "T02",
+      "priority": "P1",
+      "status": "done",
+      "title": "Markdown 문서 체계와 기존 README 보존",
+      "evidence": "docs/, docs/archive/README.initial.md"
+    },
+    {
+      "id": "T03",
+      "priority": "P1",
+      "status": "done",
+      "title": "실제 원격 브랜치 초기 조사",
+      "evidence": "docs/evidence/state.json: branches"
+    },
+    {
+      "id": "T04",
+      "priority": "P1",
+      "status": "done",
+      "title": "코드 비실행 정적 검사 엔진",
+      "evidence": "scripts/control.py: analyze"
+    },
+    {
+      "id": "T05",
+      "priority": "P1",
+      "status": "done",
+      "title": "신규 커밋 감지와 동일 SHA 캐시",
+      "evidence": "tests/test_control.py: RepositoryTests"
+    },
+    {
+      "id": "T06",
+      "priority": "P1",
+      "status": "done",
+      "title": "오류 보고·중복 방지·해결 상태 추적",
+      "evidence": "tests/test_control.py: AnalyzerTests, RepositoryTests"
+    },
+    {
+      "id": "T07",
+      "priority": "P1",
+      "status": "done",
+      "title": "작업 원장과 Markdown 상태 동기화",
+      "evidence": "scripts/dashboard.py: render"
+    },
+    {
+      "id": "T08",
+      "priority": "P1",
+      "status": "done",
+      "title": "라이트·다크 SVG 카드·진행률·7일 그래프",
+      "evidence": "assets/dashboard/"
+    },
+    {
+      "id": "T09",
+      "priority": "P1",
+      "status": "done",
+      "title": "잠금·제한시간·로그·백업 복구",
+      "evidence": "tests/test_control.py: PersistenceTests"
+    },
+    {
+      "id": "T10",
+      "priority": "P1",
+      "status": "done",
+      "title": "KST 09시·18시 외부 예약 진입점",
+      "evidence": "scripts/scheduled_run.py, scripts/run-scheduled.ps1"
+    },
+    {
+      "id": "T11",
+      "priority": "P1",
+      "status": "done",
+      "title": "격리 fixture 전체 자동화 테스트",
+      "evidence": "docs/TEST_REPORT.md"
+    },
+    {
+      "id": "T12",
+      "priority": "P1",
+      "status": "done",
+      "title": "로컬 README 시각 검수와 링크·수치 검증",
+      "evidence": "docs/evidence/visual-review.json"
+    },
+    {
+      "id": "T13",
+      "priority": "P1",
+      "status": "done",
+      "title": "작업 전후 원격 SHA 안전 비교",
+      "evidence": "docs/evidence/remote-safety.json"
+    },
+    {
+      "id": "T14",
+      "priority": "P1",
+      "status": "done",
+      "title": "최종 보고와 AI 인계 문서 동기화",
+      "evidence": "docs/FINAL_REPORT.md"
+    },
+    {
+      "id": "T15",
+      "priority": "P2",
+      "status": "done",
+      "title": "사용자 승인 후 지정 브랜치 원격 반영",
+      "evidence": "docs/evidence/github-actions.json, docs/evidence/github-publication.json"
+    },
+    {
+      "id": "T16",
+      "priority": "P2",
+      "status": "waiting",
+      "title": "09시·18시 KST 정시 실행 환경 연결",
+      "evidence": "원본 기본 branch main 제약으로 차단; 외부 스케줄러 또는 별도 controller 필요"
+    },
+    {
+      "id": "T17",
+      "priority": "P1",
+      "status": "done",
+      "title": "지정 브랜치 GitHub Actions 실제 실행 검증",
+      "evidence": "docs/evidence/github-actions.json, docs/evidence/github-publication.json"
+    },
+    {
+      "id": "T18",
+      "priority": "P1",
+      "status": "done",
+      "title": "원본 GitHub README·SVG 게시 검증",
+      "evidence": "docs/evidence/github-actions.json, docs/evidence/github-publication.json"
+    },
+    {
+      "id": "T19",
+      "priority": "P1",
+      "status": "done",
+      "title": "게시 후 main·팀원 SHA 불변 검증",
+      "evidence": "docs/evidence/github-actions.json, docs/evidence/github-publication.json"
+    },
+    {
+      "id": "V2-01",
+      "priority": "P1",
+      "status": "done",
+      "title": "KST 예약·누락 복구 엔진 (상시 연결은 T16 대기)",
+      "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+    },
+    {
+      "id": "V2-02",
+      "priority": "P1",
+      "status": "done",
+      "title": "README·SVG 자동 게시 경로 (기본 비활성)",
+      "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+    },
+    {
+      "id": "V2-03",
+      "priority": "P1",
+      "status": "done",
+      "title": "영구 상태·오류 이력",
+      "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+    },
+    {
+      "id": "V2-04",
+      "priority": "P1",
+      "status": "done",
+      "title": "실패 재시도 및 원인",
+      "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+    },
+    {
+      "id": "V2-05",
+      "priority": "P1",
+      "status": "done",
+      "title": "JS·TS 문법",
+      "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+    },
+    {
+      "id": "V2-06",
+      "priority": "P1",
+      "status": "done",
+      "title": "파일 단위 증분 검사",
+      "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+    },
+    {
+      "id": "V2-07",
+      "priority": "P1",
+      "status": "done",
+      "title": "심각도·우선순위",
+      "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+    },
+    {
+      "id": "V2-08",
+      "priority": "P1",
+      "status": "done",
+      "title": "팀원 실제 충돌 분석",
+      "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+    },
+    {
+      "id": "V2-09",
+      "priority": "P1",
+      "status": "done",
+      "title": "보안·의존성 강화",
+      "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+    },
+    {
+      "id": "V2-10",
+      "priority": "P1",
+      "status": "done",
+      "title": "오류 위치 이동 추적",
+      "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+    },
+    {
+      "id": "V2-11",
+      "priority": "P1",
+      "status": "done",
+      "title": "branch 수명 변화",
+      "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+    },
+    {
+      "id": "V2-12",
+      "priority": "P1",
+      "status": "done",
+      "title": "문서 생성 rollback",
+      "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+    },
+    {
+      "id": "V2-13",
+      "priority": "P1",
+      "status": "done",
+      "title": "신규 회귀 테스트",
+      "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+    },
+    {
+      "id": "V2-14",
+      "priority": "P1",
+      "status": "done",
+      "title": "자동 커밋 루프 방지",
+      "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+    },
+    {
+      "id": "V2-15",
+      "priority": "P2",
+      "status": "waiting",
+      "title": "V2 원격 반영·자동 게시 활성화 승인",
+      "evidence": "현재 Push·외부 환경 생성 승인 없음; remote_publish_enabled=false"
+    }
+  ]
+}

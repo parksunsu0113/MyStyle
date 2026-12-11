@@ -19,9 +19,9 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "parksunsu0113/MyStyle"
 BRANCH = "장경준선배"
-SCANNER = "1.0.0"
+SCANNER = "2.1.0"
 KST = timezone(timedelta(hours=9))
-CODE_EXT = {".py", ".js", ".jsx", ".ts", ".tsx", ".java", ".kt", ".go", ".rs", ".c", ".cpp", ".cs", ".vue", ".svelte", ".html", ".css", ".sh", ".ps1"}
+CODE_EXT = {".py", ".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".mts", ".cts", ".java", ".kt", ".go", ".rs", ".c", ".cpp", ".cs", ".vue", ".svelte", ".html", ".css", ".sh", ".ps1"}
 URLS = {f"https://github.com/{REPOSITORY}", f"https://github.com/{REPOSITORY}.git", f"git@github.com:{REPOSITORY}.git", f"ssh://git@github.com/{REPOSITORY}.git"}
 
 
@@ -91,6 +91,8 @@ def save(root, state):
         previous = read_json(path)
         atomic(root / ".control/state.backup.json", previous)
     atomic(path, state)
+    from persistence import snapshot
+    snapshot(root, state)
 
 
 @contextmanager
@@ -100,7 +102,16 @@ def lock(root):
     try:
         fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     except FileExistsError:
-        raise RuntimeError("중복 실행 차단: .control/run.lock 확인 후 recover --unlock 사용")
+        record = read_json(path)
+        if not record or pid_alive(record["pid"]):
+            raise RuntimeError("중복 실행 차단: .control/run.lock 확인 후 recover --unlock 사용")
+        from persistence import journal
+        journal(root, "locks", {"status": "stale-recovered", "pid": record["pid"], "lock": "run"})
+        path.unlink()
+        try:
+            fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            raise RuntimeError("동시 시작 잠금 차단")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             json.dump({"pid": os.getpid(), "started_at": now()}, f)
@@ -119,6 +130,13 @@ def configuration(root):
     for key in ("timeout_seconds", "max_files", "max_blob_bytes", "max_total_bytes"):
         if type(config.get(key)) is not int or config[key] <= 0:
             raise RuntimeError(f"잘못된 제한값: {key}")
+    ranges = {"retry_attempts": (1, 5), "retry_delay_seconds": (0, 30), "catchup_days": (1, 30),
+              "max_catchup_slots": (1, 60), "max_slot_attempts": (1, 30), "max_conflict_pairs": (1, 256)}
+    for key, (minimum, maximum) in ranges.items():
+        if key in config and (type(config[key]) is not int or not minimum <= config[key] <= maximum):
+            raise RuntimeError(f"잘못된 V2 제한값: {key}")
+    if "remote_publish_enabled" in config and type(config["remote_publish_enabled"]) is not bool:
+        raise RuntimeError("remote_publish_enabled는 boolean이어야 함")
     return config
 
 
@@ -142,6 +160,8 @@ def remote_heads(root):
 
 
 def finding(branch, sha, path, line, kind, message, severity="medium", cause="정적 분석에서 규칙 일치", suggestion="해당 위치를 확인하고 수정 후 재검사", verified=True):
+    from persistence import redact
+    message, cause, suggestion = map(redact, (message, cause, suggestion))
     # Stable across commit changes; no code snippets or secret values are persisted.
     key = f"{branch}\0{path}\0{line}\0{kind}\0{message}"
     return {"id": hashlib.sha256(key.encode()).hexdigest()[:16], "branch": branch, "sha": sha,
@@ -250,12 +270,15 @@ def reconcile(state, branch, sha, findings, complete, stamp):
     if complete:
         for item in existing.values():
             if item["branch"] == branch and item["id"] not in current and item["status"] == "open":
+                if item.get('origin') == 'AI-static-review':
+                    item['needs_revalidation'] = item['sha'] != sha
+                    continue
                 item.update(status="resolved", resolved_at=stamp, resolution_sha=sha,
                             resolution="같은 정적 검사 규칙의 새 커밋에서 미검출; 실행 검증 아님")
     state["findings"] = list(existing.values())
 
 
-def inspect(root, state, config, selected=None, rescan=False):
+def inspect_v1(root, state, config, selected=None, rescan=False):
     started = now()
     deadline = time.monotonic() + config["timeout_seconds"]
     heads = remote_heads(root)
@@ -325,6 +348,11 @@ def inspect(root, state, config, selected=None, rescan=False):
     return run
 
 
+def inspect(root, state, config, selected=None, rescan=False):
+    from v2_engine import inspect_v2
+    return inspect_v2(root, state, config, selected, rescan)
+
+
 def validate_generated(root, state):
     import xml.etree.ElementTree as ET
     errors = []
@@ -379,7 +407,7 @@ def recover(root, unlock=False):
     if not unlock:
         with lock(root):
             backup = read_json(root / ".control/state.backup.json")
-            if not backup or backup.get("schema") != 1:
+            if not backup or backup.get("schema") not in (1, 2):
                 raise RuntimeError("복구 가능한 백업 없음")
             current = root / "docs/evidence/state.json"
             if current.exists():
@@ -426,14 +454,20 @@ def pid_alive(pid):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["guard", "inspect", "render", "verify", "schedule", "recover", "publish-check"])
+    parser.add_argument("command", choices=["guard", "inspect", "render", "verify", "schedule", "recover", "publish-check", "freshness"])
     parser.add_argument("--branch", help="inspect: 읽기 전용 대상 / publish-check: 승인 검토 대상")
     parser.add_argument("--rescan", action="store_true", help="동일 커밋 수동 재검사")
     parser.add_argument("--unlock", action="store_true")
+    parser.add_argument("--attempts", type=int, choices=range(1, 6), help="일시 실패 재시도 횟수 (1~5)")
     args = parser.parse_args(argv)
     # Scope mismatch stops before any state/log mutation.
     safety = guard(ROOT, args.branch if args.command == "publish-check" else None)
     config = configuration(ROOT)
+    if args.command == 'freshness':
+        from freshness import check
+        result=check(ROOT,config)
+        print(json.dumps(result,ensure_ascii=False,indent=2))
+        return 2 if result['refresh_required'] else 0
     if args.command == "guard":
         print(json.dumps(safety, ensure_ascii=False, indent=2))
         return 0
@@ -449,22 +483,31 @@ def main(argv=None):
         recover(ROOT, args.unlock)
         return 0
     with lock(ROOT):
+        from persistence import recover_pending, retry, transaction
+        import copy
+        recover_pending(ROOT)
         state = load(ROOT)
-        if args.command == "inspect":
-            # Do not commit half a scan into the durable ledger.
-            run = inspect(ROOT, state, config, args.branch, args.rescan)
-            save(ROOT, state)
-            print(json.dumps(run, ensure_ascii=False, indent=2))
-        result_code = 0
-        if args.command == "verify":
-            result_code, log = run_verification(ROOT, state)
-            save(ROOT, state)
-            print(log)
-        from dashboard import render
-        render(ROOT, state, config)
-        errors = validate_generated(ROOT, state)
-        if errors:
-            raise RuntimeError("; ".join(errors))
+        with transaction(ROOT, state):
+            if args.command == "inspect":
+                def attempt():
+                    candidate = copy.deepcopy(state)
+                    run = inspect(ROOT, candidate, config, args.branch, args.rescan)
+                    return candidate, run
+                candidate, run = retry(attempt, root=ROOT, label="remote-inspect", attempts=args.attempts or config.get("retry_attempts", 3), delay=config.get("retry_delay_seconds", 1))
+                state.clear()
+                state.update(candidate)
+                save(ROOT, state)
+                print(json.dumps(run, ensure_ascii=False, indent=2))
+            result_code = 0
+            if args.command == "verify":
+                result_code, log = run_verification(ROOT, state)
+                save(ROOT, state)
+                print(log)
+            from dashboard import render
+            render(ROOT, state, config)
+            errors = validate_generated(ROOT, state)
+            if errors:
+                raise RuntimeError("; ".join(errors))
         print("문서·SVG·통계·링크 검증 통과")
         return result_code
 
@@ -481,6 +524,8 @@ if __name__ == "__main__":
             folder = ROOT / ".control/failures"
             folder.mkdir(parents=True, exist_ok=True)
             atomic(folder / f"{time.time_ns()}.json", {"at": now(), "error": type(error).__name__, "message": str(error)[:1500]})
+            from persistence import journal
+            journal(ROOT, "failures", {"operation": "control", "error": type(error).__name__, "message": str(error)})
         except Exception:
             pass
         print(f"중단: {error}", file=sys.stderr)

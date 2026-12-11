@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-10T22:22:10+09:00",
+  "updated_at": "2026-12-11T13:45:27+09:00",
   "metrics": {
-    "total": 19,
-    "done": 18,
-    "active": 0,
+    "total": 37,
+    "done": 34,
+    "active": 2,
     "waiting": 1,
     "failed": 0,
-    "progress": 95,
+    "progress": 92,
     "team_branches": 8,
     "checked": 8,
     "normal": 0,
-    "no_code": 8,
-    "errors": 0,
+    "no_code": 5,
+    "errors": 5,
     "resolved": 0,
-    "unresolved": 0,
+    "unresolved": 5,
     "today_runs": 3,
-    "test_count": 34
+    "test_count": 80
   },
-  "last_inspection": "2026-12-10T22:18:55+09:00",
+  "last_inspection": "2026-12-11T13:40:23+09:00",
   "runner": "offline",
-  "next_nominal": "2026-12-11T09:00:00+09:00"
+  "next_nominal": "2026-12-11T18:00:00+09:00"
 }

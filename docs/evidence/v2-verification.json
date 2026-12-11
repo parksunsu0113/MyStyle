@@ -1,0 +1,420 @@
+{
+  "at": "2026-12-10T23:24:30+09:00",
+  "scope": {
+    "repository": "parksunsu0113/MyStyle",
+    "branch": "장경준선배",
+    "head": "bd41be8e114424d40affd5577a47839ae8117d5c",
+    "remote": "https://github.com/parksunsu0113/MyStyle.git",
+    "protection": "로컬 검사·push 차단 / 서버 보호 설정 미검증"
+  },
+  "before": {
+    "main": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "박경은": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "박윤우": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "백수민": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "변지현": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "신선혜": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "안지민": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "이가흔": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "장경준선배": "bd41be8e114424d40affd5577a47839ae8117d5c",
+    "조예지": "206709f2221b00d024949db2b7a4daf9500948bb"
+  },
+  "after": {
+    "main": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "박경은": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "박윤우": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "백수민": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "변지현": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "신선혜": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "안지민": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "이가흔": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "장경준선배": "bd41be8e114424d40affd5577a47839ae8117d5c",
+    "조예지": "206709f2221b00d024949db2b7a4daf9500948bb"
+  },
+  "all_remote_heads_unchanged": true,
+  "head_unchanged": true,
+  "original_34_tests_byte_equivalent": true,
+  "tests": {
+    "at": "2026-12-10T23:22:42+09:00",
+    "command": "python -m unittest discover -s tests -v",
+    "returncode": 0,
+    "count": 70,
+    "evidence": "docs/evidence/tests-20261210-232242.txt",
+    "scope": "격리 fixture·자동화 자체 테스트; 팀원 코드 실행 아님"
+  },
+  "new_regression_tests": 36,
+  "local_python_ast_files": 12,
+  "local_js_parser_version": "5.9.3",
+  "local_js_syntax_errors": 0,
+  "actionlint_returncode": 0,
+  "design": "v2-design.json",
+  "real_v2_scans": [
+    {
+      "started_at": "2026-12-10T22:56:43+09:00",
+      "mode": "static-only-v2",
+      "source": "real-remote",
+      "checked": [
+        "main",
+        "박경은",
+        "박윤우",
+        "백수민",
+        "변지현",
+        "신선혜",
+        "안지민",
+        "이가흔",
+        "장경준선배",
+        "조예지"
+      ],
+      "cached": [],
+      "status": "success",
+      "file_coverage": {
+        "main": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "박경은": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "박윤우": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "백수민": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "변지현": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "신선혜": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "안지민": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "이가흔": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "장경준선배": {
+          "strategy": "full",
+          "analyzed_files": [
+            "scripts/config.json",
+            "scripts/control.py",
+            "scripts/dashboard.py",
+            "scripts/install-local-guards.ps1",
+            "scripts/run-scheduled.ps1",
+            "scripts/scheduled_run.py",
+            "tests/test_control.py"
+          ],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 50,
+          "bytes_read": 66937
+        },
+        "조예지": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        }
+      },
+      "finished_at": "2026-12-10T22:56:47+09:00"
+    },
+    {
+      "started_at": "2026-12-10T22:57:44+09:00",
+      "mode": "static-only-v2",
+      "source": "real-remote",
+      "checked": [],
+      "cached": [
+        "main",
+        "박경은",
+        "박윤우",
+        "백수민",
+        "변지현",
+        "신선혜",
+        "안지민",
+        "이가흔",
+        "장경준선배",
+        "조예지"
+      ],
+      "status": "success",
+      "file_coverage": {},
+      "finished_at": "2026-12-10T22:57:46+09:00"
+    }
+  ],
+  "conflict_pair_statuses": {
+    "identical": 28,
+    "clean-text-merge": 8
+  },
+  "team_branch_count": 8,
+  "team_source_code_files": 0,
+  "remote_write_operations": [],
+  "external_environments_created": [],
+  "remote_v2_workflow_run": "not executed; not pushed",
+  "scheduled_runner": "not provisioned; default-branch constraint unchanged",
+  "source_sha256": {
+    ".github/workflows/control-center.yml": "6a7006ef4bc9502d3e4d6eb321a8933f03df6fe67e5c9df75d99db8df0d7c3a3",
+    "scripts/advisories.json": "56b0e2fc7ac3ed0c867cbb24afd7dd9c0b4314a8c807a76d8d94636ba23face9",
+    "scripts/analysis_v2.py": "9a203775a0fa01c2f71150d16ee2ba26be299583cfb5edf4a771ab595403436c",
+    "scripts/ci_failure.py": "48b5ec9b3e273c706610371048d2097d787403ae96abf8144e7b3cb1d4adb6cb",
+    "scripts/config.json": "ffec42dc8c4db744c4d2bec04ec8977b09aeb44ab099ccaea3d66cbc9d7f2149",
+    "scripts/conflicts.py": "6158e07901258365de332835305788eb75bdf2536a252ad0450573eeacae6154",
+    "scripts/control.py": "1d76f46be7628f1a973e54b02b4727be77cf98623b9d8bd0002117fae3215347",
+    "scripts/dashboard.py": "7730ddce002c6d1ee328dc15371d717ee302c1b32bb4ca8f6dfd27e18090896e",
+    "scripts/js_syntax.cjs": "6b1b31d27afdd7455c9f6809ceaae46ff5cb60f66413f3ee5fc386c80ccb8084",
+    "scripts/persistence.py": "480e1fe4cd67ede68b783ca53cb0b0c1fb40a67967ceb90fdcd604135bcc68fd",
+    "scripts/publisher.py": "21e33086c2ee461182fe13fc5b4dfd565b968724768dc29f79468a91f84153a0",
+    "scripts/schedule_v2.py": "2572203602fecf5782f691f50473272f31ebfd7d3de1782e098bb5aa8cb7e489",
+    "scripts/scheduled_run.py": "541dad1bce0e791032d521f322de806e4f540fe74e3f36608a173ecc879c32f3",
+    "scripts/tooling/package-lock.json": "e82ccdc794dbfd602254f6e1a989d3a2ed1aea26ac0f1619706824f46033b52e",
+    "scripts/tooling/package.json": "30400fdca9d07843f2a7d2394a8f8c308fc89d0d48d1c96017b2510a77a86fc0",
+    "scripts/v2_engine.py": "db94c72e6dda0e1e87390528b8d526a6d10266818fc9a0f351973c3087eaf4f6",
+    "tests/test_control.py": "2874b5fcf0bf43b8380b893978785eec85df831ae18be0b913589f37af8bc4d8",
+    "tests/test_v2.py": "21f23ec113e7125dad5723c652f1d08067dd8cc7fc3e315c543cf548d6764b95"
+  },
+  "final_checked_at": "2026-12-10T23:28:27+09:00",
+  "final_remote_heads": {
+    "main": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "박경은": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "박윤우": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "백수민": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "변지현": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "신선혜": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "안지민": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "이가흔": "206709f2221b00d024949db2b7a4daf9500948bb",
+    "장경준선배": "bd41be8e114424d40affd5577a47839ae8117d5c",
+    "조예지": "206709f2221b00d024949db2b7a4daf9500948bb"
+  },
+  "active_locks": [],
+  "staged_changes": [],
+  "diff_check_returncode": 0,
+  "visual_review": {
+    "at": "2026-12-10T14:28:23.821Z",
+    "method": "Local Markdown HTML + Chrome CDP; GitHub hosted rendering and physical mobile device unverified",
+    "results": [
+      {
+        "name": "desktop-light",
+        "title": "MyStyle README — local preview",
+        "viewport": 1100,
+        "scroll": 1085,
+        "images": [
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/tasks-light.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/branches-light.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/findings-light.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/tests-light.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/runs-light.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/runner-light.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/progress-light.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/history-light.svg",
+            "loaded": true
+          }
+        ],
+        "theme": "light",
+        "screenshot": "docs/evidence/dashboard-desktop-light.png",
+        "height": 3309
+      },
+      {
+        "name": "desktop-dark",
+        "title": "MyStyle README — local preview",
+        "viewport": 1100,
+        "scroll": 1085,
+        "images": [
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/tasks-dark.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/branches-dark.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/findings-dark.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/tests-dark.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/runs-dark.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/runner-dark.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/progress-dark.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/history-dark.svg",
+            "loaded": true
+          }
+        ],
+        "theme": "dark",
+        "screenshot": "docs/evidence/dashboard-desktop-dark.png",
+        "height": 3309
+      },
+      {
+        "name": "mobile-light",
+        "title": "MyStyle README — local preview",
+        "viewport": 390,
+        "scroll": 390,
+        "images": [
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/tasks-light.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/branches-light.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/findings-light.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/tests-light.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/runs-light.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/runner-light.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/progress-light.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/history-light.svg",
+            "loaded": true
+          }
+        ],
+        "theme": "light",
+        "screenshot": "docs/evidence/dashboard-mobile-light.png",
+        "height": 4423
+      },
+      {
+        "name": "mobile-dark",
+        "title": "MyStyle README — local preview",
+        "viewport": 390,
+        "scroll": 390,
+        "images": [
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/tasks-dark.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/branches-dark.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/findings-dark.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/tests-dark.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/runs-dark.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/runner-dark.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/progress-dark.svg",
+            "loaded": true
+          },
+          {
+            "src": "file:///C:/Users/jang1/Documents/Codex/2026-12-10/files-pasted-by-the-user-mystyle/outputs/MyStyle/assets/dashboard/history-dark.svg",
+            "loaded": true
+          }
+        ],
+        "theme": "dark",
+        "screenshot": "docs/evidence/dashboard-mobile-dark.png",
+        "height": 4423
+      }
+    ]
+  },
+  "publish_plan": "v2-publish-plan.json",
+  "package_lock_reinstall": "npm ci --ignore-scripts succeeded; source hash unchanged"
+}

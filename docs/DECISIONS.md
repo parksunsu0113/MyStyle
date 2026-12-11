@@ -1,5 +1,14 @@
 # 기술 결정
 
+## V2 추가 결정
+
+- 고정 TypeScript 5.9.3의 메모리 내 문법 파서 사용. 팀원 코드를 실행하지 않고 JS/JSX/MJS/CJS/TS/TSX/MTS/CTS 문법과 실제 import AST를 읽는다. 타입 검사는 범위 밖이다.
+- Git blob 단위 증분 캐시와 참조 무효화. 파일이 변하지 않아도 import 대상 삭제와 manifest 변화는 관련 검사를 다시 수행한다.
+- anchor hash와 Git 파일 rename으로 issue ID를 보존한다. ref rename은 확정할 수 없어 추정임을 명시한다.
+- 작은 오프라인 advisory 규칙은 검증 가능한 범위만 제공한다. 목록 밖의 안전성이나 최신 전체 DB 검사를 주장하지 않는다.
+- main·외부 환경을 수정하지 않아 GitHub schedule의 차단은 유지된다. 놓친 구간 복구 엔진과 승인 후 게시 기능을 로컬에서 구현·검증한다.
+- 현재 원격 게시를 비활성화한다. 미래 write job은 정확한 source SHA와 별도 명시적 승인이 필요하다.
+
 | 결정 | 근거 | 한계 |
 | --- | --- | --- |
 | Python 표준 라이브러리 + Git | 별도 설치·서비스·DB 없이 재현 가능 | JS/TS parser와 빌드 검사 없음 |

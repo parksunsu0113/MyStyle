@@ -1,0 +1,734 @@
+{
+  "at": "2026-12-11T13:39:33+09:00",
+  "source": "read-only remote Git objects and AI static review",
+  "branches": {
+    "백수민": {
+      "sha": "0240d54bcd9910735fcc3c261970a18d0b3688c2",
+      "reviewed_at": "2026-12-11T13:39:32+09:00",
+      "files": [
+        {
+          "path": ".gitignore",
+          "blob": "5a86d2a8aeff6b6a27008e3e5f15000b27897f78",
+          "size_bytes": 73,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "README.md",
+          "blob": "1d20b45cf5c8d3064ae0a32ca5b636f4538f954d",
+          "size_bytes": 542,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "bun.lock",
+          "blob": "a016e2552b748878ece33a78d2614388f4dc125c",
+          "size_bytes": 68514,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "index.html",
+          "blob": "9cd45ed4e9e6c84f8d6febc609ae79807caf896a",
+          "size_bytes": 1297,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "metadata.json",
+          "blob": "cac4c7a3b8a99b0d16e61921c48ceb0d7310b8a6",
+          "size_bytes": 312,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "package-lock.json",
+          "blob": "245bf4e8fe8bc85a4f301517125b4e24ff4139b2",
+          "size_bytes": 145982,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "package.json",
+          "blob": "710e0d551669759b4f0e94726af8baf277b1805c",
+          "size_bytes": 900,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "public/assets/aistudio/___AI______________1__adfa5557.png",
+          "blob": "ea0817a0776544f0f44d945a92712de56b60b717",
+          "size_bytes": 1394755,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "public/assets/aistudio/image_587e4d14.png",
+          "blob": "1fbecec7c84dcacf62f4dfc7997e7172ab93a624",
+          "size_bytes": 206997,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "public/assets/aistudio/image_b6fdc4be.png",
+          "blob": "4b8ecc391bf3bbe9fc97dae7ed532a956e663432",
+          "size_bytes": 272138,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "server.ts",
+          "blob": "3e258fa7c73bc97ad0781580b5d1d3581059252a",
+          "size_bytes": 24892,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/App.tsx",
+          "blob": "f992f73d888b5cce05d354b18251be921e88089b",
+          "size_bytes": 37267,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/components/KakaoPlaceMap.tsx",
+          "blob": "e14fd059cabe62c4e549a1c1c122b23b8ec30604",
+          "size_bytes": 13441,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/index.css",
+          "blob": "040a6f1814d1886340908e174bc8028001bdc2a0",
+          "size_bytes": 523,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/lib/coordiDbBridge.ts",
+          "blob": "f7b10dc954fe0d949c9b74083f73fdd5a1d5c37c",
+          "size_bytes": 2899,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/main.tsx",
+          "blob": "c1d9f920661cb84283eeabccd6ac72fe4233460c",
+          "size_bytes": 159,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/types/coordinate.ts",
+          "blob": "a19e3f71d0589934c6608c4fd7dbff3f2fafa25d",
+          "size_bytes": 1511,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/types/kakao.d.ts",
+          "blob": "9a2ee1b6b540d72b903693094c35386daa8cf56a",
+          "size_bytes": 2300,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/vite-env.d.ts",
+          "blob": "25e73814c6dd958603503abe3d5fc359b1c6eb8f",
+          "size_bytes": 217,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "tsconfig.json",
+          "blob": "fca23493e5d16909e0185dde78d031c7edc0180f",
+          "size_bytes": 561,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "vite.config.ts",
+          "blob": "13ef0d4e2e60facfe493174bc1245c4b09a7da8d",
+          "size_bytes": 1518,
+          "mode": "100644",
+          "type": "blob"
+        }
+      ],
+      "features": [
+        "React/TypeScript + Vite UI와 Express server.ts",
+        "카카오맵 키워드 검색·장소 선택",
+        "XAI/Groq 코디 텍스트와 Cloudflare 이미지 요청 경로",
+        "추천 결과·이미지 다운로드·최근 12개 localStorage 이력"
+      ],
+      "limitations": [
+        "DB bridge는 실제 Supabase 조회/저장이 아니라 고정 신체정보·빈 저장 함수",
+        "API 키·외부 서비스 연결/지도 SDK·빌드·실행은 미검증",
+        "src/App.tsx의 85행 예시와 bridge 53행 예시는 주석이므로 구문 오류로 세지 않음"
+      ],
+      "package_path": "package.json",
+      "scripts": {
+        "dev": "tsx server.ts",
+        "build": "vite build",
+        "start": "node server.ts",
+        "preview": "vite preview",
+        "clean": "rm -rf dist server.js",
+        "lint": "tsc --noEmit"
+      },
+      "dependencies": {
+        "@google/genai": "^3.9.0",
+        "@tailwindcss/vite": "^4.3.3",
+        "@vitejs/plugin-react": "^6.1.1",
+        "dotenv": "^17.2.3",
+        "express": "^4.21.2",
+        "lucide-react": "^0.546.0",
+        "motion": "^12.23.24",
+        "react": "^19.0.1",
+        "react-dom": "^19.0.1",
+        "vite": "^8.3.0"
+      },
+      "devDependencies": {
+        "@types/node": "^22.14.0",
+        "@types/react": "^19.3.0",
+        "@types/react-dom": "^19.3.0",
+        "autoprefixer": "^10.4.21",
+        "esbuild": "^0.25.0",
+        "tailwindcss": "^4.3.3",
+        "tsx": "^4.21.0",
+        "typescript": "^7.0.2",
+        "@types/express": "^4.17.21"
+      },
+      "code_files": 11,
+      "checks": {
+        "python_syntax": 0,
+        "json_syntax": 4,
+        "relative_imports": 9,
+        "dependency_manifests": 1,
+        "conflict_markers": 11,
+        "security_patterns": 11,
+        "duplicate_files": 0,
+        "js_ts_syntax": 9,
+        "generated_type_imports": 0,
+        "dependency_policy": 1,
+        "advisory_versions": 294,
+        "bun_lockfiles": 1
+      },
+      "tests_declared": false,
+      "execution": "not executed; source and Git objects only"
+    },
+    "신선혜": {
+      "sha": "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8",
+      "reviewed_at": "2026-12-11T13:39:32+09:00",
+      "files": [
+        {
+          "path": "README.md",
+          "blob": "9ce10458fca584f1741226e748dd63f87a40ce12",
+          "size_bytes": 74,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "body-info-form/.gitignore",
+          "blob": "a547bf36d8d11a4f89c59c144f24795749086dd1",
+          "size_bytes": 253,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "body-info-form/.oxlintrc.json",
+          "blob": "1255078235d0ce4e80ac34866d5ce2af89aa6220",
+          "size_bytes": 231,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "body-info-form/CLAUDE.md",
+          "blob": "b3075999e75f1aa4bf6bc7c17fde4acbdd7f31f7",
+          "size_bytes": 13709,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "body-info-form/README.md",
+          "blob": "c600277ca8eab421df4d1bff25d4e218010d949d",
+          "size_bytes": 1705,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "body-info-form/index.html",
+          "blob": "7dc573a083b0cc0c32546834abbf71789fdd6619",
+          "size_bytes": 366,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "body-info-form/package-lock.json",
+          "blob": "cb6185fb85aa9f2a846a48756ead301b8d2c6bbd",
+          "size_bytes": 42202,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "body-info-form/package.json",
+          "blob": "81a8a9b60bc22603f3929d636dfa3930e75424a4",
+          "size_bytes": 464,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "body-info-form/public/favicon.svg",
+          "blob": "6893eb13237060adc0c968a690149a49faa2d7d3",
+          "size_bytes": 9522,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "body-info-form/public/icons.svg",
+          "blob": "e9522193d9f796a9748e9ad8c952a5df73c87db9",
+          "size_bytes": 5031,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "body-info-form/src/App.css",
+          "blob": "9eacc0ce0e9c82d1d8d24985a81f4bd22e37203a",
+          "size_bytes": 859,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "body-info-form/src/App.jsx",
+          "blob": "23518355c65f76ee11a9053236edf1db04f13eb0",
+          "size_bytes": 1828,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "body-info-form/src/assets/hero.png",
+          "blob": "02251f4b956c55af2d76fd0788124d7eee2b45eb",
+          "size_bytes": 13057,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "body-info-form/src/assets/react.svg",
+          "blob": "6c87de9bb3358469122cc991d5cf578927246184",
+          "size_bytes": 4126,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "body-info-form/src/assets/vite.svg",
+          "blob": "5101b674df391399da71c767aa5c976426c9dc7a",
+          "size_bytes": 8709,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "body-info-form/src/components/BodyFigure.css",
+          "blob": "c9c806d893fa6480e25acca482c31f8398b61e01",
+          "size_bytes": 1477,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "body-info-form/src/components/BodyFigure.jsx",
+          "blob": "92a2b487944364dbcbe6fa18e53a06368de5dddd",
+          "size_bytes": 21472,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "body-info-form/src/components/BodyInfoForm.css",
+          "blob": "9677d4b41a00f2cd1f673272b51fa3558b0f4a49",
+          "size_bytes": 5206,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "body-info-form/src/components/BodyInfoForm.jsx",
+          "blob": "582e0c5c607a6c884240695d6b47d7ad4c2e1255",
+          "size_bytes": 16878,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "body-info-form/src/constants/body.js",
+          "blob": "eb4a66e50c883aca03acfb965bf744ffb1de5278",
+          "size_bytes": 2631,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "body-info-form/src/index.css",
+          "blob": "a5d3b13f920e9e2ea733892cacc1961d3507643d",
+          "size_bytes": 178,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "body-info-form/src/main.jsx",
+          "blob": "f51051d46493bbd0717621dc3437485129d6317d",
+          "size_bytes": 593,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "body-info-form/src/utils/bodySize.js",
+          "blob": "c328dd48c76af103dc57e58da9c585e7fae46725",
+          "size_bytes": 3998,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "body-info-form/vite.config.js",
+          "blob": "9982072c14949379a05b48f656856691a6f0ab86",
+          "size_bytes": 161,
+          "mode": "100644",
+          "type": "blob"
+        }
+      ],
+      "features": [
+        "body-info-form 하위 React/Vite 프로젝트",
+        "키·몸무게·성별 및 어깨·허벅지·가슴·허리·팔·신발 치수 입력",
+        "cm/mm 범위·슬라이더·직접 입력, 추정치 계산",
+        "SVG 체형 실시간 미리보기와 제출 JSON 표시"
+      ],
+      "limitations": [
+        "제출은 App의 React state/JSON preview로 연결되며 서버·DB 저장 경로 없음",
+        "측정 추정식은 화면 기본값용 heuristic으로 의학적 정확성 검증 대상 아님",
+        "코디 API와 값 범위·추가 치수 계약 통합 필요"
+      ],
+      "package_path": "body-info-form/package.json",
+      "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "lint": "oxlint",
+        "preview": "vite preview"
+      },
+      "dependencies": {
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1"
+      },
+      "devDependencies": {
+        "@types/react": "^19.3.0",
+        "@types/react-dom": "^19.3.0",
+        "@vitejs/plugin-react": "^6.3.0",
+        "oxlint": "^1.94.0",
+        "vite": "^8.4.0"
+      },
+      "code_files": 12,
+      "checks": {
+        "python_syntax": 0,
+        "json_syntax": 3,
+        "relative_imports": 11,
+        "dependency_manifests": 1,
+        "conflict_markers": 12,
+        "security_patterns": 12,
+        "duplicate_files": 0,
+        "js_ts_syntax": 7,
+        "generated_type_imports": 0,
+        "dependency_policy": 1,
+        "advisory_versions": 70,
+        "bun_lockfiles": 0
+      },
+      "tests_declared": false,
+      "execution": "not executed; source and Git objects only"
+    },
+    "이가흔": {
+      "sha": "93075ab104c1990ee35a44e60b91926bd3b75243",
+      "reviewed_at": "2026-12-11T13:39:32+09:00",
+      "files": [
+        {
+          "path": "README.md",
+          "blob": "48ff992f8615818dba498c81321738ec7106ccbd",
+          "size_bytes": 542,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "bun.lock",
+          "blob": "1173591981b9230772e0fb21a141cd775a8964d7",
+          "size_bytes": 85162,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "metadata.json",
+          "blob": "5170676d84c256ea63baf29f4206cf5194adf42a",
+          "size_bytes": 254,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "next-env.d.ts",
+          "blob": "ac48aef8eb9675336a996ba600f37607120d8efc",
+          "size_bytes": 362,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "next.config.mjs",
+          "blob": "c0c3a8b6428d157d6b2fbc7c06235e5db5d8143e",
+          "size_bytes": 1113,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "package.json",
+          "blob": "a2c52fa92d62443e340883e2b02313010faacda9",
+          "size_bytes": 984,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "postcss.config.mjs",
+          "blob": "5b32800cbd7ab5eb6c7c31586b5bbcd800befeb0",
+          "size_bytes": 387,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "public/assets/aistudio/image_8ded1e6f.png",
+          "blob": "48bad263ed84494d5982c152aac43c4b33eb6205",
+          "size_bytes": 281206,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "public/assets/aistudio/image_d2e4b2be.png",
+          "blob": "2e727d906f0a3f154c94b63cc4a608b2f6ea71c9",
+          "size_bytes": 983012,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "scripts/dev.mjs",
+          "blob": "a6a099b410d82e4f121d7234e4b9ce6ad9b065bd",
+          "size_bytes": 777,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/App.tsx",
+          "blob": "140dd5f17e7ee3027ce89eaadd7a68a949125961",
+          "size_bytes": 3678,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/app/auth/page.tsx",
+          "blob": "1b15220d014b4efe391268cced900b325a2d1072",
+          "size_bytes": 523,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/app/coordi/page.tsx",
+          "blob": "18a40e3847a7a2d2560aa9edc0b9d676fa90cf53",
+          "size_bytes": 515,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/app/globals.css",
+          "blob": "4a6a825d547f774604137c560ec8ff6ee25c7e2b",
+          "size_bytes": 628,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/app/history/page.tsx",
+          "blob": "ab8298628b8c2e350308338a11f412d3baf08ba8",
+          "size_bytes": 544,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/app/layout.tsx",
+          "blob": "e55023ff6ed37b2c3177acb9cb2bc973c0669a70",
+          "size_bytes": 1691,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/app/page.tsx",
+          "blob": "fb39aff1f7d8837ce615acce3c64c4358dd8f18d",
+          "size_bytes": 722,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/app/preference/page.tsx",
+          "blob": "f38285d8e40ca524a62f25c3e01e7894fda12d3f",
+          "size_bytes": 538,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/app/profile/page.tsx",
+          "blob": "635388092fb473bf645e1b1069931bdf2e460b0d",
+          "size_bytes": 523,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/app/wardrobe/page.tsx",
+          "blob": "2a875db258b0000d45ebfae29774b27e2cd693f0",
+          "size_bytes": 525,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/components/CardIllustrations.tsx",
+          "blob": "3af58c0f1955076c6b1f2745f0ed53c37cffcc3b",
+          "size_bytes": 8560,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/components/Navbar.tsx",
+          "blob": "3f8521f28813b43a6c10bf1bfb5c54d85db6ed2f",
+          "size_bytes": 14569,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/components/NextAppShell.tsx",
+          "blob": "a92dd5293456d5b4251f1da6ab9fd10f105a5457",
+          "size_bytes": 5209,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/types/routes.ts",
+          "blob": "d72fb3372dc122be33bfcc2f51506c9b856d771e",
+          "size_bytes": 1782,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/views/AuthPage.tsx",
+          "blob": "ea3f308efe51a0774da544560017855f6554b228",
+          "size_bytes": 1476,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/views/CoordiHistoryPage.tsx",
+          "blob": "a2a4ccfe88f587483c861ec900c8b82a4e7a09c5",
+          "size_bytes": 1535,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/views/CoordiPage.tsx",
+          "blob": "1c3696ecee6568c0571d8f15eb71fbbb05266261",
+          "size_bytes": 1486,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/views/HomePage.tsx",
+          "blob": "ef1264a09bcca3110ce1da8ead0ebdc87a8b98c4",
+          "size_bytes": 7262,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/views/PreferencePage.tsx",
+          "blob": "06d60fccc426f585acd277511253138919578bfd",
+          "size_bytes": 1521,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/views/ProfilePage.tsx",
+          "blob": "26cbafbb3f691039b8882f6519f9fd9f034041be",
+          "size_bytes": 1515,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "src/views/WardrobePage.tsx",
+          "blob": "b7b0765405d8a2c1e1fcdb76b0524ed200c58974",
+          "size_bytes": 1495,
+          "mode": "100644",
+          "type": "blob"
+        },
+        {
+          "path": "tsconfig.json",
+          "blob": "52c70017b4c7cce73bcce7ff86d373c75849371b",
+          "size_bytes": 637,
+          "mode": "100644",
+          "type": "blob"
+        }
+      ],
+      "features": [
+        "Next App Router + React/TypeScript 메인 화면",
+        "공통 Navbar·홈 카드·검색·모바일 메뉴",
+        "NextAppShell context와 URL/history 연동",
+        "일곱 route와 기능별 view 연결용 구조"
+      ],
+      "limitations": [
+        "코디·기록·취향·옷장·프로필·로그인은 제목/홈 복귀 중심의 placeholder",
+        "Bun lockfile은 있으나 README 설치 명령은 npm install",
+        "실제 인증·저장·AI 호출 등 업무 기능은 다른 담당 코드와 연결 전"
+      ],
+      "package_path": "package.json",
+      "scripts": {
+        "dev": "node scripts/dev.mjs",
+        "build": "next build",
+        "start": "next start -p 3000 -H 0.0.0.0",
+        "clean": "rm -rf .next dist server.js",
+        "lint": "tsc --noEmit"
+      },
+      "dependencies": {
+        "@google/genai": "^2.4.0",
+        "@tailwindcss/postcss": "^4.3.5",
+        "@tailwindcss/vite": "^4.3.3",
+        "@vitejs/plugin-react": "^6.1.1",
+        "dotenv": "^17.2.3",
+        "express": "^4.21.2",
+        "lucide-react": "^0.546.0",
+        "motion": "^12.23.24",
+        "next": "^16.5.1",
+        "postcss": "^8.5.34",
+        "react": "^19.0.1",
+        "react-dom": "^19.0.1",
+        "vite": "^8.3.0"
+      },
+      "devDependencies": {
+        "@types/node": "^22.14.0",
+        "@types/react": "^19.3.0",
+        "@types/react-dom": "^19.3.0",
+        "autoprefixer": "^10.4.21",
+        "esbuild": "^0.25.0",
+        "tailwindcss": "^4.3.3",
+        "tsx": "^4.21.0",
+        "typescript": "^7.0.2",
+        "@types/express": "^4.17.21"
+      },
+      "code_files": 25,
+      "checks": {
+        "python_syntax": 0,
+        "json_syntax": 3,
+        "relative_imports": 46,
+        "dependency_manifests": 1,
+        "conflict_markers": 25,
+        "security_patterns": 25,
+        "duplicate_files": 0,
+        "js_ts_syntax": 24,
+        "generated_type_imports": 2,
+        "dependency_policy": 1,
+        "advisory_versions": 350,
+        "bun_lockfiles": 1
+      },
+      "tests_declared": false,
+      "execution": "not executed; source and Git objects only"
+    }
+  },
+  "manual_review_count": 5,
+  "confirmed_runtime_failures": null,
+  "team_code_executed": false
+}

@@ -131,5 +131,131 @@
     "status": "done",
     "title": "게시 후 main·팀원 SHA 불변 검증",
     "evidence": "docs/evidence/github-actions.json, docs/evidence/github-publication.json"
+  },
+  {
+    "id": "V2-01",
+    "priority": "P1",
+    "status": "done",
+    "title": "KST 예약·누락 복구 엔진 (상시 연결은 T16 대기)",
+    "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+  },
+  {
+    "id": "V2-02",
+    "priority": "P1",
+    "status": "done",
+    "title": "README·SVG 자동 게시 경로 (기본 비활성)",
+    "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+  },
+  {
+    "id": "V2-03",
+    "priority": "P1",
+    "status": "done",
+    "title": "영구 상태·오류 이력",
+    "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+  },
+  {
+    "id": "V2-04",
+    "priority": "P1",
+    "status": "done",
+    "title": "실패 재시도 및 원인",
+    "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+  },
+  {
+    "id": "V2-05",
+    "priority": "P1",
+    "status": "done",
+    "title": "JS·TS 문법",
+    "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+  },
+  {
+    "id": "V2-06",
+    "priority": "P1",
+    "status": "done",
+    "title": "파일 단위 증분 검사",
+    "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+  },
+  {
+    "id": "V2-07",
+    "priority": "P1",
+    "status": "done",
+    "title": "심각도·우선순위",
+    "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+  },
+  {
+    "id": "V2-08",
+    "priority": "P1",
+    "status": "done",
+    "title": "팀원 실제 충돌 분석",
+    "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+  },
+  {
+    "id": "V2-09",
+    "priority": "P1",
+    "status": "done",
+    "title": "보안·의존성 강화",
+    "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+  },
+  {
+    "id": "V2-10",
+    "priority": "P1",
+    "status": "done",
+    "title": "오류 위치 이동 추적",
+    "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+  },
+  {
+    "id": "V2-11",
+    "priority": "P1",
+    "status": "done",
+    "title": "branch 수명 변화",
+    "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+  },
+  {
+    "id": "V2-12",
+    "priority": "P1",
+    "status": "done",
+    "title": "문서 생성 rollback",
+    "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+  },
+  {
+    "id": "V2-13",
+    "priority": "P1",
+    "status": "done",
+    "title": "신규 회귀 테스트",
+    "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+  },
+  {
+    "id": "V2-14",
+    "priority": "P1",
+    "status": "done",
+    "title": "자동 커밋 루프 방지",
+    "evidence": "docs/V2_REPORT.md; docs/evidence/v2-verification.json; tests/test_v2.py"
+  },
+  {
+    "id": "V2-15",
+    "priority": "P2",
+    "status": "active",
+    "title": "V2 원격 반영·자동 게시 활성화 승인",
+    "evidence": "docs/raw/TEAM_SCAN_APPROVAL.md — current one-time publication approved"
+  },
+  {
+    "id": "SCAN-01",
+    "priority": "P1",
+    "status": "done",
+    "title": "최신 원격 전체 재검사·실제 기능/의존성 검토",
+    "evidence": "docs/TEAM_INSPECTION.md; tests/test_team_inspection.py"
+  },
+  {
+    "id": "SCAN-02",
+    "priority": "P1",
+    "status": "done",
+    "title": "공통 조상·선언 파일·Bun·생성 타입 회귀 검증",
+    "evidence": "docs/TEAM_INSPECTION.md; tests/test_team_inspection.py"
+  },
+  {
+    "id": "SCAN-03",
+    "priority": "P1",
+    "status": "active",
+    "title": "승인된 원본 반영·GitHub 화면·Actions·SHA 검수",
+    "evidence": "docs/TEAM_INSPECTION.md; tests/test_team_inspection.py"
   }
 ]
