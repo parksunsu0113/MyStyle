@@ -125,6 +125,11 @@ SEVERITY = {"critical": ("🔴", "매우 높음", 0), "high": ("🔴", "높음",
 WEEKDAYS = "월화수목금토일"
 
 
+def nowrap(text):
+    """표의 짧은 칸이 한글 글자 사이에서 줄바꿈되지 않도록 공백은 NBSP, 글자 사이는 WORD JOINER(U+2060)로 잇는다."""
+    return "\u2060".join(str(text).replace(" ", "\u00a0"))
+
+
 def short_time(value):
     """'2026-12-11T22:02:44+09:00' -> '12/11 22:02' (KST 기록 그대로)."""
     if not value or len(value) < 16 or value[4] != "-":
@@ -284,15 +289,16 @@ def simple_readme(state, config, m, team, auto, badge, stamp, latest, links):
 
 """
     if team:
-        out += table(["", "팀원 브랜치", "상태", "확인할 문제", "코드 파일", "마지막 검사"],
-                     [[r["icon"], r["name"], r["text"], f"{r['count']}건" if r["count"] else "—", r["files"], short_time(r["checked_at"])] for r in team])
+        out += table(["", nowrap("팀원 브랜치"), nowrap("상태"), nowrap("확인할 문제"), nowrap("코드 파일"), nowrap("마지막 검사")],
+                     [[r["icon"], nowrap(r["name"]), nowrap(r["text"]), nowrap(f"{r['count']}건" if r["count"] else "—"),
+                       nowrap(r["files"]), nowrap(short_time(r["checked_at"]))] for r in team])
     else:
         out += "아직 검사한 팀원 브랜치가 없습니다.\n"
     out += "\n🔴 중요한 문제 · 🟡 확인할 문제 · 🟢 문제 없음 · ⚪ 아직 코드 없음 · 🔵 새 커밋, 다음 검사 대기\n\n"
     out += f"## 🔎 확인할 문제 {len(open_findings)}건\n\n"
     if open_findings:
-        out += table(["중요도", "팀원", "위치", "내용"],
-                     [[" ".join(SEVERITY.get(f.get("severity"), ("⚪", f.get("severity") or "—", 9))[:2]), f["branch"],
+        out += table([nowrap("중요도"), nowrap("팀원"), "위치", "내용"],
+                     [[nowrap(" ".join(SEVERITY.get(f.get("severity"), ("⚪", f.get("severity") or "—", 9))[:2])), nowrap(f["branch"]),
                        f"{f['path']}:{f['line']}", f["message"]] for f in open_findings])
         out += "\n자세한 근거와 이력은 [오류·검토 항목](docs/ERROR_LOG.md)에 있습니다. 자동 검사는 코드를 실행하지 않고 읽어서 찾기 때문에, 실제로 실행했을 때의 문제까지 보장하지는 않습니다.\n\n"
     else:

@@ -616,6 +616,12 @@ class BranchHandoverTests(unittest.TestCase):
         self.assertIn("MYSTYLE_OWNER_POLICY_CONFIRMED", block)
         self.assertIn('"$ok"', block)
 
+    def test_short_dashboard_cells_do_not_wrap_between_hangul(self):
+        value = d.nowrap("🔴 높음")
+        self.assertEqual(value.replace("\u2060", ""), "🔴\u00a0높음")
+        self.assertNotIn(" ", value)
+        self.assertEqual(d.nowrap("백수민"), "백\u2060수\u2060민")
+
 
 if __name__ == "__main__":
     unittest.main()
