@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T22:50:35+09:00",
+  "updated_at": "2026-12-11T22:54:17+09:00",
   "metrics": {
     "total": 46,
     "done": 42,
@@ -15,7 +15,7 @@
     "resolved": 0,
     "unresolved": 5,
     "today_runs": 13,
-    "test_count": 111
+    "test_count": 113
   },
   "last_inspection": "2026-12-11T22:02:46+09:00",
   "runner": "offline",

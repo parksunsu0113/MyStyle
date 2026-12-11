@@ -108,6 +108,216 @@ def table(headers, rows):
     return "| " + " | ".join(headers) + " |\n| " + " | ".join("---" for _ in headers) + " |\n" + "\n".join("| " + " | ".join(cell(x) for x in row) + " |" for row in rows) + "\n"
 
 
+# ---------------------------------------------------------------------------
+# 2026-12-11 박경은 UI 개편: "한눈에 알기 쉽고 단순하게".
+# 위의 svg()/picture()/table()/assets()는 이전 디자인 보존용으로 그대로 둔다.
+# 파일 이름(8종 x 라이트/다크 = 16개 SVG)과 README 검증 토큰은 유지한다.
+# ---------------------------------------------------------------------------
+FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',Arial,sans-serif"
+PALETTE = {
+    False: {"panel": "#ffffff", "border": "#d0d7de", "ink": "#1f2328", "muted": "#59636e", "track": "#eef1f4",
+            "green": "#1a7f37", "amber": "#bf8700", "red": "#cf222e", "blue": "#0969da", "gray": "#8c959f", "purple": "#8250df"},
+    True: {"panel": "#0d1117", "border": "#30363d", "ink": "#e6edf3", "muted": "#9198a1", "track": "#21262d",
+           "green": "#3fb950", "amber": "#d29922", "red": "#f85149", "blue": "#4493f8", "gray": "#6e7681", "purple": "#ab7df8"},
+}
+SEVERITY = {"critical": ("🔴", "매우 높음", 0), "high": ("🔴", "높음", 1), "medium": ("🟡", "보통", 2),
+            "low": ("🔵", "낮음", 3), "info": ("⚪", "참고", 4)}
+WEEKDAYS = "월화수목금토일"
+
+
+def short_time(value):
+    """'2026-12-11T22:02:44+09:00' -> '12/11 22:02' (KST 기록 그대로)."""
+    if not value or len(value) < 16 or value[4] != "-":
+        return value or "—"
+    return f"{value[5:7]}/{value[8:10]} {value[11:16]}"
+
+
+def ui_svg(body, width, height, dark, label):
+    c = PALETTE[dark]
+    style = (f"text{{font-family:{FONT}}}.panel{{fill:{c['panel']};stroke:{c['border']}}}.ink{{fill:{c['ink']}}}"
+             f".muted{{fill:{c['muted']}}}.track{{fill:{c['track']}}}")
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
+            f'role="img" aria-label="{escape(label, quote=True)}"><title>{escape(label)}</title><style>{style}</style>{body}</svg>\n')
+
+
+def team_view(state):
+    """팀원 브랜치(main·작업 브랜치 제외)를 사람이 읽기 쉬운 상태로 정리한다."""
+    heads = state.get("remote_heads", {})
+    open_by_branch = Counter(f["branch"] for f in state["findings"] if f.get("status") == "open")
+    high_by_branch = Counter(f["branch"] for f in state["findings"]
+                             if f.get("status") == "open" and f.get("severity") in ("critical", "high"))
+    rows = []
+    for name, sha in heads.items():
+        if name in {"main", BRANCH}:
+            continue
+        b = state["branches"].get(name, {})
+        current = b.get("sha") == sha
+        count = open_by_branch[name] if current else 0
+        if not current:
+            kind, icon, text = "pending", "🔵", "새 커밋 · 다음 검사 대기"
+        elif b.get("status") == "no-code":
+            kind, icon, text = "empty", "⚪", "아직 코드 없음"
+        elif count and high_by_branch[name]:
+            kind, icon, text = "issue", "🔴", "중요한 문제 있음"
+        elif count or b.get("status") in ("issues", "partial"):
+            kind, icon, text = "issue", "🟡", "확인할 문제 있음" if count else "일부만 검사됨"
+        else:
+            kind, icon, text = "clean", "🟢", "문제 없음"
+        rows.append({"name": name, "kind": kind, "icon": icon, "text": text, "count": count,
+                     "files": b.get("code_files", "—"), "checked_at": b.get("checked_at"),
+                     "commit": b.get("commit", ""), "sha": sha})
+    order = {"issue": 0, "pending": 1, "clean": 2, "empty": 3}
+    rows.sort(key=lambda r: (order[r["kind"]], -r["count"], r["name"]))
+    return rows
+
+
+def automation_view(state, config):
+    """자동화 상태를 '켜짐/확인 중/꺼짐'처럼 쉬운 말로 바꾼다. 실제 검증 기록만 '작동'으로 표시한다."""
+    clock = state.get("clock", {})
+    tests = state.get("tests") or {}
+    scheduled = clock.get("scheduled_run_verified") is True
+    publish_on = config.get("remote_publish_enabled") is True
+    publish_ok = clock.get("automatic_publish_verified") is True
+    return {
+        "clock": ("작동 중", "green", "5분마다 자동 확인") if scheduled else
+                 ("확인 중", "amber", "시계 연결 · 예약 실행 관찰 중") if clock.get("repository") else
+                 ("꺼짐", "gray", "자동 실행 연결 안 됨"),
+        "publish": ("작동 중" if publish_ok else "켜짐 · 검증 대기" if publish_on else "꺼짐"),
+        "tests_ok": tests.get("returncode") == 0,
+        "clock_repo": clock.get("repository"),
+    }
+
+
+def simple_assets(root, state, m, team, auto):
+    folder = root / "assets/dashboard"
+    folder.mkdir(parents=True, exist_ok=True)
+    kinds = Counter(r["kind"] for r in team)
+    open_findings = [f for f in state["findings"] if f.get("status") == "open"]
+    high = sum(f.get("severity") in ("critical", "high") for f in open_findings)
+    latest = state["runs"][-1]["finished_at"] if state["runs"] else None
+    tests = state.get("tests") or {}
+    for dark in (False, True):
+        c = PALETTE[dark]
+        theme = "dark" if dark else "light"
+        # 1) 전체 상태 배너 (기존 progress 자리)
+        if not team:
+            tone, headline = "gray", "아직 검사한 팀원 브랜치가 없어요"
+        elif m["unresolved"]:
+            tone = "red" if high else "amber"
+            headline = f"확인할 문제가 {m['unresolved']}건 있어요"
+        else:
+            tone, headline = "green", "검사한 팀원 코드에서 문제를 찾지 못했어요"
+        sub = f"팀원 브랜치 {len(team)}개 · 문제 있음 {kinds['issue']} · 문제 없음 {kinds['clean']} · 코드 없음 {kinds['empty']}"
+        if kinds["pending"]:
+            sub += f" · 검사 대기 {kinds['pending']}"
+        body = (f'<rect x="0.5" y="0.5" width="859" height="149" rx="14" class="panel"/>'
+                f'<circle cx="38" cy="44" r="9" fill="{c[tone]}"/>'
+                f'<text x="58" y="52" font-size="23" font-weight="600" class="ink">{escape(headline)}</text>'
+                f'<text x="58" y="78" font-size="14" class="muted">{escape(sub)}</text>')
+        total = max(1, len(team))
+        x = 28
+        for kind, color in (("issue", tone if tone != "green" else "amber"), ("pending", "blue"), ("clean", "green"), ("empty", "gray")):
+            width = 804 * kinds[kind] / total
+            if width:
+                body += f'<rect x="{x:.1f}" y="98" width="{max(width - 3, 2):.1f}" height="10" rx="5" fill="{c[color]}"/>'
+                x += width
+        if not team:
+            body += '<rect x="28" y="98" width="804" height="10" rx="5" class="track"/>'
+        body += (f'<text x="28" y="134" font-size="12" class="muted">마지막 검사 {escape(short_time(latest))} KST · '
+                 f'5분 자동 확인: {escape(auto["clock"][0])} · 팀원 코드는 읽기만 하고 실행·수정하지 않음</text>')
+        (folder / f"progress-{theme}.svg").write_text(ui_svg(body, 860, 150, dark, "전체 상태: " + headline), encoding="utf-8")
+        # 2) 작은 카드 6개 (이름은 기존 파일명 유지)
+        cards = [
+            ("findings", "확인할 문제", str(m["unresolved"]), f"중요 {high}건 · 해결 {m['resolved']}건",
+             "red" if high else "amber" if m["unresolved"] else "green"),
+            ("branches", "검사한 팀원 브랜치", f"{m['checked']} / {m['team_branches']}",
+             f"문제 없음 {kinds['clean']} · 코드 없음 {kinds['empty']}", "blue"),
+            ("runs", "오늘 검사 횟수", str(m["today_runs"]), f"마지막 {short_time(latest)}", "blue"),
+            ("runner", "5분 자동 확인", auto["clock"][0], auto["clock"][2], auto["clock"][1]),
+            ("tests", "자동화 자체 테스트", f"{m['test_count']}개" if m["test_count"] is not None else "—",
+             ("모두 통과" if auto["tests_ok"] else "실패 · 확인 필요") + (f" · {short_time(tests.get('at'))}" if tests.get("at") else ""),
+             "green" if auto["tests_ok"] else "red"),
+            ("tasks", "작업 진행률", f"{m['progress']}%", f"완료 {m['done']} / 전체 {m['total']} · 대기 {m['waiting']}", "purple"),
+        ]
+        for name, label, value, subtitle, color in cards:
+            body = (f'<rect x="0.5" y="0.5" width="279" height="123" rx="12" class="panel"/>'
+                    f'<circle cx="24" cy="28" r="5" fill="{c[color]}"/>'
+                    f'<text x="36" y="33" font-size="13" class="muted">{escape(label)}</text>'
+                    f'<text x="20" y="80" font-size="32" font-weight="600" class="ink">{escape(value)}</text>'
+                    f'<text x="20" y="106" font-size="12" class="muted">{escape(subtitle)}</text>')
+            (folder / f"{name}-{theme}.svg").write_text(ui_svg(body, 280, 124, dark, f"{label}: {value}"), encoding="utf-8")
+        # 3) 최근 7일 검사 그래프
+        today = datetime.now(KST).date()
+        days = [today - timedelta(days=i) for i in reversed(range(7))]
+        counts = Counter(r["started_at"][:10] for r in state["runs"])
+        peak = max(1, *(counts[d.isoformat()] for d in days))
+        body = ('<rect x="0.5" y="0.5" width="859" height="217" rx="14" class="panel"/>'
+                '<text x="28" y="38" font-size="16" font-weight="600" class="ink">최근 7일 검사 횟수</text>'
+                '<text x="28" y="60" font-size="12" class="muted">막대 하나 = 하루 동안 실제로 원격 코드를 검사한 횟수 (KST)</text>')
+        for i, day in enumerate(days):
+            n = counts[day.isoformat()]
+            height = n / peak * 92
+            x = 52 + i * 114
+            fill = c["blue"] if day == today else c["gray"]
+            body += f'<rect x="{x}" y="88" width="48" height="92" rx="6" class="track"/>'
+            if n:
+                body += f'<rect x="{x}" y="{180 - height:.1f}" width="48" height="{max(4, height):.1f}" rx="6" fill="{fill}"/>'
+            label_y = 180 - max(4, height) - 8 if n else 172
+            body += (f'<text x="{x + 24}" y="{label_y:.1f}" text-anchor="middle" font-size="13" font-weight="600" '
+                     f'class="{"ink" if n else "muted"}">{n}</text>')
+            body += (f'<text x="{x + 24}" y="202" text-anchor="middle" font-size="12" class="muted">'
+                     f'{day.month}/{day.day} ({WEEKDAYS[day.weekday()]})</text>')
+        (folder / f"history-{theme}.svg").write_text(ui_svg(body, 860, 218, dark, "최근 7일 실제 원격 검사 실행 횟수"), encoding="utf-8")
+
+
+def simple_readme(state, config, m, team, auto, badge, stamp, latest, links):
+    """비전공자도 바로 읽을 수 있는 README 상단. 숫자는 모두 같은 원장(state/tasks)에서 온다."""
+    open_findings = sorted((f for f in state["findings"] if f.get("status") == "open"),
+                           key=lambda f: (SEVERITY.get(f.get("severity"), ("", "", 9))[2], f["branch"], f["path"], f["line"]))
+    out = f"""MyStyle 팀원들이 올린 코드를 **자동으로 읽고 문제를 찾아 보여주는** 대시보드입니다. 팀원 코드는 읽기만 하며 실행하거나 고치지 않습니다.
+
+{picture('progress', '전체 상태 요약', 860)}
+
+{picture('findings', '확인할 문제 수')} {picture('branches', '검사한 팀원 브랜치 수')} {picture('runs', '오늘 검사 횟수')}
+
+## 👥 팀원별 상태
+
+"""
+    if team:
+        out += table(["", "팀원 브랜치", "상태", "확인할 문제", "코드 파일", "마지막 검사"],
+                     [[r["icon"], r["name"], r["text"], f"{r['count']}건" if r["count"] else "—", r["files"], short_time(r["checked_at"])] for r in team])
+    else:
+        out += "아직 검사한 팀원 브랜치가 없습니다.\n"
+    out += "\n🔴 중요한 문제 · 🟡 확인할 문제 · 🟢 문제 없음 · ⚪ 아직 코드 없음 · 🔵 새 커밋, 다음 검사 대기\n\n"
+    out += f"## 🔎 확인할 문제 {len(open_findings)}건\n\n"
+    if open_findings:
+        out += table(["중요도", "팀원", "위치", "내용"],
+                     [[" ".join(SEVERITY.get(f.get("severity"), ("⚪", f.get("severity") or "—", 9))[:2]), f["branch"],
+                       f"{f['path']}:{f['line']}", f["message"]] for f in open_findings])
+        out += "\n자세한 근거와 이력은 [오류·검토 항목](docs/ERROR_LOG.md)에 있습니다. 자동 검사는 코드를 실행하지 않고 읽어서 찾기 때문에, 실제로 실행했을 때의 문제까지 보장하지는 않습니다.\n\n"
+    else:
+        out += "지금 확인할 문제가 없습니다.\n\n"
+    out += f"""## 📈 최근 7일
+
+{picture('history', '최근 7일 실제 원격 검사 실행 횟수', 860)}
+
+## ⚙️ 자동화 상태
+
+{picture('runner', '5분 자동 확인 상태')} {picture('tests', '자동화 자체 테스트 수')} {picture('tasks', '작업 진행률')}
+
+""" + table(["항목", "지금 상태"], [
+        ["5분마다 새 코드 확인", auto["clock"][0] + (f" — 시계: [{auto['clock_repo']}](https://github.com/{auto['clock_repo']})" if auto["clock_repo"] else "")],
+        ["오전 9시 · 오후 6시 전체 검사", "5분 확인 중 해당 시각이 되면 전체 검사로 전환"],
+        ["검사 결과 → 이 화면 자동 반영", auto["publish"]],
+        ["작업 브랜치", f"`{BRANCH}` (결과는 이 브랜치에만 기록)"],
+        ["이 화면 갱신 시각", stamp],
+    ]) + f"""
+{badge}
+
+"""
+    return out
+
+
 def _render(root, state, config):
     tasks = read_json(root / "docs/evidence/tasks.json", [])
     m = metrics(state, tasks)
@@ -128,7 +338,9 @@ def _render(root, state, config):
     actions_text = "GitHub Actions push 검사 성공" if actions_ok else "GitHub Actions 실행 검증 대기" if deployment else "스크립트 수동 실행 가능"
     if v2_local:
         actions_text = "V2 로컬 검증 / 원격 Actions는 V1 실행 기록"
-    assets(root, state, m)
+    team = team_view(state)
+    auto = automation_view(state, config)
+    simple_assets(root, state, m, team, auto)
     heads = state.get("remote_heads", {})
     latest = state["runs"][-1]["finished_at"] if state["runs"] else "미검사"
     active = [t["title"] for t in tasks if t["status"] == "active"]
@@ -142,39 +354,19 @@ def _render(root, state, config):
     links = " · ".join(f"[{label}](docs/{file}.md)" for label, file in [("현재 상태", "WORKING_SUMMARY"), ("작업 목록", "TODO"), ("브랜치", "BRANCH_REPORT"), ("오류", "ERROR_LOG"), ("테스트", "TEST_REPORT"), ("자동화 실행", "AUTOMATION"), ("다음 AI 인계", "AI_COMPACT")])
     tests = state.get("tests")
     test_text = f"{tests['count']}개 / 종료 코드 {tests['returncode']} / {tests['at']} (자동화 fixture 테스트)" if tests else "미실행"
-    readme = f"""<p><strong>● {'PUBLISHED' if published else 'LOCAL READY'}</strong> · <code>READ ONLY SCAN</code> · <code>{'ACTIONS VERIFIED' if actions_ok else 'ACTIONS PENDING' if deployment else 'SCHEDULE OFFLINE'}</code> · <code>{runner_badge}</code></p>
+    badge = f"<p><strong>● {'PUBLISHED' if published else 'LOCAL READY'}</strong> · <code>READ ONLY SCAN</code> · <code>{'ACTIONS VERIFIED' if actions_ok else 'ACTIONS PENDING' if deployment else 'SCHEDULE OFFLINE'}</code> · <code>{runner_badge}</code></p>"
+    readme = f"""> 이 표는 이전 관제센터 형식의 상세 기록입니다. 마지막 원격 검사: {latest}. 정시 예약 상태: {runner_status}.
 
-AI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제센터
-
-**저장소:** `{REPOSITORY}` · **작업 브랜치:** `{BRANCH}`
-
-> 이 화면은 실행되는 앱이 아닌 저장소 스냅샷입니다. **문서 갱신: {stamp}** · 마지막 원격 검사: {latest}. 이후 변경은 자동 반영되지 않습니다. 정시 예약 상태: {runner_status}.
-
-{picture('tasks', '완료·전체 작업 수')} {picture('branches', '실제 팀원 브랜치 검사 수')} {picture('findings', '미해결 오류·검토 항목 수')}
-
-{picture('tests', '자동화 자체 테스트 수')} {picture('runs', '오늘 원격 검사 횟수')} {picture('runner', '정시 예약 실행 상태')}
-
-{picture('progress', '기록된 작업 완료율', 860)}
-
-## 운영 상태
+### 운영 상태
 
 """ + table(["항목", "실제 기록"], [["AI 자동화", actions_text + " / 지속 AI 세션 미연결"], ["현재 작업", "; ".join(active) or "진행 중인 로컬 작업 없음"], ["작업 수", f"전체 {m['total']} · 완료 {m['done']} · 진행 {m['active']} · 대기 {m['waiting']} · 실패 {m['failed']}"], ["팀원 브랜치", f"전체 {m['team_branches']} · 검사 {m['checked']} · 정적 정상 {m['normal']} · 코드 없음 {m['no_code']}"], ["오류·검토 항목", f"발견 {m['errors']} · 해결 {m['resolved']} · 미해결 {m['unresolved']}"], ["실제 테스트", test_text], ["오늘 검사", m["today_runs"]], ["다음 검사", "실제 예약 없음 / 설정상 후보 " + next_slot(config)], ["브랜치 보호", "로컬 안전장치 설치 / GitHub 서버 보호 설정 미검증·변경 없음"], ["다음 작업", task_next]]) + f"""
 작업 원장 기준 전체 진행률: **{m['progress']}%**. 대기·진행 항목은 [작업 목록](docs/TODO.md)을 따릅니다.
 
-## 팀원 브랜치 현황
-
-{table(['브랜치', '상태', 'SHA'], [[row[0], '코드 없음' if row[3] == '검사 대상 코드 없음' else row[3], row[2][:8]] for row in branch_rows])}
-
-전체 SHA·검사 시각·변경 파일·검사 한계는 [브랜치 검사 보고서](docs/BRANCH_REPORT.md)에서 확인합니다.
-`코드 없음`은 정상 판정에 포함하지 않습니다. `정적 규칙 통과`는 빌드·실행·전체 보안 검증을 의미하지 않습니다.
-
-## 최근 7일 검사 기록
-
-{picture('history', '최근 7일 실제 원격 검사 실행 횟수', 860)}
+### 최근 7일 검사 수 (숫자)
 
 { ' · '.join((datetime.now(KST).date() - timedelta(days=i)).strftime('%m/%d') + ': ' + str(sum(r['started_at'][:10] == (datetime.now(KST).date() - timedelta(days=i)).isoformat() for r in state['runs'])) for i in reversed(range(7))) }
 
-## 최근 활동
+### 최근 활동
 
 """
     # Escape all untrusted metadata; activities are generated only from completed operations.
@@ -182,7 +374,7 @@ AI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제
     local = git(root, "status", "--short", "--untracked-files=all").splitlines()
     readme += f"최근 기준 커밋: `{git(root, 'rev-parse', 'HEAD').strip()}` — {cell(git(root, 'log', '-1', '--format=%s').strip())}\n\n"
     readme += "로컬 변경 파일: " + (", ".join(f"`{cell(x[3:])}`" for x in local[:12]) or "없음") + (f" 외 {len(local)-12}개" if len(local) > 12 else "") + ". 전체 목록은 `git status --short --untracked-files=all`로 확인합니다.\n\n"
-    readme += f"## 주요 문서\n\n{links}\n\n[프로젝트 개요](docs/PROJECT_SUMMARY.md) · [변경 이력](docs/CHANGELOG.md) · [지식](docs/KNOWLEDGE.md) · [결정](docs/DECISIONS.md) · [AI 규칙](AGENTS.md) · [원장](docs/evidence/state.json) · [대시보드 데이터](docs/evidence/dashboard.json)\n\n```powershell\npython scripts/control.py guard\npython scripts/control.py inspect\npython scripts/control.py verify\n```\n\n원격 반영 없이 로컬에서 완성된 상태입니다. GitHub에서 이 화면을 보려면 사용자 승인 후 `{BRANCH}`에 반영해야 합니다.\n"
+    readme += f"### 주요 문서·명령\n\n{links}\n\n[프로젝트 개요](docs/PROJECT_SUMMARY.md) · [변경 이력](docs/CHANGELOG.md) · [지식](docs/KNOWLEDGE.md) · [결정](docs/DECISIONS.md) · [AI 규칙](AGENTS.md) · [원장](docs/evidence/state.json) · [대시보드 데이터](docs/evidence/dashboard.json)\n\n```powershell\npython scripts/control.py guard\npython scripts/control.py inspect\npython scripts/control.py verify\n```\n\n원격 반영 없이 로컬에서 완성된 상태입니다. GitHub에서 이 화면을 보려면 사용자 승인 후 `{BRANCH}`에 반영해야 합니다.\n"
     if (root / "docs/FINAL_REPORT.md").exists():
         readme += "\n[최종 구축 보고서](docs/FINAL_REPORT.md) · [로컬 화면 미리보기](docs/evidence/README.preview.html)\n"
     if (root / "docs/V2_REPORT.md").exists():
@@ -207,6 +399,9 @@ AI 작업 관리 · 팀원 코드 정적 검사 · 기록 기반 Markdown 관제
             readme += f"\n[실제 GitHub Actions 실행 결과]({action['run_url']}) · 검증 결과: {cell(action['status'])}\n"
     if v2_local:
         readme += "\n**V2는 로컬 변경이며 미게시 상태입니다.** 위 원격 실행 링크는 V1 이력입니다. 사용자 승인 전 Push·Issue·PR·Merge·외부 환경 생성은 금지합니다.\n"
+    readme = simple_readme(state, config, m, team, auto, badge, stamp, latest, links) + (
+        "\n<details>\n<summary><b>운영 기록 자세히 보기</b> (작업 원장 · 활동 로그 · 커밋 · 보고서 링크)</summary>\n\n"
+        + readme.strip() + "\n\n</details>\n")
     managed(root / "README.md", "MyStyle AI Control Center", readme)
     common = f"갱신: {stamp}\n\n"
     statuses = {"done": "완료", "active": "진행", "waiting": "대기", "failed": "실패"}
