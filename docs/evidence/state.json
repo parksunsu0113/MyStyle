@@ -3,7 +3,7 @@
   "branches": {
     "main": {
       "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
-      "checked_at": "2026-12-11T19:29:37+09:00",
+      "checked_at": "2026-12-11T19:52:38+09:00",
       "signature": "c1fe39c25bb18036c0113d0989ef0e1def83119a1ec7ff2fa7d3ae9e759caf7e",
       "status": "no-code",
       "files": 1,
@@ -54,7 +54,7 @@
     },
     "박경은": {
       "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
-      "checked_at": "2026-12-11T19:29:37+09:00",
+      "checked_at": "2026-12-11T19:52:38+09:00",
       "signature": "c1fe39c25bb18036c0113d0989ef0e1def83119a1ec7ff2fa7d3ae9e759caf7e",
       "status": "no-code",
       "files": 1,
@@ -105,7 +105,7 @@
     },
     "박윤우": {
       "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
-      "checked_at": "2026-12-11T19:29:37+09:00",
+      "checked_at": "2026-12-11T19:52:38+09:00",
       "signature": "c1fe39c25bb18036c0113d0989ef0e1def83119a1ec7ff2fa7d3ae9e759caf7e",
       "status": "no-code",
       "files": 1,
@@ -156,7 +156,7 @@
     },
     "백수민": {
       "sha": "0240d54bcd9910735fcc3c261970a18d0b3688c2",
-      "checked_at": "2026-12-11T19:29:37+09:00",
+      "checked_at": "2026-12-11T19:52:38+09:00",
       "signature": "c1fe39c25bb18036c0113d0989ef0e1def83119a1ec7ff2fa7d3ae9e759caf7e",
       "status": "issues",
       "files": 21,
@@ -209,19 +209,19 @@
             "src/types/coordinate.tsx"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "package-lock.json": {
           "oid": "245bf4e8fe8bc85a4f301517125b4e24ff4139b2",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/types/coordinate.ts": {
           "oid": "a19e3f71d0589934c6608c4fd7dbff3f2fafa25d",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/lib/coordiDbBridge.ts": {
           "oid": "f7b10dc954fe0d949c9b74083f73fdd5a1d5c37c",
@@ -247,55 +247,55 @@
             "src/types/coordinate/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "vite.config.ts": {
           "oid": "13ef0d4e2e60facfe493174bc1245c4b09a7da8d",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "package.json": {
           "oid": "710e0d551669759b4f0e94726af8baf277b1805c",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/index.css": {
           "oid": "040a6f1814d1886340908e174bc8028001bdc2a0",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "index.html": {
           "oid": "9cd45ed4e9e6c84f8d6febc609ae79807caf896a",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "metadata.json": {
           "oid": "cac4c7a3b8a99b0d16e61921c48ceb0d7310b8a6",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/types/kakao.d.ts": {
           "oid": "9a2ee1b6b540d72b903693094c35386daa8cf56a",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/vite-env.d.ts": {
           "oid": "25e73814c6dd958603503abe3d5fc359b1c6eb8f",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "tsconfig.json": {
           "oid": "fca23493e5d16909e0185dde78d031c7edc0180f",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/components/KakaoPlaceMap.tsx": {
           "oid": "e14fd059cabe62c4e549a1c1c122b23b8ec30604",
@@ -340,7 +340,7 @@
             "src/types/kakao/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/App.tsx": {
           "oid": "f992f73d888b5cce05d354b18251be921e88089b",
@@ -404,7 +404,7 @@
             "src/types/coordinate/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/main.tsx": {
           "oid": "c1d9f920661cb84283eeabccd6ac72fe4233460c",
@@ -449,13 +449,13 @@
             "src/index.css/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "bun.lock": {
           "oid": "a016e2552b748878ece33a78d2614388f4dc125c",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         }
       },
       "file_blobs": {
@@ -579,7 +579,7 @@
     },
     "변지현": {
       "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
-      "checked_at": "2026-12-11T19:29:37+09:00",
+      "checked_at": "2026-12-11T19:52:38+09:00",
       "signature": "c1fe39c25bb18036c0113d0989ef0e1def83119a1ec7ff2fa7d3ae9e759caf7e",
       "status": "no-code",
       "files": 1,
@@ -630,7 +630,7 @@
     },
     "신선혜": {
       "sha": "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8",
-      "checked_at": "2026-12-11T19:29:37+09:00",
+      "checked_at": "2026-12-11T19:52:38+09:00",
       "signature": "c1fe39c25bb18036c0113d0989ef0e1def83119a1ec7ff2fa7d3ae9e759caf7e",
       "status": "issues",
       "files": 24,
@@ -701,7 +701,7 @@
             "body-info-form/src/App.tsx"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "body-info-form/src/utils/bodySize.js": {
           "oid": "c328dd48c76af103dc57e58da9c585e7fae46725",
@@ -727,7 +727,7 @@
             "body-info-form/src/constants/body/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "body-info-form/src/components/BodyFigure.jsx": {
           "oid": "92a2b487944364dbcbe6fa18e53a06368de5dddd",
@@ -772,31 +772,31 @@
             "body-info-form/src/components/BodyFigure.css/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "body-info-form/vite.config.js": {
           "oid": "9982072c14949379a05b48f656856691a6f0ab86",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "body-info-form/.oxlintrc.json": {
           "oid": "1255078235d0ce4e80ac34866d5ce2af89aa6220",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "body-info-form/src/index.css": {
           "oid": "a5d3b13f920e9e2ea733892cacc1961d3507643d",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "body-info-form/src/App.css": {
           "oid": "9eacc0ce0e9c82d1d8d24985a81f4bd22e37203a",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "body-info-form/src/App.jsx": {
           "oid": "23518355c65f76ee11a9053236edf1db04f13eb0",
@@ -860,13 +860,13 @@
             "body-info-form/src/App.css/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "body-info-form/index.html": {
           "oid": "7dc573a083b0cc0c32546834abbf71789fdd6619",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "body-info-form/src/components/BodyInfoForm.jsx": {
           "oid": "582e0c5c607a6c884240695d6b47d7ad4c2e1255",
@@ -930,37 +930,37 @@
             "body-info-form/src/components/BodyInfoForm.css/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "body-info-form/src/constants/body.js": {
           "oid": "eb4a66e50c883aca03acfb965bf744ffb1de5278",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "body-info-form/package-lock.json": {
           "oid": "cb6185fb85aa9f2a846a48756ead301b8d2c6bbd",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "body-info-form/src/components/BodyInfoForm.css": {
           "oid": "9677d4b41a00f2cd1f673272b51fa3558b0f4a49",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "body-info-form/package.json": {
           "oid": "81a8a9b60bc22603f3929d636dfa3930e75424a4",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "body-info-form/src/components/BodyFigure.css": {
           "oid": "c9c806d893fa6480e25acca482c31f8398b61e01",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         }
       },
       "file_blobs": {
@@ -1095,7 +1095,7 @@
     },
     "안지민": {
       "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
-      "checked_at": "2026-12-11T19:29:37+09:00",
+      "checked_at": "2026-12-11T19:52:38+09:00",
       "signature": "c1fe39c25bb18036c0113d0989ef0e1def83119a1ec7ff2fa7d3ae9e759caf7e",
       "status": "no-code",
       "files": 1,
@@ -1146,7 +1146,7 @@
     },
     "이가흔": {
       "sha": "93075ab104c1990ee35a44e60b91926bd3b75243",
-      "checked_at": "2026-12-11T19:29:37+09:00",
+      "checked_at": "2026-12-11T19:52:38+09:00",
       "signature": "c1fe39c25bb18036c0113d0989ef0e1def83119a1ec7ff2fa7d3ae9e759caf7e",
       "status": "issues",
       "files": 32,
@@ -1179,13 +1179,13 @@
           "oid": "4a6a825d547f774604137c560ec8ff6ee25c7e2b",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "postcss.config.mjs": {
           "oid": "5b32800cbd7ab5eb6c7c31586b5bbcd800befeb0",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/views/CoordiHistoryPage.tsx": {
           "oid": "a2a4ccfe88f587483c861ec900c8b82a4e7a09c5",
@@ -1211,7 +1211,7 @@
             "src/types/routes/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/views/HomePage.tsx": {
           "oid": "ef1264a09bcca3110ce1da8ead0ebdc87a8b98c4",
@@ -1256,13 +1256,13 @@
             "src/components/CardIllustrations/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "package.json": {
           "oid": "a2c52fa92d62443e340883e2b02313010faacda9",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/components/NextAppShell.tsx": {
           "oid": "a92dd5293456d5b4251f1da6ab9fd10f105a5457",
@@ -1440,7 +1440,7 @@
             "src/views/AuthPage/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/app/wardrobe/page.tsx": {
           "oid": "2a875db258b0000d45ebfae29774b27e2cd693f0",
@@ -1485,7 +1485,7 @@
             "src/components/NextAppShell/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/views/WardrobePage.tsx": {
           "oid": "b7b0765405d8a2c1e1fcdb76b0524ed200c58974",
@@ -1511,7 +1511,7 @@
             "src/types/routes/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/app/auth/page.tsx": {
           "oid": "1b15220d014b4efe391268cced900b325a2d1072",
@@ -1556,13 +1556,13 @@
             "src/components/NextAppShell/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "next.config.mjs": {
           "oid": "c0c3a8b6428d157d6b2fbc7c06235e5db5d8143e",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/views/AuthPage.tsx": {
           "oid": "ea3f308efe51a0774da544560017855f6554b228",
@@ -1588,13 +1588,13 @@
             "src/types/routes/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "scripts/dev.mjs": {
           "oid": "a6a099b410d82e4f121d7234e4b9ce6ad9b065bd",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/app/coordi/page.tsx": {
           "oid": "18a40e3847a7a2d2560aa9edc0b9d676fa90cf53",
@@ -1639,7 +1639,7 @@
             "src/components/NextAppShell/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/app/profile/page.tsx": {
           "oid": "635388092fb473bf645e1b1069931bdf2e460b0d",
@@ -1684,7 +1684,7 @@
             "src/components/NextAppShell/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/app/history/page.tsx": {
           "oid": "ab8298628b8c2e350308338a11f412d3baf08ba8",
@@ -1729,7 +1729,7 @@
             "src/components/NextAppShell/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/views/PreferencePage.tsx": {
           "oid": "06d60fccc426f585acd277511253138919578bfd",
@@ -1755,13 +1755,13 @@
             "src/types/routes/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "metadata.json": {
           "oid": "5170676d84c256ea63baf29f4206cf5194adf42a",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "next-env.d.ts": {
           "oid": "ac48aef8eb9675336a996ba600f37607120d8efc",
@@ -1806,7 +1806,7 @@
             ".next/dev/types/root-params.d.ts/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/app/layout.tsx": {
           "oid": "e55023ff6ed37b2c3177acb9cb2bc973c0669a70",
@@ -1851,7 +1851,7 @@
             "src/components/NextAppShell/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/app/preference/page.tsx": {
           "oid": "f38285d8e40ca524a62f25c3e01e7894fda12d3f",
@@ -1896,7 +1896,7 @@
             "src/components/NextAppShell/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/components/Navbar.tsx": {
           "oid": "3f8521f28813b43a6c10bf1bfb5c54d85db6ed2f",
@@ -1941,13 +1941,13 @@
             "src/components/CardIllustrations/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "tsconfig.json": {
           "oid": "52c70017b4c7cce73bcce7ff86d373c75849371b",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/views/ProfilePage.tsx": {
           "oid": "26cbafbb3f691039b8882f6519f9fd9f034041be",
@@ -1973,13 +1973,13 @@
             "src/types/routes/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/types/routes.ts": {
           "oid": "d72fb3372dc122be33bfcc2f51506c9b856d771e",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/App.tsx": {
           "oid": "140dd5f17e7ee3027ce89eaadd7a68a949125961",
@@ -2157,7 +2157,7 @@
             "src/types/routes/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/app/page.tsx": {
           "oid": "fb39aff1f7d8837ce615acce3c64c4358dd8f18d",
@@ -2202,7 +2202,7 @@
             "src/components/NextAppShell/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/views/CoordiPage.tsx": {
           "oid": "1c3696ecee6568c0571d8f15eb71fbbb05266261",
@@ -2228,19 +2228,19 @@
             "src/types/routes/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "bun.lock": {
           "oid": "1173591981b9230772e0fb21a141cd775a8964d7",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "src/components/CardIllustrations.tsx": {
           "oid": "3af58c0f1955076c6b1f2745f0ed53c37cffcc3b",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         }
       },
       "file_blobs": {
@@ -2420,11 +2420,11 @@
       ]
     },
     "장경준선배": {
-      "sha": "005c44b3ba72f624da0265c5641a1bdf6930bc2a",
-      "checked_at": "2026-12-11T19:29:37+09:00",
+      "sha": "71749f5ffe24648fcf8340062b3b2f8277c4042d",
+      "checked_at": "2026-12-11T19:52:38+09:00",
       "signature": "c1fe39c25bb18036c0113d0989ef0e1def83119a1ec7ff2fa7d3ae9e759caf7e",
       "status": "static-clean",
-      "files": 220,
+      "files": 229,
       "code_files": 24,
       "checks": {
         "python_syntax": 20,
@@ -2444,13 +2444,17 @@
       },
       "skipped": [],
       "changed_files": [
-        ".github/workflows/control-center.yml",
-        ".github/workflows/controller-publish.yml",
         "README.md",
         "assets/dashboard/history-dark.svg",
         "assets/dashboard/history-light.svg",
+        "assets/dashboard/progress-dark.svg",
+        "assets/dashboard/progress-light.svg",
         "assets/dashboard/runs-dark.svg",
         "assets/dashboard/runs-light.svg",
+        "assets/dashboard/tasks-dark.svg",
+        "assets/dashboard/tasks-light.svg",
+        "assets/dashboard/tests-dark.svg",
+        "assets/dashboard/tests-light.svg",
         "docs/AI_COMPACT.md",
         "docs/BRANCH_REPORT.md",
         "docs/CONTROLLER_REPORT.md",
@@ -2459,20 +2463,27 @@
         "docs/TODO.md",
         "docs/WORKING_SUMMARY.md",
         "docs/daily/2026-12-11.md",
-        "docs/evidence/actions-48724684693.log",
         "docs/evidence/controller-verification.json",
         "docs/evidence/dashboard.json",
         "docs/evidence/file-manifest.json",
-        "docs/evidence/history/states/1fbc459d37a67439cff9ed1ef462c7b1972511c7dc3b31df6e36ddda312a7fda.json",
-        "docs/evidence/history/states/6a503033fafca8b5887f29fe3e4a392c654671e7ba19eb2595f90287cd4b5ccc.json",
-        "docs/evidence/history/states/714dad9b5154f8973d16b52b2c780af644308a3acff9ad3c23b51c61889ddd56.json",
-        "docs/evidence/history/states/a07420199bf01396578cdcc99d8644c5c014cd92e68fde9528dc8cb241ddd1a9.json",
-        "docs/evidence/history/states/cfba1146bb5ff7dec55d96c6dd4ed604aa990111f31f13b47676c3a655bb48e9.json",
+        "docs/evidence/history/states/1f03002bf19012e39b69c982d14d2da7b524503b0b98f9e151c6e0dccb0a0519.json",
+        "docs/evidence/history/states/230c6cdd8c30583e151855685d6429977936d3c0e99a845b96606819d97f1896.json",
+        "docs/evidence/history/states/323e4a2a87b2a24251141eb5816434fee9497fa6a5a4bf802889cfea9f35593e.json",
+        "docs/evidence/history/states/83ad7009f42855ead7380058350821c84463881be17f24369a47ed73144324a5.json",
+        "docs/evidence/history/states/867d060b4107fcb53f1a5b04fe24b70c0eeb1b4c970b7d17464cc68b7ca31bac.json",
+        "docs/evidence/history/states/8888f6451e815dc334907e62cacb88755cea3d9d472d721b755eb792fb76402f.json",
+        "docs/evidence/history/states/9ccbefff4c834b96877b40b9444a4f60b7f8bd725fd6967d583b66f236d873aa.json",
+        "docs/evidence/history/states/cb816c5e42bed31c2574caef53eb53f9d224d4243bfe740ef7dbf9ccd051b7c1.json",
         "docs/evidence/pre-push.json",
-        "docs/evidence/state.json"
+        "docs/evidence/state.json",
+        "docs/evidence/tasks.json",
+        "docs/evidence/tests-20261211-194335.txt",
+        "scripts/dashboard.py",
+        "scripts/operations.py",
+        "tests/test_controller_operations.py"
       ],
-      "previous_sha": "d88d85e28d1aa73211eaddb025d82e71fabbe40e",
-      "commit": "fix: route controller publication through registered reusable workflow",
+      "previous_sha": "005c44b3ba72f624da0265c5641a1bdf6930bc2a",
+      "commit": "feat: record inspection policy changes and partial controller verification",
       "possible_conflicts": [
         "README.md"
       ],
@@ -2481,169 +2492,169 @@
           "oid": "cf133c2560a2051feb5a6151adfe0a8647ac8d4a",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "scripts/control.py": {
           "oid": "a60a433d93314cfa41150bad8ec9820180d832b3",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "scripts/install-local-guards.ps1": {
           "oid": "4c0ec6151d37131fdefa5cba007f8ce980095392",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "scripts/schedule_v2.py": {
           "oid": "495705698d5b6e0aae70f31cdcc0614eea62d39a",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "scripts/conflicts.py": {
           "oid": "a37c61a192ce68929d461b04dcc0101d79c1fa74",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "scripts/js_syntax.cjs": {
           "oid": "86f8a3e9c6e2d853e8bcf2a9066db4f0107139de",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "scripts/tooling/package-lock.json": {
           "oid": "00ac9ed477045957e4f450e5f251cd1abef5b462",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "scripts/tooling/package.json": {
           "oid": "2700fd7d17b229937b0bd5a17178bfb450e701e8",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "scripts/freshness.py": {
           "oid": "94dae623fff5cd763d1f6def164a324a55df7727",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "scripts/operations.py": {
-          "oid": "c04b4c521fbfa7c07d1bacc69452e5f2f846deeb",
+          "oid": "d7e4e91894a7751bc759f4cdd8e72bdc4e35ba51",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "scripts/scheduled_run.py": {
           "oid": "791a5bc70f69c39df709ccec4c40fe2c1c569eea",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "tests/test_control.py": {
           "oid": "6509ec478672a5ab9ca6375c4753a5dc1c913df7",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "tests/test_v2.py": {
           "oid": "1b00eae9064cc55a95c6185253d0720be2d4f58f",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "scripts/advisories.json": {
           "oid": "9d7768f7e22c4fb6a5bcec0d0f389b218b86b57b",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "tests/test_operations.py": {
           "oid": "903483b299052e91d85140b9a5c21db93682a96d",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "scripts/config.json": {
           "oid": "837a4b9407e9d5e844bd220ca63d4717241692a2",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "scripts/run-scheduled.ps1": {
           "oid": "f21d9f24c9f2135c1aaba209b1bd385b0d37acc2",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "scripts/checkpoint_io.py": {
           "oid": "6615c9d73601c02084ed10b80707fae620c0e114",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "scripts/dashboard.py": {
-          "oid": "1989c34de2c107753cee4d69338f27ce0534c222",
+          "oid": "73bc2170ae4b819a78769a4691ae1c4bb9e32ae9",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "scripts/publisher.py": {
           "oid": "7662779b37552d0e757459d7d4c32b33257485a7",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "scripts/persistence.py": {
           "oid": "25db86a04143215c571345c26931508325a766db",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "tests/test_team_inspection.py": {
           "oid": "8f653b580f07dfaf4761f0f7146f9dfda4aa0837",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "scripts/v2_engine.py": {
           "oid": "c1f0119332fd1eee0832205398e1496b365cad6a",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "scripts/ci_failure.py": {
           "oid": "7680ec2cb75203fea70947d20cfe1fcf7617abfc",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "scripts/analysis_v2.py": {
           "oid": "b1727080cd44d03c5a4f45bdf7eae64b45bfd38e",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "scripts/controller_policy.py": {
           "oid": "a7f100c7fdaf54dac8888949d7baaaab799a1e25",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "tests/test_controller_operations.py": {
-          "oid": "aada9ffb8553a516d488b4e764ab7b1cac8f3e6a",
+          "oid": "fc87f892a85a71cf5f492079041abbd0005bec31",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         },
         "scripts/controller_publish.py": {
           "oid": "062b4de4880aaa7c35b8572da3312697a5f548af",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-11T19:29:37+09:00"
+          "checked_at": "2026-12-11T19:52:38+09:00"
         }
       },
       "file_blobs": {
@@ -2672,8 +2683,8 @@
           "size": 7409
         },
         "README.md": {
-          "oid": "a2e8c68452a6c25d7f885bf32e1a9dcccf27764c",
-          "size": 7893
+          "oid": "2d9beae3a691015893b7f0728ab855a842e736e2",
+          "size": 7841
         },
         "assets/dashboard/branches-dark.svg": {
           "oid": "782784799cc6cd1880a4c77df878fa774d5814f6",
@@ -2692,19 +2703,19 @@
           "size": 708
         },
         "assets/dashboard/history-dark.svg": {
-          "oid": "11acfffdd39fcd4eb70933da71009ea53639ab8c",
-          "size": 2293
+          "oid": "41fff8a2c9078bc56f6004cbf63073ed82df5aed",
+          "size": 2332
         },
         "assets/dashboard/history-light.svg": {
-          "oid": "f0a80d3bb3296d4e4c86c5476e94cf7a0eb01e0c",
-          "size": 2293
+          "oid": "76fdeaab210e0a6e9e0fbe75e5fe3119c18e6f5a",
+          "size": 2332
         },
         "assets/dashboard/progress-dark.svg": {
-          "oid": "313d94c8b733b91d87693dd1f12d869bcac88e1c",
+          "oid": "82e5ddf80cda57836143f42cd20db157596eea15",
           "size": 810
         },
         "assets/dashboard/progress-light.svg": {
-          "oid": "af324089ff8ea0b7450850ba46725e113243e02c",
+          "oid": "8baac4cc4fe33c91be8110390df1bf1fc62fd03b",
           "size": 810
         },
         "assets/dashboard/runner-dark.svg": {
@@ -2716,55 +2727,55 @@
           "size": 756
         },
         "assets/dashboard/runs-dark.svg": {
-          "oid": "2281c1edbfa7102d919c8f85cd913b7f9cec7182",
+          "oid": "64b1f680e268d4e663195d7f1bfb63e91d7c0ebe",
           "size": 745
         },
         "assets/dashboard/runs-light.svg": {
-          "oid": "f46325ac5798dc66ca86ba5ad615a32d33661644",
+          "oid": "ff26bd9a0dc097a9964461a17a6ce9bb48b8de68",
           "size": 745
         },
         "assets/dashboard/tasks-dark.svg": {
-          "oid": "441e37fa8fc24d5e227a14b71470f46dfa8e2a54",
+          "oid": "355b202f18d5d1c5d79e95f21d59432545c05bba",
           "size": 741
         },
         "assets/dashboard/tasks-light.svg": {
-          "oid": "27fa5788d3100dfffcdbbe90bbbb1228d3179711",
+          "oid": "f2ddad901caf7ab2c51f24e53a29552f0847ac1a",
           "size": 741
         },
         "assets/dashboard/tests-dark.svg": {
-          "oid": "aaf7e776a7bfb4c754a2d2825dfd77cca419e69f",
+          "oid": "ee063f16e5a66cfcc1c7ae4d981feb43669a85c7",
           "size": 720
         },
         "assets/dashboard/tests-light.svg": {
-          "oid": "2ff09a789c1442f30cbf19d2a5201a3a3f885518",
+          "oid": "d30aca38c5928a28c22778f71eb914668f657474",
           "size": 720
         },
         "docs/AI_COMPACT.md": {
-          "oid": "0a4b82525a697e8b5b5dc5c8fca45ce148964efd",
-          "size": 1633
+          "oid": "93aa6db5beaf7a6aaa11042f74f28680ad9a6db8",
+          "size": 1517
         },
         "docs/AUTOMATION.md": {
           "oid": "9fbb5173c2727748dfe9d08f472f2412b113fdb4",
           "size": 14257
         },
         "docs/BRANCH_REPORT.md": {
-          "oid": "ef26b0106f308b2bfac03ff95e16b63f9c2c4e0a",
-          "size": 24111
+          "oid": "225d6f2dd48a4a9f33724f2e76d011f4ca8e2665",
+          "size": 23112
         },
         "docs/CHANGELOG.md": {
           "oid": "a107a5e532098d89180f2d457b52359dd7b82e23",
           "size": 3336
         },
         "docs/CONTROLLER_REPORT.md": {
-          "oid": "04357a9a16fc8de07ee1fea9d78cb0c1ba53353a",
-          "size": 8283
+          "oid": "91f9295baf30bb29d741468cebf5b1ead4344b7a",
+          "size": 12376
         },
         "docs/DECISIONS.md": {
           "oid": "30c27cce340be8f1639b1764c0b22f6865528433",
           "size": 2242
         },
         "docs/ERROR_LOG.md": {
-          "oid": "1bc5d9073ddd7c87cdefa1e39df8f7805259bba2",
+          "oid": "790c00f7f737797488e3e7b845fc3f55f6ffc518",
           "size": 13637
         },
         "docs/FINAL_REPORT.md": {
@@ -2792,20 +2803,20 @@
           "size": 18362
         },
         "docs/TEST_REPORT.md": {
-          "oid": "d269e6379157ccf580017a2c0e3d654045546ab7",
+          "oid": "45003e6002e33ae787bc961646d576a051321a96",
           "size": 831
         },
         "docs/TODO.md": {
-          "oid": "d0bec1c5335afee425354ace69ca2c6b1bc783c5",
-          "size": 6299
+          "oid": "eb6cb8d140742a297e5f140f704cb8b0bb32c21b",
+          "size": 6492
         },
         "docs/V2_REPORT.md": {
           "oid": "5f7f2db0a39f94779fdc039f183831821f27ff6d",
           "size": 9884
         },
         "docs/WORKING_SUMMARY.md": {
-          "oid": "c6e535fb22b06038d1ac361c13b0cd40c42f9dad",
-          "size": 1285
+          "oid": "e72a375c5d14f0a18754822c2ca776dda8fda8c8",
+          "size": 1169
         },
         "docs/archive/FINAL_REPORT.local-2026-12-10.md": {
           "oid": "f3e1b72928075e63cee77727434112d00383fa27",
@@ -2832,8 +2843,8 @@
           "size": 669
         },
         "docs/daily/2026-12-11.md": {
-          "oid": "cda92c3234c4864b2a74ee16f9f552688322ce05",
-          "size": 1056
+          "oid": "275c5708645d42ea92a7af8057f5853e55b08ede",
+          "size": 1133
         },
         "docs/evidence/README.preview.html": {
           "oid": "1ecb2538f04c607bec129d10ab1ab785383049a3",
@@ -2860,8 +2871,8 @@
           "size": 59725
         },
         "docs/evidence/controller-verification.json": {
-          "oid": "3b6440c692f037f8fde4da6812eb2e20c811f355",
-          "size": 15109
+          "oid": "175981e5609495848a5221c59d445fb50dd5902d",
+          "size": 38441
         },
         "docs/evidence/dashboard-desktop-dark.png": {
           "oid": "79ce269c4fd58e87507728ee168bc40004578440",
@@ -2884,12 +2895,12 @@
           "size": 190906
         },
         "docs/evidence/dashboard.json": {
-          "oid": "33f7fca65a30149aa1300109d757f8d5df5118f9",
+          "oid": "cbdd47d5aefecb7af253c451c8a472643764db8d",
           "size": 471
         },
         "docs/evidence/file-manifest.json": {
-          "oid": "9d90f287cce3f11cc119dcaeafc8c1fc6879feb1",
-          "size": 13763
+          "oid": "19aa323cde2c2b888369725d0c8fbe869e57fcb9",
+          "size": 14658
         },
         "docs/evidence/final-verification.json": {
           "oid": "1b5a7032fb0b6e18df306b2e3a25c2d16d73daec",
@@ -2955,6 +2966,10 @@
           "oid": "0384fbb73eac81f7e5448fa4262c48075a1dfadd",
           "size": 155000
         },
+        "docs/evidence/history/states/1f03002bf19012e39b69c982d14d2da7b524503b0b98f9e151c6e0dccb0a0519.json": {
+          "oid": "dc5bc041846bbebe7fc2c32ab1ae5569968545cf",
+          "size": 281860
+        },
         "docs/evidence/history/states/1fbc459d37a67439cff9ed1ef462c7b1972511c7dc3b31df6e36ddda312a7fda.json": {
           "oid": "6ae106730be5a4514efc8a6906dbf5ea265b6b6f",
           "size": 275190
@@ -2966,6 +2981,10 @@
         "docs/evidence/history/states/22e002fcd6d5b5d03fdd8f91f03e1ca9a2c3acfc0d35a3e2cb743a56f5722d53.json": {
           "oid": "1bc1d0d77f7ca2d84fbbc852b6cc9d4786a6d961",
           "size": 52546
+        },
+        "docs/evidence/history/states/230c6cdd8c30583e151855685d6429977936d3c0e99a845b96606819d97f1896.json": {
+          "oid": "3d3b5339f51ede9fc8aa2e1fb6d8c9c40bbe9b6f",
+          "size": 282001
         },
         "docs/evidence/history/states/26451a8cc1737571c67dbc287410679672f0fe5ed0b5b9cf71d359baa97f8928.json": {
           "oid": "0ef1895fddd8b5bdb21087bd31bc3cd7b848cf43",
@@ -2998,6 +3017,10 @@
         "docs/evidence/history/states/31d77cd0c484c5c756e0c431518dcff5e0f622f06302ee65b6f35b3f7b969cca.json": {
           "oid": "e958a46a999e298ff6caf57d521e4fab1f0fde47",
           "size": 190304
+        },
+        "docs/evidence/history/states/323e4a2a87b2a24251141eb5816434fee9497fa6a5a4bf802889cfea9f35593e.json": {
+          "oid": "28fca6cb9d6d676777f6ea748e0f0023afcb75ab",
+          "size": 282572
         },
         "docs/evidence/history/states/42f4433a4305397d50d51a58d1c75fb63f1e4a7a300bf6deb5890b194f517889.json": {
           "oid": "858c18121634240469fbcc8bea00bce59385b794",
@@ -3067,6 +3090,14 @@
           "oid": "39758e98d86bb30f4aaa20de9826e921e5e87e07",
           "size": 53088
         },
+        "docs/evidence/history/states/83ad7009f42855ead7380058350821c84463881be17f24369a47ed73144324a5.json": {
+          "oid": "878912adcf3c22235e81e3e0b6024c196296ab9e",
+          "size": 281860
+        },
+        "docs/evidence/history/states/867d060b4107fcb53f1a5b04fe24b70c0eeb1b4c970b7d17464cc68b7ca31bac.json": {
+          "oid": "1f1eb42a0f5f432fe1600de793aa0a5d9670c6bb",
+          "size": 282572
+        },
         "docs/evidence/history/states/882bd98494ee32ca1967558ee38aa879022e29f04ee564196d9c50bcd83a28ea.json": {
           "oid": "e4c346ec2a6920d44ce646fb4ee628a85430157c",
           "size": 243022
@@ -3078,6 +3109,10 @@
         "docs/evidence/history/states/888658905c54a0df6e3cd4f77a2f3e6afc4224335160b2b7a962583f082ba944.json": {
           "oid": "fe9499c4763500fbe7ceefc711210e4384ae03f0",
           "size": 52828
+        },
+        "docs/evidence/history/states/8888f6451e815dc334907e62cacb88755cea3d9d472d721b755eb792fb76402f.json": {
+          "oid": "bc7774ab5fe97b7cff8f42c3061c5192dd85f615",
+          "size": 282572
         },
         "docs/evidence/history/states/8af0801ad1fc0971d70d743b0a566062f488dc94642edacbab590b617e2fdba5.json": {
           "oid": "271c416f958ab43cd2d4c9ecb91dc89b5d76588e",
@@ -3094,6 +3129,10 @@
         "docs/evidence/history/states/9b52a6aec3d2efc719e219748542903dc467f92ee3b1bf58f2fce3a8bc0f259a.json": {
           "oid": "676ca4f5635626d00ebc99cb3a7fd8eea9d99949",
           "size": 254944
+        },
+        "docs/evidence/history/states/9ccbefff4c834b96877b40b9444a4f60b7f8bd725fd6967d583b66f236d873aa.json": {
+          "oid": "5820a667b427d5a0842a4fe8e9a3152871761891",
+          "size": 282572
         },
         "docs/evidence/history/states/9d685473163917df1defe6f45a06e5e5bf34f24fcc27c3d2cb4c9f109cdddb17.json": {
           "oid": "ecf3373d25450e458b417b2b290478c39c4e6d87",
@@ -3146,6 +3185,10 @@
         "docs/evidence/history/states/ca6819879dd31cbae3a14e676f13c9abee9a3ae6123eba742d269fd68d0ee40c.json": {
           "oid": "71b26114c99a5f0047e43c1ef56f24eb9815f612",
           "size": 190022
+        },
+        "docs/evidence/history/states/cb816c5e42bed31c2574caef53eb53f9d224d4243bfe740ef7dbf9ccd051b7c1.json": {
+          "oid": "568ceca173c902b5f872a3bffb93aa57fcf1ffa2",
+          "size": 282001
         },
         "docs/evidence/history/states/ccaf41b61ff35a6ba3f04903ed2293b2365ac4d06bcca02f999bec1ddca3ab2f.json": {
           "oid": "f46cd538c98216ad9da130c79c9316d21dfbc057",
@@ -3248,7 +3291,7 @@
           "size": 18267
         },
         "docs/evidence/pre-push.json": {
-          "oid": "838960e3e5ce37cbaa78e5729b250b715b54c859",
+          "oid": "8ee4c1e41e8a1bd52080ec629cfb43309d368fa5",
           "size": 943
         },
         "docs/evidence/remote-before.json": {
@@ -3260,12 +3303,12 @@
           "size": 1611
         },
         "docs/evidence/state.json": {
-          "oid": "c102d21e9b2a1e6e669925cbd03d245f7d230257",
-          "size": 275190
+          "oid": "2d3756f94fcfe59ffb93c6faa73d562423125d0b",
+          "size": 282572
         },
         "docs/evidence/tasks.json": {
-          "oid": "489c15324a64922c43ec3c9bfbc70cda876741aa",
-          "size": 9547
+          "oid": "028d1b8bfc0314439fd765a61148c4e05c9bfd07",
+          "size": 9737
         },
         "docs/evidence/team-actions.json": {
           "oid": "e62aae9e3b533e42b8d9651a408ae763736f3354",
@@ -3363,6 +3406,10 @@
           "oid": "b249b81b14f5c1a015a4e3e847b8d22b9fe44b0b",
           "size": 9502
         },
+        "docs/evidence/tests-20261211-194335.txt": {
+          "oid": "f765ec957e8b8605e427e171900f245527b1753e",
+          "size": 9628
+        },
         "docs/evidence/v2-actionlint.json": {
           "oid": "f8ce8df73a2bc42d5ae2758f94abd6b9dcc979fb",
           "size": 283
@@ -3452,8 +3499,8 @@
           "size": 2323
         },
         "scripts/dashboard.py": {
-          "oid": "1989c34de2c107753cee4d69338f27ce0534c222",
-          "size": 26276
+          "oid": "73bc2170ae4b819a78769a4691ae1c4bb9e32ae9",
+          "size": 26756
         },
         "scripts/freshness.py": {
           "oid": "94dae623fff5cd763d1f6def164a324a55df7727",
@@ -3468,8 +3515,8 @@
           "size": 3750
         },
         "scripts/operations.py": {
-          "oid": "c04b4c521fbfa7c07d1bacc69452e5f2f846deeb",
-          "size": 14365
+          "oid": "d7e4e91894a7751bc759f4cdd8e72bdc4e35ba51",
+          "size": 15120
         },
         "scripts/persistence.py": {
           "oid": "25db86a04143215c571345c26931508325a766db",
@@ -3512,8 +3559,8 @@
           "size": 18327
         },
         "tests/test_controller_operations.py": {
-          "oid": "aada9ffb8553a516d488b4e764ab7b1cac8f3e6a",
-          "size": 3848
+          "oid": "fc87f892a85a71cf5f492079041abbd0005bec31",
+          "size": 4932
         },
         "tests/test_operations.py": {
           "oid": "903483b299052e91d85140b9a5c21db93682a96d",
@@ -3563,8 +3610,8 @@
         "reused_files": [],
         "deleted_files": [],
         "renamed_files": {},
-        "generated_excluded": 159,
-        "bytes_read": 223104
+        "generated_excluded": 168,
+        "bytes_read": 225423
       },
       "unverified": [
         "팀원 코드 실행·빌드·타입 검사",
@@ -3575,7 +3622,7 @@
     },
     "조예지": {
       "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
-      "checked_at": "2026-12-11T19:29:37+09:00",
+      "checked_at": "2026-12-11T19:52:38+09:00",
       "signature": "c1fe39c25bb18036c0113d0989ef0e1def83119a1ec7ff2fa7d3ae9e759caf7e",
       "status": "no-code",
       "files": 1,
@@ -6293,6 +6340,212 @@
       "force_full_rescan": true,
       "persistent_cache_used": false,
       "finished_at": "2026-12-11T19:29:51+09:00"
+    },
+    {
+      "started_at": "2026-12-11T19:52:38+09:00",
+      "mode": "static-only-v2",
+      "source": "real-remote",
+      "checked": [
+        "main",
+        "박경은",
+        "박윤우",
+        "백수민",
+        "변지현",
+        "신선혜",
+        "안지민",
+        "이가흔",
+        "장경준선배",
+        "조예지"
+      ],
+      "cached": [],
+      "status": "success",
+      "file_coverage": {
+        "main": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "박경은": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "박윤우": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "백수민": {
+          "strategy": "full",
+          "analyzed_files": [
+            "bun.lock",
+            "index.html",
+            "metadata.json",
+            "package-lock.json",
+            "package.json",
+            "server.ts",
+            "src/App.tsx",
+            "src/components/KakaoPlaceMap.tsx",
+            "src/index.css",
+            "src/lib/coordiDbBridge.ts",
+            "src/main.tsx",
+            "src/types/coordinate.ts",
+            "src/types/kakao.d.ts",
+            "src/vite-env.d.ts",
+            "tsconfig.json",
+            "vite.config.ts"
+          ],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 302293
+        },
+        "변지현": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "신선혜": {
+          "strategy": "full",
+          "analyzed_files": [
+            "body-info-form/.oxlintrc.json",
+            "body-info-form/index.html",
+            "body-info-form/package-lock.json",
+            "body-info-form/package.json",
+            "body-info-form/src/App.css",
+            "body-info-form/src/App.jsx",
+            "body-info-form/src/components/BodyFigure.css",
+            "body-info-form/src/components/BodyFigure.jsx",
+            "body-info-form/src/components/BodyInfoForm.css",
+            "body-info-form/src/components/BodyInfoForm.jsx",
+            "body-info-form/src/constants/body.js",
+            "body-info-form/src/index.css",
+            "body-info-form/src/main.jsx",
+            "body-info-form/src/utils/bodySize.js",
+            "body-info-form/vite.config.js"
+          ],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 98544
+        },
+        "안지민": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "이가흔": {
+          "strategy": "full",
+          "analyzed_files": [
+            "bun.lock",
+            "metadata.json",
+            "next-env.d.ts",
+            "next.config.mjs",
+            "package.json",
+            "postcss.config.mjs",
+            "scripts/dev.mjs",
+            "src/App.tsx",
+            "src/app/auth/page.tsx",
+            "src/app/coordi/page.tsx",
+            "src/app/globals.css",
+            "src/app/history/page.tsx",
+            "src/app/layout.tsx",
+            "src/app/page.tsx",
+            "src/app/preference/page.tsx",
+            "src/app/profile/page.tsx",
+            "src/app/wardrobe/page.tsx",
+            "src/components/CardIllustrations.tsx",
+            "src/components/Navbar.tsx",
+            "src/components/NextAppShell.tsx",
+            "src/types/routes.ts",
+            "src/views/AuthPage.tsx",
+            "src/views/CoordiHistoryPage.tsx",
+            "src/views/CoordiPage.tsx",
+            "src/views/HomePage.tsx",
+            "src/views/PreferencePage.tsx",
+            "src/views/ProfilePage.tsx",
+            "src/views/WardrobePage.tsx",
+            "tsconfig.json"
+          ],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 145973
+        },
+        "장경준선배": {
+          "strategy": "full",
+          "analyzed_files": [
+            "scripts/advisories.json",
+            "scripts/analysis_v2.py",
+            "scripts/checkpoint_io.py",
+            "scripts/ci_failure.py",
+            "scripts/config.json",
+            "scripts/conflicts.py",
+            "scripts/control.py",
+            "scripts/controller_policy.py",
+            "scripts/controller_publish.py",
+            "scripts/dashboard.py",
+            "scripts/freshness.py",
+            "scripts/install-local-guards.ps1",
+            "scripts/js_syntax.cjs",
+            "scripts/operations.py",
+            "scripts/persistence.py",
+            "scripts/publisher.py",
+            "scripts/refresh-now.ps1",
+            "scripts/run-scheduled.ps1",
+            "scripts/schedule_v2.py",
+            "scripts/scheduled_run.py",
+            "scripts/tooling/package-lock.json",
+            "scripts/tooling/package.json",
+            "scripts/v2_engine.py",
+            "tests/test_control.py",
+            "tests/test_controller_operations.py",
+            "tests/test_operations.py",
+            "tests/test_team_inspection.py",
+            "tests/test_v2.py"
+          ],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 168,
+          "bytes_read": 225423
+        },
+        "조예지": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        }
+      },
+      "force_full_rescan": true,
+      "persistent_cache_used": false,
+      "finished_at": "2026-12-11T19:52:54+09:00"
     }
   ],
   "events": [
@@ -6541,6 +6794,16 @@
       "at": "2026-12-11T19:46:40+09:00",
       "actor": "AI",
       "message": "Controller partial verification: original 98 retained + 7 regressions (105), controller 17. Git recovery, protected history, stop and web notifications verified; schedule events 0, owner auth/automatic publication pending."
+    },
+    {
+      "at": "2026-12-11T19:52:54+09:00",
+      "actor": "script",
+      "message": "V2 원격 정적 검사 10개 / SHA 재사용 0개; 팀원 코드 실행 없음"
+    },
+    {
+      "at": "2026-12-11T21:29:39+09:00",
+      "actor": "AI",
+      "message": "Final evidence: source Actions 105 and Controller 17 passed; full real-remote rescan without cache. Permanent Git recovery, stop, web notification verified. Scheduled events remain 0; original owner policy HTTP403 and Secrets empty. Operational completion remains pending."
     }
   ],
   "tests": {
@@ -6551,7 +6814,7 @@
     "evidence": "docs/evidence/tests-20261211-194335.txt",
     "scope": "격리 fixture·자동화 자체 테스트; 팀원 코드 실행 아님"
   },
-  "rendered_at": "2026-12-11T19:47:40+09:00",
+  "rendered_at": "2026-12-11T21:29:42+09:00",
   "remote_audits": [],
   "remote_heads": {
     "main": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -6562,14 +6825,19 @@
     "신선혜": "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8",
     "안지민": "206709f2221b00d024949db2b7a4daf9500948bb",
     "이가흔": "93075ab104c1990ee35a44e60b91926bd3b75243",
-    "장경준선배": "005c44b3ba72f624da0265c5641a1bdf6930bc2a",
+    "장경준선배": "71749f5ffe24648fcf8340062b3b2f8277c4042d",
     "조예지": "206709f2221b00d024949db2b7a4daf9500948bb"
   },
-  "inventory_at": "2026-12-11T19:29:37+09:00",
+  "inventory_at": "2026-12-11T19:52:38+09:00",
   "deployment": {
     "publication": "published",
     "actions": {
-      "status": "pending"
+      "status": "success",
+      "run_id": 48767052202,
+      "url": "https://github.com/parksunsu0113/MyStyle/actions/runs/48767052202",
+      "head_sha": "71749f5ffe24648fcf8340062b3b2f8277c4042d",
+      "tests": 105,
+      "artifact_count": 0
     },
     "schedule": {
       "status": "blocked-default-branch",
@@ -6577,7 +6845,7 @@
       "cron_utc": "0 0,9 * * *",
       "reason": "schedule requires workflow on default branch; main changes prohibited"
     },
-    "published_sha": "005c44b3ba72f624da0265c5641a1bdf6930bc2a",
+    "published_sha": "71749f5ffe24648fcf8340062b3b2f8277c4042d",
     "remote_preview_verified": true
   },
   "v2": {
@@ -6597,7 +6865,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T19:29:47+09:00",
+      "checked_at": "2026-12-11T19:52:48+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -6611,7 +6879,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "0240d54bcd9910735fcc3c261970a18d0b3688c2"
       ],
-      "checked_at": "2026-12-11T19:29:47+09:00",
+      "checked_at": "2026-12-11T19:52:48+09:00",
       "status": "unrelated-history",
       "paths": [],
       "base": null,
@@ -6633,7 +6901,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T19:29:47+09:00",
+      "checked_at": "2026-12-11T19:52:48+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -6647,7 +6915,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8"
       ],
-      "checked_at": "2026-12-11T19:29:47+09:00",
+      "checked_at": "2026-12-11T19:52:49+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -6663,7 +6931,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T19:29:47+09:00",
+      "checked_at": "2026-12-11T19:52:49+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -6677,7 +6945,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "93075ab104c1990ee35a44e60b91926bd3b75243"
       ],
-      "checked_at": "2026-12-11T19:29:47+09:00",
+      "checked_at": "2026-12-11T19:52:49+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -6691,9 +6959,9 @@
       ],
       "shas": [
         "206709f2221b00d024949db2b7a4daf9500948bb",
-        "005c44b3ba72f624da0265c5641a1bdf6930bc2a"
+        "71749f5ffe24648fcf8340062b3b2f8277c4042d"
       ],
-      "checked_at": "2026-12-11T19:29:48+09:00",
+      "checked_at": "2026-12-11T19:52:49+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -6709,7 +6977,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T19:29:48+09:00",
+      "checked_at": "2026-12-11T19:52:49+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -6723,7 +6991,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "0240d54bcd9910735fcc3c261970a18d0b3688c2"
       ],
-      "checked_at": "2026-12-11T19:29:48+09:00",
+      "checked_at": "2026-12-11T19:52:49+09:00",
       "status": "unrelated-history",
       "paths": [],
       "base": null,
@@ -6745,7 +7013,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T19:29:48+09:00",
+      "checked_at": "2026-12-11T19:52:49+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -6759,7 +7027,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8"
       ],
-      "checked_at": "2026-12-11T19:29:48+09:00",
+      "checked_at": "2026-12-11T19:52:50+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -6775,7 +7043,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T19:29:48+09:00",
+      "checked_at": "2026-12-11T19:52:50+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -6789,7 +7057,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "93075ab104c1990ee35a44e60b91926bd3b75243"
       ],
-      "checked_at": "2026-12-11T19:29:48+09:00",
+      "checked_at": "2026-12-11T19:52:50+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -6803,9 +7071,9 @@
       ],
       "shas": [
         "206709f2221b00d024949db2b7a4daf9500948bb",
-        "005c44b3ba72f624da0265c5641a1bdf6930bc2a"
+        "71749f5ffe24648fcf8340062b3b2f8277c4042d"
       ],
-      "checked_at": "2026-12-11T19:29:48+09:00",
+      "checked_at": "2026-12-11T19:52:50+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -6821,7 +7089,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T19:29:48+09:00",
+      "checked_at": "2026-12-11T19:52:50+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -6835,7 +7103,7 @@
         "0240d54bcd9910735fcc3c261970a18d0b3688c2",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T19:29:48+09:00",
+      "checked_at": "2026-12-11T19:52:50+09:00",
       "status": "unrelated-history",
       "paths": [],
       "base": null,
@@ -6857,7 +7125,7 @@
         "0240d54bcd9910735fcc3c261970a18d0b3688c2",
         "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8"
       ],
-      "checked_at": "2026-12-11T19:29:49+09:00",
+      "checked_at": "2026-12-11T19:52:50+09:00",
       "status": "unrelated-history",
       "paths": [],
       "base": null,
@@ -6879,7 +7147,7 @@
         "0240d54bcd9910735fcc3c261970a18d0b3688c2",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T19:29:49+09:00",
+      "checked_at": "2026-12-11T19:52:50+09:00",
       "status": "unrelated-history",
       "paths": [],
       "base": null,
@@ -6901,7 +7169,7 @@
         "0240d54bcd9910735fcc3c261970a18d0b3688c2",
         "93075ab104c1990ee35a44e60b91926bd3b75243"
       ],
-      "checked_at": "2026-12-11T19:29:49+09:00",
+      "checked_at": "2026-12-11T19:52:51+09:00",
       "status": "unrelated-history",
       "paths": [],
       "base": null,
@@ -6931,9 +7199,9 @@
       ],
       "shas": [
         "0240d54bcd9910735fcc3c261970a18d0b3688c2",
-        "005c44b3ba72f624da0265c5641a1bdf6930bc2a"
+        "71749f5ffe24648fcf8340062b3b2f8277c4042d"
       ],
-      "checked_at": "2026-12-11T19:29:49+09:00",
+      "checked_at": "2026-12-11T19:52:51+09:00",
       "status": "unrelated-history",
       "paths": [],
       "base": null,
@@ -6957,7 +7225,7 @@
         "0240d54bcd9910735fcc3c261970a18d0b3688c2",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T19:29:49+09:00",
+      "checked_at": "2026-12-11T19:52:51+09:00",
       "status": "unrelated-history",
       "paths": [],
       "base": null,
@@ -6979,7 +7247,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8"
       ],
-      "checked_at": "2026-12-11T19:29:49+09:00",
+      "checked_at": "2026-12-11T19:52:51+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -6995,7 +7263,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T19:29:49+09:00",
+      "checked_at": "2026-12-11T19:52:51+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -7009,7 +7277,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "93075ab104c1990ee35a44e60b91926bd3b75243"
       ],
-      "checked_at": "2026-12-11T19:29:49+09:00",
+      "checked_at": "2026-12-11T19:52:51+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -7023,9 +7291,9 @@
       ],
       "shas": [
         "206709f2221b00d024949db2b7a4daf9500948bb",
-        "005c44b3ba72f624da0265c5641a1bdf6930bc2a"
+        "71749f5ffe24648fcf8340062b3b2f8277c4042d"
       ],
-      "checked_at": "2026-12-11T19:29:50+09:00",
+      "checked_at": "2026-12-11T19:52:52+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -7041,7 +7309,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T19:29:50+09:00",
+      "checked_at": "2026-12-11T19:52:52+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -7055,7 +7323,7 @@
         "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T19:29:50+09:00",
+      "checked_at": "2026-12-11T19:52:52+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -7071,7 +7339,7 @@
         "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8",
         "93075ab104c1990ee35a44e60b91926bd3b75243"
       ],
-      "checked_at": "2026-12-11T19:29:50+09:00",
+      "checked_at": "2026-12-11T19:52:52+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -7085,9 +7353,9 @@
       ],
       "shas": [
         "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8",
-        "005c44b3ba72f624da0265c5641a1bdf6930bc2a"
+        "71749f5ffe24648fcf8340062b3b2f8277c4042d"
       ],
-      "checked_at": "2026-12-11T19:29:50+09:00",
+      "checked_at": "2026-12-11T19:52:52+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -7103,7 +7371,7 @@
         "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T19:29:50+09:00",
+      "checked_at": "2026-12-11T19:52:53+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -7119,7 +7387,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "93075ab104c1990ee35a44e60b91926bd3b75243"
       ],
-      "checked_at": "2026-12-11T19:29:51+09:00",
+      "checked_at": "2026-12-11T19:52:53+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -7133,9 +7401,9 @@
       ],
       "shas": [
         "206709f2221b00d024949db2b7a4daf9500948bb",
-        "005c44b3ba72f624da0265c5641a1bdf6930bc2a"
+        "71749f5ffe24648fcf8340062b3b2f8277c4042d"
       ],
-      "checked_at": "2026-12-11T19:29:51+09:00",
+      "checked_at": "2026-12-11T19:52:53+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -7151,7 +7419,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T19:29:51+09:00",
+      "checked_at": "2026-12-11T19:52:53+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -7163,9 +7431,9 @@
       ],
       "shas": [
         "93075ab104c1990ee35a44e60b91926bd3b75243",
-        "005c44b3ba72f624da0265c5641a1bdf6930bc2a"
+        "71749f5ffe24648fcf8340062b3b2f8277c4042d"
       ],
-      "checked_at": "2026-12-11T19:29:51+09:00",
+      "checked_at": "2026-12-11T19:52:53+09:00",
       "status": "conflict",
       "paths": [
         "README.md"
@@ -7183,7 +7451,7 @@
         "93075ab104c1990ee35a44e60b91926bd3b75243",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T19:29:51+09:00",
+      "checked_at": "2026-12-11T19:52:54+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -7196,10 +7464,10 @@
         "조예지"
       ],
       "shas": [
-        "005c44b3ba72f624da0265c5641a1bdf6930bc2a",
+        "71749f5ffe24648fcf8340062b3b2f8277c4042d",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-11T19:29:51+09:00",
+      "checked_at": "2026-12-11T19:52:54+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -8003,7 +8271,8 @@
     "permanent_checkpoint_restore_verified": true,
     "clock_state": "active; no schedule events observed",
     "source_tests": 105,
-    "controller_tests": 17
+    "controller_tests": 17,
+    "last_verified_at": "2026-12-11T19:52:55+09:00"
   },
   "inspection_policy": {
     "source_signature": "28bac86968c9849f4f8420205fb5127c6b6f5befe51e5ba94dbbbfea1fe971f6",
