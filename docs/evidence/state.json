@@ -8305,7 +8305,7 @@
     "evidence": "docs/evidence/tests-20261211-225417.txt",
     "scope": "격리 fixture·자동화 자체 테스트; 팀원 코드 실행 아님"
   },
-  "rendered_at": "2026-12-11T22:54:17+09:00",
+  "rendered_at": "2026-12-11T23:01:36+09:00",
   "remote_audits": [],
   "remote_heads": {
     "main": "206709f2221b00d024949db2b7a4daf9500948bb",

@@ -211,9 +211,9 @@ def simple_assets(root, state, m, team, auto):
         if kinds["pending"]:
             sub += f" · 검사 대기 {kinds['pending']}"
         body = (f'<rect x="0.5" y="0.5" width="859" height="149" rx="14" class="panel"/>'
-                f'<circle cx="38" cy="44" r="9" fill="{c[tone]}"/>'
-                f'<text x="58" y="52" font-size="23" font-weight="600" class="ink">{escape(headline)}</text>'
-                f'<text x="58" y="78" font-size="14" class="muted">{escape(sub)}</text>')
+                f'<circle cx="38" cy="44" r="10" fill="{c[tone]}"/>'
+                f'<text x="58" y="53" font-size="27" font-weight="600" class="ink">{escape(headline)}</text>'
+                f'<text x="58" y="82" font-size="17" class="muted">{escape(sub)}</text>')
         total = max(1, len(team))
         x = 28
         for kind, color in (("issue", tone if tone != "green" else "amber"), ("pending", "blue"), ("clean", "green"), ("empty", "gray")):
@@ -223,7 +223,7 @@ def simple_assets(root, state, m, team, auto):
                 x += width
         if not team:
             body += '<rect x="28" y="98" width="804" height="10" rx="5" class="track"/>'
-        body += (f'<text x="28" y="134" font-size="12" class="muted">마지막 검사 {escape(short_time(latest))} KST · '
+        body += (f'<text x="28" y="136" font-size="14.5" class="muted">마지막 검사 {escape(short_time(latest))} KST · '
                  f'5분 자동 확인: {escape(auto["clock"][0])} · 팀원 코드는 읽기만 하고 실행·수정하지 않음</text>')
         (folder / f"progress-{theme}.svg").write_text(ui_svg(body, 860, 150, dark, "전체 상태: " + headline), encoding="utf-8")
         # 2) 작은 카드 6개 (이름은 기존 파일명 유지)
@@ -241,10 +241,10 @@ def simple_assets(root, state, m, team, auto):
         ]
         for name, label, value, subtitle, color in cards:
             body = (f'<rect x="0.5" y="0.5" width="279" height="123" rx="12" class="panel"/>'
-                    f'<circle cx="24" cy="28" r="5" fill="{c[color]}"/>'
-                    f'<text x="36" y="33" font-size="13" class="muted">{escape(label)}</text>'
-                    f'<text x="20" y="80" font-size="32" font-weight="600" class="ink">{escape(value)}</text>'
-                    f'<text x="20" y="106" font-size="12" class="muted">{escape(subtitle)}</text>')
+                    f'<circle cx="25" cy="29" r="6" fill="{c[color]}"/>'
+                    f'<text x="38" y="35" font-size="16" class="muted">{escape(label)}</text>'
+                    f'<text x="20" y="82" font-size="38" font-weight="600" class="ink">{escape(value)}</text>'
+                    f'<text x="20" y="110" font-size="14.5" class="muted">{escape(subtitle)}</text>')
             (folder / f"{name}-{theme}.svg").write_text(ui_svg(body, 280, 124, dark, f"{label}: {value}"), encoding="utf-8")
         # 3) 최근 7일 검사 그래프
         today = datetime.now(KST).date()
@@ -252,8 +252,8 @@ def simple_assets(root, state, m, team, auto):
         counts = Counter(r["started_at"][:10] for r in state["runs"])
         peak = max(1, *(counts[d.isoformat()] for d in days))
         body = ('<rect x="0.5" y="0.5" width="859" height="217" rx="14" class="panel"/>'
-                '<text x="28" y="38" font-size="16" font-weight="600" class="ink">최근 7일 검사 횟수</text>'
-                '<text x="28" y="60" font-size="12" class="muted">막대 하나 = 하루 동안 실제로 원격 코드를 검사한 횟수 (KST)</text>')
+                '<text x="28" y="38" font-size="19" font-weight="600" class="ink">최근 7일 검사 횟수</text>'
+                '<text x="28" y="62" font-size="14.5" class="muted">막대 하나 = 하루 동안 실제로 원격 코드를 검사한 횟수 (KST)</text>')
         for i, day in enumerate(days):
             n = counts[day.isoformat()]
             height = n / peak * 92
@@ -263,9 +263,9 @@ def simple_assets(root, state, m, team, auto):
             if n:
                 body += f'<rect x="{x}" y="{180 - height:.1f}" width="48" height="{max(4, height):.1f}" rx="6" fill="{fill}"/>'
             label_y = 180 - max(4, height) - 8 if n else 172
-            body += (f'<text x="{x + 24}" y="{label_y:.1f}" text-anchor="middle" font-size="13" font-weight="600" '
+            body += (f'<text x="{x + 24}" y="{label_y:.1f}" text-anchor="middle" font-size="16" font-weight="600" '
                      f'class="{"ink" if n else "muted"}">{n}</text>')
-            body += (f'<text x="{x + 24}" y="202" text-anchor="middle" font-size="12" class="muted">'
+            body += (f'<text x="{x + 24}" y="204" text-anchor="middle" font-size="14.5" class="muted">'
                      f'{day.month}/{day.day} ({WEEKDAYS[day.weekday()]})</text>')
         (folder / f"history-{theme}.svg").write_text(ui_svg(body, 860, 218, dark, "최근 7일 실제 원격 검사 실행 횟수"), encoding="utf-8")
 
@@ -276,9 +276,9 @@ def simple_readme(state, config, m, team, auto, badge, stamp, latest, links):
                            key=lambda f: (SEVERITY.get(f.get("severity"), ("", "", 9))[2], f["branch"], f["path"], f["line"]))
     out = f"""MyStyle 팀원들이 올린 코드를 **자동으로 읽고 문제를 찾아 보여주는** 대시보드입니다. 팀원 코드는 읽기만 하며 실행하거나 고치지 않습니다.
 
-{picture('progress', '전체 상태 요약', 860)}
+{picture('progress', '전체 상태 요약', '100%')}
 
-{picture('findings', '확인할 문제 수')} {picture('branches', '검사한 팀원 브랜치 수')} {picture('runs', '오늘 검사 횟수')}
+{picture('findings', '확인할 문제 수', '32%')} {picture('branches', '검사한 팀원 브랜치 수', '32%')} {picture('runs', '오늘 검사 횟수', '32%')}
 
 ## 👥 팀원별 상태
 
@@ -299,11 +299,11 @@ def simple_readme(state, config, m, team, auto, badge, stamp, latest, links):
         out += "지금 확인할 문제가 없습니다.\n\n"
     out += f"""## 📈 최근 7일
 
-{picture('history', '최근 7일 실제 원격 검사 실행 횟수', 860)}
+{picture('history', '최근 7일 실제 원격 검사 실행 횟수', '100%')}
 
 ## ⚙️ 자동화 상태
 
-{picture('runner', '5분 자동 확인 상태')} {picture('tests', '자동화 자체 테스트 수')} {picture('tasks', '작업 진행률')}
+{picture('runner', '5분 자동 확인 상태', '32%')} {picture('tests', '자동화 자체 테스트 수', '32%')} {picture('tasks', '작업 진행률', '32%')}
 
 """ + table(["항목", "지금 상태"], [
         ["5분마다 새 코드 확인", auto["clock"][0] + (f" — 시계: [{auto['clock_repo']}](https://github.com/{auto['clock_repo']})" if auto["clock_repo"] else "")],

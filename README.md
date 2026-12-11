@@ -3,9 +3,9 @@
 <!-- CONTROL:CENTER:START -->
 MyStyle 팀원들이 올린 코드를 **자동으로 읽고 문제를 찾아 보여주는** 대시보드입니다. 팀원 코드는 읽기만 하며 실행하거나 고치지 않습니다.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/progress-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/progress-light.svg"><img alt="전체 상태 요약" src="assets/dashboard/progress-light.svg" width="860"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/progress-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/progress-light.svg"><img alt="전체 상태 요약" src="assets/dashboard/progress-light.svg" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/findings-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/findings-light.svg"><img alt="확인할 문제 수" src="assets/dashboard/findings-light.svg" width="280"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/branches-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/branches-light.svg"><img alt="검사한 팀원 브랜치 수" src="assets/dashboard/branches-light.svg" width="280"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/runs-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/runs-light.svg"><img alt="오늘 검사 횟수" src="assets/dashboard/runs-light.svg" width="280"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/findings-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/findings-light.svg"><img alt="확인할 문제 수" src="assets/dashboard/findings-light.svg" width="32%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/branches-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/branches-light.svg"><img alt="검사한 팀원 브랜치 수" src="assets/dashboard/branches-light.svg" width="32%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/runs-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/runs-light.svg"><img alt="오늘 검사 횟수" src="assets/dashboard/runs-light.svg" width="32%"></picture>
 
 ## 👥 팀원별 상태
 
@@ -36,11 +36,11 @@ MyStyle 팀원들이 올린 코드를 **자동으로 읽고 문제를 찾아 보
 
 ## 📈 최근 7일
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/history-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/history-light.svg"><img alt="최근 7일 실제 원격 검사 실행 횟수" src="assets/dashboard/history-light.svg" width="860"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/history-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/history-light.svg"><img alt="최근 7일 실제 원격 검사 실행 횟수" src="assets/dashboard/history-light.svg" width="100%"></picture>
 
 ## ⚙️ 자동화 상태
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/runner-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/runner-light.svg"><img alt="5분 자동 확인 상태" src="assets/dashboard/runner-light.svg" width="280"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/tests-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/tests-light.svg"><img alt="자동화 자체 테스트 수" src="assets/dashboard/tests-light.svg" width="280"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/tasks-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/tasks-light.svg"><img alt="작업 진행률" src="assets/dashboard/tasks-light.svg" width="280"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/runner-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/runner-light.svg"><img alt="5분 자동 확인 상태" src="assets/dashboard/runner-light.svg" width="32%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/tests-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/tests-light.svg"><img alt="자동화 자체 테스트 수" src="assets/dashboard/tests-light.svg" width="32%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/tasks-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/tasks-light.svg"><img alt="작업 진행률" src="assets/dashboard/tasks-light.svg" width="32%"></picture>
 
 | 항목 | 지금 상태 |
 | --- | --- |
@@ -48,7 +48,7 @@ MyStyle 팀원들이 올린 코드를 **자동으로 읽고 문제를 찾아 보
 | 오전 9시 · 오후 6시 전체 검사 | 5분 확인 중 해당 시각이 되면 전체 검사로 전환 |
 | 검사 결과 → 이 화면 자동 반영 | 켜짐 · 검증 대기 |
 | 작업 브랜치 | `박경은` (결과는 이 브랜치에만 기록) |
-| 이 화면 갱신 시각 | 2026-12-11T22:54:17+09:00 |
+| 이 화면 갱신 시각 | 2026-12-11T23:01:36+09:00 |
 
 <p><strong>● PUBLISHED</strong> · <code>READ ONLY SCAN</code> · <code>ACTIONS VERIFIED</code> · <code>SCHEDULE VERIFYING</code></p>
 
@@ -90,9 +90,9 @@ MyStyle 팀원들이 올린 코드를 **자동으로 읽고 문제를 찾아 보
 2026-12-11T22:54:17+09:00 [script] 자동화 자체 테스트 종료 코드 0
 ```
 
-최근 기준 커밋: `526bdf196de66601be2f3fd0ed63cab2aab48fd0` — feat: enable owner-gated dashboard publication to 박경은 via MyStyle-Clock stop switch
+최근 기준 커밋: `35409bc3bfdfcd59c9aadb8ce0419821b35c200b` — fix: make unmet publish-mode gates fail visibly instead of silently skipping
 
-로컬 변경 파일: `README.md`, `assets/dashboard/branches-dark.svg`, `assets/dashboard/branches-light.svg`, `assets/dashboard/findings-dark.svg`, `assets/dashboard/findings-light.svg`, `assets/dashboard/history-dark.svg`, `assets/dashboard/history-light.svg`, `assets/dashboard/progress-dark.svg`, `assets/dashboard/progress-light.svg`, `assets/dashboard/runner-dark.svg`, `assets/dashboard/runner-light.svg`, `assets/dashboard/runs-dark.svg` 외 20개. 전체 목록은 `git status --short --untracked-files=all`로 확인합니다.
+로컬 변경 파일: `assets/dashboard/branches-dark.svg`, `assets/dashboard/branches-light.svg`, `assets/dashboard/findings-dark.svg`, `assets/dashboard/findings-light.svg`, `assets/dashboard/history-dark.svg`, `assets/dashboard/history-light.svg`, `assets/dashboard/progress-dark.svg`, `assets/dashboard/progress-light.svg`, `assets/dashboard/runner-dark.svg`, `assets/dashboard/runner-light.svg`, `assets/dashboard/runs-dark.svg`, `assets/dashboard/runs-light.svg` 외 6개. 전체 목록은 `git status --short --untracked-files=all`로 확인합니다.
 
 ### 주요 문서·명령
 
