@@ -40,6 +40,8 @@ python3 scripts/control.py verify        → 111 OK, 문서·SVG·통계·링크
 python3 scripts/control.py inspect       → 실제 원격 읽기 검사 rc=0. 팀원 8개(장경준선배 포함) 검사, 박경은 제외
 ```
 
+GitHub Actions 실제 확인: 커밋 43f9f7d push로 [run 48788167516](https://github.com/parksunsu0113/MyStyle/actions/runs/48788167516)이 `박경은`에서 실행됐고 성공했다. 범위 검사, fixture 테스트, 원격 SHA 조회·검사 단계가 모두 통과했다. 게시 job 2개는 설계대로 skipped(자동 게시 OFF). push 후 main=206709f, 장경준선배=8240d6f 불변 확인.
+
 ## 확인된 사실 (5분 실행)
 
 - 원본 `control-center.yml`의 `schedule`은 기본 브랜치(main)에 workflow가 없어 GitHub 규칙상 발생하지 않는다. main 수정은 금지이므로 이 경로는 쓰지 않는다.
