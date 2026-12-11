@@ -1,7 +1,7 @@
 # 작업 목록
 
 <!-- CONTROL:CENTER:START -->
-갱신: 2026-12-11T14:16:07+09:00
+갱신: 2026-12-11T14:22:46+09:00
 
 | ID | 우선순위 | 상태 | 작업 | 근거·조건 |
 | --- | --- | --- | --- | --- |
@@ -42,7 +42,7 @@
 | SCAN-01 | P1 | 완료 | 최신 원격 전체 재검사·실제 기능/의존성 검토 | docs/TEAM_INSPECTION.md; tests/test_team_inspection.py |
 | SCAN-02 | P1 | 완료 | 공통 조상·선언 파일·Bun·생성 타입 회귀 검증 | docs/TEAM_INSPECTION.md; tests/test_team_inspection.py |
 | SCAN-03 | P1 | 완료 | 승인된 원본 반영·GitHub 화면·Actions·SHA 검수 | docs/evidence/team-actions.json; docs/evidence/github-publication.json; https://github.com/parksunsu0113/MyStyle/actions/runs/48716855516 |
-| OPS-01 | P1 | 완료 | 5분 SHA 감지·증분/정시 전체 검사·무변경 억제 | docs/OPERATIONS_REPORT.md; docs/evidence/operations-verification.json |
-| OPS-02 | P1 | 진행 | Node24 Actions 고정 및 운영 회귀 검증 | docs/OPERATIONS_REPORT.md; docs/evidence/operations-verification.json |
-| OPS-03 | P1 | 완료 | 외부 실행 권한·비용·승인 경계 보고 | docs/OPERATIONS_REPORT.md; docs/evidence/operations-verification.json |
+| OPS-01 | P1 | 완료 | 5분 SHA 감지·증분/정시 전체 검사·무변경 억제 | docs/OPERATIONS_REPORT.md; docs/evidence/operations-verification.json; https://github.com/parksunsu0113/MyStyle/actions/runs/48719425329 |
+| OPS-02 | P1 | 완료 | Node24 Actions 고정 및 운영 회귀 검증 | docs/OPERATIONS_REPORT.md; docs/evidence/operations-verification.json; https://github.com/parksunsu0113/MyStyle/actions/runs/48719425329 |
+| OPS-03 | P1 | 완료 | 외부 실행 권한·비용·승인 경계 보고 | docs/OPERATIONS_REPORT.md; docs/evidence/operations-verification.json; https://github.com/parksunsu0113/MyStyle/actions/runs/48719425329 |
 <!-- CONTROL:CENTER:END -->

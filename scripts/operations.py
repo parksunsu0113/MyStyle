@@ -104,7 +104,24 @@ def tick(root, config, stamp=None, force_full=False, scanner=inspect_v2, heads_r
         saved = load_checkpoint(root)
         signature = source_signature(root)
         compatible = saved.get('source_signature') == signature
-        state = copy.deepcopy(saved['state'] if compatible else published)
+        state = copy.deepcopy(published)
+        if compatible:
+            cached = saved['state']
+            observed = max((cached, published), key=lambda s: s.get('inventory_at') or '')
+            # Cache may advance observations, never roll back release/test/human metadata.
+            for key in ('schema', 'branches', 'findings', 'remote_heads', 'inventory_at', 'branch_events', 'conflicts', 'operations', 'operations_audit'):
+                if key in observed:
+                    state[key] = copy.deepcopy(observed[key])
+            for key, stamp_key in (('runs', 'started_at'), ('events', 'at')):
+                merged = {digest(item): item for item in cached.get(key, []) + published.get(key, [])}
+                state[key] = sorted(copy.deepcopy(list(merged.values())), key=lambda item: item.get(stamp_key, ''))
+            manual = {f['id']: copy.deepcopy(f) for f in published.get('findings', []) if f.get('origin') == 'AI-static-review'}
+            for finding in manual.values():
+                if state.get('remote_heads', {}).get(finding['branch']) != finding.get('sha'):
+                    finding['needs_revalidation'] = True
+                if finding['branch'] not in state.get('remote_heads', {}):
+                    finding['branch_presence'] = 'deleted-not-resolved'
+            state['findings'] = [f for f in state.get('findings', []) if f['id'] not in manual] + list(manual.values())
         schedule = copy.deepcopy(saved.get('schedule', c.read_json(root / 'docs/evidence/schedule.json', {'slots': {}})))
         audit = copy.deepcopy(saved.get('audit', state.get('operations_audit', [])))
         slots = pending_slots(config, schedule, stamp)
@@ -121,7 +138,7 @@ def tick(root, config, stamp=None, force_full=False, scanner=inspect_v2, heads_r
             write_checkpoint(root, saved)
             return {'status': 'retry-exhausted', 'mode': 'poll-only', 'changed_refs': changes, 'checked': [], 'cached': [],
                     'slots': [], 'report_changed': False, 'remote_write': False, 'reason': 'Retry budget exhausted; new input, next KST slot or manual --full required'}
-        partial = any(v.get('status') == 'partial' for v in state.get('branches', {}).values())
+        partial = any(b in current and v.get('status') == 'partial' for b, v in state.get('branches', {}).items())
         full = force_full or bool(slots) or not compatible
         should_scan = full or bool(changes) or partial
         attempted = 0
@@ -146,12 +163,12 @@ def tick(root, config, stamp=None, force_full=False, scanner=inspect_v2, heads_r
                 candidate = copy.deepcopy(state)
                 try:
                     run = scanner(root, candidate, config, rescan=full)
+                    if run.get('status') != 'success' or any(b in candidate.get('remote_heads', {}) and v.get('status') == 'partial' for b, v in candidate.get('branches', {}).items()):
+                        raise RuntimeError('Incomplete scan; retry before advancing observation slot')
                 except Exception as error:
                     audit.append({'at': c.now(), 'status': 'attempt-failed', 'phase': 'scan', 'attempt': attempted,
                                   'error_type': type(error).__name__, 'reason': redact(error)})
                     raise
-                if run.get('status') != 'success' or any(v.get('status') == 'partial' for v in candidate.get('branches', {}).values()):
-                    raise RuntimeError('Incomplete scan; retry before advancing observation slot')
                 return candidate, run
             try:
                 remaining = min([config.get('max_slot_attempts', 6) - failures] + [config.get('max_slot_attempts', 6) - schedule.get('slots', {}).get(s, {}).get('attempts', 0) for s in slots])

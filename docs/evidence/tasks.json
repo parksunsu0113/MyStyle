@@ -263,20 +263,20 @@
     "priority": "P1",
     "status": "done",
     "title": "5분 SHA 감지·증분/정시 전체 검사·무변경 억제",
-    "evidence": "docs/OPERATIONS_REPORT.md; docs/evidence/operations-verification.json"
+    "evidence": "docs/OPERATIONS_REPORT.md; docs/evidence/operations-verification.json; https://github.com/parksunsu0113/MyStyle/actions/runs/48719425329"
   },
   {
     "id": "OPS-02",
     "priority": "P1",
-    "status": "active",
+    "status": "done",
     "title": "Node24 Actions 고정 및 운영 회귀 검증",
-    "evidence": "docs/OPERATIONS_REPORT.md; docs/evidence/operations-verification.json"
+    "evidence": "docs/OPERATIONS_REPORT.md; docs/evidence/operations-verification.json; https://github.com/parksunsu0113/MyStyle/actions/runs/48719425329"
   },
   {
     "id": "OPS-03",
     "priority": "P1",
     "status": "done",
     "title": "외부 실행 권한·비용·승인 경계 보고",
-    "evidence": "docs/OPERATIONS_REPORT.md; docs/evidence/operations-verification.json"
+    "evidence": "docs/OPERATIONS_REPORT.md; docs/evidence/operations-verification.json; https://github.com/parksunsu0113/MyStyle/actions/runs/48719425329"
   }
 ]

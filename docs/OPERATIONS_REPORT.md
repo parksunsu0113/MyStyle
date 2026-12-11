@@ -61,3 +61,7 @@ checkpoint에는 파일 캐시·슬롯·입력별 실패 횟수·원인/복구 a
 기존 83개 테스트 파일을 변경하지 않고 신규 15개를 추가해 **98개 모두 통과**했다. 기존 테스트에서 발견한 시각 파일명 충돌도 고정 시계 회귀 테스트로 재현·보정했다. 실제 원격 10개 full과 후속 SHA poll에서 결과가 같을 때 생성 문서 바이트가 그대로임을 확인했다. actionlint는 본 workflow·외부 controller 예제 모두 종료 코드 0이다. [기존 실제 팀원 분석](TEAM_INSPECTION.md)은 팀원 기능의 정적 검토 근거이며, fixture 성공을 실제 팀원 빌드 성공으로 표시하지 않는다. 원본·보호 SHA·로컬/Actions 검증 상태는 `evidence/operations-verification.json`에 기록한다.
 
 실측 checkpoint ZIP 약 33,037 bytes, 같은 크기 576개(2일) 약 18.1 MiB다. 실제 크기 증가와 다른 artifact를 합산해야 한다. 전체 실패 로그·재시도·로컬/원격 검증 단계는 [증빙](evidence/operations-verification.json)에 기록한다.
+
+## 원본 Actions 실제 확인
+
+[전체 검사 run 48719425329](https://github.com/parksunsu0113/MyStyle/actions/runs/48719425329)은 `e969193`에서 98개 테스트와 10개 branch full 검사를 통과했다. 결과 artifact와 checkpoint를 별도 내려받아 확인했으며 실제 inspect annotations에서 Node.js 20 경고가 **없음**을 검증했다. 신규 팀원 오류로 추가된 항목은 없고 기존 AI 검토 후보 5건을 유지한다. 자동 게시 job은 skipped, 외부 controller·상시 Push 설정은 비활성이다. 원격 main·8개 팀원 SHA 불변을 재확인했다. 최종 문서 반영 후 auto 수동 dispatch로 checkpoint 복원과 무변경 억제를 추가 확인한다.

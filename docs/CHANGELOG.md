@@ -35,3 +35,11 @@
 - 범위 검사·잠금·타임아웃·백업 복구·외부 예약 진입점 작성.
 - 격리 fixture 자체 테스트 추가. 실제 실행 결과는 TEST_REPORT와 증빙 로그 참조.
 - 원격 Push·PR·Issue·Merge·공유 설정 변경 없음. 실제 원격 SHA 비교 결과는 evidence/remote-safety.json 참조.
+
+## 2026-12-11 — V2 운영 개선
+
+- 5분 SHA tick, 변경 branch 증분 및 KST 09/18 전체 정적 검사·누락 복구.
+- semantic 결과 비교, 무변경 bundle/commit 억제, checkpoint provenance와 제한된 재시도·문서 복구.
+- Node24 액션 SHA 고정, 시각 충돌 journal 덮어쓰기 보정.
+- 기존 83개 유지 + 신규 15개 = 98개 로컬/Actions 통과.
+- 외부 실행 권한·비용 선보고 및 비활성 controller 예제. 외부 생성·상시 Push 미활성.

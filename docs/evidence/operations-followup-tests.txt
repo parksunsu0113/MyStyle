@@ -1,0 +1,20 @@
+test_0900_and_1800_slots_force_full_and_deduplicate (test_operations.OperationsTests) ... ok
+test_checkpoint_provenance_excludes_other_branches_forks_and_workflows (test_operations.OperationsTests) ... ok
+test_corrupt_checkpoint_recovers_backup_and_wrong_scope_is_rejected (test_operations.OperationsTests) ... ok
+test_delayed_poll_recovers_missing_full_slots_once (test_operations.OperationsTests) ... ok
+test_document_failure_rolls_back_then_recovers (test_operations.OperationsTests) ... ok
+test_failure_budget_persists_across_process_ticks (test_operations.OperationsTests) ... ok
+test_new_commit_checks_only_changed_branch_incrementally (test_operations.OperationsTests) ... ok
+test_new_deleted_and_renamed_refs_change_results (test_operations.OperationsTests) ... ok
+test_observation_only_bundle_cannot_create_a_commit (test_operations.OperationsTests) ... ok
+test_own_report_commit_is_not_a_refresh_loop (test_operations.OperationsTests) ... ok
+test_result_digest_ignores_times_and_own_report_sha_but_detects_real_error (test_operations.OperationsTests) ... ok
+test_retry_journals_do_not_overwrite_when_clock_resolution_collides (test_operations.OperationsTests) ... ok
+test_scan_failure_retries_without_corrupting_previous_state (test_operations.OperationsTests) ... ok
+test_source_policy_change_invalidates_checkpoint_and_forces_full (test_operations.OperationsTests) ... ok
+test_unchanged_poll_does_not_render_or_mutate_any_report (test_operations.OperationsTests) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 28.162s
+
+OK

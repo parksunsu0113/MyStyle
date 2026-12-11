@@ -50,7 +50,9 @@ class OperationsTests(unittest.TestCase):
 
     def test_unchanged_poll_does_not_render_or_mutate_any_report(self):
         with workspace() as root:
-            _, heads = self.setup_tick(root)
+            state, heads = self.setup_tick(root)
+            state.update(deployment={'publication':'published'},operations_delivery={'status':'new release'},tests={'count':98,'returncode':0})
+            c.atomic(root/'docs/evidence/state.json',state)
             before = {p: p.read_bytes() for p in root.rglob('*') if p.is_file() and (p == root/'README.md' or root/'docs' in p.parents or root/'assets' in p.parents)}
             with patch.object(d, 'render', side_effect=AssertionError('Unnecessary render')):
                 result = self.tick(root, heads, scanner=lambda *a, **kw: self.fail('Unnecessary scan'))
@@ -58,6 +60,10 @@ class OperationsTests(unittest.TestCase):
             self.assertFalse(result['report_changed'])
             self.assertEqual(before, {p: p.read_bytes() for p in before})
             self.assertEqual(ops.load_checkpoint(root)['last_poll_at'], STAMP.isoformat())
+            latest=ops.load_checkpoint(root)['state']
+            self.assertEqual(latest['operations_delivery']['status'],'new release')
+            self.assertEqual(latest['deployment']['publication'],'published')
+            self.assertEqual(latest['tests']['count'],98)
 
     def test_new_commit_checks_only_changed_branch_incrementally(self):
         with workspace() as root:
@@ -95,7 +101,12 @@ class OperationsTests(unittest.TestCase):
 
     def test_new_deleted_and_renamed_refs_change_results(self):
         with workspace() as root:
-            _, heads = self.setup_tick(root)
+            state, heads = self.setup_tick(root)
+            state['branches']['team']['status']='partial'
+            c.atomic(root/'docs/evidence/state.json',state)
+            checkpoint=ops.load_checkpoint(root)
+            checkpoint['state']=state
+            ops.write_checkpoint(root,checkpoint)
             heads['renamed'] = heads.pop('team')
             result = self.tick(root, heads)
             self.assertTrue(result['report_changed'])
@@ -131,13 +142,15 @@ class OperationsTests(unittest.TestCase):
                 calls.append(1)
                 if len(calls)==1:
                     candidate['findings'].append({'bad':'partial mutation'})
-                    raise RuntimeError('fixture transport failure')
+                    candidate['branches']['team']['status']='partial'
+                    return {'status':'success','checked':['team'],'cached':[]}
                 self.assertEqual(candidate['findings'], state['findings'])
                 return scan(root, candidate, heads=heads, config=config, rescan=rescan)
             result = self.tick(root, heads, scanner=flaky, force_full=True)
             self.assertEqual(len(calls),2)
             self.assertFalse(result['report_changed'])
             self.assertTrue(list((root/'docs/evidence/history/attempts').glob('*.json')))
+            self.assertTrue(any('Incomplete scan' in entry.get('reason','') for entry in ops.load_checkpoint(root)['audit']))
 
     def test_failure_budget_persists_across_process_ticks(self):
         with workspace() as root:
