@@ -19,12 +19,11 @@
  *     height: number | null,    // cm. 비어 있으면 null (onSubmit 때는 항상 숫자)
  *     weight: number | null,    // kg
  *     gender: 'male' | 'female' | '',
- *     shoulder: number,         // 0~100, 클수록 어깨가 넓음
- *     lowerBody: number,        // 0~100, 클수록 하체가 두꺼움
- *     shoulderWidth: number,    // 어깨너비 cm (shoulder 슬라이더로 계산한 값)
- *     thigh: number,            // 허벅지둘레 cm (lowerBody 슬라이더로 계산한 값)
- *     chest: number,            // 가슴둘레 cm (직접 안 정하면 키·몸무게로 추정한 값)
- *     waist: number,            // 허리둘레 cm (위와 같음)
+ *     shoulderWidth: number,    // 어깨너비 cm (25~70)
+ *     thigh: number,            // 허벅지둘레 cm (40~200)
+ *     chest: number,            // 가슴둘레 cm (60~200)
+ *     waist: number,            // 허리둘레 cm (50~250)
+ *     // ↑ 4개 모두 직접 정하지 않았으면 키·몸무게·성별로 추정한 값 (estimateMeasures)
  *   }
  *
  * [동작 요약]
@@ -39,8 +38,8 @@
  * ============================================================================
  */
 import { useEffect, useState } from 'react';
-import { DEFAULT_SHAPE, GENDERS, GIRTH_SLIDERS, LIMITS, SHAPE_SLIDERS } from '../constants/body';
-import { cmToShape, estimateGirth, measureShape, shapeCmRange } from '../utils/bodySize';
+import { GENDERS, GIRTH_SLIDERS, LIMITS, MEASURE_KEYS, SHAPE_SLIDERS } from '../constants/body';
+import { estimateMeasures } from '../utils/bodySize';
 import './BodyInfoForm.css';
 
 /** 키·몸무게 입력칸 정보 (같은 구조라 배열로 반복 렌더링) */
@@ -52,7 +51,7 @@ const NUMBER_FIELDS = [
 /**
  * 폼 값을 검사해서 에러 메시지 객체를 반환한다.
  * 에러가 없으면 빈 객체 {} → isValid 판단에 사용.
- * (슬라이더는 항상 0~100 안의 값이라 검사하지 않음)
+ * (치수 슬라이더·cm 입력칸은 범위 안의 값만 반영되므로 검사하지 않음)
  */
 function validate({ height, weight, gender }) {
   const errors = {};
@@ -76,19 +75,17 @@ function validate({ height, weight, gender }) {
 
 /**
  * form state(문자열 포함) → 바깥으로 넘길 데이터(숫자)로 변환. 빈 칸은 null.
- * 둘레(chest, waist)는 직접 정하지 않았으면(null) 키·몸무게로 추정한 값을 넣는다.
- * 어깨너비·허벅지둘레(cm)는 슬라이더 값(0~100)과 키·몸무게로 계산해서 같이 넣는다.
+ * 치수 4개(MEASURE_KEYS)는 직접 정하지 않았으면(null) 키·몸무게·성별로 추정한 값을 넣는다.
  */
 function toData(form) {
-  const base = {
+  const data = {
     height: form.height === '' ? null : Number(form.height),
     weight: form.weight === '' ? null : Number(form.weight),
     gender: form.gender,
-    shoulder: form.shoulder,
-    lowerBody: form.lowerBody,
   };
-  const est = estimateGirth(base);
-  return { ...base, ...measureShape(base), chest: form.chest ?? est.chest, waist: form.waist ?? est.waist };
+  const est = estimateMeasures(data);
+  for (const key of MEASURE_KEYS) data[key] = form[key] ?? est[key];
+  return data;
 }
 
 /**
@@ -98,16 +95,16 @@ function toData(form) {
  * @param {object}   [props.initialValues]   처음 화면에 채워 둘 값. 생략 가능.
  */
 export default function BodyInfoForm({ onChange, onSubmit, initialValues = {} }) {
-  // 입력값 state — 키·몸무게는 문자열, 슬라이더는 숫자(0~100)
-  // 둘레(chest, waist)는 cm 숫자. null = 아직 직접 안 정함 → 추정값 사용
-  const [form, setForm] = useState({
-    height: initialValues.height?.toString() ?? '',
-    weight: initialValues.weight?.toString() ?? '',
-    gender: initialValues.gender ?? '',
-    shoulder: initialValues.shoulder ?? DEFAULT_SHAPE,
-    lowerBody: initialValues.lowerBody ?? DEFAULT_SHAPE,
-    chest: initialValues.chest ?? null,
-    waist: initialValues.waist ?? null,
+  // 입력값 state — 키·몸무게는 문자열
+  // 치수 4개(어깨너비·허벅지둘레·가슴둘레·허리둘레)는 cm 숫자. null = 아직 직접 안 정함 → 추정값 사용
+  const [form, setForm] = useState(() => {
+    const init = {
+      height: initialValues.height?.toString() ?? '',
+      weight: initialValues.weight?.toString() ?? '',
+      gender: initialValues.gender ?? '',
+    };
+    for (const key of MEASURE_KEYS) init[key] = initialValues[key] ?? null;
+    return init;
   });
   // 사용자가 한 번이라도 건드린(blur 된) 필드 목록. 처음부터 에러가 빨갛게 뜨는 걸 막기 위함.
   const [touched, setTouched] = useState({});
@@ -118,7 +115,7 @@ export default function BodyInfoForm({ onChange, onSubmit, initialValues = {} })
   // 파생 값: state가 바뀔 때마다 다시 계산 (별도 state 불필요)
   const errors = validate(form);
   const isValid = Object.keys(errors).length === 0;
-  const data = toData(form); // 숫자로 바꾼 현재 값 (둘레 추정값 포함)
+  const data = toData(form); // 숫자로 바꾼 현재 값 (치수 추정값 포함)
 
   // 입력이 바뀔 때마다 부모에게 현재 값을 알려줌 → 옆 체형 그림이 바로 변함
   // (주의: 부모가 넘기는 onChange는 setState처럼 매 렌더 같은 함수여야 무한 호출이 안 생김)
@@ -194,6 +191,36 @@ export default function BodyInfoForm({ onChange, onSubmit, initialValues = {} })
     </span>
   );
 
+  /** "추정" 표시(직접 안 정함) 또는 "자동" 버튼(누르면 다시 추정값으로) */
+  const autoControl = (name) =>
+    form[name] === null ? (
+      <span className="body-form__girth-tag">추정</span>
+    ) : (
+      <button type="button" className="body-form__girth-reset" onClick={() => setField(name, null)}>
+        자동
+      </button>
+    );
+
+  /**
+   * 치수 슬라이더 (cm 범위는 LIMITS)
+   * reverse: true면 왼쪽이 큰 값 (스케치의 어깨넓이·하체 굵기: 왼쪽 = 넓음/두꺼움)
+   */
+  const measureRange = (name, reverse = false) => {
+    const { min, max } = LIMITS[name];
+    const flip = (v) => (reverse ? min + max - v : v);
+    return (
+      <input
+        id={name}
+        className="body-form__range"
+        type="range"
+        min={min}
+        max={max}
+        value={flip(data[name])}
+        onChange={(e) => setField(name, flip(Number(e.target.value)))}
+      />
+    );
+  };
+
   return (
     // noValidate: 브라우저 기본 검증 말풍선 대신 위의 validate()만 사용
     <form className="body-form" onSubmit={handleSubmit} noValidate>
@@ -251,34 +278,23 @@ export default function BodyInfoForm({ onChange, onSubmit, initialValues = {} })
         </div>
       ))}
 
-      {/* ── 체형 슬라이더(어깨넓이, 하체 굵기) ──
-          스케치대로 왼쪽 = 넓음/두꺼움 이라서, 슬라이더 값은 (100 - 데이터 값)으로 뒤집어서 씀.
-          오른쪽 위에는 지금 슬라이더 위치를 cm로 바꾼 값(어깨너비, 허벅지둘레)을 보여 주고,
-          그 칸에 cm를 직접 입력하면 슬라이더 위치로 거꾸로 계산해서(cmToShape) 반영함 */}
-      {SHAPE_SLIDERS.map(({ name, label, leftText, rightText, measure, measureLabel }) => {
-        const { min, max } = shapeCmRange(data, name); // 지금 키·몸무게에서 입력 가능한 cm 범위
-        const error = draftError(measure, min, max);
+      {/* ── 체형 슬라이더(어깨넓이 → 어깨너비 cm, 하체 굵기 → 허벅지둘레 cm) ──
+          스케치대로 왼쪽 = 넓음/두꺼움 이라서 슬라이더를 뒤집어서 씀(reverse).
+          오른쪽 위 cm 칸에 직접 입력할 수도 있음. 직접 정하기 전에는 추정값 + "추정" 표시 */}
+      {SHAPE_SLIDERS.map(({ name, label, measureLabel, leftText, rightText }) => {
+        const { min, max } = LIMITS[name];
+        const error = draftError(name, min, max);
         return (
           <div className="body-form__slider-box" key={name}>
             <div className="body-form__girth-head">
               <label className="body-form__label" htmlFor={name}>{label}</label>
               <span className="body-form__girth-value">
-                <label className="body-form__girth-label" htmlFor={`${measure}-input`}>{measureLabel}</label>
-                {measureInput({
-                  key: measure, label: measureLabel, value: data[measure], min, max,
-                  apply: (cm) => setField(name, cmToShape(data, name, cm)),
-                })}
+                <label className="body-form__girth-label" htmlFor={`${name}-input`}>{measureLabel}</label>
+                {autoControl(name)}
+                {measureInput({ key: name, label: measureLabel, value: data[name], min, max, apply: (cm) => setField(name, cm) })}
               </span>
             </div>
-            <input
-              id={name}
-              className="body-form__range"
-              type="range"
-              min="0"
-              max="100"
-              value={100 - form[name]}
-              onChange={(e) => setField(name, 100 - Number(e.target.value))}
-            />
+            {measureRange(name, true)}
             <div className="body-form__range-labels">
               <span>{leftText}</span>
               <span>{rightText}</span>
@@ -295,39 +311,17 @@ export default function BodyInfoForm({ onChange, onSubmit, initialValues = {} })
         <span className="body-form__label">둘레</span>
         {GIRTH_SLIDERS.map(({ name, label }) => {
           const { min, max } = LIMITS[name];
-          const isAuto = form[name] === null;
           const error = draftError(name, min, max);
           return (
             <div className="body-form__girth" key={name}>
               <div className="body-form__girth-head">
                 <label className="body-form__girth-label" htmlFor={name}>{label}</label>
                 <span className="body-form__girth-value">
-                  {isAuto ? (
-                    <span className="body-form__girth-tag">추정</span>
-                  ) : (
-                    <button
-                      type="button"
-                      className="body-form__girth-reset"
-                      onClick={() => setField(name, null)}
-                    >
-                      자동
-                    </button>
-                  )}
-                  {measureInput({
-                    key: name, label, value: data[name], min, max,
-                    apply: (cm) => setField(name, cm),
-                  })}
+                  {autoControl(name)}
+                  {measureInput({ key: name, label, value: data[name], min, max, apply: (cm) => setField(name, cm) })}
                 </span>
               </div>
-              <input
-                id={name}
-                className="body-form__range"
-                type="range"
-                min={min}
-                max={max}
-                value={data[name]}
-                onChange={(e) => setField(name, Number(e.target.value))}
-              />
+              {measureRange(name)}
               {error && <p className="body-form__error">{error}</p>}
             </div>
           );

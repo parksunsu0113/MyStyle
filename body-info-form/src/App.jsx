@@ -18,7 +18,7 @@ import './App.css';
 export default function App() {
   // 입력 중인 값 (BodyInfoForm의 onChange 데이터 형식). 처음엔 빈 객체 → 그림은 기본 체형
   const [preview, setPreview] = useState({});
-  // 제출 결과: null(아직 제출 안 함) 또는 { height, weight, gender, shoulder, lowerBody }
+  // 제출 결과: null(아직 제출 안 함) 또는 { height, weight, gender, shoulderWidth, thigh, chest, waist }
   const [result, setResult] = useState(null);
 
   return (

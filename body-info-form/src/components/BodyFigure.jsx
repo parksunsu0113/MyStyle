@@ -9,9 +9,9 @@
  *                 선택 안 함 = 중간 체형, 머리카락 없음
  *   - height    : 그림 전체 크기(키). 왼쪽 눈금자 1칸 = 50cm
  *   - weight    : 키와 함께 BMI를 계산해서 몸통·팔·다리 두께(fat)에 반영
- *   - shoulder  : 어깨 너비 (0~100, 클수록 넓음)
- *   - lowerBody : 골반·허벅지·종아리 두께 (0~100, 클수록 두꺼움)
- *   - chest     : 가슴둘레 cm → 추정값(estimateGirth)보다 크면 가슴 폭이 넓어지고 팔이 바깥으로 밀림
+ *   - shoulderWidth : 어깨너비 cm → 추정값보다 크면 어깨가 넓어짐 (shapeParam으로 sh 계산)
+ *   - thigh     : 허벅지둘레 cm → 추정값보다 크면 골반·허벅지·종아리가 두꺼워짐 (shapeParam으로 lo 계산)
+ *   - chest     : 가슴둘레 cm → 추정값(estimateMeasures)보다 크면 가슴 폭이 넓어지고 팔이 바깥으로 밀림
  *   - waist     : 허리둘레 cm → 추정값보다 크면 허리가 두꺼워짐
  *                 (추정값과 같으면 키·몸무게로 그린 기본 체형 그대로. 몸 위에 점선 타원으로 위치 표시)
  *   키·몸무게가 비었거나 범위 밖(입력 중)이면 기본 체형(BMI 21)으로 그린다.
@@ -28,8 +28,7 @@
  * ============================================================================
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { DEFAULT_SHAPE } from '../constants/body';
-import { bmiToFat, clamp, estimateGirth, lerp, resolveBody } from '../utils/bodySize';
+import { bmiToFat, clamp, estimateMeasures, lerp, resolveBody, shapeParam } from '../utils/bodySize';
 import './BodyFigure.css';
 
 const CX = 120; // 몸 중심선 x 좌표
@@ -204,7 +203,8 @@ function buildShape({ f, fat, sh, lo, cr = 1, wr = 1 }) {
     `Q ${L(nw)} 82 ${L(sw - 10)} 85.5`, // 승모근 경사 (어깨 끝 둥근 부분은 팔 도형이 그림)
     `Q ${L(sw - 4 + chestDelta * 0.6)} 87 ${L(sw - 4 + chestDelta * 0.6)} 100`,
     `Q ${L(sw - 4 + chestDelta * 0.8)} 112 ${L(ch)} ${CHEST_Y}`, // 겨드랑이·가슴 (팔 안쪽으로 들어가야 팔과 몸 사이 틈이 생김)
-    `Q ${L(lerp(ch, wa, 0.6) + 2)} 135 ${L(wa)} ${WAIST_Y}`, // 허리
+    // 가슴→허리: 조절점을 둘 중 넓은 쪽에 둬서 갈비뼈/배처럼 둥글게 이어짐 (뾰족한 V자 방지)
+    `Q ${L(Math.max(ch, wa) + 1)} 135 ${L(wa)} ${WAIST_Y}`, // 허리
     // 허리 → 골반: S자 곡선. 골반 가장 넓은 곳(HIP_Y)에서 방향이 수직이 되게 해서
     // 다리 바깥선(같은 지점에서 수직으로 시작)과 꺾임 없이 하나의 곡선으로 이어짐
     `C ${L(wa)} 166 ${L(hp)} ${HIP_Y - 17} ${L(hp)} ${HIP_Y}`,
@@ -212,7 +212,7 @@ function buildShape({ f, fat, sh, lo, cr = 1, wr = 1 }) {
     `L ${R(hp - 1)} 205`,
     `L ${R(hp)} ${HIP_Y}`,
     `C ${R(hp)} ${HIP_Y - 17} ${R(wa)} 166 ${R(wa)} ${WAIST_Y}`,
-    `Q ${R(lerp(ch, wa, 0.6) + 2)} 135 ${R(ch)} ${CHEST_Y}`,
+    `Q ${R(Math.max(ch, wa) + 1)} 135 ${R(ch)} ${CHEST_Y}`,
     `Q ${R(sw - 4 + chestDelta * 0.8)} 112 ${R(sw - 4 + chestDelta * 0.6)} 100`,
     `Q ${R(sw - 4 + chestDelta * 0.6)} 87 ${R(sw - 10)} 85.5`,
     `Q ${R(nw)} 82 ${R(nw)} 70`,
@@ -288,8 +288,8 @@ function buildShape({ f, fat, sh, lo, cr = 1, wr = 1 }) {
  * @param {number|null} props.height
  * @param {number|null} props.weight
  * @param {'male'|'female'|''} props.gender
- * @param {number} props.shoulder   0~100
- * @param {number} props.lowerBody  0~100
+ * @param {number} [props.shoulderWidth] 어깨너비 cm (없으면 추정값)
+ * @param {number} [props.thigh]    허벅지둘레 cm (없으면 추정값)
  * @param {number} [props.chest]    가슴둘레 cm (없으면 추정값)
  * @param {number} [props.waist]    허리둘레 cm (없으면 추정값)
  */
@@ -297,32 +297,36 @@ export default function BodyFigure({
   height = null,
   weight = null,
   gender = '',
-  shoulder = DEFAULT_SHAPE,
-  lowerBody = DEFAULT_SHAPE,
+  shoulderWidth,
+  thigh,
   chest,
   waist,
 }) {
   // ── 1) 입력값 정리: 비었거나 입력 중인 값은 기본값으로 ──
   const { h, bmi, hasHeight, hasWeight } = resolveBody({ gender, height, weight }); // 몸무게 없으면 BMI 21
   // 둘레: 추정값 대비 배율. 직접 정하지 않았으면 추정값 그대로라 배율 1
-  const est = estimateGirth({ gender, height, weight });
-  const cr = clamp((chest ?? est.chest) / est.chest, 0.7, 1.5);
-  const wr = clamp((waist ?? est.waist) / est.waist, 0.7, 1.6);
+  const body = { gender, height, weight };
+  const est = estimateMeasures(body);
+  const cr = clamp((chest ?? est.chest) / est.chest, 0.75, 1.35); // 그림이 무너지지 않게 변형 폭 제한 (데이터는 입력값 그대로)
+  const wr = clamp((waist ?? est.waist) / est.waist, 0.7, 1.7);
+  // 어깨·하체: cm → 그림 파라미터 (추정값이면 0.5)
+  const sh = shapeParam(body, 'shoulderWidth', shoulderWidth ?? est.shoulderWidth);
+  const lo = shapeParam(body, 'thigh', thigh ?? est.thigh);
 
   // ── 2) 그림용 파라미터 (목표값) ──
   const target = useMemo(
     () => ({
       f: gender === 'female' ? 1 : gender === 'male' ? 0 : 0.5,
       fat: bmiToFat(bmi), // BMI 21 = 1.0 (utils/bodySize.js)
-      sh: shoulder / 100,
-      lo: lowerBody / 100,
+      sh,
+      lo,
       cr,
       wr,
       s: clamp(h, 100, 215) / 200, // 키 → 크기 배율 (그림이 화면을 벗어나지 않게 제한)
       maleHair: gender === 'male' ? 1 : 0,
       femaleHair: gender === 'female' ? 1 : 0,
     }),
-    [gender, bmi, shoulder, lowerBody, h, cr, wr],
+    [gender, bmi, sh, lo, h, cr, wr],
   );
 
   // ── 3) 애니메이션 적용된 현재값으로 좌표 계산 ──

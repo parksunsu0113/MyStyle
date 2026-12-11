@@ -29,8 +29,8 @@ src/
 ## 폼이 넘겨주는 데이터
 
 ```js
-{ height: 170, weight: 65, gender: 'female', shoulder: 50, lowerBody: 50, shoulderWidth: 38, thigh: 53, chest: 84, waist: 68 }
-// gender: 'male' | 'female', shoulder·lowerBody: 0~100 (클수록 넓음/두꺼움), shoulderWidth(어깨너비)·thigh(허벅지둘레): cm, chest·waist: cm (직접 안 정하면 추정값)
+{ height: 170, weight: 65, gender: 'female', shoulderWidth: 38, thigh: 53, chest: 84, waist: 68 }
+// gender: 'male' | 'female', shoulderWidth(어깨너비 25~70)·thigh(허벅지둘레 40~200)·chest(가슴둘레 60~200)·waist(허리둘레 50~250): cm, 직접 안 정하면 추정값
 ```
 
 AI(Claude 등)로 이어서 작업할 때는 [CLAUDE.md](CLAUDE.md)를 먼저 읽어 주세요.

@@ -45,8 +45,8 @@ npm run lint
 | `src/main.jsx` | 진입점. `<App />`을 StrictMode로 렌더링 |
 | `src/App.jsx` | 최상위. 왼쪽 그림 / 오른쪽 폼 2단 배치. `preview`(입력 중 값)를 그림에, `result`(제출 값)는 **임시로 JSON `<pre>` 출력** (다음 화면 생기면 제거) |
 | `src/App.css` | 2단 레이아웃, 카드 스타일. 720px 이하에서 1단 |
-| `src/constants/body.js` | 공용 상수: `LIMITS`(키·몸무게·가슴·허리둘레 범위), `GENDERS`, `SHAPE_SLIDERS`(슬라이더 문구), `GIRTH_SLIDERS`, `DEFAULT_SHAPE`, `DEFAULT_HEIGHT` |
-| `src/utils/bodySize.js` | 폼·그림 공용 계산: `resolveBody()`(빈 키·몸무게 → 기본값, BMI), `estimateGirth()`(가슴·허리둘레 추정), `measureShape()`(어깨·하체 슬라이더 → 어깨너비·허벅지둘레 cm), `shapeCmRange()`(입력 가능한 cm 범위), `cmToShape()`(cm → 슬라이더 값 역계산), `bmiToFat()`, `lerp`/`clamp`/`inRange` |
+| `src/constants/body.js` | 공용 상수: `LIMITS`(키·몸무게·어깨너비·허벅지둘레·가슴둘레·허리둘레 범위), `GENDERS`, `SHAPE_SLIDERS`(어깨넓이·하체 굵기 슬라이더 문구), `GIRTH_SLIDERS`, `MEASURE_KEYS`(cm 치수 4개 이름), `DEFAULT_HEIGHT` |
+| `src/utils/bodySize.js` | 폼·그림 공용 계산: `resolveBody()`(빈 키·몸무게 → 기본값, BMI), `estimateMeasures()`(어깨너비·허벅지둘레·가슴둘레·허리둘레 추정), `shapeParam()`(어깨너비·허벅지둘레 cm → 그림의 `sh`/`lo`), `bmiToFat()`, `lerp`/`clamp`/`inRange` |
 | `src/components/BodyInfoForm.jsx` | **입력 폼.** 성별·키·몸무게·어깨넓이·하체 굵기·가슴/허리둘레 입력, 검증, onChange/onSubmit |
 | `src/components/BodyInfoForm.css` | 폼 스타일 (BEM 클래스명) |
 | `src/components/BodyFigure.jsx` | **체형 그림.** 입력값으로 2D SVG 사람 실루엣을 그리고 부드럽게 변형 |
@@ -70,21 +70,21 @@ npm run lint
   height: number,            // cm (onChange에서는 빈 칸이면 null)
   weight: number,            // kg (onChange에서는 빈 칸이면 null)
   gender: 'male' | 'female', // onChange에서는 선택 전이면 ''
-  shoulder: number,          // 0~100, 클수록 어깨가 넓음 (기본 50)
-  lowerBody: number,         // 0~100, 클수록 하체가 두꺼움 (기본 50)
-  shoulderWidth: number,     // 어깨너비 cm (shoulder 슬라이더 + 키·몸무게·성별로 계산, measureShape())
-  thigh: number,             // 허벅지둘레 cm (lowerBody 슬라이더 + 키·몸무게·성별로 계산)
-  chest: number,             // 가슴둘레 cm (60~150). 직접 안 정하면 키·몸무게·성별로 추정한 값
-  waist: number,             // 허리둘레 cm (50~140). 위와 같음
+  shoulderWidth: number,     // 어깨너비 cm (25~70)
+  thigh: number,             // 허벅지둘레 cm (40~200)
+  chest: number,             // 가슴둘레 cm (60~200)
+  waist: number,             // 허리둘레 cm (50~250)
+  // ↑ 4개 모두 직접 안 정하면 키·몸무게·성별로 추정한 값 (estimateMeasures). 범위는 LIMITS
 }
 ```
-⚠️ 슬라이더 화면은 왼쪽이 "넓음/두꺼움"이라 실제 `<input type=range>` 값은 `100 - 데이터값`으로 뒤집어 씀.
+⚠️ 어깨넓이·하체 굵기 슬라이더는 스케치대로 왼쪽이 "넓음/두꺼움"이라 실제 `<input type=range>` 값은 `min + max - cm`로 뒤집어 씀 (`measureRange(name, true)`).
+(예전 데이터의 `shoulder`·`lowerBody`(0~100)는 2026-12-11에 없앴고 cm 값 `shoulderWidth`·`thigh`로 바뀜)
 
 ### 6-3. BodyInfoForm
 **Props**
 - `onChange(data)` — 입력이 바뀔 때마다 호출 (useEffect). **매 렌더 같은 함수(setState 등)를 넘길 것** — 인라인 화살표 함수를 넘기면 무한 호출됨
 - `onSubmit(data)` — 모든 값이 유효할 때 "저장" 버튼 누르면 호출
-- `initialValues` — `{ height?, weight?, gender?, shoulder?, lowerBody?, chest?, waist? }` 초기값 (선택)
+- `initialValues` — `{ height?, weight?, gender?, shoulderWidth?, thigh?, chest?, waist? }` 초기값 (선택)
 
 **검증 규칙**
 - 키: 50 ~ 250 cm, 몸무게: 10 ~ 300 kg (`constants/body.js`의 `LIMITS`에서 변경)
@@ -97,17 +97,16 @@ npm run lint
 - 키·몸무게는 state에 **문자열**로 저장 → 입력 중 `"17."` 같은 상태를 허용하기 위해. 넘길 때 `toData()`에서 `Number()` 변환.
 - `type="number"` 대신 `type="text"` + `inputMode="decimal"` → 모바일 숫자 키패드는 띄우면서 number input의 브라우저별 이상 동작을 피함.
 - 에러는 state가 아니라 매 렌더마다 `validate()`로 계산하는 파생 값.
-- 어깨너비·허벅지둘레(cm)는 따로 입력받지 않고 슬라이더(0~100) 값에서 계산한 파생 값. 그림의 어깨 폭(`lerp(0.82,1.18,sh)`)·다리 두께(`lerp(0.85,1.2,lo)`)와 같은 비율을 써서 숫자와 그림이 함께 움직임. 그림 식을 바꾸면 `measureShape()`도 같이 맞출 것.
 - cm 입력칸(`measureInput()`): 정수 3자리까지만 입력. 타이핑 중인 글자는 `drafts` state에 따로 두고, 범위 안의 값이 되는 순간 바로 반영(슬라이더·그림 이동). 포커스가 빠지거나 Enter면 `drafts`를 지우고 실제 값을 표시(범위 밖 값은 버려짐). 범위 밖이면 빨간 테두리 + "OO~OOcm 사이로 입력해 주세요." (입력 도중 자릿수가 모자랄 땐 에러를 안 띄움). Enter는 폼 제출을 막음.
-  - 어깨너비·허벅지둘레는 cm를 그대로 저장하지 않고 `cmToShape()`로 슬라이더 값(0~100)으로 바꿔 저장 → 나중에 키·몸무게를 바꾸면 cm도 같은 비율로 따라 바뀜. 입력 가능한 범위도 키·몸무게에 따라 달라짐(`shapeCmRange()`).
-- 가슴·허리둘레는 state에서 `null` = "아직 직접 안 정함". 이때는 `estimateGirth()` 추정값을 보여 주고("추정" 표시) 데이터로도 넘김. 슬라이더를 움직이면 그 값으로 고정되고 "자동" 버튼으로 다시 `null`로 되돌림. 그래서 키·몸무게를 바꾸면 직접 안 정한 둘레는 따라 바뀜.
+- 치수 4개(어깨너비·허벅지둘레·가슴둘레·허리둘레, `MEASURE_KEYS`)는 모두 같은 방식: state에서 `null` = "아직 직접 안 정함". 이때는 `estimateMeasures()` 추정값을 보여 주고("추정" 표시) 데이터로도 넘김. 슬라이더를 움직이거나 cm를 입력하면 그 값으로 고정되고 "자동" 버튼으로 다시 `null`로 되돌림. 그래서 키·몸무게를 바꾸면 직접 안 정한 둘레는 따라 바뀜. 직접 정한 값은 키·몸무게를 바꿔도 그대로.
 - 성별 라디오는 숨기고 `<label>`을 버튼처럼 스타일링 (접근성 위해 `opacity: 0` 사용, `display:none` 아님).
 
 ### 6-4. BodyFigure (2D SVG, 외부 라이브러리 없음)
 - 입력 → 그림 반영: 성별(남: 어깨 넓고 일자 허리 + 짧은 머리 / 여: 잘록한 허리·넓은 골반 + 긴 머리 / 미선택: 중간, 머리카락 없음),
   키(발바닥 기준 전체 scale, 200cm = scale 1, 왼쪽 눈금자 50cm 간격), 몸무게(키와 BMI 계산 → 두께 `fat`, BMI 21 = 1.0),
-  어깨(`sh`), 하체(`lo` → 골반·허벅지·종아리),
-  가슴·허리둘레(`cr`/`wr` = 입력 둘레 ÷ `estimateGirth()` 추정 둘레. 1이면 기본 체형 그대로. 가슴이 넓어지면 `chestDelta`만큼 몸통 위쪽과 팔이 바깥으로 이동, 허리는 `wa`에 곱함). 가슴(`CHEST_Y`)·허리(`WAIST_Y`) 위치에 점선 타원으로 둘레 표시.
+  어깨너비(`shapeParam()` → `sh`), 허벅지둘레(`shapeParam()` → `lo` → 골반·허벅지·종아리. 추정값이면 sh = lo = 0.5),
+  가슴·허리둘레(`cr`/`wr` = 입력 둘레 ÷ `estimateMeasures()` 추정 둘레. 1이면 기본 체형 그대로. 가슴이 넓어지면 `chestDelta`만큼 몸통 위쪽과 팔이 바깥으로 이동, 허리는 `wa`에 곱함). 가슴(`CHEST_Y`)·허리(`WAIST_Y`) 위치에 점선 타원으로 둘레 표시.
+  극단적인 값(예: 가슴 200 + 허리 50)에서 그림이 무너지지 않게 `cr`·`wr`·`sh`·`lo`는 범위를 잘라서 씀 → 그림 변형에는 한계가 있고, 넘기는 데이터는 입력값 그대로.
 - 키·몸무게가 비었거나 범위 밖(입력 도중 "17" 등)이면 기본값(성별별 기본 키, BMI 21)으로 그림 → 타이핑 중 그림이 튀지 않음.
 - 좌표 계산은 `buildShape()` 한 함수에 모여 있음. 체형 비율 조절은 여기 숫자만 고치면 됨 (y 기준점 주석 참고).
 - 몸통·다리·팔 모두 곡선 path 채우기. 골반이 가장 넓은 곳(`HIP_Y`)에서 몸통 곡선과 다리 바깥선이 둘 다 수직 방향이라 허리→골반→허벅지가 꺾임 없이 이어짐 (여자 엉덩이 곡선). 팔은 중심선(어깨→팔꿈치→손목, `ARM_Y`)을 따라 `ARM_PROFILE` 두께표(삼각근·이두·팔꿈치·아래팔 근육)대로 점을 찍고 `smoothPath()`(Catmull-Rom 곡선)로 이음. 몸통 어깨 끝과 겨드랑이는 팔 도형 안쪽으로 들어가 있어서 어깨선은 팔 도형이 그림. 몸 색은 `BodyFigure.css`의 `.body-figure__body`.
@@ -126,10 +125,11 @@ npm run lint
 - [x] 가슴둘레·허리둘레 슬라이더(cm, 키·몸무게로 자동 추정) + 그림 반영 (2026-12-11)
 - [x] 어깨너비·허벅지둘레 cm 표시, 버튼 이름 "다음" → "저장" (2026-12-11)
 - [x] 어깨너비·허벅지둘레·가슴둘레·허리둘레를 cm 입력칸으로 직접 입력 가능 (2026-12-11)
+- [x] 치수 범위 고정: 어깨너비 25~70, 허벅지둘레 40~200, 가슴둘레 60~200, 허리둘레 50~250 cm. 어깨·하체도 cm로 저장(`shoulder`·`lowerBody` 0~100 제거) (2026-12-11)
 
 ## 8. 다음 할 일 (후보)
 
-- 필요하면 엉덩이(힙)둘레도 같은 방식(`GIRTH_SLIDERS` + `estimateGirth`)으로 추가 가능
+- 필요하면 엉덩이(힙)둘레도 같은 방식(`LIMITS` + `MEASURE_KEYS` + `GIRTH_SLIDERS` + `estimateMeasures`)으로 추가 가능
 - 입력값을 사용하는 다음 화면 만들기 (예: 스타일 추천) — 팀 기획 확인 필요
 - 다음 화면이 생기면 `App.jsx`의 임시 `<pre>` JSON 출력 제거, 화면 전환(step state 또는 react-router) 추가
 - 팀에서 키/몸무게 허용 범위 기준을 정하면 `LIMITS` 수정
