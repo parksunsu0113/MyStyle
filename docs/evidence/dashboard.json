@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T23:16:22+09:00",
+  "updated_at": "2026-12-12T23:21:32+09:00",
   "metrics": {
     "total": 49,
     "done": 45,
@@ -9,15 +9,15 @@
     "progress": 92,
     "team_branches": 8,
     "checked": 8,
-    "normal": 1,
-    "no_code": 4,
+    "normal": 2,
+    "no_code": 3,
     "errors": 5,
     "resolved": 0,
     "unresolved": 5,
-    "today_runs": 3,
+    "today_runs": 4,
     "test_count": 115
   },
-  "last_inspection": "2026-12-12T23:16:22+09:00",
+  "last_inspection": "2026-12-12T23:21:32+09:00",
   "runner": "offline",
   "next_nominal": "2026-12-13T09:00:00+09:00"
 }
