@@ -1,0 +1,356 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+:root {
+  --bg-page: #e8f1f3;
+  --bg-surface: #ffffff;
+  --bg-placeholder: #f1f5f9;
+  --primary: #3b4658;
+  --primary-hover: #252e3d;
+  --accent: #3875b8;
+  --text-main: #1e293b;
+  --text-sub: #64748b;
+  --border-color: #d8e3e7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  width: 92%;
+  max-width: 1120px;
+  margin: 40px auto 80px;
+}
+
+/* 상단 제목과 버튼 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #162133;
+}
+
+.open-button {
+  padding: 11px 20px;
+  background-color: var(--primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(22, 33, 51, 0.15);
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.open-button:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+/* 옷 입력 화면 */
+.form-box {
+  max-width: 580px;
+  margin: 0 auto 40px;
+  padding: 30px 32px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(22, 33, 51, 0.06);
+}
+
+.form-box h2 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #162133;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+}
+
+.input-group>label {
+  margin-bottom: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 11px 14px;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-main);
+  transition: all 0.2s;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(56, 117, 184, 0.15);
+}
+
+textarea {
+  height: 95px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* 종류 선택 */
+.category-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.category-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-sub);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.category-item:has(input:checked) {
+  background-color: #eff6ff;
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* 입력 화면 버튼 */
+.form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.cancel-button,
+.add-button {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cancel-button {
+  background-color: #f1f5f9;
+  color: var(--text-sub);
+  border: 1px solid #cbd5e1;
+}
+
+.cancel-button:hover {
+  background-color: #e2e8f0;
+  color: var(--text-main);
+}
+
+.add-button {
+  background-color: var(--primary);
+  color: #ffffff;
+  border: none;
+}
+
+.add-button:hover {
+  background-color: var(--primary-hover);
+}
+
+/* 옷 목록: 한 줄에 3개 */
+.clothes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* 카드: 위쪽 빈 사진 영역 + 아래쪽 옷 정보 영역 */
+.clothes-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px 20px;
+  overflow-wrap: anywhere;
+  box-shadow: 0 4px 12px rgba(22, 33, 51, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.clothes-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(22, 33, 51, 0.09);
+}
+
+/* HTML 수정 없이 카드 상단에 비워둔 사진 영역 생성 */
+.clothes-card::before {
+  content: "";
+  display: block;
+  width: calc(100% + 40px);
+  margin: 0 -20px 18px;
+  aspect-ratio: 4 / 3;
+  background-color: var(--bg-placeholder);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.clothes-card h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.clothes-card p {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-sub);
+  white-space: pre-wrap;
+}
+
+.category-tag {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 5px 12px;
+  background-color: var(--bg-page);
+  color: #334155;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* 작은 화면에서는 한 줄에 2개 */
+@media (max-width: 700px) {
+  .clothes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* 휴대폰에서는 한 줄에 1개 */
+@media (max-width: 450px) {
+  .clothes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.clothing-preview {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: 220px;
+  object-fit: contain;
+  background: #f1f5f9;
+  border: 1px solid #d8e3e7;
+  border-radius: 10px;
+  margin: 15px auto;
+}
+
+.clothing-image {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  background: #f1f5f9;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.scan-message {
+  color: #3875b8;
+  background: #edf5ff;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.scan-error {
+  color: #b33b3b;
+  background: #fff0f0;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.add-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.clothes-card::before {
+  display: none !important;
+  content: none !important;
+}
+
+.clothing-image {
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.clothes-card {
+  height: auto;
+  min-height: 0;
+}
+
+/* 추가: 홈 화면 이동 버튼 디자인 */
+
+.home-button {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 18px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #d3e0e5;
+    border-radius: 8px;
+    color: #203b54;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.home-button:hover {
+    background: #203b54;
+    color: #ffffff;
+}
