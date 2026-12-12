@@ -43,11 +43,11 @@ npm run lint
 |---|---|
 | `index.html` | Vite HTML 템플릿, `#root` 제공 |
 | `src/main.jsx` | 진입점. `<App />`을 StrictMode로 렌더링 |
-| `src/App.jsx` | 최상위. 왼쪽 그림 / 오른쪽 폼 2단 배치. `preview`(입력 중 값)를 그림에, `result`(제출 값)는 **임시로 JSON `<pre>` 출력** (다음 화면 생기면 제거) |
-| `src/App.css` | 2단 레이아웃, 카드 스타일. 720px 이하에서 1단 |
+| `src/App.jsx` | 최상위. 왼쪽 위 "나가기" 버튼(`handleExit`) + 왼쪽 그림 / 오른쪽 폼 2단 배치. `preview`(입력 중 값)를 그림에, `result`(제출 값)는 **임시로 JSON `<pre>` 출력** (다음 화면 생기면 제거) |
+| `src/App.css` | 나가기 버튼, 2단 레이아웃, 카드 스타일. 720px 이하에서 1단 |
 | `src/constants/body.js` | 공용 상수: `LIMITS`(키·몸무게·각 치수 범위와 단위, 신발은 `step: 5`), `GENDERS`, `SHAPE_SLIDERS`(어깨넓이·하체 굵기 슬라이더 문구), `GIRTH_SLIDERS`, `MEASURE_KEYS`(추정값을 쓰는 치수 6개 이름), `DEFAULT_HEIGHT` |
 | `src/utils/bodySize.js` | 폼·그림 공용 계산: `resolveBody()`(빈 키·몸무게 → 기본값, BMI), `estimateMeasures()`(치수 6개 추정), `shapeParam()`(어깨너비·허벅지둘레 cm → 그림의 `sh`/`lo`), `bmiToFat()`, `lerp`/`clamp`/`inRange` |
-| `src/components/BodyInfoForm.jsx` | **입력 폼.** 성별·키·몸무게·어깨넓이·하체 굵기·가슴/허리둘레 입력, 검증, onChange/onSubmit |
+| `src/components/BodyInfoForm.jsx` | **입력 폼.** 성별·키·몸무게·치수 6개 입력, 검증, onChange/onSubmit |
 | `src/components/BodyInfoForm.css` | 폼 스타일 (BEM 클래스명) |
 | `src/components/BodyFigure.jsx` | **체형 그림.** 입력값으로 2D SVG 사람 실루엣을 그리고 부드럽게 변형 |
 | `src/components/BodyFigure.css` | 그림 색상·눈금자 스타일 |
@@ -57,12 +57,15 @@ npm run lint
 ## 6. 컴포넌트 상세
 
 ### 6-1. 화면 구성 (팀 스케치 기준)
+맨 위 왼쪽: [← 나가기] 버튼
 왼쪽: 사람 그림(BodyFigure) / 오른쪽: [남자][여자] 버튼 → 키 입력 → 몸무게 입력
 → 어깨넓이 슬라이더(왼쪽 "넓습니다!" ↔ 오른쪽 "좁습니다..", 오른쪽 위에 "어깨너비 OOcm")
 → 하체 굵기 슬라이더(왼쪽 "두껍습니다.." ↔ 오른쪽 "얇습니다!!", 오른쪽 위에 "허벅지둘레 OOcm")
 → 둘레 박스(가슴둘레·허리둘레·팔둘레 슬라이더, 오른쪽에 cm 값) → 신발 사이즈(mm) → [저장] 버튼.
 모든 치수 숫자는 입력칸이라 직접 타이핑할 수도 있다 (슬라이더와 양방향 연동).
 사용자가 무엇이든 바꾸면 왼쪽 사람 체형이 바로 바뀐다.
+
+**나가기 버튼** (`App.jsx`의 `handleExit`): 저장하지 않은 입력이 있으면 "저장하지 않은 내용은 사라져요. 나갈까요?" 확인창(`window.confirm`)을 띄우고, 확인하면 폼을 처음 상태로 되돌림(`formKey`를 바꿔 `BodyInfoForm`을 새로 만듦). 저장 직후(입력값 = 저장값)에는 묻지 않음. 아직 돌아갈 이전 화면이 없어서 이렇게 해 둠 → 메인 화면 등이 생기면 `handleExit`에서 그 화면으로 이동하게 바꿀 것.
 
 ### 6-2. 데이터 형식 (다른 팀원 기능과 연결할 때 이 형식을 기준으로)
 ```js
@@ -116,7 +119,7 @@ npm run lint
 - 손은 **차렷 자세 옆모습**(손바닥이 허벅지 쪽, 손등이 바깥 옆): 윤곽 `HAND_PATH`(엄지가 앞쪽으로 살짝 나오고 손가락은 손바닥 쪽으로 살짝 말림) + 엄지·손가락 경계선 `HAND_LINES`. 팔 도형은 손목에서 직선으로 끝나고 손이 그 위를 덮음(곡선으로 닫으면 손목에 혹이 생김). 발은 `FOOT_PATH` + 발가락 구분선 `FOOT_LINES`. 둘 다 손목·발목 위치로 옮겨 그림. 손은 아래팔 각도로 회전(`handAngle`), 왼쪽은 `scale(-1)`로 좌우 반전 → 엄지가 몸 안쪽. 크기는 몸 두께에 따라 `handScale`/`footScale`.
 - 애니메이션: `useSmooth()` 훅이 requestAnimationFrame으로 목표값에 매 프레임 20%씩 접근. 목표값 객체는 `useMemo`로 만들어야 함.
 
-## 7. 현재 진행 상황 (2026-12-11 기준)
+## 7. 현재 진행 상황 (2026-12-12 기준)
 
 - [x] Vite + React 프로젝트 생성
 - [x] 키 · 몸무게 · 성별 입력 폼 + 검증 + 스타일
@@ -129,13 +132,14 @@ npm run lint
 - [x] 어깨너비·허벅지둘레 cm 표시, 버튼 이름 "다음" → "저장" (2026-12-11)
 - [x] 어깨너비·허벅지둘레·가슴둘레·허리둘레를 cm 입력칸으로 직접 입력 가능 (2026-12-11)
 - [x] 팔둘레(15~60cm)·신발 사이즈(200~320mm) 추가 + 그림 반영 (2026-12-11)
+- [x] 왼쪽 위 "나가기" 버튼 (확인창 → 입력 초기화) (2026-12-12)
 - [x] 치수 범위 고정: 어깨너비 25~70, 허벅지둘레 40~200, 가슴둘레 60~200, 허리둘레 50~250 cm. 어깨·하체도 cm로 저장(`shoulder`·`lowerBody` 0~100 제거) (2026-12-11)
 
 ## 8. 다음 할 일 (후보)
 
 - 필요하면 엉덩이(힙)둘레도 같은 방식(`LIMITS` + `MEASURE_KEYS` + `GIRTH_SLIDERS` + `estimateMeasures`)으로 추가 가능
 - 입력값을 사용하는 다음 화면 만들기 (예: 스타일 추천) — 팀 기획 확인 필요
-- 다음 화면이 생기면 `App.jsx`의 임시 `<pre>` JSON 출력 제거, 화면 전환(step state 또는 react-router) 추가
+- 이전/다음 화면이 생기면 나가기 버튼이 그 화면으로 이동하게 변경(`handleExit`), `App.jsx`의 임시 `<pre>` JSON 출력 제거, 화면 전환(step state 또는 react-router) 추가
 - 팀에서 키/몸무게 허용 범위 기준을 정하면 `LIMITS` 수정
 - 원하면 체형 그림을 3D(three.js / @react-three/fiber)로 교체 가능 — 데이터 형식(6-2)만 유지하면 됨
 - `index.html`의 `<title>`과 `lang="en"`을 서비스명 / `ko`로 변경

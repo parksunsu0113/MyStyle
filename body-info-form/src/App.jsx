@@ -20,16 +20,37 @@ export default function App() {
   const [preview, setPreview] = useState({});
   // 제출 결과: null(아직 제출 안 함) 또는 { height, weight, gender, shoulderWidth, thigh, chest, waist, arm, shoeSize }
   const [result, setResult] = useState(null);
+  // 폼을 처음 상태로 되돌릴 때 key를 바꿔서 BodyInfoForm을 새로 만듦 (안의 state가 모두 초기화됨)
+  const [formKey, setFormKey] = useState(0);
+
+  /**
+   * 왼쪽 위 "나가기" 버튼.
+   * 저장하지 않은 입력이 있으면 한 번 물어보고, 확인하면 입력 화면을 처음 상태로 되돌린다.
+   * TODO: 메인 화면 등 이전 화면이 생기면 여기서 그 화면으로 이동하도록 바꿀 것
+   */
+  const handleExit = () => {
+    const isSaved = result !== null && JSON.stringify(result) === JSON.stringify(preview);
+    if (!isSaved && !window.confirm('저장하지 않은 내용은 사라져요. 나갈까요?')) return;
+    setResult(null);
+    setFormKey((k) => k + 1);
+    window.scrollTo(0, 0);
+  };
 
   return (
     <main className="app">
+      <header className="app__header">
+        <button type="button" className="app__exit" onClick={handleExit}>
+          <span aria-hidden="true">←</span> 나가기
+        </button>
+      </header>
+
       <div className="app__layout">
         <section className="app__card app__figure">
           <BodyFigure {...preview} />
         </section>
         <section className="app__card">
           {/* setPreview는 매 렌더 같은 함수라서 폼의 useEffect가 무한 반복되지 않음 */}
-          <BodyInfoForm onChange={setPreview} onSubmit={setResult} />
+          <BodyInfoForm key={formKey} onChange={setPreview} onSubmit={setResult} />
         </section>
       </div>
 

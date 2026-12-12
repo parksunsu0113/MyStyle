@@ -7,6 +7,17 @@
   box-sizing: border-box;
 }
 
+/* 맨 위 줄: 왼쪽 위 "나가기" 버튼 */
+.app__header { display: flex; justify-content: flex-start; margin-bottom: 16px; }
+.app__exit {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 40px; padding: 0 16px; border: 1.5px solid #d1d5db; border-radius: 10px;
+  background: #fff; color: #374151; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.app__exit:hover { border-color: #9ca3af; background: #f9fafb; }
+.app__exit:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+
 /* PC: 2단, 모바일(720px 이하): 1단 */
 .app__layout {
   display: grid;
