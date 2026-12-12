@@ -3,7 +3,7 @@
   "branches": {
     "main": {
       "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
-      "checked_at": "2026-12-12T15:36:44+09:00",
+      "checked_at": "2026-12-12T23:00:21+09:00",
       "signature": "c1fe39c25bb18036c0113d0989ef0e1def83119a1ec7ff2fa7d3ae9e759caf7e",
       "status": "no-code",
       "files": 1,
@@ -53,11 +53,11 @@
       ]
     },
     "박경은": {
-      "sha": "88039de3d28b91adffdb0f8a0d3c902d0c56486e",
-      "checked_at": "2026-12-12T15:36:44+09:00",
+      "sha": "f9d9c1121264709135bdb9f30d0ca96201d5d0da",
+      "checked_at": "2026-12-12T23:00:21+09:00",
       "signature": "c1fe39c25bb18036c0113d0989ef0e1def83119a1ec7ff2fa7d3ae9e759caf7e",
       "status": "static-clean",
-      "files": 256,
+      "files": 262,
       "code_files": 24,
       "checks": {
         "python_syntax": 20,
@@ -84,8 +84,6 @@
         "assets/dashboard/progress-light.svg",
         "assets/dashboard/runs-dark.svg",
         "assets/dashboard/runs-light.svg",
-        "assets/dashboard/tasks-dark.svg",
-        "assets/dashboard/tasks-light.svg",
         "assets/dashboard/tests-dark.svg",
         "assets/dashboard/tests-light.svg",
         "docs/AI_COMPACT.md",
@@ -95,194 +93,206 @@
         "docs/TEST_REPORT.md",
         "docs/TODO.md",
         "docs/WORKING_SUMMARY.md",
-        "docs/daily/2026-12-11.md",
+        "docs/daily/2026-12-12.md",
         "docs/evidence/dashboard.json",
-        "docs/evidence/history/states/2f7ea1f4cf2c012dfdd72f331bcfe3f6a550060693018ee20ae29ec79a10ca6a.json",
-        "docs/evidence/history/states/347b6823d1e49129d5a5cb5a624c72e976c3e2f644090af84b08acb92bbadcf2.json",
-        "docs/evidence/history/states/3a043a8305734d51b83aa8a12f79e8046097bb542f1bc69767095194c64144b7.json",
-        "docs/evidence/history/states/9da9c99f95c6ce72fd2699c41f2bb3176f617fe7ce1e45b6f34ce3209e312645.json",
-        "docs/evidence/history/states/aded51fc72011e03c54f40bdfa7f65e869fd654625a9113b5ac6d3b362ed5852.json",
-        "docs/evidence/history/states/eb334955f9c2cc5067818f92279b0f5b14a50cdad7d4b1936bbdd06205fcc835.json",
+        "docs/evidence/history/states/70be04e3c0dd6d61447e545c67acc65886ff54e79cd008cc807355640e48ef73.json",
+        "docs/evidence/history/states/8e058a56d7c124a947e4788d5cd63c81842cf4b0ddaddd475d51a638dbce89fd.json",
+        "docs/evidence/history/states/d1a317682ae6e99bcfbc6aa355ee72bdec169daf453e3f3f0aab2d5a86fcdb40.json",
+        "docs/evidence/history/states/e3ea0868d509157feeae02a120d6f245709feaddbc9a6375a0dbad6e835ea64a.json",
         "docs/evidence/published-runs.json",
         "docs/evidence/state.json",
-        "docs/evidence/tasks.json",
-        "docs/evidence/tests-20261211-230252.txt",
-        "scripts/dashboard.py",
-        "tests/test_v2.py"
+        "docs/evidence/tests-20261212-153644.txt"
       ],
-      "previous_sha": "7487b8fd2bed5474615033747fd4d6227a99748e",
-      "commit": "style: keep short dashboard table cells on one line",
+      "previous_sha": "88039de3d28b91adffdb0f8a0d3c902d0c56486e",
+      "commit": "docs: record relay clock rollout, runaway incident and verification",
       "possible_conflicts": [
-        "README.md"
+        "README.md",
+        "assets/dashboard/branches-dark.svg",
+        "assets/dashboard/branches-light.svg",
+        "assets/dashboard/findings-dark.svg",
+        "assets/dashboard/findings-light.svg",
+        "assets/dashboard/history-dark.svg",
+        "assets/dashboard/history-light.svg",
+        "assets/dashboard/progress-dark.svg",
+        "assets/dashboard/progress-light.svg",
+        "assets/dashboard/runner-dark.svg",
+        "assets/dashboard/runner-light.svg",
+        "assets/dashboard/runs-dark.svg",
+        "assets/dashboard/runs-light.svg",
+        "assets/dashboard/tasks-dark.svg",
+        "assets/dashboard/tasks-light.svg",
+        "assets/dashboard/tests-dark.svg",
+        "assets/dashboard/tests-light.svg",
+        "scripts/dashboard.py"
       ],
       "file_results": {
         "scripts/v2_engine.py": {
           "oid": "c1f0119332fd1eee0832205398e1496b365cad6a",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "tests/test_control.py": {
           "oid": "686a8f1b3cbe3e1f6f48449e2dee27041959e3fe",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "tests/test_operations.py": {
           "oid": "903483b299052e91d85140b9a5c21db93682a96d",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/analysis_v2.py": {
           "oid": "b1727080cd44d03c5a4f45bdf7eae64b45bfd38e",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/operations.py": {
           "oid": "d7e4e91894a7751bc759f4cdd8e72bdc4e35ba51",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/freshness.py": {
           "oid": "94dae623fff5cd763d1f6def164a324a55df7727",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/refresh-now.ps1": {
           "oid": "cf133c2560a2051feb5a6151adfe0a8647ac8d4a",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/checkpoint_io.py": {
           "oid": "6615c9d73601c02084ed10b80707fae620c0e114",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "tests/test_team_inspection.py": {
           "oid": "8f653b580f07dfaf4761f0f7146f9dfda4aa0837",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/dashboard.py": {
           "oid": "c95c9f0f1f3318736f6fa906bed46a51acbd83b2",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/controller_publish.py": {
           "oid": "062b4de4880aaa7c35b8572da3312697a5f548af",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/tooling/package-lock.json": {
           "oid": "00ac9ed477045957e4f450e5f251cd1abef5b462",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/advisories.json": {
           "oid": "9d7768f7e22c4fb6a5bcec0d0f389b218b86b57b",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/controller_policy.py": {
           "oid": "b288739abd1f95984bbb9b5dfe007f5b9ab1f4fc",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/control.py": {
           "oid": "fd051ba89ffa3a3689cb41409bd4f2f64d7e3f1e",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/persistence.py": {
           "oid": "25db86a04143215c571345c26931508325a766db",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/scheduled_run.py": {
           "oid": "791a5bc70f69c39df709ccec4c40fe2c1c569eea",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/config.json": {
           "oid": "80ed4037ba6478f2ec298a43b2e8133ccf1b24a9",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/conflicts.py": {
           "oid": "a37c61a192ce68929d461b04dcc0101d79c1fa74",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/js_syntax.cjs": {
           "oid": "86f8a3e9c6e2d853e8bcf2a9066db4f0107139de",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/publisher.py": {
           "oid": "7662779b37552d0e757459d7d4c32b33257485a7",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "tests/test_v2.py": {
           "oid": "c6e0ca0da2f28b9ed5065a2d73778235ec095c82",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "tests/test_controller_operations.py": {
           "oid": "fc87f892a85a71cf5f492079041abbd0005bec31",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/install-local-guards.ps1": {
           "oid": "4c0ec6151d37131fdefa5cba007f8ce980095392",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/schedule_v2.py": {
           "oid": "495705698d5b6e0aae70f31cdcc0614eea62d39a",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/run-scheduled.ps1": {
           "oid": "f21d9f24c9f2135c1aaba209b1bd385b0d37acc2",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/tooling/package.json": {
           "oid": "2700fd7d17b229937b0bd5a17178bfb450e701e8",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/ci_failure.py": {
           "oid": "7680ec2cb75203fea70947d20cfe1fcf7617abfc",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         }
       },
       "file_blobs": {
@@ -311,8 +321,8 @@
           "size": 8050
         },
         "README.md": {
-          "oid": "3706d65f8d5f95be0797a4da46d5146946936731",
-          "size": 9714
+          "oid": "d24d899ad466bceff4eda87d2d6d56589b33a343",
+          "size": 9816
         },
         "assets/dashboard/branches-dark.svg": {
           "oid": "b75a718db16f7c5df728264d7e4df897d6499959",
@@ -331,19 +341,19 @@
           "size": 757
         },
         "assets/dashboard/history-dark.svg": {
-          "oid": "9b788ff80cf7eb3dd7422f6a74806d5ae55251a0",
-          "size": 2706
+          "oid": "8560926d70dfe3f26d8167c8c181b6e395c574fb",
+          "size": 2776
         },
         "assets/dashboard/history-light.svg": {
-          "oid": "215e0973bc12a55a19398bc35fb09bade64c44e3",
-          "size": 2706
+          "oid": "19e0831887188b1e83cf1b9656c9f9db9ab13859",
+          "size": 2776
         },
         "assets/dashboard/progress-dark.svg": {
-          "oid": "1528f066124f664f9822333287c2a64e72467af8",
+          "oid": "4530300b3fb9225e6174c2769a54ce3c079227db",
           "size": 1232
         },
         "assets/dashboard/progress-light.svg": {
-          "oid": "bed32d2a98e0a48bc353b6d09cd4072570073b9c",
+          "oid": "4ead143bf21aa95db2c236ec72fb999797f6a4ae",
           "size": 1232
         },
         "assets/dashboard/runner-dark.svg": {
@@ -355,12 +365,12 @@
           "size": 805
         },
         "assets/dashboard/runs-dark.svg": {
-          "oid": "eedb5e2a6fced5e1850b5944be1928b7e5383ddd",
-          "size": 767
+          "oid": "3a2bcd5ad1ead1ab5d9ce6b011e680cd65428b28",
+          "size": 764
         },
         "assets/dashboard/runs-light.svg": {
-          "oid": "b53fd1287b814c036549dd640049ce7b038893ff",
-          "size": 767
+          "oid": "9b9b062d7188493fa6fafd49d6720701f8455700",
+          "size": 764
         },
         "assets/dashboard/tasks-dark.svg": {
           "oid": "17869a6805c87a0a56eb80b9ec340cc4b7e88d29",
@@ -371,15 +381,15 @@
           "size": 770
         },
         "assets/dashboard/tests-dark.svg": {
-          "oid": "84aff32ff75424fb6115596dcefa1b15ac198a5f",
+          "oid": "58b1e9a23882019e7fe3e0e416994de84e591991",
           "size": 804
         },
         "assets/dashboard/tests-light.svg": {
-          "oid": "e0b69d98a5119f88c306d715dfc4034291f594b8",
+          "oid": "a410f27a9c842e6d66687bdb4c5279ac799b3a95",
           "size": 804
         },
         "docs/AI_COMPACT.md": {
-          "oid": "5762949ab199168334e68a99b74a1128cf8b859a",
+          "oid": "885d638b57442d0abe1672ea3f10a70df8e39e64",
           "size": 1550
         },
         "docs/AUTOMATION.md": {
@@ -387,8 +397,8 @@
           "size": 14257
         },
         "docs/BRANCH_REPORT.md": {
-          "oid": "e70453928347c95ccb812d2124a39f6fd279aa89",
-          "size": 25371
+          "oid": "99a4ca75b182965f61caee0b84674a4d272b7163",
+          "size": 24459
         },
         "docs/CHANGELOG.md": {
           "oid": "a107a5e532098d89180f2d457b52359dd7b82e23",
@@ -403,7 +413,7 @@
           "size": 2242
         },
         "docs/ERROR_LOG.md": {
-          "oid": "b0fda55c9c27b0aaead56b436679b92b68e22f0a",
+          "oid": "a27d3f451e247be294b3e565b714f42afff79064",
           "size": 13637
         },
         "docs/FINAL_REPORT.md": {
@@ -411,8 +421,8 @@
           "size": 6176
         },
         "docs/HANDOVER.md": {
-          "oid": "30754af84b8bb9a91d2a2403866fe36c15f50ccd",
-          "size": 9141
+          "oid": "1623efc71d8e6b015e164f70033d5e889d3396df",
+          "size": 12148
         },
         "docs/KNOWLEDGE.md": {
           "oid": "c6df7a653eeee83aea7263fb05d4c52b5d10030a",
@@ -435,11 +445,11 @@
           "size": 18362
         },
         "docs/TEST_REPORT.md": {
-          "oid": "46ee35232c7f6b156177f28fa92bb3f92d61fc99",
+          "oid": "11d14a6cf945cf182b65ebb5b0ed92c8d4052e66",
           "size": 831
         },
         "docs/TODO.md": {
-          "oid": "8f3aa79e8545c6511c5cd5af7899d108ccea1cfe",
+          "oid": "c78add6f85ddf5dd6752eac41bd0507d8feaff62",
           "size": 7666
         },
         "docs/V2_REPORT.md": {
@@ -447,7 +457,7 @@
           "size": 9884
         },
         "docs/WORKING_SUMMARY.md": {
-          "oid": "e4bb668e473edd74f5cbd81afa23291f9f4f297d",
+          "oid": "8e6f0e94c15ba4b35d3e8c5a03339fa66d19ca9c",
           "size": 1202
         },
         "docs/archive/FINAL_REPORT.local-2026-12-10.md": {
@@ -477,6 +487,10 @@
         "docs/daily/2026-12-11.md": {
           "oid": "cc8f1703cb3e2f15c283608abdd69a735d6c593d",
           "size": 1363
+        },
+        "docs/daily/2026-12-12.md": {
+          "oid": "28987438e80a8cb9dd369f5877be367ff84d70f0",
+          "size": 363
         },
         "docs/evidence/README.preview.html": {
           "oid": "1ecb2538f04c607bec129d10ab1ab785383049a3",
@@ -527,8 +541,8 @@
           "size": 190906
         },
         "docs/evidence/dashboard.json": {
-          "oid": "f8ed7c2ced89c1dc1c57bda24b3ec174428a0f76",
-          "size": 471
+          "oid": "4e602e0124c59f553687f22cb5d83554f4d06ec6",
+          "size": 470
         },
         "docs/evidence/file-manifest.json": {
           "oid": "ca6084222c4915a15be53cdf150b38a7dd1188d2",
@@ -742,6 +756,10 @@
           "oid": "70140eebde34013b12f20f03d2bcd4aaf6b70b94",
           "size": 222543
         },
+        "docs/evidence/history/states/70be04e3c0dd6d61447e545c67acc65886ff54e79cd008cc807355640e48ef73.json": {
+          "oid": "a3bb5961603a41018764342fc6ff0a03d49c8d4d",
+          "size": 365033
+        },
         "docs/evidence/history/states/714dad9b5154f8973d16b52b2c780af644308a3acff9ad3c23b51c61889ddd56.json": {
           "oid": "e8011e5c33e7ab4a5d45e03d1ead8341f67fbef4",
           "size": 275190
@@ -797,6 +815,10 @@
         "docs/evidence/history/states/8af0801ad1fc0971d70d743b0a566062f488dc94642edacbab590b617e2fdba5.json": {
           "oid": "271c416f958ab43cd2d4c9ecb91dc89b5d76588e",
           "size": 53088
+        },
+        "docs/evidence/history/states/8e058a56d7c124a947e4788d5cd63c81842cf4b0ddaddd475d51a638dbce89fd.json": {
+          "oid": "6a02d4f4ab7df7fb72f119bd5898a5219a745b08",
+          "size": 356538
         },
         "docs/evidence/history/states/8e2652a69d5d522300601fc3e1252f5b7d82cf95a992a49f0870d2cfac9d0a25.json": {
           "oid": "b4109754baadcbceaaecdd5a6a7fe68233eeb14e",
@@ -910,6 +932,10 @@
           "oid": "749d543cd898adaec5fb9766665313e60881debd",
           "size": 292540
         },
+        "docs/evidence/history/states/d1a317682ae6e99bcfbc6aa355ee72bdec169daf453e3f3f0aab2d5a86fcdb40.json": {
+          "oid": "f2e9b7241f1f66428be0bf03ba7728c004fbaa5c",
+          "size": 356538
+        },
         "docs/evidence/history/states/d3e51a9044b466845ad10af2f3642d478a3fd0bb21473e23cefdaa35b2a55fce.json": {
           "oid": "f0db12d09a34615c720f792c5a05b8f6aa26f3c8",
           "size": 53088
@@ -941,6 +967,10 @@
         "docs/evidence/history/states/e38d4f388b893981f5db446986d0cfded463d8810df87046cd7d5031be7d2ace.json": {
           "oid": "8bcd66156577d52e6077bfefe826b50f438d49fd",
           "size": 223328
+        },
+        "docs/evidence/history/states/e3ea0868d509157feeae02a120d6f245709feaddbc9a6375a0dbad6e835ea64a.json": {
+          "oid": "30563307da0820e91a143f242ada9c72d8834035",
+          "size": 365033
         },
         "docs/evidence/history/states/e4b2f6afdbd9bbb262f2e2d2e80a7444c0f47440f3d6b6629a4be587efed024f.json": {
           "oid": "c4bd4f2c86242866fca0152b087740d3e0183cd7",
@@ -1015,8 +1045,8 @@
           "size": 943
         },
         "docs/evidence/published-runs.json": {
-          "oid": "13478565a8c9f0aef2fa665bb73c1e60fd5d66f7",
-          "size": 234
+          "oid": "6839f53b1316e906e42e3de830bf8600d147ccaa",
+          "size": 449
         },
         "docs/evidence/remote-before.json": {
           "oid": "28a6f76485055b3a35b8ccb59c20cd639eaa64d5",
@@ -1027,8 +1057,8 @@
           "size": 1611
         },
         "docs/evidence/state.json": {
-          "oid": "111a2dbfd8554386308c3a97a9891bdef3e42376",
-          "size": 356397
+          "oid": "3e9a35d8f7f0fcd2ebf1a13e740d7fc942f71b5a",
+          "size": 365033
         },
         "docs/evidence/tasks.json": {
           "oid": "5e1f29d9ebe5d0c26a97395c30a964ae6add57a2",
@@ -1145,6 +1175,10 @@
         "docs/evidence/tests-20261211-230252.txt": {
           "oid": "aed802db794c3e57c0e7c1e0e8fe6ce333f38554",
           "size": 15754
+        },
+        "docs/evidence/tests-20261212-153644.txt": {
+          "oid": "fba891f0d7b399987f9445f3ada6ae5309e8f222",
+          "size": 15899
         },
         "docs/evidence/v2-actionlint.json": {
           "oid": "f8ce8df73a2bc42d5ae2758f94abd6b9dcc979fb",
@@ -1346,7 +1380,7 @@
         "reused_files": [],
         "deleted_files": [],
         "renamed_files": {},
-        "generated_excluded": 194,
+        "generated_excluded": 199,
         "bytes_read": 244377
       },
       "unverified": [
@@ -1358,7 +1392,7 @@
     },
     "박윤우": {
       "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
-      "checked_at": "2026-12-12T15:36:44+09:00",
+      "checked_at": "2026-12-12T23:00:21+09:00",
       "signature": "c1fe39c25bb18036c0113d0989ef0e1def83119a1ec7ff2fa7d3ae9e759caf7e",
       "status": "no-code",
       "files": 1,
@@ -1409,7 +1443,7 @@
     },
     "백수민": {
       "sha": "0240d54bcd9910735fcc3c261970a18d0b3688c2",
-      "checked_at": "2026-12-12T15:36:44+09:00",
+      "checked_at": "2026-12-12T23:00:21+09:00",
       "signature": "c1fe39c25bb18036c0113d0989ef0e1def83119a1ec7ff2fa7d3ae9e759caf7e",
       "status": "issues",
       "files": 21,
@@ -1462,19 +1496,19 @@
             "src/types/coordinate.tsx"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "package-lock.json": {
           "oid": "245bf4e8fe8bc85a4f301517125b4e24ff4139b2",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/types/coordinate.ts": {
           "oid": "a19e3f71d0589934c6608c4fd7dbff3f2fafa25d",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/lib/coordiDbBridge.ts": {
           "oid": "f7b10dc954fe0d949c9b74083f73fdd5a1d5c37c",
@@ -1500,55 +1534,55 @@
             "src/types/coordinate/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "vite.config.ts": {
           "oid": "13ef0d4e2e60facfe493174bc1245c4b09a7da8d",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "package.json": {
           "oid": "710e0d551669759b4f0e94726af8baf277b1805c",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/index.css": {
           "oid": "040a6f1814d1886340908e174bc8028001bdc2a0",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "index.html": {
           "oid": "9cd45ed4e9e6c84f8d6febc609ae79807caf896a",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "metadata.json": {
           "oid": "cac4c7a3b8a99b0d16e61921c48ceb0d7310b8a6",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/types/kakao.d.ts": {
           "oid": "9a2ee1b6b540d72b903693094c35386daa8cf56a",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/vite-env.d.ts": {
           "oid": "25e73814c6dd958603503abe3d5fc359b1c6eb8f",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "tsconfig.json": {
           "oid": "fca23493e5d16909e0185dde78d031c7edc0180f",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/components/KakaoPlaceMap.tsx": {
           "oid": "e14fd059cabe62c4e549a1c1c122b23b8ec30604",
@@ -1593,7 +1627,7 @@
             "src/types/kakao/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/App.tsx": {
           "oid": "f992f73d888b5cce05d354b18251be921e88089b",
@@ -1657,7 +1691,7 @@
             "src/types/coordinate/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/main.tsx": {
           "oid": "c1d9f920661cb84283eeabccd6ac72fe4233460c",
@@ -1702,13 +1736,13 @@
             "src/index.css/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "bun.lock": {
           "oid": "a016e2552b748878ece33a78d2614388f4dc125c",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         }
       },
       "file_blobs": {
@@ -1832,7 +1866,7 @@
     },
     "변지현": {
       "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
-      "checked_at": "2026-12-12T15:36:44+09:00",
+      "checked_at": "2026-12-12T23:00:21+09:00",
       "signature": "c1fe39c25bb18036c0113d0989ef0e1def83119a1ec7ff2fa7d3ae9e759caf7e",
       "status": "no-code",
       "files": 1,
@@ -1883,7 +1917,7 @@
     },
     "신선혜": {
       "sha": "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8",
-      "checked_at": "2026-12-12T15:36:44+09:00",
+      "checked_at": "2026-12-12T23:00:21+09:00",
       "signature": "c1fe39c25bb18036c0113d0989ef0e1def83119a1ec7ff2fa7d3ae9e759caf7e",
       "status": "issues",
       "files": 24,
@@ -1954,7 +1988,7 @@
             "body-info-form/src/App.tsx"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "body-info-form/src/utils/bodySize.js": {
           "oid": "c328dd48c76af103dc57e58da9c585e7fae46725",
@@ -1980,7 +2014,7 @@
             "body-info-form/src/constants/body/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "body-info-form/src/components/BodyFigure.jsx": {
           "oid": "92a2b487944364dbcbe6fa18e53a06368de5dddd",
@@ -2025,31 +2059,31 @@
             "body-info-form/src/components/BodyFigure.css/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "body-info-form/vite.config.js": {
           "oid": "9982072c14949379a05b48f656856691a6f0ab86",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "body-info-form/.oxlintrc.json": {
           "oid": "1255078235d0ce4e80ac34866d5ce2af89aa6220",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "body-info-form/src/index.css": {
           "oid": "a5d3b13f920e9e2ea733892cacc1961d3507643d",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "body-info-form/src/App.css": {
           "oid": "9eacc0ce0e9c82d1d8d24985a81f4bd22e37203a",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "body-info-form/src/App.jsx": {
           "oid": "23518355c65f76ee11a9053236edf1db04f13eb0",
@@ -2113,13 +2147,13 @@
             "body-info-form/src/App.css/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "body-info-form/index.html": {
           "oid": "7dc573a083b0cc0c32546834abbf71789fdd6619",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "body-info-form/src/components/BodyInfoForm.jsx": {
           "oid": "582e0c5c607a6c884240695d6b47d7ad4c2e1255",
@@ -2183,37 +2217,37 @@
             "body-info-form/src/components/BodyInfoForm.css/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "body-info-form/src/constants/body.js": {
           "oid": "eb4a66e50c883aca03acfb965bf744ffb1de5278",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "body-info-form/package-lock.json": {
           "oid": "cb6185fb85aa9f2a846a48756ead301b8d2c6bbd",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "body-info-form/src/components/BodyInfoForm.css": {
           "oid": "9677d4b41a00f2cd1f673272b51fa3558b0f4a49",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "body-info-form/package.json": {
           "oid": "81a8a9b60bc22603f3929d636dfa3930e75424a4",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "body-info-form/src/components/BodyFigure.css": {
           "oid": "c9c806d893fa6480e25acca482c31f8398b61e01",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         }
       },
       "file_blobs": {
@@ -2348,7 +2382,7 @@
     },
     "안지민": {
       "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
-      "checked_at": "2026-12-12T15:36:44+09:00",
+      "checked_at": "2026-12-12T23:00:21+09:00",
       "signature": "c1fe39c25bb18036c0113d0989ef0e1def83119a1ec7ff2fa7d3ae9e759caf7e",
       "status": "no-code",
       "files": 1,
@@ -2399,7 +2433,7 @@
     },
     "이가흔": {
       "sha": "93075ab104c1990ee35a44e60b91926bd3b75243",
-      "checked_at": "2026-12-12T15:36:44+09:00",
+      "checked_at": "2026-12-12T23:00:21+09:00",
       "signature": "c1fe39c25bb18036c0113d0989ef0e1def83119a1ec7ff2fa7d3ae9e759caf7e",
       "status": "issues",
       "files": 32,
@@ -2432,13 +2466,13 @@
           "oid": "4a6a825d547f774604137c560ec8ff6ee25c7e2b",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "postcss.config.mjs": {
           "oid": "5b32800cbd7ab5eb6c7c31586b5bbcd800befeb0",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/views/CoordiHistoryPage.tsx": {
           "oid": "a2a4ccfe88f587483c861ec900c8b82a4e7a09c5",
@@ -2464,7 +2498,7 @@
             "src/types/routes/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/views/HomePage.tsx": {
           "oid": "ef1264a09bcca3110ce1da8ead0ebdc87a8b98c4",
@@ -2509,13 +2543,13 @@
             "src/components/CardIllustrations/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "package.json": {
           "oid": "a2c52fa92d62443e340883e2b02313010faacda9",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/components/NextAppShell.tsx": {
           "oid": "a92dd5293456d5b4251f1da6ab9fd10f105a5457",
@@ -2693,7 +2727,7 @@
             "src/views/AuthPage/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/app/wardrobe/page.tsx": {
           "oid": "2a875db258b0000d45ebfae29774b27e2cd693f0",
@@ -2738,7 +2772,7 @@
             "src/components/NextAppShell/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/views/WardrobePage.tsx": {
           "oid": "b7b0765405d8a2c1e1fcdb76b0524ed200c58974",
@@ -2764,7 +2798,7 @@
             "src/types/routes/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/app/auth/page.tsx": {
           "oid": "1b15220d014b4efe391268cced900b325a2d1072",
@@ -2809,13 +2843,13 @@
             "src/components/NextAppShell/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "next.config.mjs": {
           "oid": "c0c3a8b6428d157d6b2fbc7c06235e5db5d8143e",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/views/AuthPage.tsx": {
           "oid": "ea3f308efe51a0774da544560017855f6554b228",
@@ -2841,13 +2875,13 @@
             "src/types/routes/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/dev.mjs": {
           "oid": "a6a099b410d82e4f121d7234e4b9ce6ad9b065bd",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/app/coordi/page.tsx": {
           "oid": "18a40e3847a7a2d2560aa9edc0b9d676fa90cf53",
@@ -2892,7 +2926,7 @@
             "src/components/NextAppShell/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/app/profile/page.tsx": {
           "oid": "635388092fb473bf645e1b1069931bdf2e460b0d",
@@ -2937,7 +2971,7 @@
             "src/components/NextAppShell/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/app/history/page.tsx": {
           "oid": "ab8298628b8c2e350308338a11f412d3baf08ba8",
@@ -2982,7 +3016,7 @@
             "src/components/NextAppShell/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/views/PreferencePage.tsx": {
           "oid": "06d60fccc426f585acd277511253138919578bfd",
@@ -3008,13 +3042,13 @@
             "src/types/routes/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "metadata.json": {
           "oid": "5170676d84c256ea63baf29f4206cf5194adf42a",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "next-env.d.ts": {
           "oid": "ac48aef8eb9675336a996ba600f37607120d8efc",
@@ -3059,7 +3093,7 @@
             ".next/dev/types/root-params.d.ts/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/app/layout.tsx": {
           "oid": "e55023ff6ed37b2c3177acb9cb2bc973c0669a70",
@@ -3104,7 +3138,7 @@
             "src/components/NextAppShell/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/app/preference/page.tsx": {
           "oid": "f38285d8e40ca524a62f25c3e01e7894fda12d3f",
@@ -3149,7 +3183,7 @@
             "src/components/NextAppShell/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/components/Navbar.tsx": {
           "oid": "3f8521f28813b43a6c10bf1bfb5c54d85db6ed2f",
@@ -3194,13 +3228,13 @@
             "src/components/CardIllustrations/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "tsconfig.json": {
           "oid": "52c70017b4c7cce73bcce7ff86d373c75849371b",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/views/ProfilePage.tsx": {
           "oid": "26cbafbb3f691039b8882f6519f9fd9f034041be",
@@ -3226,13 +3260,13 @@
             "src/types/routes/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/types/routes.ts": {
           "oid": "d72fb3372dc122be33bfcc2f51506c9b856d771e",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/App.tsx": {
           "oid": "140dd5f17e7ee3027ce89eaadd7a68a949125961",
@@ -3410,7 +3444,7 @@
             "src/types/routes/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/app/page.tsx": {
           "oid": "fb39aff1f7d8837ce615acce3c64c4358dd8f18d",
@@ -3455,7 +3489,7 @@
             "src/components/NextAppShell/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/views/CoordiPage.tsx": {
           "oid": "1c3696ecee6568c0571d8f15eb71fbbb05266261",
@@ -3481,19 +3515,19 @@
             "src/types/routes/index.d.ts"
           ],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "bun.lock": {
           "oid": "1173591981b9230772e0fb21a141cd775a8964d7",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "src/components/CardIllustrations.tsx": {
           "oid": "3af58c0f1955076c6b1f2745f0ed53c37cffcc3b",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         }
       },
       "file_blobs": {
@@ -3673,8 +3707,8 @@
       ]
     },
     "장경준선배": {
-      "sha": "8240d6fd34da0ce7882140b8f03dcb5caefcd609",
-      "checked_at": "2026-12-12T15:36:44+09:00",
+      "sha": "fd76dfd800b5cc76e5153b434f2c8ec5164f7c85",
+      "checked_at": "2026-12-12T23:00:21+09:00",
       "signature": "c1fe39c25bb18036c0113d0989ef0e1def83119a1ec7ff2fa7d3ae9e759caf7e",
       "status": "static-clean",
       "files": 234,
@@ -3696,180 +3730,217 @@
         "lock_parser_failures": 0
       },
       "skipped": [],
-      "changed_files": [],
+      "changed_files": [
+        "README.md",
+        "assets/dashboard/branches-dark.svg",
+        "assets/dashboard/branches-light.svg",
+        "assets/dashboard/findings-dark.svg",
+        "assets/dashboard/findings-light.svg",
+        "assets/dashboard/history-dark.svg",
+        "assets/dashboard/history-light.svg",
+        "assets/dashboard/progress-dark.svg",
+        "assets/dashboard/progress-light.svg",
+        "assets/dashboard/runner-dark.svg",
+        "assets/dashboard/runner-light.svg",
+        "assets/dashboard/runs-dark.svg",
+        "assets/dashboard/runs-light.svg",
+        "assets/dashboard/tasks-dark.svg",
+        "assets/dashboard/tasks-light.svg",
+        "assets/dashboard/tests-dark.svg",
+        "assets/dashboard/tests-light.svg",
+        "docs/evidence/README.preview.html",
+        "scripts/dashboard.py"
+      ],
       "previous_sha": "8240d6fd34da0ce7882140b8f03dcb5caefcd609",
-      "commit": "docs: record verified controller delivery and pending operational gates",
+      "commit": "docs(ui): simplify dashboard layout and improve responsive readability",
       "possible_conflicts": [
-        "README.md"
+        "README.md",
+        "assets/dashboard/branches-dark.svg",
+        "assets/dashboard/branches-light.svg",
+        "assets/dashboard/findings-dark.svg",
+        "assets/dashboard/findings-light.svg",
+        "assets/dashboard/history-dark.svg",
+        "assets/dashboard/history-light.svg",
+        "assets/dashboard/progress-dark.svg",
+        "assets/dashboard/progress-light.svg",
+        "assets/dashboard/runner-dark.svg",
+        "assets/dashboard/runner-light.svg",
+        "assets/dashboard/runs-dark.svg",
+        "assets/dashboard/runs-light.svg",
+        "assets/dashboard/tasks-dark.svg",
+        "assets/dashboard/tasks-light.svg",
+        "assets/dashboard/tests-dark.svg",
+        "assets/dashboard/tests-light.svg",
+        "scripts/dashboard.py"
       ],
       "file_results": {
         "scripts/refresh-now.ps1": {
           "oid": "cf133c2560a2051feb5a6151adfe0a8647ac8d4a",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/control.py": {
           "oid": "a60a433d93314cfa41150bad8ec9820180d832b3",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/install-local-guards.ps1": {
           "oid": "4c0ec6151d37131fdefa5cba007f8ce980095392",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/schedule_v2.py": {
           "oid": "495705698d5b6e0aae70f31cdcc0614eea62d39a",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/conflicts.py": {
           "oid": "a37c61a192ce68929d461b04dcc0101d79c1fa74",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/js_syntax.cjs": {
           "oid": "86f8a3e9c6e2d853e8bcf2a9066db4f0107139de",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/tooling/package-lock.json": {
           "oid": "00ac9ed477045957e4f450e5f251cd1abef5b462",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/tooling/package.json": {
           "oid": "2700fd7d17b229937b0bd5a17178bfb450e701e8",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/freshness.py": {
           "oid": "94dae623fff5cd763d1f6def164a324a55df7727",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/operations.py": {
           "oid": "d7e4e91894a7751bc759f4cdd8e72bdc4e35ba51",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/scheduled_run.py": {
           "oid": "791a5bc70f69c39df709ccec4c40fe2c1c569eea",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "tests/test_control.py": {
           "oid": "6509ec478672a5ab9ca6375c4753a5dc1c913df7",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "tests/test_v2.py": {
           "oid": "1b00eae9064cc55a95c6185253d0720be2d4f58f",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/advisories.json": {
           "oid": "9d7768f7e22c4fb6a5bcec0d0f389b218b86b57b",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "tests/test_operations.py": {
           "oid": "903483b299052e91d85140b9a5c21db93682a96d",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/config.json": {
           "oid": "837a4b9407e9d5e844bd220ca63d4717241692a2",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/run-scheduled.ps1": {
           "oid": "f21d9f24c9f2135c1aaba209b1bd385b0d37acc2",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/checkpoint_io.py": {
           "oid": "6615c9d73601c02084ed10b80707fae620c0e114",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/dashboard.py": {
-          "oid": "73bc2170ae4b819a78769a4691ae1c4bb9e32ae9",
+          "oid": "14752b7bd37dec01ca3c49cc5cd0806e791927f6",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/publisher.py": {
           "oid": "7662779b37552d0e757459d7d4c32b33257485a7",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/persistence.py": {
           "oid": "25db86a04143215c571345c26931508325a766db",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "tests/test_team_inspection.py": {
           "oid": "8f653b580f07dfaf4761f0f7146f9dfda4aa0837",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/v2_engine.py": {
           "oid": "c1f0119332fd1eee0832205398e1496b365cad6a",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/ci_failure.py": {
           "oid": "7680ec2cb75203fea70947d20cfe1fcf7617abfc",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/analysis_v2.py": {
           "oid": "b1727080cd44d03c5a4f45bdf7eae64b45bfd38e",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/controller_policy.py": {
           "oid": "a7f100c7fdaf54dac8888949d7baaaab799a1e25",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "tests/test_controller_operations.py": {
           "oid": "fc87f892a85a71cf5f492079041abbd0005bec31",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         },
         "scripts/controller_publish.py": {
           "oid": "062b4de4880aaa7c35b8572da3312697a5f548af",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-12T15:36:44+09:00"
+          "checked_at": "2026-12-12T23:00:21+09:00"
         }
       },
       "file_blobs": {
@@ -3898,72 +3969,72 @@
           "size": 7409
         },
         "README.md": {
-          "oid": "ba6758c46541351203d73789b034590c132fa883",
-          "size": 7920
+          "oid": "4fb72c56f1423c5bee7ee33f94216c67e0b104e8",
+          "size": 11230
         },
         "assets/dashboard/branches-dark.svg": {
-          "oid": "782784799cc6cd1880a4c77df878fa774d5814f6",
-          "size": 753
+          "oid": "9b7ce3d818cb293602f126e80d6dccfcdf08fcb3",
+          "size": 813
         },
         "assets/dashboard/branches-light.svg": {
-          "oid": "50fd69c2c780c509e9dc4984ca0c012d8a0d901e",
-          "size": 753
+          "oid": "c9a06cc993a3ae193c633feaecd02256b2cd0419",
+          "size": 813
         },
         "assets/dashboard/findings-dark.svg": {
-          "oid": "53a12b17a7aa6052edcaa6d79f52ba358aff5065",
-          "size": 708
+          "oid": "715fa74754c22f8f4553d42e5f325fd0fbcd6562",
+          "size": 770
         },
         "assets/dashboard/findings-light.svg": {
-          "oid": "1993b0d50e1f69542d358364f6b62464de5724a0",
-          "size": 708
+          "oid": "8fdf13826ccc1289623fc542d0fb1cac94df10c0",
+          "size": 770
         },
         "assets/dashboard/history-dark.svg": {
-          "oid": "a3afa312e8f5ab31a10564ca7d00ee8ccf5bfe0f",
-          "size": 2293
+          "oid": "320364fcc8034d823e2aaaede4108bee9b89f0a5",
+          "size": 2612
         },
         "assets/dashboard/history-light.svg": {
-          "oid": "e96ea98579cc4d8a98ea014a965dc91a4ebb9c5a",
-          "size": 2293
+          "oid": "8079e54ab800fa0a923ff06f2d0974efdc4d5504",
+          "size": 2612
         },
         "assets/dashboard/progress-dark.svg": {
-          "oid": "82e5ddf80cda57836143f42cd20db157596eea15",
-          "size": 810
+          "oid": "4da4a9bb206de07fdeb93ce602e445f3c9087722",
+          "size": 758
         },
         "assets/dashboard/progress-light.svg": {
-          "oid": "8baac4cc4fe33c91be8110390df1bf1fc62fd03b",
-          "size": 810
+          "oid": "7b0d823bd4b46fe4b5274bebfcea8a0ffc2e57f2",
+          "size": 758
         },
         "assets/dashboard/runner-dark.svg": {
-          "oid": "71642107a749f6a1ca3a0c00619616b6dc3dc894",
-          "size": 756
+          "oid": "e775a51ef0c2f52a1594f41331e284b6bed1b7ce",
+          "size": 801
         },
         "assets/dashboard/runner-light.svg": {
-          "oid": "127e043f9e7a60bd04a89e6ae05cd9a2c893cb64",
-          "size": 756
+          "oid": "c79aac00e50acd767627acead588c4ccb69789ee",
+          "size": 801
         },
         "assets/dashboard/runs-dark.svg": {
-          "oid": "25cfefade8a182d5a95077122c83a68dfe6ade2e",
-          "size": 745
+          "oid": "ea0147c86b6928f616ea73c64232e029de00dd1e",
+          "size": 811
         },
         "assets/dashboard/runs-light.svg": {
-          "oid": "ffb6cd61d9d22c7f0603f7dd94ee0a8a65212266",
-          "size": 745
+          "oid": "725fc4e69a845242cf3ecfe8985dc6a4dc76a82d",
+          "size": 811
         },
         "assets/dashboard/tasks-dark.svg": {
-          "oid": "355b202f18d5d1c5d79e95f21d59432545c05bba",
-          "size": 741
+          "oid": "37d80d9a0b5273de265f67879c66e1a22896e816",
+          "size": 770
         },
         "assets/dashboard/tasks-light.svg": {
-          "oid": "f2ddad901caf7ab2c51f24e53a29552f0847ac1a",
-          "size": 741
+          "oid": "440295b5cc467310d735a849760967a795c9be98",
+          "size": 770
         },
         "assets/dashboard/tests-dark.svg": {
-          "oid": "ee063f16e5a66cfcc1c7ae4d981feb43669a85c7",
-          "size": 720
+          "oid": "fdbc1360ff17790213c897f669b83a97c4bcdb3f",
+          "size": 804
         },
         "assets/dashboard/tests-light.svg": {
-          "oid": "d30aca38c5928a28c22778f71eb914668f657474",
-          "size": 720
+          "oid": "7e480684440affa45e43d19a232dda81a312564d",
+          "size": 804
         },
         "docs/AI_COMPACT.md": {
           "oid": "c70de186f0e7cbbf065feae0a7a8dbfa75521bee",
@@ -4062,8 +4133,8 @@
           "size": 1210
         },
         "docs/evidence/README.preview.html": {
-          "oid": "1ecb2538f04c607bec129d10ab1ab785383049a3",
-          "size": 10618
+          "oid": "dc2d0775aa66c9f0801d9b415c811279041d32b3",
+          "size": 15085
         },
         "docs/evidence/actions-48554471586.log": {
           "oid": "97e14ea0fa0c799441a388ddfb9bab45020fa137",
@@ -4734,8 +4805,8 @@
           "size": 2323
         },
         "scripts/dashboard.py": {
-          "oid": "73bc2170ae4b819a78769a4691ae1c4bb9e32ae9",
-          "size": 26756
+          "oid": "14752b7bd37dec01ca3c49cc5cd0806e791927f6",
+          "size": 42426
         },
         "scripts/freshness.py": {
           "oid": "94dae623fff5cd763d1f6def164a324a55df7727",
@@ -4846,7 +4917,7 @@
         "deleted_files": [],
         "renamed_files": {},
         "generated_excluded": 173,
-        "bytes_read": 225423
+        "bytes_read": 241093
       },
       "unverified": [
         "팀원 코드 실행·빌드·타입 검사",
@@ -4857,7 +4928,7 @@
     },
     "조예지": {
       "sha": "206709f2221b00d024949db2b7a4daf9500948bb",
-      "checked_at": "2026-12-12T15:36:44+09:00",
+      "checked_at": "2026-12-12T23:00:21+09:00",
       "signature": "c1fe39c25bb18036c0113d0989ef0e1def83119a1ec7ff2fa7d3ae9e759caf7e",
       "status": "no-code",
       "files": 1,
@@ -5037,6 +5108,70 @@
       "dismissed_at": "2026-12-11T13:34:10+09:00"
     },
     {
+      "id": "515968301b7468bb",
+      "branch": "백수민",
+      "sha": "0240d54bcd9910735fcc3c261970a18d0b3688c2",
+      "path": "bun.lock",
+      "line": 1,
+      "type": "lock-parser-unavailable",
+      "message": "신뢰 JSONC 파서 출력/실행 실패; lockfile 구문 오류로 단정하지 않음",
+      "severity": "info",
+      "cause": "정적 분석에서 규칙 일치",
+      "suggestion": "보고서의 근거를 확인하고 lockfile과 의존성을 함께 갱신",
+      "verification": "검토 필요",
+      "evidence": "git blob a016e2552b748878ece33a78d2614388f4dc125c at 0240d54bcd9910735fcc3c261970a18d0b3688c2:bun.lock; parsed 2026-12-11T13:50:01+09:00; scanner 2.1.1",
+      "status": "dismissed",
+      "anchor": "ec15891645fd1bdcf6526110",
+      "priority": "P4",
+      "confidence": "review",
+      "location_history": [
+        {
+          "sha": "0240d54bcd9910735fcc3c261970a18d0b3688c2",
+          "path": "bun.lock",
+          "line": 1
+        }
+      ],
+      "branch_presence": "present",
+      "first_seen": "2026-12-11T13:50:01+09:00",
+      "last_seen": "2026-12-11T13:50:01+09:00",
+      "resolved_at": null,
+      "resolution_sha": "0240d54bcd9910735fcc3c261970a18d0b3688c2",
+      "resolution": "검사기 출력 전송 문제 복구; 팀원 소스 수정 아님",
+      "dismissed_at": "2026-12-11T13:55:22+09:00"
+    },
+    {
+      "id": "0fbec1066f04a0a9",
+      "branch": "이가흔",
+      "sha": "93075ab104c1990ee35a44e60b91926bd3b75243",
+      "path": "bun.lock",
+      "line": 1,
+      "type": "lock-parser-unavailable",
+      "message": "신뢰 JSONC 파서 출력/실행 실패; lockfile 구문 오류로 단정하지 않음",
+      "severity": "info",
+      "cause": "정적 분석에서 규칙 일치",
+      "suggestion": "보고서의 근거를 확인하고 lockfile과 의존성을 함께 갱신",
+      "verification": "검토 필요",
+      "evidence": "git blob 1173591981b9230772e0fb21a141cd775a8964d7 at 93075ab104c1990ee35a44e60b91926bd3b75243:bun.lock; parsed 2026-12-11T13:50:01+09:00; scanner 2.1.1",
+      "status": "dismissed",
+      "anchor": "ec15891645fd1bdcf6526110",
+      "priority": "P4",
+      "confidence": "review",
+      "location_history": [
+        {
+          "sha": "93075ab104c1990ee35a44e60b91926bd3b75243",
+          "path": "bun.lock",
+          "line": 1
+        }
+      ],
+      "branch_presence": "present",
+      "first_seen": "2026-12-11T13:50:01+09:00",
+      "last_seen": "2026-12-11T13:50:01+09:00",
+      "resolved_at": null,
+      "resolution_sha": "93075ab104c1990ee35a44e60b91926bd3b75243",
+      "resolution": "검사기 출력 전송 문제 복구; 팀원 소스 수정 아님",
+      "dismissed_at": "2026-12-11T13:55:22+09:00"
+    },
+    {
       "id": "9e1a4141eb98bd96",
       "branch": "백수민",
       "sha": "0240d54bcd9910735fcc3c261970a18d0b3688c2",
@@ -5145,70 +5280,6 @@
       "first_seen": "2026-12-11T13:39:32+09:00",
       "last_seen": "2026-12-11T13:39:32+09:00",
       "resolved_at": null
-    },
-    {
-      "id": "515968301b7468bb",
-      "branch": "백수민",
-      "sha": "0240d54bcd9910735fcc3c261970a18d0b3688c2",
-      "path": "bun.lock",
-      "line": 1,
-      "type": "lock-parser-unavailable",
-      "message": "신뢰 JSONC 파서 출력/실행 실패; lockfile 구문 오류로 단정하지 않음",
-      "severity": "info",
-      "cause": "정적 분석에서 규칙 일치",
-      "suggestion": "보고서의 근거를 확인하고 lockfile과 의존성을 함께 갱신",
-      "verification": "검토 필요",
-      "evidence": "git blob a016e2552b748878ece33a78d2614388f4dc125c at 0240d54bcd9910735fcc3c261970a18d0b3688c2:bun.lock; parsed 2026-12-11T13:50:01+09:00; scanner 2.1.1",
-      "status": "dismissed",
-      "anchor": "ec15891645fd1bdcf6526110",
-      "priority": "P4",
-      "confidence": "review",
-      "location_history": [
-        {
-          "sha": "0240d54bcd9910735fcc3c261970a18d0b3688c2",
-          "path": "bun.lock",
-          "line": 1
-        }
-      ],
-      "branch_presence": "present",
-      "first_seen": "2026-12-11T13:50:01+09:00",
-      "last_seen": "2026-12-11T13:50:01+09:00",
-      "resolved_at": null,
-      "resolution_sha": "0240d54bcd9910735fcc3c261970a18d0b3688c2",
-      "resolution": "검사기 출력 전송 문제 복구; 팀원 소스 수정 아님",
-      "dismissed_at": "2026-12-11T13:55:22+09:00"
-    },
-    {
-      "id": "0fbec1066f04a0a9",
-      "branch": "이가흔",
-      "sha": "93075ab104c1990ee35a44e60b91926bd3b75243",
-      "path": "bun.lock",
-      "line": 1,
-      "type": "lock-parser-unavailable",
-      "message": "신뢰 JSONC 파서 출력/실행 실패; lockfile 구문 오류로 단정하지 않음",
-      "severity": "info",
-      "cause": "정적 분석에서 규칙 일치",
-      "suggestion": "보고서의 근거를 확인하고 lockfile과 의존성을 함께 갱신",
-      "verification": "검토 필요",
-      "evidence": "git blob 1173591981b9230772e0fb21a141cd775a8964d7 at 93075ab104c1990ee35a44e60b91926bd3b75243:bun.lock; parsed 2026-12-11T13:50:01+09:00; scanner 2.1.1",
-      "status": "dismissed",
-      "anchor": "ec15891645fd1bdcf6526110",
-      "priority": "P4",
-      "confidence": "review",
-      "location_history": [
-        {
-          "sha": "93075ab104c1990ee35a44e60b91926bd3b75243",
-          "path": "bun.lock",
-          "line": 1
-        }
-      ],
-      "branch_presence": "present",
-      "first_seen": "2026-12-11T13:50:01+09:00",
-      "last_seen": "2026-12-11T13:50:01+09:00",
-      "resolved_at": null,
-      "resolution_sha": "93075ab104c1990ee35a44e60b91926bd3b75243",
-      "resolution": "검사기 출력 전송 문제 복구; 팀원 소스 수정 아님",
-      "dismissed_at": "2026-12-11T13:55:22+09:00"
     }
   ],
   "runs": [
@@ -8353,6 +8424,241 @@
       "force_full_rescan": true,
       "persistent_cache_used": false,
       "finished_at": "2026-12-12T15:36:48+09:00"
+    },
+    {
+      "started_at": "2026-12-12T23:00:21+09:00",
+      "mode": "static-only-v2",
+      "source": "real-remote",
+      "checked": [
+        "main",
+        "박경은",
+        "박윤우",
+        "백수민",
+        "변지현",
+        "신선혜",
+        "안지민",
+        "이가흔",
+        "장경준선배",
+        "조예지"
+      ],
+      "cached": [],
+      "status": "success",
+      "file_coverage": {
+        "main": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "박경은": {
+          "strategy": "full",
+          "analyzed_files": [
+            "scripts/advisories.json",
+            "scripts/analysis_v2.py",
+            "scripts/checkpoint_io.py",
+            "scripts/ci_failure.py",
+            "scripts/config.json",
+            "scripts/conflicts.py",
+            "scripts/control.py",
+            "scripts/controller_policy.py",
+            "scripts/controller_publish.py",
+            "scripts/dashboard.py",
+            "scripts/freshness.py",
+            "scripts/install-local-guards.ps1",
+            "scripts/js_syntax.cjs",
+            "scripts/operations.py",
+            "scripts/persistence.py",
+            "scripts/publisher.py",
+            "scripts/refresh-now.ps1",
+            "scripts/run-scheduled.ps1",
+            "scripts/schedule_v2.py",
+            "scripts/scheduled_run.py",
+            "scripts/tooling/package-lock.json",
+            "scripts/tooling/package.json",
+            "scripts/v2_engine.py",
+            "tests/test_control.py",
+            "tests/test_controller_operations.py",
+            "tests/test_operations.py",
+            "tests/test_team_inspection.py",
+            "tests/test_v2.py"
+          ],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 199,
+          "bytes_read": 244377
+        },
+        "박윤우": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "백수민": {
+          "strategy": "full",
+          "analyzed_files": [
+            "bun.lock",
+            "index.html",
+            "metadata.json",
+            "package-lock.json",
+            "package.json",
+            "server.ts",
+            "src/App.tsx",
+            "src/components/KakaoPlaceMap.tsx",
+            "src/index.css",
+            "src/lib/coordiDbBridge.ts",
+            "src/main.tsx",
+            "src/types/coordinate.ts",
+            "src/types/kakao.d.ts",
+            "src/vite-env.d.ts",
+            "tsconfig.json",
+            "vite.config.ts"
+          ],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 302293
+        },
+        "변지현": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "신선혜": {
+          "strategy": "full",
+          "analyzed_files": [
+            "body-info-form/.oxlintrc.json",
+            "body-info-form/index.html",
+            "body-info-form/package-lock.json",
+            "body-info-form/package.json",
+            "body-info-form/src/App.css",
+            "body-info-form/src/App.jsx",
+            "body-info-form/src/components/BodyFigure.css",
+            "body-info-form/src/components/BodyFigure.jsx",
+            "body-info-form/src/components/BodyInfoForm.css",
+            "body-info-form/src/components/BodyInfoForm.jsx",
+            "body-info-form/src/constants/body.js",
+            "body-info-form/src/index.css",
+            "body-info-form/src/main.jsx",
+            "body-info-form/src/utils/bodySize.js",
+            "body-info-form/vite.config.js"
+          ],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 98544
+        },
+        "안지민": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        },
+        "이가흔": {
+          "strategy": "full",
+          "analyzed_files": [
+            "bun.lock",
+            "metadata.json",
+            "next-env.d.ts",
+            "next.config.mjs",
+            "package.json",
+            "postcss.config.mjs",
+            "scripts/dev.mjs",
+            "src/App.tsx",
+            "src/app/auth/page.tsx",
+            "src/app/coordi/page.tsx",
+            "src/app/globals.css",
+            "src/app/history/page.tsx",
+            "src/app/layout.tsx",
+            "src/app/page.tsx",
+            "src/app/preference/page.tsx",
+            "src/app/profile/page.tsx",
+            "src/app/wardrobe/page.tsx",
+            "src/components/CardIllustrations.tsx",
+            "src/components/Navbar.tsx",
+            "src/components/NextAppShell.tsx",
+            "src/types/routes.ts",
+            "src/views/AuthPage.tsx",
+            "src/views/CoordiHistoryPage.tsx",
+            "src/views/CoordiPage.tsx",
+            "src/views/HomePage.tsx",
+            "src/views/PreferencePage.tsx",
+            "src/views/ProfilePage.tsx",
+            "src/views/WardrobePage.tsx",
+            "tsconfig.json"
+          ],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 145973
+        },
+        "장경준선배": {
+          "strategy": "full",
+          "analyzed_files": [
+            "scripts/advisories.json",
+            "scripts/analysis_v2.py",
+            "scripts/checkpoint_io.py",
+            "scripts/ci_failure.py",
+            "scripts/config.json",
+            "scripts/conflicts.py",
+            "scripts/control.py",
+            "scripts/controller_policy.py",
+            "scripts/controller_publish.py",
+            "scripts/dashboard.py",
+            "scripts/freshness.py",
+            "scripts/install-local-guards.ps1",
+            "scripts/js_syntax.cjs",
+            "scripts/operations.py",
+            "scripts/persistence.py",
+            "scripts/publisher.py",
+            "scripts/refresh-now.ps1",
+            "scripts/run-scheduled.ps1",
+            "scripts/schedule_v2.py",
+            "scripts/scheduled_run.py",
+            "scripts/tooling/package-lock.json",
+            "scripts/tooling/package.json",
+            "scripts/v2_engine.py",
+            "tests/test_control.py",
+            "tests/test_controller_operations.py",
+            "tests/test_operations.py",
+            "tests/test_team_inspection.py",
+            "tests/test_v2.py"
+          ],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 173,
+          "bytes_read": 241093
+        },
+        "조예지": {
+          "strategy": "full",
+          "analyzed_files": [],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 0
+        }
+      },
+      "force_full_rescan": true,
+      "persistent_cache_used": false,
+      "finished_at": "2026-12-12T23:00:24+09:00"
     }
   ],
   "events": [
@@ -8646,31 +8952,41 @@
       "at": "2026-12-12T15:36:48+09:00",
       "actor": "script",
       "message": "V2 원격 정적 검사 10개 / SHA 재사용 0개; 팀원 코드 실행 없음"
+    },
+    {
+      "at": "2026-12-12T23:00:21+09:00",
+      "actor": "script",
+      "message": "자동화 자체 테스트 종료 코드 0"
+    },
+    {
+      "at": "2026-12-12T23:00:24+09:00",
+      "actor": "script",
+      "message": "V2 원격 정적 검사 10개 / SHA 재사용 0개; 팀원 코드 실행 없음"
     }
   ],
   "tests": {
-    "at": "2026-12-12T15:36:44+09:00",
+    "at": "2026-12-12T23:00:21+09:00",
     "command": "python -m unittest discover -s tests -v",
     "returncode": 0,
     "count": 115,
-    "evidence": "docs/evidence/tests-20261212-153644.txt",
+    "evidence": "docs/evidence/tests-20261212-230021.txt",
     "scope": "격리 fixture·자동화 자체 테스트; 팀원 코드 실행 아님"
   },
-  "rendered_at": "2026-12-12T15:36:48+09:00",
+  "rendered_at": "2026-12-12T23:00:24+09:00",
   "remote_audits": [],
   "remote_heads": {
     "main": "206709f2221b00d024949db2b7a4daf9500948bb",
-    "박경은": "88039de3d28b91adffdb0f8a0d3c902d0c56486e",
+    "박경은": "f9d9c1121264709135bdb9f30d0ca96201d5d0da",
     "박윤우": "206709f2221b00d024949db2b7a4daf9500948bb",
     "백수민": "0240d54bcd9910735fcc3c261970a18d0b3688c2",
     "변지현": "206709f2221b00d024949db2b7a4daf9500948bb",
     "신선혜": "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8",
     "안지민": "206709f2221b00d024949db2b7a4daf9500948bb",
     "이가흔": "93075ab104c1990ee35a44e60b91926bd3b75243",
-    "장경준선배": "8240d6fd34da0ce7882140b8f03dcb5caefcd609",
+    "장경준선배": "fd76dfd800b5cc76e5153b434f2c8ec5164f7c85",
     "조예지": "206709f2221b00d024949db2b7a4daf9500948bb"
   },
-  "inventory_at": "2026-12-12T15:36:44+09:00",
+  "inventory_at": "2026-12-12T23:00:21+09:00",
   "deployment": {
     "publication": "published",
     "actions": {
@@ -8704,10 +9020,10 @@
         "박윤우"
       ],
       "shas": [
-        "88039de3d28b91adffdb0f8a0d3c902d0c56486e",
+        "f9d9c1121264709135bdb9f30d0ca96201d5d0da",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-12T15:36:47+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -8720,10 +9036,10 @@
         "백수민"
       ],
       "shas": [
-        "88039de3d28b91adffdb0f8a0d3c902d0c56486e",
+        "f9d9c1121264709135bdb9f30d0ca96201d5d0da",
         "0240d54bcd9910735fcc3c261970a18d0b3688c2"
       ],
-      "checked_at": "2026-12-12T15:36:47+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "unrelated-history",
       "paths": [],
       "base": null,
@@ -8744,10 +9060,10 @@
         "변지현"
       ],
       "shas": [
-        "88039de3d28b91adffdb0f8a0d3c902d0c56486e",
+        "f9d9c1121264709135bdb9f30d0ca96201d5d0da",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-12T15:36:47+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -8760,10 +9076,10 @@
         "신선혜"
       ],
       "shas": [
-        "88039de3d28b91adffdb0f8a0d3c902d0c56486e",
+        "f9d9c1121264709135bdb9f30d0ca96201d5d0da",
         "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8"
       ],
-      "checked_at": "2026-12-12T15:36:47+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -8776,10 +9092,10 @@
         "안지민"
       ],
       "shas": [
-        "88039de3d28b91adffdb0f8a0d3c902d0c56486e",
+        "f9d9c1121264709135bdb9f30d0ca96201d5d0da",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-12T15:36:47+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -8792,10 +9108,10 @@
         "이가흔"
       ],
       "shas": [
-        "88039de3d28b91adffdb0f8a0d3c902d0c56486e",
+        "f9d9c1121264709135bdb9f30d0ca96201d5d0da",
         "93075ab104c1990ee35a44e60b91926bd3b75243"
       ],
-      "checked_at": "2026-12-12T15:36:47+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "conflict",
       "paths": [
         "README.md"
@@ -8810,12 +9126,31 @@
         "장경준선배"
       ],
       "shas": [
-        "88039de3d28b91adffdb0f8a0d3c902d0c56486e",
-        "8240d6fd34da0ce7882140b8f03dcb5caefcd609"
+        "f9d9c1121264709135bdb9f30d0ca96201d5d0da",
+        "fd76dfd800b5cc76e5153b434f2c8ec5164f7c85"
       ],
-      "checked_at": "2026-12-12T15:36:47+09:00",
-      "status": "clean-text-merge",
-      "paths": [],
+      "checked_at": "2026-12-12T23:00:24+09:00",
+      "status": "conflict",
+      "paths": [
+        "README.md",
+        "assets/dashboard/branches-dark.svg",
+        "assets/dashboard/branches-light.svg",
+        "assets/dashboard/findings-dark.svg",
+        "assets/dashboard/findings-light.svg",
+        "assets/dashboard/history-dark.svg",
+        "assets/dashboard/history-light.svg",
+        "assets/dashboard/progress-dark.svg",
+        "assets/dashboard/progress-light.svg",
+        "assets/dashboard/runner-dark.svg",
+        "assets/dashboard/runner-light.svg",
+        "assets/dashboard/runs-dark.svg",
+        "assets/dashboard/runs-light.svg",
+        "assets/dashboard/tasks-dark.svg",
+        "assets/dashboard/tasks-light.svg",
+        "assets/dashboard/tests-dark.svg",
+        "assets/dashboard/tests-light.svg",
+        "scripts/dashboard.py"
+      ],
       "base": "8240d6fd34da0ce7882140b8f03dcb5caefcd609",
       "method": "isolated-git-merge-tree",
       "runtime_compatibility": "unverified"
@@ -8826,10 +9161,10 @@
         "조예지"
       ],
       "shas": [
-        "88039de3d28b91adffdb0f8a0d3c902d0c56486e",
+        "f9d9c1121264709135bdb9f30d0ca96201d5d0da",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-12T15:36:47+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -8845,7 +9180,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "0240d54bcd9910735fcc3c261970a18d0b3688c2"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "unrelated-history",
       "paths": [],
       "base": null,
@@ -8867,7 +9202,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -8881,7 +9216,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -8897,7 +9232,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -8911,7 +9246,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "93075ab104c1990ee35a44e60b91926bd3b75243"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -8925,9 +9260,9 @@
       ],
       "shas": [
         "206709f2221b00d024949db2b7a4daf9500948bb",
-        "8240d6fd34da0ce7882140b8f03dcb5caefcd609"
+        "fd76dfd800b5cc76e5153b434f2c8ec5164f7c85"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -8943,7 +9278,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -8957,7 +9292,7 @@
         "0240d54bcd9910735fcc3c261970a18d0b3688c2",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "unrelated-history",
       "paths": [],
       "base": null,
@@ -8979,7 +9314,7 @@
         "0240d54bcd9910735fcc3c261970a18d0b3688c2",
         "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "unrelated-history",
       "paths": [],
       "base": null,
@@ -9001,7 +9336,7 @@
         "0240d54bcd9910735fcc3c261970a18d0b3688c2",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "unrelated-history",
       "paths": [],
       "base": null,
@@ -9023,7 +9358,7 @@
         "0240d54bcd9910735fcc3c261970a18d0b3688c2",
         "93075ab104c1990ee35a44e60b91926bd3b75243"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "unrelated-history",
       "paths": [],
       "base": null,
@@ -9053,9 +9388,9 @@
       ],
       "shas": [
         "0240d54bcd9910735fcc3c261970a18d0b3688c2",
-        "8240d6fd34da0ce7882140b8f03dcb5caefcd609"
+        "fd76dfd800b5cc76e5153b434f2c8ec5164f7c85"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "unrelated-history",
       "paths": [],
       "base": null,
@@ -9079,7 +9414,7 @@
         "0240d54bcd9910735fcc3c261970a18d0b3688c2",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "unrelated-history",
       "paths": [],
       "base": null,
@@ -9101,7 +9436,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -9117,7 +9452,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -9131,7 +9466,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "93075ab104c1990ee35a44e60b91926bd3b75243"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -9145,9 +9480,9 @@
       ],
       "shas": [
         "206709f2221b00d024949db2b7a4daf9500948bb",
-        "8240d6fd34da0ce7882140b8f03dcb5caefcd609"
+        "fd76dfd800b5cc76e5153b434f2c8ec5164f7c85"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -9163,7 +9498,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -9177,7 +9512,7 @@
         "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -9193,7 +9528,7 @@
         "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8",
         "93075ab104c1990ee35a44e60b91926bd3b75243"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -9207,9 +9542,9 @@
       ],
       "shas": [
         "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8",
-        "8240d6fd34da0ce7882140b8f03dcb5caefcd609"
+        "fd76dfd800b5cc76e5153b434f2c8ec5164f7c85"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -9225,7 +9560,7 @@
         "551d2f0ebc15c4e8c5385e5f8f8991c58000aca8",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -9241,7 +9576,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "93075ab104c1990ee35a44e60b91926bd3b75243"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -9255,9 +9590,9 @@
       ],
       "shas": [
         "206709f2221b00d024949db2b7a4daf9500948bb",
-        "8240d6fd34da0ce7882140b8f03dcb5caefcd609"
+        "fd76dfd800b5cc76e5153b434f2c8ec5164f7c85"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -9273,7 +9608,7 @@
         "206709f2221b00d024949db2b7a4daf9500948bb",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "identical",
       "paths": [],
       "method": "identical-commit"
@@ -9285,9 +9620,9 @@
       ],
       "shas": [
         "93075ab104c1990ee35a44e60b91926bd3b75243",
-        "8240d6fd34da0ce7882140b8f03dcb5caefcd609"
+        "fd76dfd800b5cc76e5153b434f2c8ec5164f7c85"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "conflict",
       "paths": [
         "README.md"
@@ -9305,7 +9640,7 @@
         "93075ab104c1990ee35a44e60b91926bd3b75243",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -9318,10 +9653,10 @@
         "조예지"
       ],
       "shas": [
-        "8240d6fd34da0ce7882140b8f03dcb5caefcd609",
+        "fd76dfd800b5cc76e5153b434f2c8ec5164f7c85",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-12T15:36:48+09:00",
+      "checked_at": "2026-12-12T23:00:24+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -10115,11 +10450,21 @@
       ],
       "attempts": 1,
       "report_changed": true
+    },
+    {
+      "at": "2026-12-12T23:00:24+09:00",
+      "status": "scanned",
+      "mode": "full",
+      "slots": [
+        "2026-12-12T18"
+      ],
+      "attempts": 1,
+      "report_changed": true
     }
   ],
   "operations": {
     "report_policy": "semantic-v1",
-    "result_digest": "8225da616389b3bf69b554eebad128df4ae81448a559c469781b6ef2d67444ec",
+    "result_digest": "1edf764e15a905e2f04c11c9d302933306cdd3feaa3082d1107cc91195cca2fb",
     "mode": "full",
     "poll_interval_minutes": 5,
     "source_signature": "025905d45743d432d28a3808ab61fdf8351842848c288b850f555c9e718932ec",
