@@ -1,11 +1,11 @@
 # MyStyle AI Control Center
 
 <!-- CONTROL:CENTER:START -->
-<!-- dashboard-updated-at: 2026-12-13T21:13:52+09:00 -->
+<!-- dashboard-updated-at: 2026-12-13T21:19:25+09:00 -->
 저장소 `parksunsu0113/MyStyle`<br>
 브랜치 `박경은`
 
-**결과 갱신:** 12/13 21:13 KST — 결과가 바뀌거나 정시(09·18시) 검사를 마칠 때만 갱신됩니다.<br>
+**결과 갱신:** 12/13 21:19 KST — 결과가 바뀌거나 정시(09·18시) 검사를 마칠 때만 갱신됩니다.<br>
 **지금 자동 검사 상태(실시간):** [![MyStyle Clock](https://github.com/parksunsu0113/MyStyle-Clock/actions/workflows/clock.yml/badge.svg)](https://github.com/parksunsu0113/MyStyle-Clock/actions) · 문제가 생기면 [알림 이슈](https://github.com/parksunsu0113/MyStyle-Clock/issues)가 자동으로 열립니다
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/progress-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/progress-light.svg"><img alt="읽기 전용 코드 검사. 팀원 코드는 실행하거나 수정하지 않습니다." src="assets/dashboard/progress-light.svg" width="430"></picture>
@@ -58,7 +58,7 @@
 <details><summary>자동화 브랜치 `박경은` 관련 조합 3개 (README·대시보드 파일, 팀원 작업과 무관)</summary>
 
 - **박경은 · 이가흔** — `README.md`
-- **박경은 · 장경준선배** — `README.md`, `assets/dashboard/branches-dark.svg`, `assets/dashboard/branches-light.svg` 외 9개
+- **박경은 · 장경준선배** — `README.md`, `assets/dashboard/branches-dark.svg`, `assets/dashboard/branches-light.svg` 외 11개
 - **박경은 · 조예지** — `.gitignore`, `AGENTS.md`, `README.md`
 
 </details>
@@ -78,8 +78,8 @@
 
 | 항목 | 현재 값 |
 | --- | --- |
-| 최근 검사 | success · 2개 브랜치 · 2026-12-13T21:13:52+09:00 |
-| 오늘 검사 | 4 |
+| 최근 검사 | success · 2개 브랜치 · 2026-12-13T21:19:25+09:00 |
+| 오늘 검사 | 5 |
 | 자동화 예약 | 작동 중 · 5분마다 자동 확인 |
 | 정시 전체 검사 (09·18시) | 12/13 18시 완료 |
 | 결과 게시 | 작동 중 |
@@ -89,8 +89,8 @@
 
 ### 브랜치 SHA와 검사 상태
 
-- **main** (기준) · `67a25b7d4100` · 검사 대상 코드 없음<br>검사 시각 2026-12-13T21:13:52+09:00 · 코드 파일 0
-- **박경은** (작업) · `beae6fea9f1e` · 정적 규칙 통과<br>검사 시각 2026-12-13T21:13:52+09:00 · 코드 파일 24
+- **main** (기준) · `a8922a50ea9d` · 정적 규칙 통과<br>검사 시각 2026-12-13T21:19:24+09:00 · 코드 파일 93
+- **박경은** (작업) · `b5a30cfd0c66` · 정적 규칙 통과<br>검사 시각 2026-12-13T21:19:24+09:00 · 코드 파일 24
 - **박윤우** (팀원) · `206709f2221b` · 검사 대상 코드 없음<br>검사 시각 2026-12-13T18:28:13+09:00 · 코드 파일 0
 - **백수민** (팀원) · `0240d54bcd99` · 검토 항목 발견<br>검사 시각 2026-12-13T18:28:13+09:00 · 코드 파일 11
 - **변지현** (팀원) · `206709f2221b` · 검사 대상 코드 없음<br>검사 시각 2026-12-13T18:28:13+09:00 · 코드 파일 0
@@ -117,7 +117,7 @@ python scripts/control.py verify
 <details>
 <summary><b>검사 기록과 기술 문서</b> · 전체 운영 이력 · 최근 7일 검사</summary>
 
-> 이 기록은 운영·검사 상세 정보입니다. 마지막 원격 검사: 2026-12-13T21:13:52+09:00. 정시 예약 상태: 별도 Controller 생성 / 실제 예약 검증 중.
+> 이 기록은 운영·검사 상세 정보입니다. 마지막 원격 검사: 2026-12-13T21:19:25+09:00. 정시 예약 상태: 별도 Controller 생성 / 실제 예약 검증 중.
 
 ### 상세 운영 기록
 
@@ -128,8 +128,8 @@ python scripts/control.py verify
 | 작업 수 | 전체 49 · 완료 45 · 진행 0 · 대기 4 · 실패 0 |
 | 팀원 브랜치 | 전체 8 · 검사 8 · 정적 정상 2 · 코드 없음 3 |
 | 오류·검토 항목 | 발견 5 · 해결 0 · 미해결 5 |
-| 실제 테스트 | 122개 / 종료 코드 0 / 2026-12-13T21:13:51+09:00 (자동화 fixture 테스트) |
-| 오늘 검사 | 4 |
+| 실제 테스트 | 122개 / 종료 코드 0 / 2026-12-13T21:19:23+09:00 (자동화 fixture 테스트) |
+| 오늘 검사 | 5 |
 | 다음 검사 | 실제 예약 없음 / 설정상 후보 2026-12-14T09:00:00+09:00 |
 | 브랜치 보호 | 로컬 안전장치 설치 / GitHub 서버 보호 설정 미검증·변경 없음 |
 | 다음 작업 | 09시·18시 KST 정시 실행 환경 연결 |
@@ -138,20 +138,20 @@ python scripts/control.py verify
 
 ### 최근 7일 검사 수
 
-12/07: 0 · 12/08: 0 · 12/09: 0 · 12/10: 5 · 12/11: 14 · 12/12: 4 · 12/13: 4
+12/07: 0 · 12/08: 0 · 12/09: 0 · 12/10: 5 · 12/11: 14 · 12/12: 4 · 12/13: 5
 
 ### 최근 활동
 
 ```text
-2026-12-13T18:01:29+09:00 [script] 자동화 자체 테스트 종료 코드 0
-2026-12-13T18:23:46+09:00 [script] 자동화 자체 테스트 종료 코드 0
 2026-12-13T18:28:13+09:00 [script] 자동화 자체 테스트 종료 코드 0
 2026-12-13T18:28:16+09:00 [script] V2 원격 정적 검사 10개 / SHA 재사용 0개; 팀원 코드 실행 없음
 2026-12-13T21:13:51+09:00 [script] 자동화 자체 테스트 종료 코드 0
 2026-12-13T21:13:52+09:00 [script] V2 원격 정적 검사 2개 / SHA 재사용 8개; 팀원 코드 실행 없음
+2026-12-13T21:19:23+09:00 [script] 자동화 자체 테스트 종료 코드 0
+2026-12-13T21:19:25+09:00 [script] V2 원격 정적 검사 2개 / SHA 재사용 8개; 팀원 코드 실행 없음
 ```
 
-최근 기준 커밋: `beae6fea9f1eb4f75b466990fc9c6d51e3c7ff36` — chore(control-center): reports 2d755c960273 [skip ci]
+최근 기준 커밋: `b5a30cfd0c666d6b2a7b8e29b803f1732a96b330` — chore(control-center): reports e4f6b174c8f1 [skip ci]
 
 ### 주요 문서·명령
 

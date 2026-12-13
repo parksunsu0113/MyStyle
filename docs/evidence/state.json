@@ -2,50 +2,2498 @@
   "schema": 2,
   "branches": {
     "main": {
-      "sha": "67a25b7d4100859e40e957a902086726be063dde",
-      "checked_at": "2026-12-13T21:13:52+09:00",
+      "sha": "a8922a50ea9d722d70e58240ae79e387a9fde37f",
+      "checked_at": "2026-12-13T21:19:24+09:00",
       "signature": "c1fe39c25bb18036c0113d0989ef0e1def83119a1ec7ff2fa7d3ae9e759caf7e",
-      "status": "no-code",
-      "files": 1,
-      "code_files": 0,
+      "status": "static-clean",
+      "files": 105,
+      "code_files": 93,
       "checks": {
         "python_syntax": 0,
-        "json_syntax": 0,
-        "relative_imports": 0,
-        "dependency_manifests": 0,
-        "conflict_markers": 0,
-        "security_patterns": 0,
+        "json_syntax": 4,
+        "relative_imports": 63,
+        "dependency_manifests": 1,
+        "conflict_markers": 93,
+        "security_patterns": 93,
         "duplicate_files": 0,
-        "js_ts_syntax": 0,
+        "js_ts_syntax": 90,
         "generated_type_imports": 0,
         "declared_node_modules_imports": 0,
-        "dependency_policy": 0,
-        "advisory_versions": 0,
+        "dependency_policy": 1,
+        "advisory_versions": 568,
         "bun_lockfiles": 0,
         "lock_parser_failures": 0
       },
       "skipped": [],
       "changed_files": [
-        "README.md"
+        ".claude/launch.json",
+        ".env.example",
+        ".gitignore",
+        "AGENTS.md",
+        "README.md",
+        "docs/superpowers/plans/2026-12-13-mystyle-integration.md",
+        "docs/superpowers/specs/2026-12-13-mystyle-integration-design.md",
+        "eslint.config.mjs",
+        "next.config.ts",
+        "package-lock.json",
+        "package.json",
+        "scripts/ai-smoke.ts",
+        "scripts/server-only-stub.cjs",
+        "src/app/api/coordinate/route.test.ts",
+        "src/app/api/coordinate/route.ts",
+        "src/app/api/scan/route.test.ts",
+        "src/app/api/scan/route.ts",
+        "src/app/api/wardrobe/route.test.ts",
+        "src/app/api/wardrobe/route.ts",
+        "src/app/auth/AuthForm.tsx",
+        "src/app/auth/actions.ts",
+        "src/app/auth/page.tsx",
+        "src/app/coordi/page.tsx",
+        "src/app/error.tsx",
+        "src/app/favicon.ico",
+        "src/app/global-error.tsx",
+        "src/app/globals.css",
+        "src/app/history/HistoryList.tsx",
+        "src/app/history/actions.ts",
+        "src/app/history/page.tsx",
+        "src/app/layout.tsx",
+        "src/app/page.tsx",
+        "src/app/preference/page.tsx",
+        "src/app/profile/ProfileEditor.tsx",
+        "src/app/profile/actions.ts",
+        "src/app/profile/page.tsx",
+        "src/app/wardrobe/page.tsx",
+        "src/components/CardIllustrations.tsx",
+        "src/components/HomeCards.tsx",
+        "src/components/Navbar.tsx",
+        "src/components/NavbarSlot.tsx",
+        "src/components/PlaceholderPage.tsx",
+        "src/components/body/BodyFigure.css",
+        "src/components/body/BodyFigure.tsx",
+        "src/components/body/BodyInfoForm.css",
+        "src/components/body/BodyInfoForm.tsx",
+        "src/components/common/KnownLimits.tsx",
+        "src/components/coordi/CoordiResult.tsx",
+        "src/components/coordi/CoordiStudio.tsx",
+        "src/components/coordi/KakaoPlaceMap.tsx",
+        "src/components/wardrobe/WardrobeStudio.tsx",
+        "src/lib/ai/errors.ts",
+        "src/lib/ai/gemini.ts",
+        "src/lib/ai/image.test.ts",
+        "src/lib/ai/image.ts",
+        "src/lib/ai/text.test.ts",
+        "src/lib/ai/text.ts",
+        "src/lib/ai/vision.ts",
+        "src/lib/auth/redirect.test.ts",
+        "src/lib/auth/redirect.ts",
+        "src/lib/auth/session.ts",
+        "src/lib/body/estimate.test.ts",
+        "src/lib/body/estimate.ts",
+        "src/lib/body/limits.ts",
+        "src/lib/body/validate.test.ts",
+        "src/lib/body/validate.ts",
+        "src/lib/coordi/generate.test.ts",
+        "src/lib/coordi/generate.ts",
+        "src/lib/coordi/history.test.ts",
+        "src/lib/coordi/history.ts",
+        "src/lib/coordi/prompts.ts",
+        "src/lib/coordi/types.ts",
+        "src/lib/format/date.test.ts",
+        "src/lib/format/date.ts",
+        "src/lib/latest-token.test.ts",
+        "src/lib/latest-token.ts",
+        "src/lib/notices.test.ts",
+        "src/lib/notices.ts",
+        "src/lib/profile.test.ts",
+        "src/lib/profile.ts",
+        "src/lib/routes.test.ts",
+        "src/lib/routes.ts",
+        "src/lib/single-flight.test.ts",
+        "src/lib/single-flight.ts",
+        "src/lib/storage.ts",
+        "src/lib/supabase/client.ts",
+        "src/lib/supabase/database.types.ts",
+        "src/lib/supabase/env.ts",
+        "src/lib/supabase/server.test.ts",
+        "src/lib/supabase/server.ts",
+        "src/lib/usage.test.ts",
+        "src/lib/usage.ts",
+        "src/lib/wardrobe/items.ts",
+        "src/lib/wardrobe/resize.test.ts",
+        "src/lib/wardrobe/resize.ts",
+        "src/lib/wardrobe/scan.test.ts",
+        "src/lib/wardrobe/scan.ts",
+        "src/lib/wardrobe/upload.test.ts",
+        "src/lib/wardrobe/upload.ts",
+        "src/proxy.ts",
+        "src/types/kakao.d.ts",
+        "supabase/migrations/0001_init.sql",
+        "tsconfig.json",
+        "vitest.config.ts",
+        "vitest.setup.ts"
       ],
-      "previous_sha": "206709f2221b00d024949db2b7a4daf9500948bb",
-      "commit": "Update README.md",
+      "previous_sha": "67a25b7d4100859e40e957a902086726be063dde",
+      "commit": "merge: 팀 저장소 main(README)과 통합 앱 합치기",
       "possible_conflicts": [],
-      "file_results": {},
+      "file_results": {
+        "src/app/profile/actions.ts": {
+          "oid": "5ce9ada68adc2f6aaed02cceee237c66f9a67be2",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "scripts/ai-smoke.ts": {
+          "oid": "1f862c2ba4b51c436a8ab815c333aa86d99dd27e",
+          "references": [
+            "src/lib/ai/text",
+            "src/lib/ai/text.js",
+            "src/lib/ai/text.jsx",
+            "src/lib/ai/text.ts",
+            "src/lib/ai/text.tsx",
+            "src/lib/ai/text.d.ts",
+            "src/lib/ai/text.d.mts",
+            "src/lib/ai/text.d.cts",
+            "src/lib/ai/text.mjs",
+            "src/lib/ai/text.cjs",
+            "src/lib/ai/text.mts",
+            "src/lib/ai/text.cts",
+            "src/lib/ai/text.json",
+            "src/lib/ai/text.css",
+            "src/lib/ai/text/index.js",
+            "src/lib/ai/text/index.ts",
+            "src/lib/ai/text/index.tsx",
+            "src/lib/ai/text/index.jsx",
+            "src/lib/ai/text/index.d.ts",
+            "src/lib/ai/image",
+            "src/lib/ai/image.js",
+            "src/lib/ai/image.jsx",
+            "src/lib/ai/image.ts",
+            "src/lib/ai/image.tsx",
+            "src/lib/ai/image.d.ts",
+            "src/lib/ai/image.d.mts",
+            "src/lib/ai/image.d.cts",
+            "src/lib/ai/image.mjs",
+            "src/lib/ai/image.cjs",
+            "src/lib/ai/image.mts",
+            "src/lib/ai/image.cts",
+            "src/lib/ai/image.json",
+            "src/lib/ai/image.css",
+            "src/lib/ai/image/index.js",
+            "src/lib/ai/image/index.ts",
+            "src/lib/ai/image/index.tsx",
+            "src/lib/ai/image/index.jsx",
+            "src/lib/ai/image/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/types/kakao.d.ts": {
+          "oid": "9a2ee1b6b540d72b903693094c35386daa8cf56a",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/auth/redirect.test.ts": {
+          "oid": "8f721769a573c1294e427a38c4b4d37c832539f3",
+          "references": [
+            "src/lib/auth/redirect",
+            "src/lib/auth/redirect.js",
+            "src/lib/auth/redirect.jsx",
+            "src/lib/auth/redirect.ts",
+            "src/lib/auth/redirect.tsx",
+            "src/lib/auth/redirect.d.ts",
+            "src/lib/auth/redirect.d.mts",
+            "src/lib/auth/redirect.d.cts",
+            "src/lib/auth/redirect.mjs",
+            "src/lib/auth/redirect.cjs",
+            "src/lib/auth/redirect.mts",
+            "src/lib/auth/redirect.cts",
+            "src/lib/auth/redirect.json",
+            "src/lib/auth/redirect.css",
+            "src/lib/auth/redirect/index.js",
+            "src/lib/auth/redirect/index.ts",
+            "src/lib/auth/redirect/index.tsx",
+            "src/lib/auth/redirect/index.jsx",
+            "src/lib/auth/redirect/index.d.ts",
+            "src/lib/auth/redirect",
+            "src/lib/auth/redirect.js",
+            "src/lib/auth/redirect.jsx",
+            "src/lib/auth/redirect.ts",
+            "src/lib/auth/redirect.tsx",
+            "src/lib/auth/redirect.d.ts",
+            "src/lib/auth/redirect.d.mts",
+            "src/lib/auth/redirect.d.cts",
+            "src/lib/auth/redirect.mjs",
+            "src/lib/auth/redirect.cjs",
+            "src/lib/auth/redirect.mts",
+            "src/lib/auth/redirect.cts",
+            "src/lib/auth/redirect.json",
+            "src/lib/auth/redirect.css",
+            "src/lib/auth/redirect/index.js",
+            "src/lib/auth/redirect/index.ts",
+            "src/lib/auth/redirect/index.tsx",
+            "src/lib/auth/redirect/index.jsx",
+            "src/lib/auth/redirect/index.d.ts",
+            "src/lib/auth/redirect",
+            "src/lib/auth/redirect.js",
+            "src/lib/auth/redirect.jsx",
+            "src/lib/auth/redirect.ts",
+            "src/lib/auth/redirect.tsx",
+            "src/lib/auth/redirect.d.ts",
+            "src/lib/auth/redirect.d.mts",
+            "src/lib/auth/redirect.d.cts",
+            "src/lib/auth/redirect.mjs",
+            "src/lib/auth/redirect.cjs",
+            "src/lib/auth/redirect.mts",
+            "src/lib/auth/redirect.cts",
+            "src/lib/auth/redirect.json",
+            "src/lib/auth/redirect.css",
+            "src/lib/auth/redirect/index.js",
+            "src/lib/auth/redirect/index.ts",
+            "src/lib/auth/redirect/index.tsx",
+            "src/lib/auth/redirect/index.jsx",
+            "src/lib/auth/redirect/index.d.ts",
+            "src/lib/auth/redirect",
+            "src/lib/auth/redirect.js",
+            "src/lib/auth/redirect.jsx",
+            "src/lib/auth/redirect.ts",
+            "src/lib/auth/redirect.tsx",
+            "src/lib/auth/redirect.d.ts",
+            "src/lib/auth/redirect.d.mts",
+            "src/lib/auth/redirect.d.cts",
+            "src/lib/auth/redirect.mjs",
+            "src/lib/auth/redirect.cjs",
+            "src/lib/auth/redirect.mts",
+            "src/lib/auth/redirect.cts",
+            "src/lib/auth/redirect.json",
+            "src/lib/auth/redirect.css",
+            "src/lib/auth/redirect/index.js",
+            "src/lib/auth/redirect/index.ts",
+            "src/lib/auth/redirect/index.tsx",
+            "src/lib/auth/redirect/index.jsx",
+            "src/lib/auth/redirect/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/components/NavbarSlot.tsx": {
+          "oid": "521e527848269bb50562cc6feb61843ac7a2651a",
+          "references": [
+            "src/components/Navbar",
+            "src/components/Navbar.js",
+            "src/components/Navbar.jsx",
+            "src/components/Navbar.ts",
+            "src/components/Navbar.tsx",
+            "src/components/Navbar.d.ts",
+            "src/components/Navbar.d.mts",
+            "src/components/Navbar.d.cts",
+            "src/components/Navbar.mjs",
+            "src/components/Navbar.cjs",
+            "src/components/Navbar.mts",
+            "src/components/Navbar.cts",
+            "src/components/Navbar.json",
+            "src/components/Navbar.css",
+            "src/components/Navbar/index.js",
+            "src/components/Navbar/index.ts",
+            "src/components/Navbar/index.tsx",
+            "src/components/Navbar/index.jsx",
+            "src/components/Navbar/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/proxy.ts": {
+          "oid": "492d06e488d1691f95598bd18f7d8d9eaae3fc8d",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/app/history/page.tsx": {
+          "oid": "fc2ea7f79fd0cc656f1558500349bfef79c76e38",
+          "references": [
+            "src/app/history/HistoryList",
+            "src/app/history/HistoryList.js",
+            "src/app/history/HistoryList.jsx",
+            "src/app/history/HistoryList.ts",
+            "src/app/history/HistoryList.tsx",
+            "src/app/history/HistoryList.d.ts",
+            "src/app/history/HistoryList.d.mts",
+            "src/app/history/HistoryList.d.cts",
+            "src/app/history/HistoryList.mjs",
+            "src/app/history/HistoryList.cjs",
+            "src/app/history/HistoryList.mts",
+            "src/app/history/HistoryList.cts",
+            "src/app/history/HistoryList.json",
+            "src/app/history/HistoryList.css",
+            "src/app/history/HistoryList/index.js",
+            "src/app/history/HistoryList/index.ts",
+            "src/app/history/HistoryList/index.tsx",
+            "src/app/history/HistoryList/index.jsx",
+            "src/app/history/HistoryList/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/coordi/history.test.ts": {
+          "oid": "c6d91385d96b8a3cde0e5eebdcf066ddf7b18000",
+          "references": [
+            "src/lib/coordi/history",
+            "src/lib/coordi/history.js",
+            "src/lib/coordi/history.jsx",
+            "src/lib/coordi/history.ts",
+            "src/lib/coordi/history.tsx",
+            "src/lib/coordi/history.d.ts",
+            "src/lib/coordi/history.d.mts",
+            "src/lib/coordi/history.d.cts",
+            "src/lib/coordi/history.mjs",
+            "src/lib/coordi/history.cjs",
+            "src/lib/coordi/history.mts",
+            "src/lib/coordi/history.cts",
+            "src/lib/coordi/history.json",
+            "src/lib/coordi/history.css",
+            "src/lib/coordi/history/index.js",
+            "src/lib/coordi/history/index.ts",
+            "src/lib/coordi/history/index.tsx",
+            "src/lib/coordi/history/index.jsx",
+            "src/lib/coordi/history/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "next.config.ts": {
+          "oid": "a0cf0c7313a86b713eb9d9bcac6539bc5d0bd1a9",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/latest-token.ts": {
+          "oid": "bc3ef93ae1a7b840347ed11c97d85608bee75353",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/single-flight.ts": {
+          "oid": "052692803e7fb7365fb2aeea64482a6bc3bf6892",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/ai/gemini.ts": {
+          "oid": "2793e5530481f017d45f23b300a0b34c77972a42",
+          "references": [
+            "src/lib/ai/errors",
+            "src/lib/ai/errors.js",
+            "src/lib/ai/errors.jsx",
+            "src/lib/ai/errors.ts",
+            "src/lib/ai/errors.tsx",
+            "src/lib/ai/errors.d.ts",
+            "src/lib/ai/errors.d.mts",
+            "src/lib/ai/errors.d.cts",
+            "src/lib/ai/errors.mjs",
+            "src/lib/ai/errors.cjs",
+            "src/lib/ai/errors.mts",
+            "src/lib/ai/errors.cts",
+            "src/lib/ai/errors.json",
+            "src/lib/ai/errors.css",
+            "src/lib/ai/errors/index.js",
+            "src/lib/ai/errors/index.ts",
+            "src/lib/ai/errors/index.tsx",
+            "src/lib/ai/errors/index.jsx",
+            "src/lib/ai/errors/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/latest-token.test.ts": {
+          "oid": "dd90d0b133067f1bb32d6736b23c66b279721fbc",
+          "references": [
+            "src/lib/latest-token",
+            "src/lib/latest-token.js",
+            "src/lib/latest-token.jsx",
+            "src/lib/latest-token.ts",
+            "src/lib/latest-token.tsx",
+            "src/lib/latest-token.d.ts",
+            "src/lib/latest-token.d.mts",
+            "src/lib/latest-token.d.cts",
+            "src/lib/latest-token.mjs",
+            "src/lib/latest-token.cjs",
+            "src/lib/latest-token.mts",
+            "src/lib/latest-token.cts",
+            "src/lib/latest-token.json",
+            "src/lib/latest-token.css",
+            "src/lib/latest-token/index.js",
+            "src/lib/latest-token/index.ts",
+            "src/lib/latest-token/index.tsx",
+            "src/lib/latest-token/index.jsx",
+            "src/lib/latest-token/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/app/profile/ProfileEditor.tsx": {
+          "oid": "9bec917a75ed1d1f4461dc4d9a07ab0733b3f618",
+          "references": [
+            "src/app/profile/actions",
+            "src/app/profile/actions.js",
+            "src/app/profile/actions.jsx",
+            "src/app/profile/actions.ts",
+            "src/app/profile/actions.tsx",
+            "src/app/profile/actions.d.ts",
+            "src/app/profile/actions.d.mts",
+            "src/app/profile/actions.d.cts",
+            "src/app/profile/actions.mjs",
+            "src/app/profile/actions.cjs",
+            "src/app/profile/actions.mts",
+            "src/app/profile/actions.cts",
+            "src/app/profile/actions.json",
+            "src/app/profile/actions.css",
+            "src/app/profile/actions/index.js",
+            "src/app/profile/actions/index.ts",
+            "src/app/profile/actions/index.tsx",
+            "src/app/profile/actions/index.jsx",
+            "src/app/profile/actions/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/wardrobe/resize.ts": {
+          "oid": "628516815bac3eb6483e747f5c41b3776184102a",
+          "references": [
+            "src/lib/wardrobe/upload",
+            "src/lib/wardrobe/upload.js",
+            "src/lib/wardrobe/upload.jsx",
+            "src/lib/wardrobe/upload.ts",
+            "src/lib/wardrobe/upload.tsx",
+            "src/lib/wardrobe/upload.d.ts",
+            "src/lib/wardrobe/upload.d.mts",
+            "src/lib/wardrobe/upload.d.cts",
+            "src/lib/wardrobe/upload.mjs",
+            "src/lib/wardrobe/upload.cjs",
+            "src/lib/wardrobe/upload.mts",
+            "src/lib/wardrobe/upload.cts",
+            "src/lib/wardrobe/upload.json",
+            "src/lib/wardrobe/upload.css",
+            "src/lib/wardrobe/upload/index.js",
+            "src/lib/wardrobe/upload/index.ts",
+            "src/lib/wardrobe/upload/index.tsx",
+            "src/lib/wardrobe/upload/index.jsx",
+            "src/lib/wardrobe/upload/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/app/api/scan/route.test.ts": {
+          "oid": "430c835b031e527863c7900a85ee2a3871d3f3fa",
+          "references": [
+            "src/app/api/scan/route",
+            "src/app/api/scan/route.js",
+            "src/app/api/scan/route.jsx",
+            "src/app/api/scan/route.ts",
+            "src/app/api/scan/route.tsx",
+            "src/app/api/scan/route.d.ts",
+            "src/app/api/scan/route.d.mts",
+            "src/app/api/scan/route.d.cts",
+            "src/app/api/scan/route.mjs",
+            "src/app/api/scan/route.cjs",
+            "src/app/api/scan/route.mts",
+            "src/app/api/scan/route.cts",
+            "src/app/api/scan/route.json",
+            "src/app/api/scan/route.css",
+            "src/app/api/scan/route/index.js",
+            "src/app/api/scan/route/index.ts",
+            "src/app/api/scan/route/index.tsx",
+            "src/app/api/scan/route/index.jsx",
+            "src/app/api/scan/route/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/ai/text.ts": {
+          "oid": "10fd742645e6e6c263811863c2235f30af52981d",
+          "references": [
+            "src/lib/ai/gemini",
+            "src/lib/ai/gemini.js",
+            "src/lib/ai/gemini.jsx",
+            "src/lib/ai/gemini.ts",
+            "src/lib/ai/gemini.tsx",
+            "src/lib/ai/gemini.d.ts",
+            "src/lib/ai/gemini.d.mts",
+            "src/lib/ai/gemini.d.cts",
+            "src/lib/ai/gemini.mjs",
+            "src/lib/ai/gemini.cjs",
+            "src/lib/ai/gemini.mts",
+            "src/lib/ai/gemini.cts",
+            "src/lib/ai/gemini.json",
+            "src/lib/ai/gemini.css",
+            "src/lib/ai/gemini/index.js",
+            "src/lib/ai/gemini/index.ts",
+            "src/lib/ai/gemini/index.tsx",
+            "src/lib/ai/gemini/index.jsx",
+            "src/lib/ai/gemini/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/components/body/BodyFigure.tsx": {
+          "oid": "15c18fd5d8ce24e4c22d944e3a49569416916034",
+          "references": [
+            "src/components/body/BodyFigure.css",
+            "src/components/body/BodyFigure.css.js",
+            "src/components/body/BodyFigure.css.jsx",
+            "src/components/body/BodyFigure.css.ts",
+            "src/components/body/BodyFigure.css.tsx",
+            "src/components/body/BodyFigure.css.d.ts",
+            "src/components/body/BodyFigure.css.d.mts",
+            "src/components/body/BodyFigure.css.d.cts",
+            "src/components/body/BodyFigure.css.mjs",
+            "src/components/body/BodyFigure.css.cjs",
+            "src/components/body/BodyFigure.css.mts",
+            "src/components/body/BodyFigure.css.cts",
+            "src/components/body/BodyFigure.css.json",
+            "src/components/body/BodyFigure.css.css",
+            "src/components/body/BodyFigure.css/index.js",
+            "src/components/body/BodyFigure.css/index.ts",
+            "src/components/body/BodyFigure.css/index.tsx",
+            "src/components/body/BodyFigure.css/index.jsx",
+            "src/components/body/BodyFigure.css/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/ai/image.ts": {
+          "oid": "b9e746c3c5b82bd9a9d72e13bb4b5ba304e9ee15",
+          "references": [
+            "src/lib/ai/errors",
+            "src/lib/ai/errors.js",
+            "src/lib/ai/errors.jsx",
+            "src/lib/ai/errors.ts",
+            "src/lib/ai/errors.tsx",
+            "src/lib/ai/errors.d.ts",
+            "src/lib/ai/errors.d.mts",
+            "src/lib/ai/errors.d.cts",
+            "src/lib/ai/errors.mjs",
+            "src/lib/ai/errors.cjs",
+            "src/lib/ai/errors.mts",
+            "src/lib/ai/errors.cts",
+            "src/lib/ai/errors.json",
+            "src/lib/ai/errors.css",
+            "src/lib/ai/errors/index.js",
+            "src/lib/ai/errors/index.ts",
+            "src/lib/ai/errors/index.tsx",
+            "src/lib/ai/errors/index.jsx",
+            "src/lib/ai/errors/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/supabase/database.types.ts": {
+          "oid": "2d78249a12c9ada269a02e8624c7d5aa4b44c277",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/wardrobe/scan.test.ts": {
+          "oid": "5d055f69bd41aca212e9beec1be59faa7ea4a0f4",
+          "references": [
+            "src/lib/wardrobe/scan",
+            "src/lib/wardrobe/scan.js",
+            "src/lib/wardrobe/scan.jsx",
+            "src/lib/wardrobe/scan.ts",
+            "src/lib/wardrobe/scan.tsx",
+            "src/lib/wardrobe/scan.d.ts",
+            "src/lib/wardrobe/scan.d.mts",
+            "src/lib/wardrobe/scan.d.cts",
+            "src/lib/wardrobe/scan.mjs",
+            "src/lib/wardrobe/scan.cjs",
+            "src/lib/wardrobe/scan.mts",
+            "src/lib/wardrobe/scan.cts",
+            "src/lib/wardrobe/scan.json",
+            "src/lib/wardrobe/scan.css",
+            "src/lib/wardrobe/scan/index.js",
+            "src/lib/wardrobe/scan/index.ts",
+            "src/lib/wardrobe/scan/index.tsx",
+            "src/lib/wardrobe/scan/index.jsx",
+            "src/lib/wardrobe/scan/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/coordi/generate.ts": {
+          "oid": "489a1b4406165fcc1356b7c6d44e8ebdb3e09345",
+          "references": [
+            "src/lib/coordi/prompts",
+            "src/lib/coordi/prompts.js",
+            "src/lib/coordi/prompts.jsx",
+            "src/lib/coordi/prompts.ts",
+            "src/lib/coordi/prompts.tsx",
+            "src/lib/coordi/prompts.d.ts",
+            "src/lib/coordi/prompts.d.mts",
+            "src/lib/coordi/prompts.d.cts",
+            "src/lib/coordi/prompts.mjs",
+            "src/lib/coordi/prompts.cjs",
+            "src/lib/coordi/prompts.mts",
+            "src/lib/coordi/prompts.cts",
+            "src/lib/coordi/prompts.json",
+            "src/lib/coordi/prompts.css",
+            "src/lib/coordi/prompts/index.js",
+            "src/lib/coordi/prompts/index.ts",
+            "src/lib/coordi/prompts/index.tsx",
+            "src/lib/coordi/prompts/index.jsx",
+            "src/lib/coordi/prompts/index.d.ts",
+            "src/lib/coordi/types",
+            "src/lib/coordi/types.js",
+            "src/lib/coordi/types.jsx",
+            "src/lib/coordi/types.ts",
+            "src/lib/coordi/types.tsx",
+            "src/lib/coordi/types.d.ts",
+            "src/lib/coordi/types.d.mts",
+            "src/lib/coordi/types.d.cts",
+            "src/lib/coordi/types.mjs",
+            "src/lib/coordi/types.cjs",
+            "src/lib/coordi/types.mts",
+            "src/lib/coordi/types.cts",
+            "src/lib/coordi/types.json",
+            "src/lib/coordi/types.css",
+            "src/lib/coordi/types/index.js",
+            "src/lib/coordi/types/index.ts",
+            "src/lib/coordi/types/index.tsx",
+            "src/lib/coordi/types/index.jsx",
+            "src/lib/coordi/types/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/routes.ts": {
+          "oid": "0be83116869680dc8634851430ba4d3c9a3dbe62",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/app/history/HistoryList.tsx": {
+          "oid": "f90ad45681c809072d3377bc6a14e9fbf1c940f2",
+          "references": [
+            "src/app/history/actions",
+            "src/app/history/actions.js",
+            "src/app/history/actions.jsx",
+            "src/app/history/actions.ts",
+            "src/app/history/actions.tsx",
+            "src/app/history/actions.d.ts",
+            "src/app/history/actions.d.mts",
+            "src/app/history/actions.d.cts",
+            "src/app/history/actions.mjs",
+            "src/app/history/actions.cjs",
+            "src/app/history/actions.mts",
+            "src/app/history/actions.cts",
+            "src/app/history/actions.json",
+            "src/app/history/actions.css",
+            "src/app/history/actions/index.js",
+            "src/app/history/actions/index.ts",
+            "src/app/history/actions/index.tsx",
+            "src/app/history/actions/index.jsx",
+            "src/app/history/actions/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/components/HomeCards.tsx": {
+          "oid": "f61112fb4b6fbbcab5a8606116392d3428503c6a",
+          "references": [
+            "src/components/CardIllustrations",
+            "src/components/CardIllustrations.js",
+            "src/components/CardIllustrations.jsx",
+            "src/components/CardIllustrations.ts",
+            "src/components/CardIllustrations.tsx",
+            "src/components/CardIllustrations.d.ts",
+            "src/components/CardIllustrations.d.mts",
+            "src/components/CardIllustrations.d.cts",
+            "src/components/CardIllustrations.mjs",
+            "src/components/CardIllustrations.cjs",
+            "src/components/CardIllustrations.mts",
+            "src/components/CardIllustrations.cts",
+            "src/components/CardIllustrations.json",
+            "src/components/CardIllustrations.css",
+            "src/components/CardIllustrations/index.js",
+            "src/components/CardIllustrations/index.ts",
+            "src/components/CardIllustrations/index.tsx",
+            "src/components/CardIllustrations/index.jsx",
+            "src/components/CardIllustrations/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/storage.ts": {
+          "oid": "bdc8a5a9f86055dd317e7a15fcb151416edadd0d",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/supabase/client.ts": {
+          "oid": "56b7a09993ae4346d21e40a96d9b448a783ad44c",
+          "references": [
+            "src/lib/supabase/database.types",
+            "src/lib/supabase/database.types.js",
+            "src/lib/supabase/database.types.jsx",
+            "src/lib/supabase/database.types.ts",
+            "src/lib/supabase/database.types.tsx",
+            "src/lib/supabase/database.types.d.ts",
+            "src/lib/supabase/database.types.d.mts",
+            "src/lib/supabase/database.types.d.cts",
+            "src/lib/supabase/database.types.mjs",
+            "src/lib/supabase/database.types.cjs",
+            "src/lib/supabase/database.types.mts",
+            "src/lib/supabase/database.types.cts",
+            "src/lib/supabase/database.types.json",
+            "src/lib/supabase/database.types.css",
+            "src/lib/supabase/database.types/index.js",
+            "src/lib/supabase/database.types/index.ts",
+            "src/lib/supabase/database.types/index.tsx",
+            "src/lib/supabase/database.types/index.jsx",
+            "src/lib/supabase/database.types/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/app/preference/page.tsx": {
+          "oid": "565b09fe841eadbc6467d2ecb76d4919e6bda884",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/components/Navbar.tsx": {
+          "oid": "d9465de0b75fbb81e93cf4e826ffb6e3f70a632e",
+          "references": [
+            "src/components/CardIllustrations",
+            "src/components/CardIllustrations.js",
+            "src/components/CardIllustrations.jsx",
+            "src/components/CardIllustrations.ts",
+            "src/components/CardIllustrations.tsx",
+            "src/components/CardIllustrations.d.ts",
+            "src/components/CardIllustrations.d.mts",
+            "src/components/CardIllustrations.d.cts",
+            "src/components/CardIllustrations.mjs",
+            "src/components/CardIllustrations.cjs",
+            "src/components/CardIllustrations.mts",
+            "src/components/CardIllustrations.cts",
+            "src/components/CardIllustrations.json",
+            "src/components/CardIllustrations.css",
+            "src/components/CardIllustrations/index.js",
+            "src/components/CardIllustrations/index.ts",
+            "src/components/CardIllustrations/index.tsx",
+            "src/components/CardIllustrations/index.jsx",
+            "src/components/CardIllustrations/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/single-flight.test.ts": {
+          "oid": "3d4080b74ac6972172e8649f63137c2236945873",
+          "references": [
+            "src/lib/single-flight",
+            "src/lib/single-flight.js",
+            "src/lib/single-flight.jsx",
+            "src/lib/single-flight.ts",
+            "src/lib/single-flight.tsx",
+            "src/lib/single-flight.d.ts",
+            "src/lib/single-flight.d.mts",
+            "src/lib/single-flight.d.cts",
+            "src/lib/single-flight.mjs",
+            "src/lib/single-flight.cjs",
+            "src/lib/single-flight.mts",
+            "src/lib/single-flight.cts",
+            "src/lib/single-flight.json",
+            "src/lib/single-flight.css",
+            "src/lib/single-flight/index.js",
+            "src/lib/single-flight/index.ts",
+            "src/lib/single-flight/index.tsx",
+            "src/lib/single-flight/index.jsx",
+            "src/lib/single-flight/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/auth/redirect.ts": {
+          "oid": "f54ad08d489c31d624e95c9940a4355c823ef337",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/wardrobe/upload.ts": {
+          "oid": "a2c4535de100b7f3c05b6f5156a7ede4f579a7e8",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/components/coordi/KakaoPlaceMap.tsx": {
+          "oid": "233ff4180bdda6c029559d23bd747e4a91d69db0",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/supabase/server.ts": {
+          "oid": "1a57f1f888b1432671a33c1a29256ebc90c1904e",
+          "references": [
+            "src/lib/supabase/database.types",
+            "src/lib/supabase/database.types.js",
+            "src/lib/supabase/database.types.jsx",
+            "src/lib/supabase/database.types.ts",
+            "src/lib/supabase/database.types.tsx",
+            "src/lib/supabase/database.types.d.ts",
+            "src/lib/supabase/database.types.d.mts",
+            "src/lib/supabase/database.types.d.cts",
+            "src/lib/supabase/database.types.mjs",
+            "src/lib/supabase/database.types.cjs",
+            "src/lib/supabase/database.types.mts",
+            "src/lib/supabase/database.types.cts",
+            "src/lib/supabase/database.types.json",
+            "src/lib/supabase/database.types.css",
+            "src/lib/supabase/database.types/index.js",
+            "src/lib/supabase/database.types/index.ts",
+            "src/lib/supabase/database.types/index.tsx",
+            "src/lib/supabase/database.types/index.jsx",
+            "src/lib/supabase/database.types/index.d.ts",
+            "src/lib/supabase/env",
+            "src/lib/supabase/env.js",
+            "src/lib/supabase/env.jsx",
+            "src/lib/supabase/env.ts",
+            "src/lib/supabase/env.tsx",
+            "src/lib/supabase/env.d.ts",
+            "src/lib/supabase/env.d.mts",
+            "src/lib/supabase/env.d.cts",
+            "src/lib/supabase/env.mjs",
+            "src/lib/supabase/env.cjs",
+            "src/lib/supabase/env.mts",
+            "src/lib/supabase/env.cts",
+            "src/lib/supabase/env.json",
+            "src/lib/supabase/env.css",
+            "src/lib/supabase/env/index.js",
+            "src/lib/supabase/env/index.ts",
+            "src/lib/supabase/env/index.tsx",
+            "src/lib/supabase/env/index.jsx",
+            "src/lib/supabase/env/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/ai/vision.ts": {
+          "oid": "3c927f2d601bdb740a7537cced525e1c8b741436",
+          "references": [
+            "src/lib/ai/gemini",
+            "src/lib/ai/gemini.js",
+            "src/lib/ai/gemini.jsx",
+            "src/lib/ai/gemini.ts",
+            "src/lib/ai/gemini.tsx",
+            "src/lib/ai/gemini.d.ts",
+            "src/lib/ai/gemini.d.mts",
+            "src/lib/ai/gemini.d.cts",
+            "src/lib/ai/gemini.mjs",
+            "src/lib/ai/gemini.cjs",
+            "src/lib/ai/gemini.mts",
+            "src/lib/ai/gemini.cts",
+            "src/lib/ai/gemini.json",
+            "src/lib/ai/gemini.css",
+            "src/lib/ai/gemini/index.js",
+            "src/lib/ai/gemini/index.ts",
+            "src/lib/ai/gemini/index.tsx",
+            "src/lib/ai/gemini/index.jsx",
+            "src/lib/ai/gemini/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/components/coordi/CoordiResult.tsx": {
+          "oid": "68451f21649ed7c010ae02fb35a92f31a2b3bd8f",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/profile.ts": {
+          "oid": "0ce1225803afc5d6924385797719e369973b2be8",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/app/auth/AuthForm.tsx": {
+          "oid": "5c39a58c363544783d2e49c1d75a69382e0564ac",
+          "references": [
+            "src/app/auth/actions",
+            "src/app/auth/actions.js",
+            "src/app/auth/actions.jsx",
+            "src/app/auth/actions.ts",
+            "src/app/auth/actions.tsx",
+            "src/app/auth/actions.d.ts",
+            "src/app/auth/actions.d.mts",
+            "src/app/auth/actions.d.cts",
+            "src/app/auth/actions.mjs",
+            "src/app/auth/actions.cjs",
+            "src/app/auth/actions.mts",
+            "src/app/auth/actions.cts",
+            "src/app/auth/actions.json",
+            "src/app/auth/actions.css",
+            "src/app/auth/actions/index.js",
+            "src/app/auth/actions/index.ts",
+            "src/app/auth/actions/index.tsx",
+            "src/app/auth/actions/index.jsx",
+            "src/app/auth/actions/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/body/estimate.ts": {
+          "oid": "40e7f0600c348c7b7cbc4774ccc8350ff64c09e9",
+          "references": [
+            "src/lib/body/limits",
+            "src/lib/body/limits.js",
+            "src/lib/body/limits.jsx",
+            "src/lib/body/limits.ts",
+            "src/lib/body/limits.tsx",
+            "src/lib/body/limits.d.ts",
+            "src/lib/body/limits.d.mts",
+            "src/lib/body/limits.d.cts",
+            "src/lib/body/limits.mjs",
+            "src/lib/body/limits.cjs",
+            "src/lib/body/limits.mts",
+            "src/lib/body/limits.cts",
+            "src/lib/body/limits.json",
+            "src/lib/body/limits.css",
+            "src/lib/body/limits/index.js",
+            "src/lib/body/limits/index.ts",
+            "src/lib/body/limits/index.tsx",
+            "src/lib/body/limits/index.jsx",
+            "src/lib/body/limits/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/components/common/KnownLimits.tsx": {
+          "oid": "e389aa86f17aea91c9f9d4899076d6eeaaa739a1",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/app/auth/actions.ts": {
+          "oid": "56a949035c6e59b9746eabb8aa803442748a1eb7",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/app/api/scan/route.ts": {
+          "oid": "14052587716a2c5c91e6a4b0ea21956e9575f4d2",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/body/estimate.test.ts": {
+          "oid": "5215db5839b0b67bf17e480420eeb5ea0e5d2f1f",
+          "references": [
+            "src/lib/body/estimate",
+            "src/lib/body/estimate.js",
+            "src/lib/body/estimate.jsx",
+            "src/lib/body/estimate.ts",
+            "src/lib/body/estimate.tsx",
+            "src/lib/body/estimate.d.ts",
+            "src/lib/body/estimate.d.mts",
+            "src/lib/body/estimate.d.cts",
+            "src/lib/body/estimate.mjs",
+            "src/lib/body/estimate.cjs",
+            "src/lib/body/estimate.mts",
+            "src/lib/body/estimate.cts",
+            "src/lib/body/estimate.json",
+            "src/lib/body/estimate.css",
+            "src/lib/body/estimate/index.js",
+            "src/lib/body/estimate/index.ts",
+            "src/lib/body/estimate/index.tsx",
+            "src/lib/body/estimate/index.jsx",
+            "src/lib/body/estimate/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/format/date.ts": {
+          "oid": "270d0707f7c1099aa526152c105a07b30acee39f",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/app/layout.tsx": {
+          "oid": "34013348a1f369ce6c8faadc2c1aa78cda3dbba8",
+          "references": [
+            "src/app/globals.css",
+            "src/app/globals.css.js",
+            "src/app/globals.css.jsx",
+            "src/app/globals.css.ts",
+            "src/app/globals.css.tsx",
+            "src/app/globals.css.d.ts",
+            "src/app/globals.css.d.mts",
+            "src/app/globals.css.d.cts",
+            "src/app/globals.css.mjs",
+            "src/app/globals.css.cjs",
+            "src/app/globals.css.mts",
+            "src/app/globals.css.cts",
+            "src/app/globals.css.json",
+            "src/app/globals.css.css",
+            "src/app/globals.css/index.js",
+            "src/app/globals.css/index.ts",
+            "src/app/globals.css/index.tsx",
+            "src/app/globals.css/index.jsx",
+            "src/app/globals.css/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/app/api/wardrobe/route.test.ts": {
+          "oid": "9f237a932ad958c58dbbed9d889652adcafc1dab",
+          "references": [
+            "src/app/api/wardrobe/route",
+            "src/app/api/wardrobe/route.js",
+            "src/app/api/wardrobe/route.jsx",
+            "src/app/api/wardrobe/route.ts",
+            "src/app/api/wardrobe/route.tsx",
+            "src/app/api/wardrobe/route.d.ts",
+            "src/app/api/wardrobe/route.d.mts",
+            "src/app/api/wardrobe/route.d.cts",
+            "src/app/api/wardrobe/route.mjs",
+            "src/app/api/wardrobe/route.cjs",
+            "src/app/api/wardrobe/route.mts",
+            "src/app/api/wardrobe/route.cts",
+            "src/app/api/wardrobe/route.json",
+            "src/app/api/wardrobe/route.css",
+            "src/app/api/wardrobe/route/index.js",
+            "src/app/api/wardrobe/route/index.ts",
+            "src/app/api/wardrobe/route/index.tsx",
+            "src/app/api/wardrobe/route/index.jsx",
+            "src/app/api/wardrobe/route/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/profile.test.ts": {
+          "oid": "cecd3a2d543fca6a08356520b8c3dd7c58a7fb14",
+          "references": [
+            "src/lib/profile",
+            "src/lib/profile.js",
+            "src/lib/profile.jsx",
+            "src/lib/profile.ts",
+            "src/lib/profile.tsx",
+            "src/lib/profile.d.ts",
+            "src/lib/profile.d.mts",
+            "src/lib/profile.d.cts",
+            "src/lib/profile.mjs",
+            "src/lib/profile.cjs",
+            "src/lib/profile.mts",
+            "src/lib/profile.cts",
+            "src/lib/profile.json",
+            "src/lib/profile.css",
+            "src/lib/profile/index.js",
+            "src/lib/profile/index.ts",
+            "src/lib/profile/index.tsx",
+            "src/lib/profile/index.jsx",
+            "src/lib/profile/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/supabase/env.ts": {
+          "oid": "e4557a11d58492ea06d2cfa2dfd2dd3e9fe44117",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "scripts/server-only-stub.cjs": {
+          "oid": "f491dc60cd905a5ac73179a06c2d7406d663c0ef",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/notices.ts": {
+          "oid": "01f0eefbcc11dc97c4857195f6448b99f8252514",
+          "references": [
+            "src/lib/usage",
+            "src/lib/usage.js",
+            "src/lib/usage.jsx",
+            "src/lib/usage.ts",
+            "src/lib/usage.tsx",
+            "src/lib/usage.d.ts",
+            "src/lib/usage.d.mts",
+            "src/lib/usage.d.cts",
+            "src/lib/usage.mjs",
+            "src/lib/usage.cjs",
+            "src/lib/usage.mts",
+            "src/lib/usage.cts",
+            "src/lib/usage.json",
+            "src/lib/usage.css",
+            "src/lib/usage/index.js",
+            "src/lib/usage/index.ts",
+            "src/lib/usage/index.tsx",
+            "src/lib/usage/index.jsx",
+            "src/lib/usage/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/app/page.tsx": {
+          "oid": "65a4cbe6c72fc98bcc79f4bc28e5726e3c841f83",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/routes.test.ts": {
+          "oid": "871bad00aeec42fcf5b291d5e742afea31ec2fd9",
+          "references": [
+            "src/lib/routes",
+            "src/lib/routes.js",
+            "src/lib/routes.jsx",
+            "src/lib/routes.ts",
+            "src/lib/routes.tsx",
+            "src/lib/routes.d.ts",
+            "src/lib/routes.d.mts",
+            "src/lib/routes.d.cts",
+            "src/lib/routes.mjs",
+            "src/lib/routes.cjs",
+            "src/lib/routes.mts",
+            "src/lib/routes.cts",
+            "src/lib/routes.json",
+            "src/lib/routes.css",
+            "src/lib/routes/index.js",
+            "src/lib/routes/index.ts",
+            "src/lib/routes/index.tsx",
+            "src/lib/routes/index.jsx",
+            "src/lib/routes/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/app/error.tsx": {
+          "oid": "c4ca41f2fc559f25ace0b0c9388bb60a05697cd4",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/body/validate.ts": {
+          "oid": "60f5c8a6eaaf64d6e3cf52e30e3d1b5a6f43638d",
+          "references": [
+            "src/lib/body/limits",
+            "src/lib/body/limits.js",
+            "src/lib/body/limits.jsx",
+            "src/lib/body/limits.ts",
+            "src/lib/body/limits.tsx",
+            "src/lib/body/limits.d.ts",
+            "src/lib/body/limits.d.mts",
+            "src/lib/body/limits.d.cts",
+            "src/lib/body/limits.mjs",
+            "src/lib/body/limits.cjs",
+            "src/lib/body/limits.mts",
+            "src/lib/body/limits.cts",
+            "src/lib/body/limits.json",
+            "src/lib/body/limits.css",
+            "src/lib/body/limits/index.js",
+            "src/lib/body/limits/index.ts",
+            "src/lib/body/limits/index.tsx",
+            "src/lib/body/limits/index.jsx",
+            "src/lib/body/limits/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/usage.test.ts": {
+          "oid": "0b1182398a2bd1f97829824634a790f3f6e8d261",
+          "references": [
+            "src/lib/usage",
+            "src/lib/usage.js",
+            "src/lib/usage.jsx",
+            "src/lib/usage.ts",
+            "src/lib/usage.tsx",
+            "src/lib/usage.d.ts",
+            "src/lib/usage.d.mts",
+            "src/lib/usage.d.cts",
+            "src/lib/usage.mjs",
+            "src/lib/usage.cjs",
+            "src/lib/usage.mts",
+            "src/lib/usage.cts",
+            "src/lib/usage.json",
+            "src/lib/usage.css",
+            "src/lib/usage/index.js",
+            "src/lib/usage/index.ts",
+            "src/lib/usage/index.tsx",
+            "src/lib/usage/index.jsx",
+            "src/lib/usage/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/app/globals.css": {
+          "oid": "90494fba1d75e4e9e03123f1a9801511f0fcd682",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/format/date.test.ts": {
+          "oid": "a5b9c00ea5dd221a6e694ee6f5a5f4fb5899f23f",
+          "references": [
+            "src/lib/format/date",
+            "src/lib/format/date.js",
+            "src/lib/format/date.jsx",
+            "src/lib/format/date.ts",
+            "src/lib/format/date.tsx",
+            "src/lib/format/date.d.ts",
+            "src/lib/format/date.d.mts",
+            "src/lib/format/date.d.cts",
+            "src/lib/format/date.mjs",
+            "src/lib/format/date.cjs",
+            "src/lib/format/date.mts",
+            "src/lib/format/date.cts",
+            "src/lib/format/date.json",
+            "src/lib/format/date.css",
+            "src/lib/format/date/index.js",
+            "src/lib/format/date/index.ts",
+            "src/lib/format/date/index.tsx",
+            "src/lib/format/date/index.jsx",
+            "src/lib/format/date/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/components/body/BodyFigure.css": {
+          "oid": "c9c806d893fa6480e25acca482c31f8398b61e01",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "package.json": {
+          "oid": "afdbb2580c3c0171ff8e90da8e16a26076ca4bcc",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/app/auth/page.tsx": {
+          "oid": "47accb3cff257b3f57e5709b71ecb4ca4fb26f1e",
+          "references": [
+            "src/app/auth/AuthForm",
+            "src/app/auth/AuthForm.js",
+            "src/app/auth/AuthForm.jsx",
+            "src/app/auth/AuthForm.ts",
+            "src/app/auth/AuthForm.tsx",
+            "src/app/auth/AuthForm.d.ts",
+            "src/app/auth/AuthForm.d.mts",
+            "src/app/auth/AuthForm.d.cts",
+            "src/app/auth/AuthForm.mjs",
+            "src/app/auth/AuthForm.cjs",
+            "src/app/auth/AuthForm.mts",
+            "src/app/auth/AuthForm.cts",
+            "src/app/auth/AuthForm.json",
+            "src/app/auth/AuthForm.css",
+            "src/app/auth/AuthForm/index.js",
+            "src/app/auth/AuthForm/index.ts",
+            "src/app/auth/AuthForm/index.tsx",
+            "src/app/auth/AuthForm/index.jsx",
+            "src/app/auth/AuthForm/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/components/body/BodyInfoForm.css": {
+          "oid": "99c322508701d477b6e7f484b6dd2ea98b46bb7a",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/app/coordi/page.tsx": {
+          "oid": "7f8535a176488580dd7598a9b2edc7568c56bb37",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/coordi/types.ts": {
+          "oid": "7f5e70b842b534a215ec2951938eb8a95ca27afe",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/app/api/coordinate/route.test.ts": {
+          "oid": "47189f449ab244500d8a008aa684e3f974afe80b",
+          "references": [
+            "src/app/api/coordinate/route",
+            "src/app/api/coordinate/route.js",
+            "src/app/api/coordinate/route.jsx",
+            "src/app/api/coordinate/route.ts",
+            "src/app/api/coordinate/route.tsx",
+            "src/app/api/coordinate/route.d.ts",
+            "src/app/api/coordinate/route.d.mts",
+            "src/app/api/coordinate/route.d.cts",
+            "src/app/api/coordinate/route.mjs",
+            "src/app/api/coordinate/route.cjs",
+            "src/app/api/coordinate/route.mts",
+            "src/app/api/coordinate/route.cts",
+            "src/app/api/coordinate/route.json",
+            "src/app/api/coordinate/route.css",
+            "src/app/api/coordinate/route/index.js",
+            "src/app/api/coordinate/route/index.ts",
+            "src/app/api/coordinate/route/index.tsx",
+            "src/app/api/coordinate/route/index.jsx",
+            "src/app/api/coordinate/route/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/app/history/actions.ts": {
+          "oid": "6a25faa62fbc1c3d58b3138c9e591fda9090d1a3",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/usage.ts": {
+          "oid": "6fa18b5dee293136b0c2af443c925ec0b50a4164",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/coordi/generate.test.ts": {
+          "oid": "b02cb08885b0c3a7f405bb5dbaf3b8f48b72e7a0",
+          "references": [
+            "src/lib/coordi/generate",
+            "src/lib/coordi/generate.js",
+            "src/lib/coordi/generate.jsx",
+            "src/lib/coordi/generate.ts",
+            "src/lib/coordi/generate.tsx",
+            "src/lib/coordi/generate.d.ts",
+            "src/lib/coordi/generate.d.mts",
+            "src/lib/coordi/generate.d.cts",
+            "src/lib/coordi/generate.mjs",
+            "src/lib/coordi/generate.cjs",
+            "src/lib/coordi/generate.mts",
+            "src/lib/coordi/generate.cts",
+            "src/lib/coordi/generate.json",
+            "src/lib/coordi/generate.css",
+            "src/lib/coordi/generate/index.js",
+            "src/lib/coordi/generate/index.ts",
+            "src/lib/coordi/generate/index.tsx",
+            "src/lib/coordi/generate/index.jsx",
+            "src/lib/coordi/generate/index.d.ts",
+            "src/lib/coordi/prompts",
+            "src/lib/coordi/prompts.js",
+            "src/lib/coordi/prompts.jsx",
+            "src/lib/coordi/prompts.ts",
+            "src/lib/coordi/prompts.tsx",
+            "src/lib/coordi/prompts.d.ts",
+            "src/lib/coordi/prompts.d.mts",
+            "src/lib/coordi/prompts.d.cts",
+            "src/lib/coordi/prompts.mjs",
+            "src/lib/coordi/prompts.cjs",
+            "src/lib/coordi/prompts.mts",
+            "src/lib/coordi/prompts.cts",
+            "src/lib/coordi/prompts.json",
+            "src/lib/coordi/prompts.css",
+            "src/lib/coordi/prompts/index.js",
+            "src/lib/coordi/prompts/index.ts",
+            "src/lib/coordi/prompts/index.tsx",
+            "src/lib/coordi/prompts/index.jsx",
+            "src/lib/coordi/prompts/index.d.ts",
+            "src/lib/coordi/types",
+            "src/lib/coordi/types.js",
+            "src/lib/coordi/types.jsx",
+            "src/lib/coordi/types.ts",
+            "src/lib/coordi/types.tsx",
+            "src/lib/coordi/types.d.ts",
+            "src/lib/coordi/types.d.mts",
+            "src/lib/coordi/types.d.cts",
+            "src/lib/coordi/types.mjs",
+            "src/lib/coordi/types.cjs",
+            "src/lib/coordi/types.mts",
+            "src/lib/coordi/types.cts",
+            "src/lib/coordi/types.json",
+            "src/lib/coordi/types.css",
+            "src/lib/coordi/types/index.js",
+            "src/lib/coordi/types/index.ts",
+            "src/lib/coordi/types/index.tsx",
+            "src/lib/coordi/types/index.jsx",
+            "src/lib/coordi/types/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/notices.test.ts": {
+          "oid": "bad30ce4e62c949d01c7ece3890255bcc31c0034",
+          "references": [
+            "src/lib/notices",
+            "src/lib/notices.js",
+            "src/lib/notices.jsx",
+            "src/lib/notices.ts",
+            "src/lib/notices.tsx",
+            "src/lib/notices.d.ts",
+            "src/lib/notices.d.mts",
+            "src/lib/notices.d.cts",
+            "src/lib/notices.mjs",
+            "src/lib/notices.cjs",
+            "src/lib/notices.mts",
+            "src/lib/notices.cts",
+            "src/lib/notices.json",
+            "src/lib/notices.css",
+            "src/lib/notices/index.js",
+            "src/lib/notices/index.ts",
+            "src/lib/notices/index.tsx",
+            "src/lib/notices/index.jsx",
+            "src/lib/notices/index.d.ts",
+            "src/lib/usage",
+            "src/lib/usage.js",
+            "src/lib/usage.jsx",
+            "src/lib/usage.ts",
+            "src/lib/usage.tsx",
+            "src/lib/usage.d.ts",
+            "src/lib/usage.d.mts",
+            "src/lib/usage.d.cts",
+            "src/lib/usage.mjs",
+            "src/lib/usage.cjs",
+            "src/lib/usage.mts",
+            "src/lib/usage.cts",
+            "src/lib/usage.json",
+            "src/lib/usage.css",
+            "src/lib/usage/index.js",
+            "src/lib/usage/index.ts",
+            "src/lib/usage/index.tsx",
+            "src/lib/usage/index.jsx",
+            "src/lib/usage/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/ai/image.test.ts": {
+          "oid": "3082b83f4df737960c109ede1106d64677ef2be4",
+          "references": [
+            "src/lib/ai/image",
+            "src/lib/ai/image.js",
+            "src/lib/ai/image.jsx",
+            "src/lib/ai/image.ts",
+            "src/lib/ai/image.tsx",
+            "src/lib/ai/image.d.ts",
+            "src/lib/ai/image.d.mts",
+            "src/lib/ai/image.d.cts",
+            "src/lib/ai/image.mjs",
+            "src/lib/ai/image.cjs",
+            "src/lib/ai/image.mts",
+            "src/lib/ai/image.cts",
+            "src/lib/ai/image.json",
+            "src/lib/ai/image.css",
+            "src/lib/ai/image/index.js",
+            "src/lib/ai/image/index.ts",
+            "src/lib/ai/image/index.tsx",
+            "src/lib/ai/image/index.jsx",
+            "src/lib/ai/image/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/auth/session.ts": {
+          "oid": "78c7a943d412ec0bfbacf2dbe56d4d2a3cb11d60",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "eslint.config.mjs": {
+          "oid": "05e726d1b4201bc8c7716d2b058279676582e8c0",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "package-lock.json": {
+          "oid": "8969ea4bca2d259b3a79ec7cee8a973b56ead15d",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/app/profile/page.tsx": {
+          "oid": "ba9a5ea76ad701664d19e8361756272f22b488b0",
+          "references": [
+            "src/app/profile/ProfileEditor",
+            "src/app/profile/ProfileEditor.js",
+            "src/app/profile/ProfileEditor.jsx",
+            "src/app/profile/ProfileEditor.ts",
+            "src/app/profile/ProfileEditor.tsx",
+            "src/app/profile/ProfileEditor.d.ts",
+            "src/app/profile/ProfileEditor.d.mts",
+            "src/app/profile/ProfileEditor.d.cts",
+            "src/app/profile/ProfileEditor.mjs",
+            "src/app/profile/ProfileEditor.cjs",
+            "src/app/profile/ProfileEditor.mts",
+            "src/app/profile/ProfileEditor.cts",
+            "src/app/profile/ProfileEditor.json",
+            "src/app/profile/ProfileEditor.css",
+            "src/app/profile/ProfileEditor/index.js",
+            "src/app/profile/ProfileEditor/index.ts",
+            "src/app/profile/ProfileEditor/index.tsx",
+            "src/app/profile/ProfileEditor/index.jsx",
+            "src/app/profile/ProfileEditor/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        ".claude/launch.json": {
+          "oid": "15788ac094cb76135847368c68bff92cc581dc08",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "vitest.config.ts": {
+          "oid": "01f933cb08604130de638825bda3bd17b3534df3",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/wardrobe/resize.test.ts": {
+          "oid": "37a64b0b5094fc2bcc27859ce20d55b0d81c3719",
+          "references": [
+            "src/lib/wardrobe/resize",
+            "src/lib/wardrobe/resize.js",
+            "src/lib/wardrobe/resize.jsx",
+            "src/lib/wardrobe/resize.ts",
+            "src/lib/wardrobe/resize.tsx",
+            "src/lib/wardrobe/resize.d.ts",
+            "src/lib/wardrobe/resize.d.mts",
+            "src/lib/wardrobe/resize.d.cts",
+            "src/lib/wardrobe/resize.mjs",
+            "src/lib/wardrobe/resize.cjs",
+            "src/lib/wardrobe/resize.mts",
+            "src/lib/wardrobe/resize.cts",
+            "src/lib/wardrobe/resize.json",
+            "src/lib/wardrobe/resize.css",
+            "src/lib/wardrobe/resize/index.js",
+            "src/lib/wardrobe/resize/index.ts",
+            "src/lib/wardrobe/resize/index.tsx",
+            "src/lib/wardrobe/resize/index.jsx",
+            "src/lib/wardrobe/resize/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/app/global-error.tsx": {
+          "oid": "387eaa1b4474e5f10d4b1b0b3dde9598803557ad",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "vitest.setup.ts": {
+          "oid": "f141fb01109190632e4dc4d8df7fd839745a23bf",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/components/CardIllustrations.tsx": {
+          "oid": "3af58c0f1955076c6b1f2745f0ed53c37cffcc3b",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/body/limits.ts": {
+          "oid": "6ef7a7e2342ef53da2b716979861949e1ac7e0e6",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/body/validate.test.ts": {
+          "oid": "329292eee52b27e2e861668f5c2a5d00d497769f",
+          "references": [
+            "src/lib/body/validate",
+            "src/lib/body/validate.js",
+            "src/lib/body/validate.jsx",
+            "src/lib/body/validate.ts",
+            "src/lib/body/validate.tsx",
+            "src/lib/body/validate.d.ts",
+            "src/lib/body/validate.d.mts",
+            "src/lib/body/validate.d.cts",
+            "src/lib/body/validate.mjs",
+            "src/lib/body/validate.cjs",
+            "src/lib/body/validate.mts",
+            "src/lib/body/validate.cts",
+            "src/lib/body/validate.json",
+            "src/lib/body/validate.css",
+            "src/lib/body/validate/index.js",
+            "src/lib/body/validate/index.ts",
+            "src/lib/body/validate/index.tsx",
+            "src/lib/body/validate/index.jsx",
+            "src/lib/body/validate/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/app/wardrobe/page.tsx": {
+          "oid": "1b492c669b24e46f188201dcfec7ca8b50456e25",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/components/PlaceholderPage.tsx": {
+          "oid": "cedea241dfc2dc43a008289ca7c2e0ead0388b6c",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/wardrobe/scan.ts": {
+          "oid": "c4eeb30d81cb290d6e5c7508e7388da31ec6cebe",
+          "references": [
+            "src/lib/wardrobe/upload",
+            "src/lib/wardrobe/upload.js",
+            "src/lib/wardrobe/upload.jsx",
+            "src/lib/wardrobe/upload.ts",
+            "src/lib/wardrobe/upload.tsx",
+            "src/lib/wardrobe/upload.d.ts",
+            "src/lib/wardrobe/upload.d.mts",
+            "src/lib/wardrobe/upload.d.cts",
+            "src/lib/wardrobe/upload.mjs",
+            "src/lib/wardrobe/upload.cjs",
+            "src/lib/wardrobe/upload.mts",
+            "src/lib/wardrobe/upload.cts",
+            "src/lib/wardrobe/upload.json",
+            "src/lib/wardrobe/upload.css",
+            "src/lib/wardrobe/upload/index.js",
+            "src/lib/wardrobe/upload/index.ts",
+            "src/lib/wardrobe/upload/index.tsx",
+            "src/lib/wardrobe/upload/index.jsx",
+            "src/lib/wardrobe/upload/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/wardrobe/upload.test.ts": {
+          "oid": "7940049584742f64761262126978152f48934745",
+          "references": [
+            "src/lib/wardrobe/upload",
+            "src/lib/wardrobe/upload.js",
+            "src/lib/wardrobe/upload.jsx",
+            "src/lib/wardrobe/upload.ts",
+            "src/lib/wardrobe/upload.tsx",
+            "src/lib/wardrobe/upload.d.ts",
+            "src/lib/wardrobe/upload.d.mts",
+            "src/lib/wardrobe/upload.d.cts",
+            "src/lib/wardrobe/upload.mjs",
+            "src/lib/wardrobe/upload.cjs",
+            "src/lib/wardrobe/upload.mts",
+            "src/lib/wardrobe/upload.cts",
+            "src/lib/wardrobe/upload.json",
+            "src/lib/wardrobe/upload.css",
+            "src/lib/wardrobe/upload/index.js",
+            "src/lib/wardrobe/upload/index.ts",
+            "src/lib/wardrobe/upload/index.tsx",
+            "src/lib/wardrobe/upload/index.jsx",
+            "src/lib/wardrobe/upload/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "tsconfig.json": {
+          "oid": "cf9c65d3e0676a0169374d827f7abb97497789ef",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/app/api/coordinate/route.ts": {
+          "oid": "860b6c3786f5fa772faa39644a467b880a0982a2",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/supabase/server.test.ts": {
+          "oid": "3ae3c19ab2ef50f9d891802e6ab26cf980d2a4cc",
+          "references": [
+            "src/lib/supabase/server",
+            "src/lib/supabase/server.js",
+            "src/lib/supabase/server.jsx",
+            "src/lib/supabase/server.ts",
+            "src/lib/supabase/server.tsx",
+            "src/lib/supabase/server.d.ts",
+            "src/lib/supabase/server.d.mts",
+            "src/lib/supabase/server.d.cts",
+            "src/lib/supabase/server.mjs",
+            "src/lib/supabase/server.cjs",
+            "src/lib/supabase/server.mts",
+            "src/lib/supabase/server.cts",
+            "src/lib/supabase/server.json",
+            "src/lib/supabase/server.css",
+            "src/lib/supabase/server/index.js",
+            "src/lib/supabase/server/index.ts",
+            "src/lib/supabase/server/index.tsx",
+            "src/lib/supabase/server/index.jsx",
+            "src/lib/supabase/server/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/components/coordi/CoordiStudio.tsx": {
+          "oid": "ebc25c14adcea05b33efcd7c71cb10c18cc5df34",
+          "references": [
+            "src/components/coordi/KakaoPlaceMap",
+            "src/components/coordi/KakaoPlaceMap.js",
+            "src/components/coordi/KakaoPlaceMap.jsx",
+            "src/components/coordi/KakaoPlaceMap.ts",
+            "src/components/coordi/KakaoPlaceMap.tsx",
+            "src/components/coordi/KakaoPlaceMap.d.ts",
+            "src/components/coordi/KakaoPlaceMap.d.mts",
+            "src/components/coordi/KakaoPlaceMap.d.cts",
+            "src/components/coordi/KakaoPlaceMap.mjs",
+            "src/components/coordi/KakaoPlaceMap.cjs",
+            "src/components/coordi/KakaoPlaceMap.mts",
+            "src/components/coordi/KakaoPlaceMap.cts",
+            "src/components/coordi/KakaoPlaceMap.json",
+            "src/components/coordi/KakaoPlaceMap.css",
+            "src/components/coordi/KakaoPlaceMap/index.js",
+            "src/components/coordi/KakaoPlaceMap/index.ts",
+            "src/components/coordi/KakaoPlaceMap/index.tsx",
+            "src/components/coordi/KakaoPlaceMap/index.jsx",
+            "src/components/coordi/KakaoPlaceMap/index.d.ts",
+            "src/components/coordi/CoordiResult",
+            "src/components/coordi/CoordiResult.js",
+            "src/components/coordi/CoordiResult.jsx",
+            "src/components/coordi/CoordiResult.ts",
+            "src/components/coordi/CoordiResult.tsx",
+            "src/components/coordi/CoordiResult.d.ts",
+            "src/components/coordi/CoordiResult.d.mts",
+            "src/components/coordi/CoordiResult.d.cts",
+            "src/components/coordi/CoordiResult.mjs",
+            "src/components/coordi/CoordiResult.cjs",
+            "src/components/coordi/CoordiResult.mts",
+            "src/components/coordi/CoordiResult.cts",
+            "src/components/coordi/CoordiResult.json",
+            "src/components/coordi/CoordiResult.css",
+            "src/components/coordi/CoordiResult/index.js",
+            "src/components/coordi/CoordiResult/index.ts",
+            "src/components/coordi/CoordiResult/index.tsx",
+            "src/components/coordi/CoordiResult/index.jsx",
+            "src/components/coordi/CoordiResult/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/ai/errors.ts": {
+          "oid": "6a68140d536518b1ce9be5a005ed4fedcf8a37d4",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/ai/text.test.ts": {
+          "oid": "be6d8746c604cabed7eb7e25be68c9e6d85fc589",
+          "references": [
+            "src/lib/ai/text",
+            "src/lib/ai/text.js",
+            "src/lib/ai/text.jsx",
+            "src/lib/ai/text.ts",
+            "src/lib/ai/text.tsx",
+            "src/lib/ai/text.d.ts",
+            "src/lib/ai/text.d.mts",
+            "src/lib/ai/text.d.cts",
+            "src/lib/ai/text.mjs",
+            "src/lib/ai/text.cjs",
+            "src/lib/ai/text.mts",
+            "src/lib/ai/text.cts",
+            "src/lib/ai/text.json",
+            "src/lib/ai/text.css",
+            "src/lib/ai/text/index.js",
+            "src/lib/ai/text/index.ts",
+            "src/lib/ai/text/index.tsx",
+            "src/lib/ai/text/index.jsx",
+            "src/lib/ai/text/index.d.ts",
+            "src/lib/ai/vision",
+            "src/lib/ai/vision.js",
+            "src/lib/ai/vision.jsx",
+            "src/lib/ai/vision.ts",
+            "src/lib/ai/vision.tsx",
+            "src/lib/ai/vision.d.ts",
+            "src/lib/ai/vision.d.mts",
+            "src/lib/ai/vision.d.cts",
+            "src/lib/ai/vision.mjs",
+            "src/lib/ai/vision.cjs",
+            "src/lib/ai/vision.mts",
+            "src/lib/ai/vision.cts",
+            "src/lib/ai/vision.json",
+            "src/lib/ai/vision.css",
+            "src/lib/ai/vision/index.js",
+            "src/lib/ai/vision/index.ts",
+            "src/lib/ai/vision/index.tsx",
+            "src/lib/ai/vision/index.jsx",
+            "src/lib/ai/vision/index.d.ts",
+            "src/lib/ai/errors",
+            "src/lib/ai/errors.js",
+            "src/lib/ai/errors.jsx",
+            "src/lib/ai/errors.ts",
+            "src/lib/ai/errors.tsx",
+            "src/lib/ai/errors.d.ts",
+            "src/lib/ai/errors.d.mts",
+            "src/lib/ai/errors.d.cts",
+            "src/lib/ai/errors.mjs",
+            "src/lib/ai/errors.cjs",
+            "src/lib/ai/errors.mts",
+            "src/lib/ai/errors.cts",
+            "src/lib/ai/errors.json",
+            "src/lib/ai/errors.css",
+            "src/lib/ai/errors/index.js",
+            "src/lib/ai/errors/index.ts",
+            "src/lib/ai/errors/index.tsx",
+            "src/lib/ai/errors/index.jsx",
+            "src/lib/ai/errors/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/wardrobe/items.ts": {
+          "oid": "3a13b4f77d5439cb39186e27f6f036901acf3981",
+          "references": [
+            "src/lib/wardrobe/upload",
+            "src/lib/wardrobe/upload.js",
+            "src/lib/wardrobe/upload.jsx",
+            "src/lib/wardrobe/upload.ts",
+            "src/lib/wardrobe/upload.tsx",
+            "src/lib/wardrobe/upload.d.ts",
+            "src/lib/wardrobe/upload.d.mts",
+            "src/lib/wardrobe/upload.d.cts",
+            "src/lib/wardrobe/upload.mjs",
+            "src/lib/wardrobe/upload.cjs",
+            "src/lib/wardrobe/upload.mts",
+            "src/lib/wardrobe/upload.cts",
+            "src/lib/wardrobe/upload.json",
+            "src/lib/wardrobe/upload.css",
+            "src/lib/wardrobe/upload/index.js",
+            "src/lib/wardrobe/upload/index.ts",
+            "src/lib/wardrobe/upload/index.tsx",
+            "src/lib/wardrobe/upload/index.jsx",
+            "src/lib/wardrobe/upload/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/app/api/wardrobe/route.ts": {
+          "oid": "4ad64e80e4a47e8c20490e27f4df48c2751188ef",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/components/wardrobe/WardrobeStudio.tsx": {
+          "oid": "32622ed259a76cfd999c27bb7527e0c53e89bad0",
+          "references": [],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/components/body/BodyInfoForm.tsx": {
+          "oid": "5faa7cea0d7c53dffd8176f05f6c2ca1874905da",
+          "references": [
+            "src/components/body/BodyFigure",
+            "src/components/body/BodyFigure.js",
+            "src/components/body/BodyFigure.jsx",
+            "src/components/body/BodyFigure.ts",
+            "src/components/body/BodyFigure.tsx",
+            "src/components/body/BodyFigure.d.ts",
+            "src/components/body/BodyFigure.d.mts",
+            "src/components/body/BodyFigure.d.cts",
+            "src/components/body/BodyFigure.mjs",
+            "src/components/body/BodyFigure.cjs",
+            "src/components/body/BodyFigure.mts",
+            "src/components/body/BodyFigure.cts",
+            "src/components/body/BodyFigure.json",
+            "src/components/body/BodyFigure.css",
+            "src/components/body/BodyFigure/index.js",
+            "src/components/body/BodyFigure/index.ts",
+            "src/components/body/BodyFigure/index.tsx",
+            "src/components/body/BodyFigure/index.jsx",
+            "src/components/body/BodyFigure/index.d.ts",
+            "src/components/body/BodyInfoForm.css",
+            "src/components/body/BodyInfoForm.css.js",
+            "src/components/body/BodyInfoForm.css.jsx",
+            "src/components/body/BodyInfoForm.css.ts",
+            "src/components/body/BodyInfoForm.css.tsx",
+            "src/components/body/BodyInfoForm.css.d.ts",
+            "src/components/body/BodyInfoForm.css.d.mts",
+            "src/components/body/BodyInfoForm.css.d.cts",
+            "src/components/body/BodyInfoForm.css.mjs",
+            "src/components/body/BodyInfoForm.css.cjs",
+            "src/components/body/BodyInfoForm.css.mts",
+            "src/components/body/BodyInfoForm.css.cts",
+            "src/components/body/BodyInfoForm.css.json",
+            "src/components/body/BodyInfoForm.css.css",
+            "src/components/body/BodyInfoForm.css/index.js",
+            "src/components/body/BodyInfoForm.css/index.ts",
+            "src/components/body/BodyInfoForm.css/index.tsx",
+            "src/components/body/BodyInfoForm.css/index.jsx",
+            "src/components/body/BodyInfoForm.css/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/coordi/prompts.ts": {
+          "oid": "3e2cfc7a154fce51a2d91316cb2beab1d4beabd7",
+          "references": [
+            "src/lib/coordi/types",
+            "src/lib/coordi/types.js",
+            "src/lib/coordi/types.jsx",
+            "src/lib/coordi/types.ts",
+            "src/lib/coordi/types.tsx",
+            "src/lib/coordi/types.d.ts",
+            "src/lib/coordi/types.d.mts",
+            "src/lib/coordi/types.d.cts",
+            "src/lib/coordi/types.mjs",
+            "src/lib/coordi/types.cjs",
+            "src/lib/coordi/types.mts",
+            "src/lib/coordi/types.cts",
+            "src/lib/coordi/types.json",
+            "src/lib/coordi/types.css",
+            "src/lib/coordi/types/index.js",
+            "src/lib/coordi/types/index.ts",
+            "src/lib/coordi/types/index.tsx",
+            "src/lib/coordi/types/index.jsx",
+            "src/lib/coordi/types/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        },
+        "src/lib/coordi/history.ts": {
+          "oid": "0c826600be40c571a94f25b01bb74f902622217f",
+          "references": [
+            "src/lib/coordi/types",
+            "src/lib/coordi/types.js",
+            "src/lib/coordi/types.jsx",
+            "src/lib/coordi/types.ts",
+            "src/lib/coordi/types.tsx",
+            "src/lib/coordi/types.d.ts",
+            "src/lib/coordi/types.d.mts",
+            "src/lib/coordi/types.d.cts",
+            "src/lib/coordi/types.mjs",
+            "src/lib/coordi/types.cjs",
+            "src/lib/coordi/types.mts",
+            "src/lib/coordi/types.cts",
+            "src/lib/coordi/types.json",
+            "src/lib/coordi/types.css",
+            "src/lib/coordi/types/index.js",
+            "src/lib/coordi/types/index.ts",
+            "src/lib/coordi/types/index.tsx",
+            "src/lib/coordi/types/index.jsx",
+            "src/lib/coordi/types/index.d.ts"
+          ],
+          "findings": [],
+          "checked_at": "2026-12-13T21:19:24+09:00"
+        }
+      },
       "file_blobs": {
+        ".claude/launch.json": {
+          "oid": "15788ac094cb76135847368c68bff92cc581dc08",
+          "size": 207
+        },
+        ".env.example": {
+          "oid": "7353728d00a0212807db943fe04ff0911e6e4b69",
+          "size": 428
+        },
+        ".gitignore": {
+          "oid": "0e99d44f95da3d7d83a39f144ee45b062425e68a",
+          "size": 507
+        },
+        "AGENTS.md": {
+          "oid": "419975016cc3db40614cb149e6b64bc518736a4f",
+          "size": 1028
+        },
         "README.md": {
-          "oid": "7b3cbdb0fb1ae3db1fbfd89475a623d18c234475",
-          "size": 10
+          "oid": "5fbf695788638487f02ca86abfbc058285e9242a",
+          "size": 4661
+        },
+        "docs/superpowers/plans/2026-12-13-mystyle-integration.md": {
+          "oid": "28094385a09a2bfad3a6e426bb621c1fae71b423",
+          "size": 20210
+        },
+        "docs/superpowers/specs/2026-12-13-mystyle-integration-design.md": {
+          "oid": "a6bf08d0cce6604704a840ae3fcbee97559889f0",
+          "size": 9559
+        },
+        "eslint.config.mjs": {
+          "oid": "05e726d1b4201bc8c7716d2b058279676582e8c0",
+          "size": 465
+        },
+        "next.config.ts": {
+          "oid": "a0cf0c7313a86b713eb9d9bcac6539bc5d0bd1a9",
+          "size": 318
+        },
+        "package-lock.json": {
+          "oid": "8969ea4bca2d259b3a79ec7cee8a973b56ead15d",
+          "size": 306384
+        },
+        "package.json": {
+          "oid": "afdbb2580c3c0171ff8e90da8e16a26076ca4bcc",
+          "size": 914
+        },
+        "scripts/ai-smoke.ts": {
+          "oid": "1f862c2ba4b51c436a8ab815c333aa86d99dd27e",
+          "size": 1261
+        },
+        "scripts/server-only-stub.cjs": {
+          "oid": "f491dc60cd905a5ac73179a06c2d7406d663c0ef",
+          "size": 209
+        },
+        "src/app/api/coordinate/route.test.ts": {
+          "oid": "47189f449ab244500d8a008aa684e3f974afe80b",
+          "size": 3855
+        },
+        "src/app/api/coordinate/route.ts": {
+          "oid": "860b6c3786f5fa772faa39644a467b880a0982a2",
+          "size": 2866
+        },
+        "src/app/api/scan/route.test.ts": {
+          "oid": "430c835b031e527863c7900a85ee2a3871d3f3fa",
+          "size": 4071
+        },
+        "src/app/api/scan/route.ts": {
+          "oid": "14052587716a2c5c91e6a4b0ea21956e9575f4d2",
+          "size": 2526
+        },
+        "src/app/api/wardrobe/route.test.ts": {
+          "oid": "9f237a932ad958c58dbbed9d889652adcafc1dab",
+          "size": 5833
+        },
+        "src/app/api/wardrobe/route.ts": {
+          "oid": "4ad64e80e4a47e8c20490e27f4df48c2751188ef",
+          "size": 3823
+        },
+        "src/app/auth/AuthForm.tsx": {
+          "oid": "5c39a58c363544783d2e49c1d75a69382e0564ac",
+          "size": 3449
+        },
+        "src/app/auth/actions.ts": {
+          "oid": "56a949035c6e59b9746eabb8aa803442748a1eb7",
+          "size": 2748
+        },
+        "src/app/auth/page.tsx": {
+          "oid": "47accb3cff257b3f57e5709b71ecb4ca4fb26f1e",
+          "size": 532
+        },
+        "src/app/coordi/page.tsx": {
+          "oid": "7f8535a176488580dd7598a9b2edc7568c56bb37",
+          "size": 827
+        },
+        "src/app/error.tsx": {
+          "oid": "c4ca41f2fc559f25ace0b0c9388bb60a05697cd4",
+          "size": 1204
+        },
+        "src/app/favicon.ico": {
+          "oid": "af98450595e8b8efd9e505cddc5ed705b665a4d8",
+          "size": 15086
+        },
+        "src/app/global-error.tsx": {
+          "oid": "387eaa1b4474e5f10d4b1b0b3dde9598803557ad",
+          "size": 1202
+        },
+        "src/app/globals.css": {
+          "oid": "90494fba1d75e4e9e03123f1a9801511f0fcd682",
+          "size": 344
+        },
+        "src/app/history/HistoryList.tsx": {
+          "oid": "f90ad45681c809072d3377bc6a14e9fbf1c940f2",
+          "size": 5431
+        },
+        "src/app/history/actions.ts": {
+          "oid": "6a25faa62fbc1c3d58b3138c9e591fda9090d1a3",
+          "size": 888
+        },
+        "src/app/history/page.tsx": {
+          "oid": "fc2ea7f79fd0cc656f1558500349bfef79c76e38",
+          "size": 894
+        },
+        "src/app/layout.tsx": {
+          "oid": "34013348a1f369ce6c8faadc2c1aa78cda3dbba8",
+          "size": 1160
+        },
+        "src/app/page.tsx": {
+          "oid": "65a4cbe6c72fc98bcc79f4bc28e5726e3c841f83",
+          "size": 463
+        },
+        "src/app/preference/page.tsx": {
+          "oid": "565b09fe841eadbc6467d2ecb76d4919e6bda884",
+          "size": 174
+        },
+        "src/app/profile/ProfileEditor.tsx": {
+          "oid": "9bec917a75ed1d1f4461dc4d9a07ab0733b3f618",
+          "size": 1486
+        },
+        "src/app/profile/actions.ts": {
+          "oid": "5ce9ada68adc2f6aaed02cceee237c66f9a67be2",
+          "size": 567
+        },
+        "src/app/profile/page.tsx": {
+          "oid": "ba9a5ea76ad701664d19e8361756272f22b488b0",
+          "size": 606
+        },
+        "src/app/wardrobe/page.tsx": {
+          "oid": "1b492c669b24e46f188201dcfec7ca8b50456e25",
+          "size": 623
+        },
+        "src/components/CardIllustrations.tsx": {
+          "oid": "3af58c0f1955076c6b1f2745f0ed53c37cffcc3b",
+          "size": 8560
+        },
+        "src/components/HomeCards.tsx": {
+          "oid": "f61112fb4b6fbbcab5a8606116392d3428503c6a",
+          "size": 3986
+        },
+        "src/components/Navbar.tsx": {
+          "oid": "d9465de0b75fbb81e93cf4e826ffb6e3f70a632e",
+          "size": 8464
+        },
+        "src/components/NavbarSlot.tsx": {
+          "oid": "521e527848269bb50562cc6feb61843ac7a2651a",
+          "size": 378
+        },
+        "src/components/PlaceholderPage.tsx": {
+          "oid": "cedea241dfc2dc43a008289ca7c2e0ead0388b6c",
+          "size": 902
+        },
+        "src/components/body/BodyFigure.css": {
+          "oid": "c9c806d893fa6480e25acca482c31f8398b61e01",
+          "size": 1477
+        },
+        "src/components/body/BodyFigure.tsx": {
+          "oid": "15c18fd5d8ce24e4c22d944e3a49569416916034",
+          "size": 19345
+        },
+        "src/components/body/BodyInfoForm.css": {
+          "oid": "99c322508701d477b6e7f484b6dd2ea98b46bb7a",
+          "size": 5503
+        },
+        "src/components/body/BodyInfoForm.tsx": {
+          "oid": "5faa7cea0d7c53dffd8176f05f6c2ca1874905da",
+          "size": 12221
+        },
+        "src/components/common/KnownLimits.tsx": {
+          "oid": "e389aa86f17aea91c9f9d4899076d6eeaaa739a1",
+          "size": 1118
+        },
+        "src/components/coordi/CoordiResult.tsx": {
+          "oid": "68451f21649ed7c010ae02fb35a92f31a2b3bd8f",
+          "size": 8444
+        },
+        "src/components/coordi/CoordiStudio.tsx": {
+          "oid": "ebc25c14adcea05b33efcd7c71cb10c18cc5df34",
+          "size": 14667
+        },
+        "src/components/coordi/KakaoPlaceMap.tsx": {
+          "oid": "233ff4180bdda6c029559d23bd747e4a91d69db0",
+          "size": 13564
+        },
+        "src/components/wardrobe/WardrobeStudio.tsx": {
+          "oid": "32622ed259a76cfd999c27bb7527e0c53e89bad0",
+          "size": 17758
+        },
+        "src/lib/ai/errors.ts": {
+          "oid": "6a68140d536518b1ce9be5a005ed4fedcf8a37d4",
+          "size": 255
+        },
+        "src/lib/ai/gemini.ts": {
+          "oid": "2793e5530481f017d45f23b300a0b34c77972a42",
+          "size": 1173
+        },
+        "src/lib/ai/image.test.ts": {
+          "oid": "3082b83f4df737960c109ede1106d64677ef2be4",
+          "size": 2858
+        },
+        "src/lib/ai/image.ts": {
+          "oid": "b9e746c3c5b82bd9a9d72e13bb4b5ba304e9ee15",
+          "size": 2955
+        },
+        "src/lib/ai/text.test.ts": {
+          "oid": "be6d8746c604cabed7eb7e25be68c9e6d85fc589",
+          "size": 2637
+        },
+        "src/lib/ai/text.ts": {
+          "oid": "10fd742645e6e6c263811863c2235f30af52981d",
+          "size": 346
+        },
+        "src/lib/ai/vision.ts": {
+          "oid": "3c927f2d601bdb740a7537cced525e1c8b741436",
+          "size": 506
+        },
+        "src/lib/auth/redirect.test.ts": {
+          "oid": "8f721769a573c1294e427a38c4b4d37c832539f3",
+          "size": 2828
+        },
+        "src/lib/auth/redirect.ts": {
+          "oid": "f54ad08d489c31d624e95c9940a4355c823ef337",
+          "size": 1741
+        },
+        "src/lib/auth/session.ts": {
+          "oid": "78c7a943d412ec0bfbacf2dbe56d4d2a3cb11d60",
+          "size": 1363
+        },
+        "src/lib/body/estimate.test.ts": {
+          "oid": "5215db5839b0b67bf17e480420eeb5ea0e5d2f1f",
+          "size": 1231
+        },
+        "src/lib/body/estimate.ts": {
+          "oid": "40e7f0600c348c7b7cbc4774ccc8350ff64c09e9",
+          "size": 3272
+        },
+        "src/lib/body/limits.ts": {
+          "oid": "6ef7a7e2342ef53da2b716979861949e1ac7e0e6",
+          "size": 1862
+        },
+        "src/lib/body/validate.test.ts": {
+          "oid": "329292eee52b27e2e861668f5c2a5d00d497769f",
+          "size": 2062
+        },
+        "src/lib/body/validate.ts": {
+          "oid": "60f5c8a6eaaf64d6e3cf52e30e3d1b5a6f43638d",
+          "size": 1921
+        },
+        "src/lib/coordi/generate.test.ts": {
+          "oid": "b02cb08885b0c3a7f405bb5dbaf3b8f48b72e7a0",
+          "size": 5815
+        },
+        "src/lib/coordi/generate.ts": {
+          "oid": "489a1b4406165fcc1356b7c6d44e8ebdb3e09345",
+          "size": 3069
+        },
+        "src/lib/coordi/history.test.ts": {
+          "oid": "c6d91385d96b8a3cde0e5eebdcf066ddf7b18000",
+          "size": 3357
+        },
+        "src/lib/coordi/history.ts": {
+          "oid": "0c826600be40c571a94f25b01bb74f902622217f",
+          "size": 2259
+        },
+        "src/lib/coordi/prompts.ts": {
+          "oid": "3e2cfc7a154fce51a2d91316cb2beab1d4beabd7",
+          "size": 6217
+        },
+        "src/lib/coordi/types.ts": {
+          "oid": "7f5e70b842b534a215ec2951938eb8a95ca27afe",
+          "size": 1099
+        },
+        "src/lib/format/date.test.ts": {
+          "oid": "a5b9c00ea5dd221a6e694ee6f5a5f4fb5899f23f",
+          "size": 795
+        },
+        "src/lib/format/date.ts": {
+          "oid": "270d0707f7c1099aa526152c105a07b30acee39f",
+          "size": 772
+        },
+        "src/lib/latest-token.test.ts": {
+          "oid": "dd90d0b133067f1bb32d6736b23c66b279721fbc",
+          "size": 587
+        },
+        "src/lib/latest-token.ts": {
+          "oid": "bc3ef93ae1a7b840347ed11c97d85608bee75353",
+          "size": 507
+        },
+        "src/lib/notices.test.ts": {
+          "oid": "bad30ce4e62c949d01c7ece3890255bcc31c0034",
+          "size": 930
+        },
+        "src/lib/notices.ts": {
+          "oid": "01f0eefbcc11dc97c4857195f6448b99f8252514",
+          "size": 1718
+        },
+        "src/lib/profile.test.ts": {
+          "oid": "cecd3a2d543fca6a08356520b8c3dd7c58a7fb14",
+          "size": 2427
+        },
+        "src/lib/profile.ts": {
+          "oid": "0ce1225803afc5d6924385797719e369973b2be8",
+          "size": 1731
+        },
+        "src/lib/routes.test.ts": {
+          "oid": "871bad00aeec42fcf5b291d5e742afea31ec2fd9",
+          "size": 895
+        },
+        "src/lib/routes.ts": {
+          "oid": "0be83116869680dc8634851430ba4d3c9a3dbe62",
+          "size": 1399
+        },
+        "src/lib/single-flight.test.ts": {
+          "oid": "3d4080b74ac6972172e8649f63137c2236945873",
+          "size": 894
+        },
+        "src/lib/single-flight.ts": {
+          "oid": "052692803e7fb7365fb2aeea64482a6bc3bf6892",
+          "size": 619
+        },
+        "src/lib/storage.ts": {
+          "oid": "bdc8a5a9f86055dd317e7a15fcb151416edadd0d",
+          "size": 1323
+        },
+        "src/lib/supabase/client.ts": {
+          "oid": "56b7a09993ae4346d21e40a96d9b448a783ad44c",
+          "size": 305
+        },
+        "src/lib/supabase/database.types.ts": {
+          "oid": "2d78249a12c9ada269a02e8624c7d5aa4b44c277",
+          "size": 3356
+        },
+        "src/lib/supabase/env.ts": {
+          "oid": "e4557a11d58492ea06d2cfa2dfd2dd3e9fe44117",
+          "size": 308
+        },
+        "src/lib/supabase/server.test.ts": {
+          "oid": "3ae3c19ab2ef50f9d891802e6ab26cf980d2a4cc",
+          "size": 877
+        },
+        "src/lib/supabase/server.ts": {
+          "oid": "1a57f1f888b1432671a33c1a29256ebc90c1904e",
+          "size": 1155
+        },
+        "src/lib/usage.test.ts": {
+          "oid": "0b1182398a2bd1f97829824634a790f3f6e8d261",
+          "size": 993
+        },
+        "src/lib/usage.ts": {
+          "oid": "6fa18b5dee293136b0c2af443c925ec0b50a4164",
+          "size": 723
+        },
+        "src/lib/wardrobe/items.ts": {
+          "oid": "3a13b4f77d5439cb39186e27f6f036901acf3981",
+          "size": 2057
+        },
+        "src/lib/wardrobe/resize.test.ts": {
+          "oid": "37a64b0b5094fc2bcc27859ce20d55b0d81c3719",
+          "size": 968
+        },
+        "src/lib/wardrobe/resize.ts": {
+          "oid": "628516815bac3eb6483e747f5c41b3776184102a",
+          "size": 1974
+        },
+        "src/lib/wardrobe/scan.test.ts": {
+          "oid": "5d055f69bd41aca212e9beec1be59faa7ea4a0f4",
+          "size": 962
+        },
+        "src/lib/wardrobe/scan.ts": {
+          "oid": "c4eeb30d81cb290d6e5c7508e7388da31ec6cebe",
+          "size": 3747
+        },
+        "src/lib/wardrobe/upload.test.ts": {
+          "oid": "7940049584742f64761262126978152f48934745",
+          "size": 1046
+        },
+        "src/lib/wardrobe/upload.ts": {
+          "oid": "a2c4535de100b7f3c05b6f5156a7ede4f579a7e8",
+          "size": 1678
+        },
+        "src/proxy.ts": {
+          "oid": "492d06e488d1691f95598bd18f7d8d9eaae3fc8d",
+          "size": 1975
+        },
+        "src/types/kakao.d.ts": {
+          "oid": "9a2ee1b6b540d72b903693094c35386daa8cf56a",
+          "size": 2300
+        },
+        "supabase/migrations/0001_init.sql": {
+          "oid": "35abc7b6077ceecc7882f4168d30a84907826a94",
+          "size": 7435
+        },
+        "tsconfig.json": {
+          "oid": "cf9c65d3e0676a0169374d827f7abb97497789ef",
+          "size": 670
+        },
+        "vitest.config.ts": {
+          "oid": "01f933cb08604130de638825bda3bd17b3534df3",
+          "size": 277
+        },
+        "vitest.setup.ts": {
+          "oid": "f141fb01109190632e4dc4d8df7fd839745a23bf",
+          "size": 175
         }
       },
       "coverage": {
         "strategy": "incremental",
-        "analyzed_files": [],
+        "analyzed_files": [
+          ".claude/launch.json",
+          "eslint.config.mjs",
+          "next.config.ts",
+          "package-lock.json",
+          "package.json",
+          "scripts/ai-smoke.ts",
+          "scripts/server-only-stub.cjs",
+          "src/app/api/coordinate/route.test.ts",
+          "src/app/api/coordinate/route.ts",
+          "src/app/api/scan/route.test.ts",
+          "src/app/api/scan/route.ts",
+          "src/app/api/wardrobe/route.test.ts",
+          "src/app/api/wardrobe/route.ts",
+          "src/app/auth/AuthForm.tsx",
+          "src/app/auth/actions.ts",
+          "src/app/auth/page.tsx",
+          "src/app/coordi/page.tsx",
+          "src/app/error.tsx",
+          "src/app/global-error.tsx",
+          "src/app/globals.css",
+          "src/app/history/HistoryList.tsx",
+          "src/app/history/actions.ts",
+          "src/app/history/page.tsx",
+          "src/app/layout.tsx",
+          "src/app/page.tsx",
+          "src/app/preference/page.tsx",
+          "src/app/profile/ProfileEditor.tsx",
+          "src/app/profile/actions.ts",
+          "src/app/profile/page.tsx",
+          "src/app/wardrobe/page.tsx",
+          "src/components/CardIllustrations.tsx",
+          "src/components/HomeCards.tsx",
+          "src/components/Navbar.tsx",
+          "src/components/NavbarSlot.tsx",
+          "src/components/PlaceholderPage.tsx",
+          "src/components/body/BodyFigure.css",
+          "src/components/body/BodyFigure.tsx",
+          "src/components/body/BodyInfoForm.css",
+          "src/components/body/BodyInfoForm.tsx",
+          "src/components/common/KnownLimits.tsx",
+          "src/components/coordi/CoordiResult.tsx",
+          "src/components/coordi/CoordiStudio.tsx",
+          "src/components/coordi/KakaoPlaceMap.tsx",
+          "src/components/wardrobe/WardrobeStudio.tsx",
+          "src/lib/ai/errors.ts",
+          "src/lib/ai/gemini.ts",
+          "src/lib/ai/image.test.ts",
+          "src/lib/ai/image.ts",
+          "src/lib/ai/text.test.ts",
+          "src/lib/ai/text.ts",
+          "src/lib/ai/vision.ts",
+          "src/lib/auth/redirect.test.ts",
+          "src/lib/auth/redirect.ts",
+          "src/lib/auth/session.ts",
+          "src/lib/body/estimate.test.ts",
+          "src/lib/body/estimate.ts",
+          "src/lib/body/limits.ts",
+          "src/lib/body/validate.test.ts",
+          "src/lib/body/validate.ts",
+          "src/lib/coordi/generate.test.ts",
+          "src/lib/coordi/generate.ts",
+          "src/lib/coordi/history.test.ts",
+          "src/lib/coordi/history.ts",
+          "src/lib/coordi/prompts.ts",
+          "src/lib/coordi/types.ts",
+          "src/lib/format/date.test.ts",
+          "src/lib/format/date.ts",
+          "src/lib/latest-token.test.ts",
+          "src/lib/latest-token.ts",
+          "src/lib/notices.test.ts",
+          "src/lib/notices.ts",
+          "src/lib/profile.test.ts",
+          "src/lib/profile.ts",
+          "src/lib/routes.test.ts",
+          "src/lib/routes.ts",
+          "src/lib/single-flight.test.ts",
+          "src/lib/single-flight.ts",
+          "src/lib/storage.ts",
+          "src/lib/supabase/client.ts",
+          "src/lib/supabase/database.types.ts",
+          "src/lib/supabase/env.ts",
+          "src/lib/supabase/server.test.ts",
+          "src/lib/supabase/server.ts",
+          "src/lib/usage.test.ts",
+          "src/lib/usage.ts",
+          "src/lib/wardrobe/items.ts",
+          "src/lib/wardrobe/resize.test.ts",
+          "src/lib/wardrobe/resize.ts",
+          "src/lib/wardrobe/scan.test.ts",
+          "src/lib/wardrobe/scan.ts",
+          "src/lib/wardrobe/upload.test.ts",
+          "src/lib/wardrobe/upload.ts",
+          "src/proxy.ts",
+          "src/types/kakao.d.ts",
+          "tsconfig.json",
+          "vitest.config.ts",
+          "vitest.setup.ts"
+        ],
         "reused_files": [],
         "deleted_files": [],
         "renamed_files": {},
         "generated_excluded": 0,
-        "bytes_read": 0
+        "bytes_read": 560686
       },
       "unverified": [
         "팀원 코드 실행·빌드·타입 검사",
@@ -55,11 +2503,11 @@
       ]
     },
     "박경은": {
-      "sha": "beae6fea9f1eb4f75b466990fc9c6d51e3c7ff36",
-      "checked_at": "2026-12-13T21:13:52+09:00",
+      "sha": "b5a30cfd0c666d6b2a7b8e29b803f1732a96b330",
+      "checked_at": "2026-12-13T21:19:24+09:00",
       "signature": "c1fe39c25bb18036c0113d0989ef0e1def83119a1ec7ff2fa7d3ae9e759caf7e",
       "status": "static-clean",
-      "files": 313,
+      "files": 318,
       "code_files": 24,
       "checks": {
         "python_syntax": 0,
@@ -82,6 +2530,8 @@
         "README.md",
         "assets/dashboard/history-dark.svg",
         "assets/dashboard/history-light.svg",
+        "assets/dashboard/runs-dark.svg",
+        "assets/dashboard/runs-light.svg",
         "assets/dashboard/tests-dark.svg",
         "assets/dashboard/tests-light.svg",
         "docs/AI_COMPACT.md",
@@ -92,16 +2542,16 @@
         "docs/WORKING_SUMMARY.md",
         "docs/daily/2026-12-13.md",
         "docs/evidence/dashboard.json",
-        "docs/evidence/history/states/4abcaa065c1ed9875dad0c7faf87e53791c59137dc772615d85df6866b0b6c10.json",
-        "docs/evidence/history/states/5a5a007a3d9da7f662e47c2f8e161d10986ca0fc8777a17312494c0c0913221a.json",
-        "docs/evidence/history/states/990e10176c8fc836d48133318a9f21c3ab8388251b0706630a06b958dee41ac1.json",
-        "docs/evidence/history/states/eb857288cf64d2ee8b08a0c8d8927d23fd0f4aa0afc52804e130cfbe476e8fb5.json",
+        "docs/evidence/history/states/509aa5302fddae988e23d1155c360426efdf1631734dbf661665bf0d1f3f117e.json",
+        "docs/evidence/history/states/5eaf2fd7b647121de1fd64553f1b1a0d619e300b92a9de35e45bf2835416cb60.json",
+        "docs/evidence/history/states/652cc53c6f8f0ee90e55d82a2ff7311e0262605e33977d3641f0778b423cb560.json",
+        "docs/evidence/history/states/ebffcc3cc150ed9e73c39470779cdc0e07960a67a51c44aec8738e8ec66c934c.json",
         "docs/evidence/published-runs.json",
         "docs/evidence/state.json",
-        "docs/evidence/tests-20261213-182813.txt"
+        "docs/evidence/tests-20261213-211351.txt"
       ],
-      "previous_sha": "737d687b4cc8d678719c0970482d404c4e5d6530",
-      "commit": "chore(control-center): reports 2d755c960273 [skip ci]",
+      "previous_sha": "beae6fea9f1eb4f75b466990fc9c6d51e3c7ff36",
+      "commit": "chore(control-center): reports e4f6b174c8f1 [skip ci]",
       "possible_conflicts": [
         ".gitignore",
         "AGENTS.md",
@@ -112,6 +2562,8 @@
         "assets/dashboard/history-light.svg",
         "assets/dashboard/runner-dark.svg",
         "assets/dashboard/runner-light.svg",
+        "assets/dashboard/runs-dark.svg",
+        "assets/dashboard/runs-light.svg",
         "assets/dashboard/tasks-dark.svg",
         "assets/dashboard/tasks-light.svg",
         "assets/dashboard/tests-dark.svg",
@@ -189,7 +2641,7 @@
           "oid": "00ac9ed477045957e4f450e5f251cd1abef5b462",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-13T21:13:52+09:00"
+          "checked_at": "2026-12-13T21:19:24+09:00"
         },
         "scripts/advisories.json": {
           "oid": "9d7768f7e22c4fb6a5bcec0d0f389b218b86b57b",
@@ -279,7 +2731,7 @@
           "oid": "2700fd7d17b229937b0bd5a17178bfb450e701e8",
           "references": [],
           "findings": [],
-          "checked_at": "2026-12-13T21:13:52+09:00"
+          "checked_at": "2026-12-13T21:19:24+09:00"
         },
         "scripts/ci_failure.py": {
           "oid": "7680ec2cb75203fea70947d20cfe1fcf7617abfc",
@@ -314,8 +2766,8 @@
           "size": 8050
         },
         "README.md": {
-          "oid": "7b302e7d85b4a83b8b13853b508e6861368248e8",
-          "size": 12159
+          "oid": "f427ba865ef742350375bb3496e5104726ab975a",
+          "size": 12143
         },
         "assets/dashboard/branches-dark.svg": {
           "oid": "6bfb8217e50956dd2bcd683fea2ccf14e0774c76",
@@ -334,11 +2786,11 @@
           "size": 770
         },
         "assets/dashboard/history-dark.svg": {
-          "oid": "9b3291bb6c29dfbc46a1bf7f1ba023c5b5783421",
+          "oid": "321aa70acbe7cd114d3693ce7f1ac15d7089a87b",
           "size": 2754
         },
         "assets/dashboard/history-light.svg": {
-          "oid": "49385d45ed98471f4a54fb1bf1d7c7eff95c93b2",
+          "oid": "75fa8527207650fb640cb8b30e0d72d7e6525a93",
           "size": 2754
         },
         "assets/dashboard/progress-dark.svg": {
@@ -358,12 +2810,12 @@
           "size": 800
         },
         "assets/dashboard/runs-dark.svg": {
-          "oid": "ea0147c86b6928f616ea73c64232e029de00dd1e",
-          "size": 811
+          "oid": "cecc8f7da67f310be7c299bbb4469886a6d6ce00",
+          "size": 810
         },
         "assets/dashboard/runs-light.svg": {
-          "oid": "725fc4e69a845242cf3ecfe8985dc6a4dc76a82d",
-          "size": 811
+          "oid": "544002958d3f744c539f020b0b4b6ef0f652aced",
+          "size": 810
         },
         "assets/dashboard/tasks-dark.svg": {
           "oid": "17869a6805c87a0a56eb80b9ec340cc4b7e88d29",
@@ -374,15 +2826,15 @@
           "size": 770
         },
         "assets/dashboard/tests-dark.svg": {
-          "oid": "925c73c75adb8728cc94adf76d89f5c3863e0e11",
+          "oid": "d81d9aee3768e553fbc8ceaca4486f9d452c935c",
           "size": 804
         },
         "assets/dashboard/tests-light.svg": {
-          "oid": "5b08093236789d2c288e1213871968ccfcc80eb3",
+          "oid": "2ea5a1e79d56d2435d351f7cf296dc83be9bb5a1",
           "size": 804
         },
         "docs/AI_COMPACT.md": {
-          "oid": "07f86a30ff416ba3ab553ec222019f1f15dd5fcf",
+          "oid": "81b7e29b57b3f1027bdc737019986eeb886ccf16",
           "size": 1550
         },
         "docs/AUTOMATION.md": {
@@ -390,8 +2842,8 @@
           "size": 14257
         },
         "docs/BRANCH_REPORT.md": {
-          "oid": "0ebcfbb9042ff7e0a13953b061ca5b898cb65b33",
-          "size": 26524
+          "oid": "d7c85050cb549ba622618b984401cdfec5d93e26",
+          "size": 25752
         },
         "docs/CHANGELOG.md": {
           "oid": "a107a5e532098d89180f2d457b52359dd7b82e23",
@@ -406,7 +2858,7 @@
           "size": 2242
         },
         "docs/ERROR_LOG.md": {
-          "oid": "061b4da64b3cd8c7ce94927d89bdff9e53fab5a5",
+          "oid": "881368a824e28c467de73ac5f0dd3373810346b7",
           "size": 13636
         },
         "docs/FINAL_REPORT.md": {
@@ -438,11 +2890,11 @@
           "size": 18362
         },
         "docs/TEST_REPORT.md": {
-          "oid": "f75b207210d6ec711dfe14105343812a50ac580e",
+          "oid": "b2e746828d27abbebb27bc03150aaf6ad34643d5",
           "size": 831
         },
         "docs/TODO.md": {
-          "oid": "284f1cdcf1d6f5b6599a29c731fc3b239afcf4ef",
+          "oid": "bd88129ed32afb698b21aca8b3c738cae3feeaa3",
           "size": 7666
         },
         "docs/V2_REPORT.md": {
@@ -450,7 +2902,7 @@
           "size": 9884
         },
         "docs/WORKING_SUMMARY.md": {
-          "oid": "4a410313d24890034290a13f9722ca9f575090bc",
+          "oid": "30997cdb357097e851ceef99dcb508de1ba1e704",
           "size": 1202
         },
         "docs/archive/FINAL_REPORT.local-2026-12-10.md": {
@@ -486,8 +2938,8 @@
           "size": 594
         },
         "docs/daily/2026-12-13.md": {
-          "oid": "d9643de89e7bbc0170102ffa978af058fe561337",
-          "size": 517
+          "oid": "8cae27fb2c01387323b6daeb5ad549eab149921a",
+          "size": 593
         },
         "docs/evidence/README.preview.html": {
           "oid": "1ecb2538f04c607bec129d10ab1ab785383049a3",
@@ -538,7 +2990,7 @@
           "size": 190906
         },
         "docs/evidence/dashboard.json": {
-          "oid": "5d9328c50972bf2337c4dcf52edc260cabfec7d6",
+          "oid": "0bc4befde699257270c7833f514428afd74ba184",
           "size": 470
         },
         "docs/evidence/file-manifest.json": {
@@ -773,6 +3225,10 @@
           "oid": "d8982198e6ec00a455473f1e69f4be69dd206fb1",
           "size": 263525
         },
+        "docs/evidence/history/states/509aa5302fddae988e23d1155c360426efdf1631734dbf661665bf0d1f3f117e.json": {
+          "oid": "981eb31c03cc5ba53955b9409278a2030bec900d",
+          "size": 439556
+        },
         "docs/evidence/history/states/50fbb3c07cd390e91fdc4b943b461420d59d81fbcb754a833088b68f279b1803.json": {
           "oid": "1353b230b3f863023f0c6215a5bb59074356dd1c",
           "size": 404289
@@ -797,6 +3253,10 @@
           "oid": "2c9add2262920264cb81b9f8c28cf16e362ae33c",
           "size": 436717
         },
+        "docs/evidence/history/states/5eaf2fd7b647121de1fd64553f1b1a0d619e300b92a9de35e45bf2835416cb60.json": {
+          "oid": "4afa3ac0e3a763fc1396a3788e8939bfc27f7a20",
+          "size": 436858
+        },
         "docs/evidence/history/states/611b9293e894335e1119d42037acf0e574def6ad318a36615e425f7d1bb5666b.json": {
           "oid": "491e0f8de100944b73a00ce16fb684e6be33657c",
           "size": 404148
@@ -812,6 +3272,10 @@
         "docs/evidence/history/states/6518343570768b382ddaa41cf84355e4ad8ad26981d16163c0f886f19c2e38c7.json": {
           "oid": "b26c04f11938cbfd8f5a4d117ac01500fd4f970e",
           "size": 359504
+        },
+        "docs/evidence/history/states/652cc53c6f8f0ee90e55d82a2ff7311e0262605e33977d3641f0778b423cb560.json": {
+          "oid": "4325b5451f93fb97cb16d644f25f7bba24a9a3f8",
+          "size": 436858
         },
         "docs/evidence/history/states/65ac8e4909bf3d857f367ece193b65c01cfca49889b35cea2c77e0be5bab1f76.json": {
           "oid": "f4667cfda2d2cc46cd0cbd843a62eb6ffbed96db",
@@ -1125,6 +3589,10 @@
           "oid": "c9b037c6676f3a75689d361a10934c2567cd90f2",
           "size": 436717
         },
+        "docs/evidence/history/states/ebffcc3cc150ed9e73c39470779cdc0e07960a67a51c44aec8738e8ec66c934c.json": {
+          "oid": "1ca32f37e9f5367fc40040c9775d24c0e9c53d1c",
+          "size": 439556
+        },
         "docs/evidence/history/states/ecdfefdf4cbbcc2d4b5dc9da5d0107f4e2d06c39228ea00a8c046eaa68570f57.json": {
           "oid": "602f856fdad34ae99353f40c6669f208624df4a6",
           "size": 190304
@@ -1194,8 +3662,8 @@
           "size": 943
         },
         "docs/evidence/published-runs.json": {
-          "oid": "7bba7be7d842775cba8c573de8fbb3c1df9c256f",
-          "size": 1954
+          "oid": "7990a9993003165d1eeeb1645142cba037144c93",
+          "size": 2169
         },
         "docs/evidence/remote-before.json": {
           "oid": "28a6f76485055b3a35b8ccb59c20cd639eaa64d5",
@@ -1210,8 +3678,8 @@
           "size": 499
         },
         "docs/evidence/state.json": {
-          "oid": "9f6cc7b03ae95618f7eeec8a66c0caee29ba7e8c",
-          "size": 436717
+          "oid": "02ffc807bc12fd1d12d8c250ee7f7fac3aed4bb6",
+          "size": 439556
         },
         "docs/evidence/tasks.json": {
           "oid": "5e1f29d9ebe5d0c26a97395c30a964ae6add57a2",
@@ -1376,6 +3844,10 @@
         "docs/evidence/tests-20261213-182813.txt": {
           "oid": "989956624f3a4eeea01ff4a1b735c6b8b62957f7",
           "size": 17070
+        },
+        "docs/evidence/tests-20261213-211351.txt": {
+          "oid": "475a529332d4c08f9f8f92c5d39bf4ea36c99312",
+          "size": 17071
         },
         "docs/evidence/v2-actionlint.json": {
           "oid": "f8ce8df73a2bc42d5ae2758f94abd6b9dcc979fb",
@@ -1578,7 +4050,7 @@
         ],
         "deleted_files": [],
         "renamed_files": {},
-        "generated_excluded": 249,
+        "generated_excluded": 254,
         "bytes_read": 943
       },
       "unverified": [
@@ -3943,6 +6415,8 @@
         "assets/dashboard/history-light.svg",
         "assets/dashboard/runner-dark.svg",
         "assets/dashboard/runner-light.svg",
+        "assets/dashboard/runs-dark.svg",
+        "assets/dashboard/runs-light.svg",
         "assets/dashboard/tasks-dark.svg",
         "assets/dashboard/tasks-light.svg",
         "assets/dashboard/tests-dark.svg",
@@ -10349,6 +12823,177 @@
       "force_full_rescan": false,
       "persistent_cache_used": true,
       "finished_at": "2026-12-13T21:13:52+09:00"
+    },
+    {
+      "started_at": "2026-12-13T21:19:24+09:00",
+      "mode": "static-only-v2",
+      "source": "real-remote",
+      "checked": [
+        "main",
+        "박경은"
+      ],
+      "cached": [
+        "박윤우",
+        "백수민",
+        "변지현",
+        "신선혜",
+        "안지민",
+        "이가흔",
+        "장경준선배",
+        "조예지"
+      ],
+      "status": "success",
+      "file_coverage": {
+        "main": {
+          "strategy": "incremental",
+          "analyzed_files": [
+            ".claude/launch.json",
+            "eslint.config.mjs",
+            "next.config.ts",
+            "package-lock.json",
+            "package.json",
+            "scripts/ai-smoke.ts",
+            "scripts/server-only-stub.cjs",
+            "src/app/api/coordinate/route.test.ts",
+            "src/app/api/coordinate/route.ts",
+            "src/app/api/scan/route.test.ts",
+            "src/app/api/scan/route.ts",
+            "src/app/api/wardrobe/route.test.ts",
+            "src/app/api/wardrobe/route.ts",
+            "src/app/auth/AuthForm.tsx",
+            "src/app/auth/actions.ts",
+            "src/app/auth/page.tsx",
+            "src/app/coordi/page.tsx",
+            "src/app/error.tsx",
+            "src/app/global-error.tsx",
+            "src/app/globals.css",
+            "src/app/history/HistoryList.tsx",
+            "src/app/history/actions.ts",
+            "src/app/history/page.tsx",
+            "src/app/layout.tsx",
+            "src/app/page.tsx",
+            "src/app/preference/page.tsx",
+            "src/app/profile/ProfileEditor.tsx",
+            "src/app/profile/actions.ts",
+            "src/app/profile/page.tsx",
+            "src/app/wardrobe/page.tsx",
+            "src/components/CardIllustrations.tsx",
+            "src/components/HomeCards.tsx",
+            "src/components/Navbar.tsx",
+            "src/components/NavbarSlot.tsx",
+            "src/components/PlaceholderPage.tsx",
+            "src/components/body/BodyFigure.css",
+            "src/components/body/BodyFigure.tsx",
+            "src/components/body/BodyInfoForm.css",
+            "src/components/body/BodyInfoForm.tsx",
+            "src/components/common/KnownLimits.tsx",
+            "src/components/coordi/CoordiResult.tsx",
+            "src/components/coordi/CoordiStudio.tsx",
+            "src/components/coordi/KakaoPlaceMap.tsx",
+            "src/components/wardrobe/WardrobeStudio.tsx",
+            "src/lib/ai/errors.ts",
+            "src/lib/ai/gemini.ts",
+            "src/lib/ai/image.test.ts",
+            "src/lib/ai/image.ts",
+            "src/lib/ai/text.test.ts",
+            "src/lib/ai/text.ts",
+            "src/lib/ai/vision.ts",
+            "src/lib/auth/redirect.test.ts",
+            "src/lib/auth/redirect.ts",
+            "src/lib/auth/session.ts",
+            "src/lib/body/estimate.test.ts",
+            "src/lib/body/estimate.ts",
+            "src/lib/body/limits.ts",
+            "src/lib/body/validate.test.ts",
+            "src/lib/body/validate.ts",
+            "src/lib/coordi/generate.test.ts",
+            "src/lib/coordi/generate.ts",
+            "src/lib/coordi/history.test.ts",
+            "src/lib/coordi/history.ts",
+            "src/lib/coordi/prompts.ts",
+            "src/lib/coordi/types.ts",
+            "src/lib/format/date.test.ts",
+            "src/lib/format/date.ts",
+            "src/lib/latest-token.test.ts",
+            "src/lib/latest-token.ts",
+            "src/lib/notices.test.ts",
+            "src/lib/notices.ts",
+            "src/lib/profile.test.ts",
+            "src/lib/profile.ts",
+            "src/lib/routes.test.ts",
+            "src/lib/routes.ts",
+            "src/lib/single-flight.test.ts",
+            "src/lib/single-flight.ts",
+            "src/lib/storage.ts",
+            "src/lib/supabase/client.ts",
+            "src/lib/supabase/database.types.ts",
+            "src/lib/supabase/env.ts",
+            "src/lib/supabase/server.test.ts",
+            "src/lib/supabase/server.ts",
+            "src/lib/usage.test.ts",
+            "src/lib/usage.ts",
+            "src/lib/wardrobe/items.ts",
+            "src/lib/wardrobe/resize.test.ts",
+            "src/lib/wardrobe/resize.ts",
+            "src/lib/wardrobe/scan.test.ts",
+            "src/lib/wardrobe/scan.ts",
+            "src/lib/wardrobe/upload.test.ts",
+            "src/lib/wardrobe/upload.ts",
+            "src/proxy.ts",
+            "src/types/kakao.d.ts",
+            "tsconfig.json",
+            "vitest.config.ts",
+            "vitest.setup.ts"
+          ],
+          "reused_files": [],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 0,
+          "bytes_read": 560686
+        },
+        "박경은": {
+          "strategy": "incremental",
+          "analyzed_files": [
+            "scripts/tooling/package-lock.json",
+            "scripts/tooling/package.json"
+          ],
+          "reused_files": [
+            "scripts/advisories.json",
+            "scripts/analysis_v2.py",
+            "scripts/checkpoint_io.py",
+            "scripts/ci_failure.py",
+            "scripts/config.json",
+            "scripts/conflicts.py",
+            "scripts/control.py",
+            "scripts/controller_policy.py",
+            "scripts/controller_publish.py",
+            "scripts/dashboard.py",
+            "scripts/freshness.py",
+            "scripts/install-local-guards.ps1",
+            "scripts/js_syntax.cjs",
+            "scripts/operations.py",
+            "scripts/persistence.py",
+            "scripts/publisher.py",
+            "scripts/refresh-now.ps1",
+            "scripts/run-scheduled.ps1",
+            "scripts/schedule_v2.py",
+            "scripts/scheduled_run.py",
+            "scripts/v2_engine.py",
+            "tests/test_control.py",
+            "tests/test_controller_operations.py",
+            "tests/test_operations.py",
+            "tests/test_team_inspection.py",
+            "tests/test_v2.py"
+          ],
+          "deleted_files": [],
+          "renamed_files": {},
+          "generated_excluded": 254,
+          "bytes_read": 943
+        }
+      },
+      "force_full_rescan": false,
+      "persistent_cache_used": true,
+      "finished_at": "2026-12-13T21:19:25+09:00"
     }
   ],
   "events": [
@@ -10737,21 +13382,31 @@
       "at": "2026-12-13T21:13:52+09:00",
       "actor": "script",
       "message": "V2 원격 정적 검사 2개 / SHA 재사용 8개; 팀원 코드 실행 없음"
+    },
+    {
+      "at": "2026-12-13T21:19:23+09:00",
+      "actor": "script",
+      "message": "자동화 자체 테스트 종료 코드 0"
+    },
+    {
+      "at": "2026-12-13T21:19:25+09:00",
+      "actor": "script",
+      "message": "V2 원격 정적 검사 2개 / SHA 재사용 8개; 팀원 코드 실행 없음"
     }
   ],
   "tests": {
-    "at": "2026-12-13T21:13:51+09:00",
+    "at": "2026-12-13T21:19:23+09:00",
     "command": "python -m unittest discover -s tests -v",
     "returncode": 0,
     "count": 122,
-    "evidence": "docs/evidence/tests-20261213-211351.txt",
+    "evidence": "docs/evidence/tests-20261213-211923.txt",
     "scope": "격리 fixture·자동화 자체 테스트; 팀원 코드 실행 아님"
   },
-  "rendered_at": "2026-12-13T21:13:52+09:00",
+  "rendered_at": "2026-12-13T21:19:25+09:00",
   "remote_audits": [],
   "remote_heads": {
-    "main": "67a25b7d4100859e40e957a902086726be063dde",
-    "박경은": "beae6fea9f1eb4f75b466990fc9c6d51e3c7ff36",
+    "main": "a8922a50ea9d722d70e58240ae79e387a9fde37f",
+    "박경은": "b5a30cfd0c666d6b2a7b8e29b803f1732a96b330",
     "박윤우": "206709f2221b00d024949db2b7a4daf9500948bb",
     "백수민": "0240d54bcd9910735fcc3c261970a18d0b3688c2",
     "변지현": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -10761,7 +13416,7 @@
     "장경준선배": "fd76dfd800b5cc76e5153b434f2c8ec5164f7c85",
     "조예지": "81d8fc9474c2355c7dd05607b853bfc4073148e0"
   },
-  "inventory_at": "2026-12-13T21:13:52+09:00",
+  "inventory_at": "2026-12-13T21:19:24+09:00",
   "deployment": {
     "publication": "published",
     "actions": {
@@ -10795,10 +13450,10 @@
         "박윤우"
       ],
       "shas": [
-        "beae6fea9f1eb4f75b466990fc9c6d51e3c7ff36",
+        "b5a30cfd0c666d6b2a7b8e29b803f1732a96b330",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-13T21:13:52+09:00",
+      "checked_at": "2026-12-13T21:19:25+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -10811,10 +13466,10 @@
         "백수민"
       ],
       "shas": [
-        "beae6fea9f1eb4f75b466990fc9c6d51e3c7ff36",
+        "b5a30cfd0c666d6b2a7b8e29b803f1732a96b330",
         "0240d54bcd9910735fcc3c261970a18d0b3688c2"
       ],
-      "checked_at": "2026-12-13T21:13:52+09:00",
+      "checked_at": "2026-12-13T21:19:25+09:00",
       "status": "unrelated-history",
       "paths": [],
       "base": null,
@@ -10835,10 +13490,10 @@
         "변지현"
       ],
       "shas": [
-        "beae6fea9f1eb4f75b466990fc9c6d51e3c7ff36",
+        "b5a30cfd0c666d6b2a7b8e29b803f1732a96b330",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-13T21:13:52+09:00",
+      "checked_at": "2026-12-13T21:19:25+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -10851,10 +13506,10 @@
         "신선혜"
       ],
       "shas": [
-        "beae6fea9f1eb4f75b466990fc9c6d51e3c7ff36",
+        "b5a30cfd0c666d6b2a7b8e29b803f1732a96b330",
         "105eb9352a0a36ad0b126cf907441b3da586f366"
       ],
-      "checked_at": "2026-12-13T21:13:52+09:00",
+      "checked_at": "2026-12-13T21:19:25+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -10867,10 +13522,10 @@
         "안지민"
       ],
       "shas": [
-        "beae6fea9f1eb4f75b466990fc9c6d51e3c7ff36",
+        "b5a30cfd0c666d6b2a7b8e29b803f1732a96b330",
         "206709f2221b00d024949db2b7a4daf9500948bb"
       ],
-      "checked_at": "2026-12-13T21:13:52+09:00",
+      "checked_at": "2026-12-13T21:19:25+09:00",
       "status": "clean-text-merge",
       "paths": [],
       "base": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -10883,10 +13538,10 @@
         "이가흔"
       ],
       "shas": [
-        "beae6fea9f1eb4f75b466990fc9c6d51e3c7ff36",
+        "b5a30cfd0c666d6b2a7b8e29b803f1732a96b330",
         "93075ab104c1990ee35a44e60b91926bd3b75243"
       ],
-      "checked_at": "2026-12-13T21:13:52+09:00",
+      "checked_at": "2026-12-13T21:19:25+09:00",
       "status": "conflict",
       "paths": [
         "README.md"
@@ -10901,10 +13556,10 @@
         "장경준선배"
       ],
       "shas": [
-        "beae6fea9f1eb4f75b466990fc9c6d51e3c7ff36",
+        "b5a30cfd0c666d6b2a7b8e29b803f1732a96b330",
         "fd76dfd800b5cc76e5153b434f2c8ec5164f7c85"
       ],
-      "checked_at": "2026-12-13T21:13:52+09:00",
+      "checked_at": "2026-12-13T21:19:25+09:00",
       "status": "conflict",
       "paths": [
         "README.md",
@@ -10914,6 +13569,8 @@
         "assets/dashboard/history-light.svg",
         "assets/dashboard/runner-dark.svg",
         "assets/dashboard/runner-light.svg",
+        "assets/dashboard/runs-dark.svg",
+        "assets/dashboard/runs-light.svg",
         "assets/dashboard/tasks-dark.svg",
         "assets/dashboard/tasks-light.svg",
         "assets/dashboard/tests-dark.svg",
@@ -10930,10 +13587,10 @@
         "조예지"
       ],
       "shas": [
-        "beae6fea9f1eb4f75b466990fc9c6d51e3c7ff36",
+        "b5a30cfd0c666d6b2a7b8e29b803f1732a96b330",
         "81d8fc9474c2355c7dd05607b853bfc4073148e0"
       ],
-      "checked_at": "2026-12-13T21:13:52+09:00",
+      "checked_at": "2026-12-13T21:19:25+09:00",
       "status": "conflict",
       "paths": [
         ".gitignore",
@@ -12309,11 +14966,19 @@
       "slots": [],
       "attempts": 1,
       "report_changed": true
+    },
+    {
+      "at": "2026-12-13T21:19:25+09:00",
+      "status": "scanned",
+      "mode": "incremental",
+      "slots": [],
+      "attempts": 1,
+      "report_changed": true
     }
   ],
   "operations": {
     "report_policy": "semantic-v1",
-    "result_digest": "540440bd27e1643633a43f396cb51160f5ecf50c9512fe57f1aa240d4a1a8574",
+    "result_digest": "4b0c765ca5ec5a197613555507caaa04b55b7ea4fb862a8419bd8bb315159a8d",
     "mode": "incremental",
     "poll_interval_minutes": 5,
     "source_signature": "167f24491d8cf6f3a84b83e5ef4f34728da7775931b43c254f444a00163bfb67",
