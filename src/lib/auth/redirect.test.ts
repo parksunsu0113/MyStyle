@@ -47,3 +47,17 @@ describe('safeNext — 제어 문자·역슬래시로 외부 이동 차단 (최�
     expect(safeNext('/history?x=1#a')).toBe('/history?x=1#a');
   });
 });
+
+describe('isPageNavigation', () => {
+  it('GET·HEAD 화면 요청만 로그인 이동 대상이다', async () => {
+    const { isPageNavigation } = await import('./redirect');
+    expect(isPageNavigation('GET', false)).toBe(true);
+    expect(isPageNavigation('HEAD', false)).toBe(true);
+  });
+  it('서버 액션 POST는 이동시키지 않는다 (액션이 직접 한국어 오류를 돌려줌)', async () => {
+    const { isPageNavigation } = await import('./redirect');
+    expect(isPageNavigation('POST', true)).toBe(false);
+    expect(isPageNavigation('POST', false)).toBe(false);
+    expect(isPageNavigation('GET', true)).toBe(false);
+  });
+});

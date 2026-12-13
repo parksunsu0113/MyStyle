@@ -9,6 +9,8 @@ const initial: AuthState = { error: null, message: null };
 export function AuthForm() {
   const next = useSearchParams().get('next') ?? '/';
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
+  // 실패해도 이메일이 지워지지 않게 직접 들고 있는다 (form action은 끝나면 입력칸을 비움)
+  const [email, setEmail] = useState('');
   const [signInState, signInAction, signingIn] = useActionState(signIn, initial);
   const [signUpState, signUpAction, signingUp] = useActionState(signUp, initial);
   const state = mode === 'signin' ? signInState : signUpState;
@@ -40,6 +42,8 @@ export function AuthForm() {
           <input
             name="email"
             type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             required
             autoComplete="email"
             className="mt-1 w-full px-3 py-2 border border-slate-300 rounded-md text-sm focus:outline-none focus:border-[#5B7591] focus:ring-2 focus:ring-[#5B7591]/15"

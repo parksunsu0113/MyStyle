@@ -5,11 +5,13 @@
  * 흐름: + 옷 추가 → 직접 입력 또는 사진 분석 → 확인·수정 → 등록. 목록은 DB(서버)에서 받는다.
  */
 
-import { useState, type ChangeEvent } from 'react';
+import { useRef, useState, type ChangeEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { Trash2 } from 'lucide-react';
 import type { WardrobeItem } from '@/lib/wardrobe/items';
 import { ALLOWED_TYPES, MAX_UPLOAD_BYTES, type WardrobeCategory } from '@/lib/wardrobe/upload';
+import { downscaleImage } from '@/lib/wardrobe/resize';
+import { createSingleFlight } from '@/lib/single-flight';
 
 const CATEGORY_OPTIONS: { value: WardrobeCategory; label: string }[] = [
   { value: '상의', label: '상의' },
@@ -37,6 +39,8 @@ export function WardrobeStudio({ items }: { items: WardrobeItem[] }) {
   const [listError, setListError] = useState('');
 
   const busy = scanning || saving;
+  // 빠른 두 번 클릭으로 같은 옷이 두 번 등록되지 않게 즉시 잠근다
+  const saveLock = useRef(createSingleFlight());
 
   function resetForm() {
     setName('');
@@ -51,12 +55,14 @@ export function WardrobeStudio({ items }: { items: WardrobeItem[] }) {
 
   // 선택한 사진을 검증한 뒤 서버에서 의류 정보를 분석해 입력한다.
   const scanImage = async (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
+    const picked = event.target.files?.[0];
     event.target.value = '';
-    if (!file || busy) return;
+    if (!picked || busy) return;
 
     resetForm();
     setScanStatus('pending');
+    // 휴대폰 카메라 사진(4MB 초과·HEIC)은 긴 변 1600px JPG로 줄여서 보낸다
+    const file = await downscaleImage(picked);
 
     if (!(ALLOWED_TYPES as readonly string[]).includes(file.type)) {
       setScanStatus('invalid');
@@ -111,7 +117,11 @@ export function WardrobeStudio({ items }: { items: WardrobeItem[] }) {
   };
 
   // 분석 중이거나 필수 입력이 빠진 항목은 등록하지 않는다.
-  const addClothes = async () => {
+  const addClothes = () => {
+    void saveLock.current.run(saveClothes);
+  };
+
+  const saveClothes = async () => {
     if (busy || scanStatus === 'invalid' || scanStatus === 'pending') {
       alert('유효한 의상 사진을 등록해주세요.');
       return;

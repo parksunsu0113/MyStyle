@@ -6,7 +6,8 @@
  * 신체 정보는 서버가 프로필에서 읽으므로 장소만 보낸다. 기록은 서버(Supabase)에 저장되고 localStorage는 쓰지 않는다.
  */
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { createSingleFlight } from '@/lib/single-flight';
 import Link from 'next/link';
 import { AlertCircle, Check, ChevronRight, MapPin, Sparkles } from 'lucide-react';
 import KakaoPlaceMap from './KakaoPlaceMap';
@@ -49,11 +50,18 @@ export function CoordiStudio({ bodyLabel }: { bodyLabel: string }) {
 
   const currentTopStep = useMemo(() => (isGenerating ? 2 : result ? 3 : 1), [isGenerating, result]);
 
-  const handleGenerateCoordi = async () => {
+  // 빠른 두 번 클릭이 요청 두 개(기록 2건·사용 횟수 2회)를 만들지 않게 즉시 잠근다
+  const generateLock = useRef(createSingleFlight());
+
+  const handleGenerateCoordi = () => {
     if (!selectedPlace) {
       setErrorMessage('먼저 지도에서 장소를 검색하거나 선택해 주세요.');
       return;
     }
+    void generateLock.current.run(() => generateCoordi(selectedPlace));
+  };
+
+  const generateCoordi = async (place: NonNullable<typeof selectedPlace>) => {
     setErrorMessage(null);
     setNeedProfile(false);
     setGenerationStage(1);
@@ -62,7 +70,7 @@ export function CoordiStudio({ bodyLabel }: { bodyLabel: string }) {
       const response = await fetch('/api/coordinate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ place: selectedPlace }),
+        body: JSON.stringify({ place }),
       });
       const data = await response.json().catch(() => null);
       if (!response.ok) {
@@ -70,7 +78,7 @@ export function CoordiStudio({ bodyLabel }: { bodyLabel: string }) {
         throw new Error(data?.error || '코디 생성 요청에 실패했습니다.');
       }
       setResult(data as CoordiResultData);
-      setResultPlace(selectedPlace.placeName);
+      setResultPlace(place.placeName);
       setGenerationStage(4);
     } catch (err) {
       setErrorMessage(err instanceof Error ? err.message : '알 수 없는 오류가 발생했습니다.');

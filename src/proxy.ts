@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
-import { decideRedirect } from '@/lib/auth/redirect';
+import { decideRedirect, isPageNavigation } from '@/lib/auth/redirect';
 
 /** 요청마다 Supabase 세션을 갱신하고, 비로그인 사용자를 보호 경로에서 로그인 화면으로 보낸다 */
 export async function proxy(request: NextRequest) {
@@ -29,11 +29,14 @@ export async function proxy(request: NextRequest) {
 
   const path = request.nextUrl.pathname;
   if (path.startsWith('/api/')) return response; // API는 각자 401을 돌려준다
+  if (!isPageNavigation(request.method, request.headers.has('next-action'))) return response; // 서버 액션은 각자 오류를 돌려준다
 
   const target = decideRedirect(path, loggedIn, true);
   if (target) {
     const redirect = NextResponse.redirect(new URL(target, request.url));
     for (const c of response.cookies.getAll()) redirect.cookies.set(c);
+    const cacheControl = response.headers.get('cache-control');
+    if (cacheControl) redirect.headers.set('cache-control', cacheControl);
     return redirect;
   }
   return response;

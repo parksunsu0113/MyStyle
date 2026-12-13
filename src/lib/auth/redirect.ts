@@ -32,3 +32,8 @@ export function safeNext(next: unknown): string {
   if (url.origin !== base) return '/';
   return url.pathname + url.search + url.hash;
 }
+
+/** 로그인 이동(307)은 화면을 여는 GET·HEAD에만. 서버 액션 POST를 이동시키면 액션이 HTML을 받아 앱 전체 오류가 난다 */
+export function isPageNavigation(method: string, isServerAction: boolean): boolean {
+  return (method === 'GET' || method === 'HEAD') && !isServerAction;
+}

@@ -10,15 +10,7 @@ import { useRouter } from 'next/navigation';
 import { History, Trash2 } from 'lucide-react';
 import type { CoordiHistoryItem } from '@/lib/coordi/history';
 import { deleteCoordi } from './actions';
-
-const dateFormat = new Intl.DateTimeFormat('ko-KR', {
-  timeZone: 'Asia/Seoul',
-  year: 'numeric',
-  month: 'short',
-  day: 'numeric',
-  hour: '2-digit',
-  minute: '2-digit',
-});
+import { formatKstDateTime } from '@/lib/format/date';
 
 export function HistoryList({ items }: { items: CoordiHistoryItem[] }) {
   const router = useRouter();
@@ -89,7 +81,7 @@ export function HistoryList({ items }: { items: CoordiHistoryItem[] }) {
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs tabular-nums text-slate-400">{dateFormat.format(new Date(item.createdAt))}</div>
+                  <div className="text-xs tabular-nums text-slate-400">{formatKstDateTime(item.createdAt)}</div>
                   <h2 className="mt-0.5 truncate text-base font-bold text-slate-900">{item.placeName}</h2>
                   <p className="truncate text-xs text-[#6d4aff]">{item.categoryName}</p>
                   <dl className="mt-2 space-y-0.5 text-xs leading-relaxed text-slate-600">
