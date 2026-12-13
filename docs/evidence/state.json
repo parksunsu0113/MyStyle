@@ -10316,17 +10316,22 @@
       "at": "2026-12-13T17:24:07+09:00",
       "actor": "script",
       "message": "V2 원격 정적 검사 10개 / SHA 재사용 0개; 팀원 코드 실행 없음"
+    },
+    {
+      "at": "2026-12-13T18:01:29+09:00",
+      "actor": "script",
+      "message": "자동화 자체 테스트 종료 코드 0"
     }
   ],
   "tests": {
-    "at": "2026-12-13T17:24:04+09:00",
+    "at": "2026-12-13T18:01:29+09:00",
     "command": "python -m unittest discover -s tests -v",
     "returncode": 0,
     "count": 121,
-    "evidence": "docs/evidence/tests-20261213-172404.txt",
+    "evidence": "docs/evidence/tests-20261213-180129.txt",
     "scope": "격리 fixture·자동화 자체 테스트; 팀원 코드 실행 아님"
   },
-  "rendered_at": "2026-12-13T17:24:07+09:00",
+  "rendered_at": "2026-12-13T18:01:32+09:00",
   "remote_audits": [],
   "remote_heads": {
     "main": "206709f2221b00d024949db2b7a4daf9500948bb",
