@@ -13,6 +13,8 @@ import { ALLOWED_TYPES, MAX_UPLOAD_BYTES, type WardrobeCategory } from '@/lib/wa
 import { downscaleImage } from '@/lib/wardrobe/resize';
 import { createSingleFlight } from '@/lib/single-flight';
 import { createLatestToken } from '@/lib/latest-token';
+import KnownLimits from '@/components/common/KnownLimits';
+import { RETRY_HINT, WARDROBE_NOTICES } from '@/lib/notices';
 
 const CATEGORY_OPTIONS: { value: WardrobeCategory; label: string }[] = [
   { value: '상의', label: '상의' },
@@ -36,6 +38,8 @@ export function WardrobeStudio({ items }: { items: WardrobeItem[] }) {
   const [saving, setSaving] = useState(false);
   const [scanStatus, setScanStatus] = useState<ScanStatus>('idle');
   const [scanMessage, setScanMessage] = useState('');
+  // 네트워크·서버 오류처럼 다시 시도하면 될 수 있는 실패인지 (옷이 아닌 사진 등은 제외)
+  const [scanRetryable, setScanRetryable] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [listError, setListError] = useState('');
 
@@ -57,6 +61,7 @@ export function WardrobeStudio({ items }: { items: WardrobeItem[] }) {
     setProductImage(null);
     setScanStatus('idle');
     setScanMessage('');
+    setScanRetryable(false);
   }
 
   // 선택한 사진을 검증한 뒤 서버에서 의류 정보를 분석해 입력한다.
@@ -127,6 +132,7 @@ export function WardrobeStudio({ items }: { items: WardrobeItem[] }) {
     } catch (error) {
       if (stale()) return;
       setScanStatus('invalid');
+      setScanRetryable(true);
       setOriginalFile(null);
       setScanMessage(error instanceof Error ? error.message : '사진 분석에 실패했습니다.');
     } finally {
@@ -219,6 +225,8 @@ export function WardrobeStudio({ items }: { items: WardrobeItem[] }) {
         </button>
       </header>
 
+      <KnownLimits items={WARDROBE_NOTICES} className="mb-6" />
+
       {showForm && (
         <section className="mx-auto mb-10 max-w-[580px] rounded-2xl border border-[#d8e3e7] bg-white px-8 py-7 shadow-[0_8px_24px_rgba(22,33,51,0.06)]">
           <h2 className="text-[19px] font-bold text-[#162133]">옷 정보 입력</h2>
@@ -268,6 +276,7 @@ export function WardrobeStudio({ items }: { items: WardrobeItem[] }) {
                 }`}
               >
                 {scanMessage}
+                {scanStatus === 'invalid' && scanRetryable && <span className="mt-1 block text-xs opacity-80">{RETRY_HINT}</span>}
               </p>
             )}
           </div>
@@ -355,6 +364,7 @@ export function WardrobeStudio({ items }: { items: WardrobeItem[] }) {
       {listError && (
         <p role="alert" className="mb-4 rounded-lg bg-[#fff0f0] p-3 text-sm text-[#b33b3b]">
           {listError}
+          <span className="mt-1 block text-xs opacity-80">{RETRY_HINT}</span>
         </p>
       )}
 

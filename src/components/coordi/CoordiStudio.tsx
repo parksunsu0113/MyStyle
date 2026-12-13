@@ -11,6 +11,8 @@ import { createSingleFlight } from '@/lib/single-flight';
 import Link from 'next/link';
 import { AlertCircle, Check, ChevronRight, MapPin, Sparkles } from 'lucide-react';
 import KakaoPlaceMap from './KakaoPlaceMap';
+import KnownLimits from '@/components/common/KnownLimits';
+import { COORDI_NOTICES, RETRY_HINT } from '@/lib/notices';
 import { CoordiResult } from './CoordiResult';
 import type { CoordiResultData, SelectedPlace } from '@/lib/coordi/types';
 
@@ -35,6 +37,8 @@ export function CoordiStudio({ bodyLabel }: { bodyLabel: string }) {
   const [generationStage, setGenerationStage] = useState(0); // 0 대기, 1 장소, 2 코디, 3 이미지, 4 완료
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [needProfile, setNeedProfile] = useState(false);
+  // 서버·네트워크 오류처럼 다시 시도하면 될 수 있는 실패인지 (하루 횟수 초과·입력 문제는 제외)
+  const [errorRetryable, setErrorRetryable] = useState(false);
   const [result, setResult] = useState<CoordiResultData | null>(null);
   const [resultPlace, setResultPlace] = useState<string | null>(null);
 
@@ -55,6 +59,7 @@ export function CoordiStudio({ bodyLabel }: { bodyLabel: string }) {
 
   const handleGenerateCoordi = () => {
     if (!selectedPlace) {
+      setErrorRetryable(false);
       setErrorMessage('먼저 지도에서 장소를 검색하거나 선택해 주세요.');
       return;
     }
@@ -64,7 +69,9 @@ export function CoordiStudio({ bodyLabel }: { bodyLabel: string }) {
   const generateCoordi = async (place: NonNullable<typeof selectedPlace>) => {
     setErrorMessage(null);
     setNeedProfile(false);
+    setErrorRetryable(false);
     setGenerationStage(1);
+    let retryable = true;
     setIsGenerating(true);
     try {
       const response = await fetch('/api/coordinate', {
@@ -75,6 +82,7 @@ export function CoordiStudio({ bodyLabel }: { bodyLabel: string }) {
       const data = await response.json().catch(() => null);
       if (!response.ok) {
         if (data?.needProfile) setNeedProfile(true);
+        retryable = response.status >= 500;
         throw new Error(data?.error || '코디 생성 요청에 실패했습니다.');
       }
       setResult(data as CoordiResultData);
@@ -82,6 +90,7 @@ export function CoordiStudio({ bodyLabel }: { bodyLabel: string }) {
       setGenerationStage(4);
     } catch (err) {
       setErrorMessage(err instanceof Error ? err.message : '알 수 없는 오류가 발생했습니다.');
+      setErrorRetryable(retryable);
       setGenerationStage(0);
     } finally {
       setIsGenerating(false);
@@ -98,6 +107,8 @@ export function CoordiStudio({ bodyLabel }: { bodyLabel: string }) {
 
   return (
     <main className="mx-auto w-full max-w-[1380px] px-6 py-8">
+      <KnownLimits items={COORDI_NOTICES} className="mx-auto mb-6 max-w-2xl" />
+
       {/* 상단 3단계 표시 */}
       <div className="mx-auto mb-7 max-w-2xl">
         <div className="grid grid-cols-3 items-center">
@@ -142,6 +153,7 @@ export function CoordiStudio({ bodyLabel }: { bodyLabel: string }) {
           <div className="flex-1">
             <p className="font-semibold">코디 생성 중 확인이 필요합니다</p>
             <p className="mt-0.5 text-xs leading-relaxed text-rose-700">{errorMessage}</p>
+            {errorRetryable && <p className="mt-1 text-[11px] leading-relaxed text-rose-600/80">{RETRY_HINT}</p>}
             {needProfile && (
               <Link href="/profile" className="mt-2 inline-block text-xs font-bold text-[#5b3ce8] underline underline-offset-4">
                 프로필에서 신체 정보 입력하기 →

@@ -301,13 +301,13 @@ export default function KakaoPlaceMap({
             ) : null}
             <p className="text-xs font-medium text-slate-600">
               {sdkStatus === 'missing-key'
-                ? 'NEXT_PUBLIC_KAKAO_MAP_JS_KEY 설정 시 실시간 카카오 지도가 표시됩니다.'
+                ? '지금은 지도를 보여줄 수 없어요. (지도 서비스가 아직 연결되지 않았어요)'
                 : sdkStatus === 'error'
-                  ? '카카오맵 SDK를 불러오지 못했습니다. (JavaScript 키 여부, Web 도메인 등록, 카카오맵 ON 설정 확인)'
+                  ? '지도를 불러오지 못했어요. 인터넷 연결이나 광고 차단 프로그램 때문일 수 있어요.'
                   : '카카오맵을 불러오는 중입니다...'}
             </p>
             <p className="mt-1 text-[11px] text-slate-400">
-              검색창에 장소를 입력하면 바로 코디 분석을 테스트할 수 있습니다.
+              지도 없이도 검색창에 장소 이름을 입력하면 코디를 받을 수 있어요.
             </p>
           </div>
         )}
