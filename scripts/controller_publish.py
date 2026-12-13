@@ -26,8 +26,15 @@ def publish_expected(root, expected_sha):
         ops.write_checkpoint(root,{'source_signature':signature,'state':state,
                                    'schedule':c.read_json(root/'docs/evidence/schedule.json',{'slots':{}})})
     result=ops.tick(root,config)
-    if not result['report_changed']:
-        return {'status':'no-change','remote_write':False}
+    slot_only=bool(result.get('slots')) and not result['report_changed']
+    trace={'mode':result.get('mode'),'slots':result.get('slots',[]),'checked':result.get('checked',[])}
+    if not result['report_changed'] and not slot_only:
+        return {'status':'no-change','remote_write':False,**trace}
+    if slot_only:
+        # 결과는 같지만 정시 전체 검사를 마쳤다. 러너 체크포인트는 사라지므로 schedule.json을 Git에 남기고
+        # 대시보드의 '정시 전체 검사' 표시도 갱신한다. 검사 결과 원장(state)의 의미는 바뀌지 않는다.
+        from dashboard import render
+        render(root,c.load(root),config)
     bundle=root/'.control/controller-reports.zip'
     publisher.export_bundle(root,bundle)
     destination=root/'.control/controller-publish-checkout'
@@ -37,7 +44,7 @@ def publish_expected(root, expected_sha):
     c.git(destination,'config','remote.origin.pushurl','DISABLED_BY_MYSTYLE')
     if c.git(destination,'rev-parse','HEAD').strip()!=expected_sha:
         raise RuntimeError('Concurrent original work detected; no merge, force or rebase')
-    return publisher.publish(destination,bundle,expected_sha)
+    return {**publisher.publish(destination,bundle,expected_sha),**trace}
 
 
 if __name__=='__main__':

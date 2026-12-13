@@ -14,6 +14,22 @@ from schedule_v2 import pending_slots
 from v2_engine import inspect_v2
 
 CHECKPOINT = '.control/operations-checkpoint.json'
+# 2026-12-13: GitHub runner의 .control 체크포인트는 실행마다 사라진다. 정시(09·18 KST) 전체 검사 완료는
+# Git에 남는 이 파일에도 기록해야 다음 실행이 같은 슬롯을 다시 전체 검사하지 않는다.
+SCHEDULE_FILE = 'docs/evidence/schedule.json'
+
+
+def durable_schedule(schedule, keep=28):
+    slots = dict(sorted(schedule.get('slots', {}).items())[-keep:])
+    out = {'slots': slots}
+    for key in ('initialized_at', 'last_success_slot'):
+        if key in schedule:
+            out[key] = schedule[key]
+    return out
+
+
+def persist_schedule(root, schedule):
+    c.atomic(root / SCHEDULE_FILE, durable_schedule(schedule))
 
 
 def digest(value):
@@ -231,6 +247,7 @@ def tick(root, config, stamp=None, force_full=False, scanner=inspect_v2, heads_r
         if slots:
             schedule.setdefault('initialized_at', slots[0] + ':00:00+09:00')
             schedule['last_success_slot'] = slots[-1]
+            persist_schedule(root, schedule)
         write_checkpoint(root, {'source_signature': signature, 'state': state, 'schedule': schedule,
                                 'last_poll_at': stamp.isoformat(), 'last_error': None, 'audit': audit})
         return {'status': 'scanned' if should_scan else 'no-change', 'mode': 'full' if full else 'incremental' if should_scan else 'poll-only',

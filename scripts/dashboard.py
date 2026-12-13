@@ -318,6 +318,7 @@ def simple_readme(state, config, m, team, auto, badge, stamp, latest, links):
         ["최근 검사", f"{latest_run.get('status', '미실행')} · {len(latest_run.get('checked', []))}개 브랜치 · {latest}"],
         ["오늘 검사", m["today_runs"]],
         ["자동화 예약", f"{auto['clock'][0]} · {auto['clock'][2]}"],
+        ["정시 전체 검사 (09·18시)", slot_label(auto.get("last_full_slot"))],
         ["결과 게시", auto["publish"]],
         ["테스트", f"{m['test_count']}개" if m["test_count"] is not None else "미실행"],
         ["작업 진행", f"{m['done']}/{m['total']} · 대기 {m['waiting']} · 실패 {m['failed']}"],
@@ -327,6 +328,13 @@ def simple_readme(state, config, m, team, auto, badge, stamp, latest, links):
     out += f"### 주요 문서\n\n{links}\n\n[프로젝트 개요](docs/PROJECT_SUMMARY.md) · [변경 이력](docs/CHANGELOG.md) · [지식](docs/KNOWLEDGE.md) · [결정](docs/DECISIONS.md) · [AI 규칙](AGENTS.md) · [원장](docs/evidence/state.json) · [대시보드 데이터](docs/evidence/dashboard.json)\n\n"
     out += "```powershell\npython scripts/control.py guard\npython scripts/control.py inspect\npython scripts/control.py verify\n```\n\n</details>\n"
     return out
+
+
+def slot_label(slot):
+    """'2026-12-13T09' -> '12/13 09시 완료'. 기록이 없으면 그대로 미확인으로 둔다."""
+    if not slot or len(slot) != 13:
+        return "기록 없음 (확인 전)"
+    return f"{slot[5:7]}/{slot[8:10]} {slot[11:13]}시 완료"
 
 
 def short_paths(paths, limit=3):
@@ -387,6 +395,7 @@ def dashboard_readme(root, state, config, m, stamp):
     runner_badge = controller[3] if controller else "SCHEDULE BLOCKED" if schedule_blocked else "LOCAL PUSH GUARD"
     team = team_view(state)
     auto = automation_view(state, config)
+    auto["last_full_slot"] = read_json(root / "docs/evidence/schedule.json", {}).get("last_success_slot")
     day = datetime.fromisoformat(stamp).date()
     simple_assets(root, state, m, team, auto, day)
     latest = state["runs"][-1]["finished_at"] if state["runs"] else "미검사"

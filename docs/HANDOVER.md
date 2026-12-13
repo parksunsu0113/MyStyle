@@ -136,3 +136,20 @@ GitHub Actions 실제 확인: 커밋 43f9f7d push로 [run 48788167516](https://g
 - 09:00 KST 전체 검사 전환: 12-13 09:02 실행(49043457961)은 no-change로 끝났지만 전체 검사로 돌았는지 출력에 드러나지 않음. no-change 결과는 커밋되지 않아 정시 슬롯 완료 기록이 저장되지 않을 수 있음 → 조사 필요(작업 3·7).
 
 UI: `장경준선배` fd76dfd의 새 레이아웃(헤더·읽기 전용 안내·2×2 핵심 카드·팀원 현황·우선 확인 문제·충돌 후보·상세 접기)을 사용자 요청으로 `박경은`에 반영. 변경점: 자동화 상태를 MyStyle-Clock 릴레이 기록(`state.clock`)으로 표시, 팀원 표 줄바꿈 방지(`nowrap`) 유지. 잠금 함수(svg·picture·table·assets·controller_label) 동일 확인. 테스트 115개 통과.
+
+## 정시 전체 검사 기록 버그 수정 (2026-12-13 17:30 KST)
+
+원인 (확인):
+- `operations.tick`은 정시 슬롯(09·18 KST) 완료를 `.control/operations-checkpoint.json`(runner 임시 파일)에만 기록했다. GitHub runner는 실행마다 새로 만들어지므로 기록이 사라진다.
+- `docs/evidence/schedule.json`은 게시 허용 목록에 있지만 현재 경로에서 아무도 쓰지 않았다(구 `scheduled_run.py`만 씀).
+- 그래서 매 5분 실행이 빈 기록에서 시작해 "가장 최근 정시 슬롯이 미완료"로 판단 → **모든 실행이 전체 검사**였다. 증분 검사는 한 번도 동작하지 않았고, 슬롯별 재시도 한도도 매번 초기화됐다.
+- 증거: 원장 `operations_audit`의 모든 검사가 mode=full, 같은 슬롯 `2026-12-12T18`이 23:00·23:16·23:21 세 번 처리됨.
+
+수정:
+- `operations.persist_schedule`: 정시 슬롯 완료 시 `docs/evidence/schedule.json`에 기록(최근 28개 슬롯만 유지).
+- `controller_publish`: 결과는 같아도 정시 슬롯을 완료했으면 대시보드를 다시 그리고 게시(하루 2회). 출력에 mode·slots·checked 추가.
+- `publisher.schedule_advanced`: 번들의 완료 슬롯이 브랜치 기록보다 새로울 때만 결과 무변경 게시 허용(같거나 오래된 슬롯은 no-change).
+- 대시보드 상세 표에 "정시 전체 검사 (09·18시)" 행 추가.
+- 기존 테스트 유지(`test_0900_and_1800_slots_force_full_and_deduplicate`의 report_changed=False 의미 보존). 회귀 테스트 5개 추가, 전체 121개 통과.
+
+배포 후 확인할 것: 첫 실행은 검사 코드가 바뀌어 전체 검사·게시(정상), 이후 실행은 mode가 full이 아니어야 함, 18:00 KST 슬롯에서 schedule.json 커밋과 "12/13 18시 완료" 표시.

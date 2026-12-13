@@ -14,6 +14,16 @@ EXACT = {"README.md", "docs/AI_COMPACT.md", "docs/WORKING_SUMMARY.md", "docs/TOD
          "docs/ERROR_LOG.md", "docs/TEST_REPORT.md", "docs/evidence/state.json", "docs/evidence/dashboard.json", "docs/evidence/schedule.json"}
 
 
+def schedule_advanced(files, root):
+    """번들의 정시 전체 검사 완료 슬롯이 현재 브랜치 기록보다 새로우면 결과가 같아도 게시할 가치가 있다."""
+    raw = files.get("docs/evidence/schedule.json")
+    if raw is None:
+        return False
+    incoming = json.loads(raw).get("last_success_slot")
+    current = read_json(root / "docs/evidence/schedule.json", {}).get("last_success_slot")
+    return bool(incoming) and (current is None or incoming > current)
+
+
 def allowed(path):
     parts = PurePosixPath(path).parts
     if not parts or path.startswith(("/", "\\")) or ":" in path or ".." in parts or "\\" in path:
@@ -141,7 +151,8 @@ def publish(root, bundle, approved_sha):
         if manifest['operations_result_digest'] != result_digest(incoming):
             raise RuntimeError('운영 결과 digest 불일치')
         if result_digest(incoming) == result_digest(read_json(root / 'docs/evidence/state.json', {})):
-            return {'status': 'no-change', 'reason': 'Observation-only change; no report commit', 'run_key': manifest['run_key']}
+            if not schedule_advanced(files, root):
+                return {'status': 'no-change', 'reason': 'Observation-only change; no report commit', 'run_key': manifest['run_key']}
     receipts_path = root / "docs/evidence/published-runs.json"
     receipts = read_json(receipts_path, {"runs": {}})
     if manifest["run_key"] in receipts["runs"]:

@@ -1,11 +1,11 @@
 # MyStyle AI Control Center
 
 <!-- CONTROL:CENTER:START -->
-<!-- dashboard-updated-at: 2026-12-13T17:18:23+09:00 -->
+<!-- dashboard-updated-at: 2026-12-13T17:23:05+09:00 -->
 저장소 `parksunsu0113/MyStyle`<br>
 브랜치 `박경은`
 
-**검사 기록 기준:** 12/13 17:18 KST
+**검사 기록 기준:** 12/13 17:23 KST
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/progress-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/progress-light.svg"><img alt="읽기 전용 코드 검사. 팀원 코드는 실행하거나 수정하지 않습니다." src="assets/dashboard/progress-light.svg" width="430"></picture>
 
@@ -80,8 +80,9 @@
 | 최근 검사 | success · 10개 브랜치 · 2026-12-13T17:18:23+09:00 |
 | 오늘 검사 | 1 |
 | 자동화 예약 | 작동 중 · 5분마다 자동 확인 |
+| 정시 전체 검사 (09·18시) | 기록 없음 (확인 전) |
 | 결과 게시 | 작동 중 |
-| 테스트 | 116개 |
+| 테스트 | 121개 |
 | 작업 진행 | 45/49 · 대기 4 · 실패 0 |
 | 작업 브랜치 | `박경은` |
 
@@ -126,7 +127,7 @@ python scripts/control.py verify
 | 작업 수 | 전체 49 · 완료 45 · 진행 0 · 대기 4 · 실패 0 |
 | 팀원 브랜치 | 전체 8 · 검사 8 · 정적 정상 2 · 코드 없음 3 |
 | 오류·검토 항목 | 발견 5 · 해결 0 · 미해결 5 |
-| 실제 테스트 | 116개 / 종료 코드 0 / 2026-12-13T17:18:19+09:00 (자동화 fixture 테스트) |
+| 실제 테스트 | 121개 / 종료 코드 0 / 2026-12-13T17:23:05+09:00 (자동화 fixture 테스트) |
 | 오늘 검사 | 1 |
 | 다음 검사 | 실제 예약 없음 / 설정상 후보 2026-12-13T18:00:00+09:00 |
 | 브랜치 보호 | 로컬 안전장치 설치 / GitHub 서버 보호 설정 미검증·변경 없음 |
@@ -141,15 +142,15 @@ python scripts/control.py verify
 ### 최근 활동
 
 ```text
-2026-12-12T23:21:29+09:00 [script] 자동화 자체 테스트 종료 코드 0
 2026-12-12T23:21:32+09:00 [script] V2 원격 정적 검사 10개 / SHA 재사용 0개; 팀원 코드 실행 없음
 2026-12-13T17:14:20+09:00 [script] 자동화 자체 테스트 종료 코드 0
 2026-12-13T17:16:28+09:00 [script] 자동화 자체 테스트 종료 코드 0
 2026-12-13T17:18:19+09:00 [script] 자동화 자체 테스트 종료 코드 0
 2026-12-13T17:18:23+09:00 [script] V2 원격 정적 검사 10개 / SHA 재사용 0개; 팀원 코드 실행 없음
+2026-12-13T17:23:05+09:00 [script] 자동화 자체 테스트 종료 코드 0
 ```
 
-최근 기준 커밋: `04c505e752aa9cba097adc80cc3d1ce602082e9a` — style(ui): keep 2x2 cards at any width and show teammate conflict pairs first
+최근 기준 커밋: `fc0f268446fad6c390d113d227969450bd08992d` — chore(control-center): reports 98a8bb5d02cc [skip ci]
 
 ### 주요 문서·명령
 

@@ -633,5 +633,71 @@ class BranchHandoverTests(unittest.TestCase):
         self.assertNotIn("assets/3.svg", out)
 
 
+class SlotPersistenceRegressions(unittest.TestCase):
+    """2026-12-13: runner 체크포인트가 실행마다 사라져 매 5분 tick이 같은 정시 슬롯을 전체 검사하던 문제."""
+
+    def setup_root(self, root):
+        import operations as ops
+        state = skeleton(root)
+        (root / "app.py").write_text("value = 1\n", encoding="utf-8")
+        sha = commit(root)
+        heads = {c.BRANCH: sha, "main": sha, "team": sha}
+        scan(root, state, heads=heads)
+        c.save(root, state)
+        d.render(root, state, CONFIG)
+        schedule = {"initialized_at": "2026-12-11T09:00:00+09:00", "last_success_slot": "2026-12-11T09",
+                    "slots": {"2026-12-11T09": {"status": "done"}}}
+        ops.write_checkpoint(root, {"source_signature": ops.source_signature(root), "state": state, "schedule": schedule})
+        return ops, heads
+
+    def tick(self, ops, root, heads, stamp):
+        def inspect(root, state, config, rescan=False):
+            return scan(root, state, heads=heads, config=config, rescan=rescan)
+        return ops.tick(root, CONFIG, stamp=stamp, scanner=inspect, heads_reader=lambda _: heads, sleep=lambda _: None)
+
+    def test_completed_slot_is_recorded_in_git_tracked_schedule(self):
+        with workspace() as root:
+            ops, heads = self.setup_root(root)
+            result = self.tick(ops, root, heads, datetime(2026, 12, 11, 18, 2, tzinfo=c.KST))
+            self.assertEqual(result["slots"], ["2026-12-11T18"])
+            saved = c.read_json(root / "docs/evidence/schedule.json")
+            self.assertEqual(saved["last_success_slot"], "2026-12-11T18")
+            self.assertEqual(saved["slots"]["2026-12-11T18"]["status"], "done")
+            self.assertTrue(publisher.allowed("docs/evidence/schedule.json"))
+
+    def test_fresh_runner_reads_git_schedule_and_does_not_repeat_full_scan(self):
+        with workspace() as root:
+            ops, heads = self.setup_root(root)
+            self.tick(ops, root, heads, datetime(2026, 12, 11, 18, 2, tzinfo=c.KST))
+            # 새 GitHub runner: .control 체크포인트 없이 Git 파일만 남는다 (controller_publish와 같은 방식으로 seed).
+            (root / ops.CHECKPOINT).unlink()
+            ops.write_checkpoint(root, {"source_signature": ops.source_signature(root), "state": c.load(root),
+                                        "schedule": c.read_json(root / "docs/evidence/schedule.json", {"slots": {}})})
+            again = self.tick(ops, root, heads, datetime(2026, 12, 11, 18, 7, tzinfo=c.KST))
+            self.assertEqual(again["slots"], [])
+            self.assertNotEqual(again["mode"], "full")
+            self.assertEqual(again["status"], "no-change")
+
+    def test_runner_without_schedule_record_repeats_latest_slot(self):
+        """수정 전 동작의 원인 재현: 기록이 없으면 매 실행이 최근 정시 슬롯을 미완료로 본다."""
+        from schedule_v2 import pending_slots
+        self.assertEqual(pending_slots(CONFIG, {"slots": {}}, datetime(2026, 12, 13, 17, 0, tzinfo=c.KST)), ["2026-12-13T09"])
+
+    def test_publisher_publishes_only_a_newer_completed_slot(self):
+        with workspace() as root:
+            c.atomic(root / "docs/evidence/schedule.json", {"last_success_slot": "2026-12-13T09", "slots": {}})
+            newer = json.dumps({"last_success_slot": "2026-12-13T18"}).encode()
+            same = json.dumps({"last_success_slot": "2026-12-13T09"}).encode()
+            older = json.dumps({"last_success_slot": "2026-12-12T18"}).encode()
+            self.assertTrue(publisher.schedule_advanced({"docs/evidence/schedule.json": newer}, root))
+            self.assertFalse(publisher.schedule_advanced({"docs/evidence/schedule.json": same}, root))
+            self.assertFalse(publisher.schedule_advanced({"docs/evidence/schedule.json": older}, root))
+            self.assertFalse(publisher.schedule_advanced({}, root))
+
+    def test_dashboard_slot_label(self):
+        self.assertEqual(d.slot_label("2026-12-13T09"), "12/13 09시 완료")
+        self.assertEqual(d.slot_label(None), "기록 없음 (확인 전)")
+
+
 if __name__ == "__main__":
     unittest.main()
