@@ -1,22 +1,22 @@
 # 읽기 전용 브랜치 검사
 
 <!-- CONTROL:CENTER:START -->
-갱신: 2026-12-13T17:16:28+09:00
+갱신: 2026-12-13T17:18:23+09:00
 
-원격 목록 조회: 2026-12-12T23:21:30+09:00. main과 작업 브랜치는 팀원 수에서 제외합니다.
+원격 목록 조회: 2026-12-13T17:18:20+09:00. main과 작업 브랜치는 팀원 수에서 제외합니다.
 
 | 브랜치 | 구분 | SHA | 상태 | 검사 시각 | 코드 수 |
 | --- | --- | --- | --- | --- | --- |
-| main | 기준 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-12T23:21:30+09:00 | 0 |
-| 박경은 | 작업 | 6354d382900e | 정적 규칙 통과 | 2026-12-12T23:21:30+09:00 | 24 |
-| 박윤우 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-12T23:21:30+09:00 | 0 |
-| 백수민 | 팀원 | 0240d54bcd99 | 검토 항목 발견 | 2026-12-12T23:21:30+09:00 | 11 |
-| 변지현 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-12T23:21:30+09:00 | 0 |
-| 신선혜 | 팀원 | 105eb9352a0a | 검토 항목 발견 | 2026-12-12T23:21:30+09:00 | 12 |
-| 안지민 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-12T23:21:30+09:00 | 0 |
-| 이가흔 | 팀원 | 93075ab104c1 | 검토 항목 발견 | 2026-12-12T23:21:30+09:00 | 25 |
-| 장경준선배 | 팀원 | fd76dfd800b5 | 정적 규칙 통과 | 2026-12-12T23:21:30+09:00 | 24 |
-| 조예지 | 팀원 | 81d8fc9474c2 | 정적 규칙 통과 | 2026-12-12T23:21:30+09:00 | 9 |
+| main | 기준 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-13T17:18:20+09:00 | 0 |
+| 박경은 | 작업 | 04c505e752aa | 정적 규칙 통과 | 2026-12-13T17:18:20+09:00 | 24 |
+| 박윤우 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-13T17:18:20+09:00 | 0 |
+| 백수민 | 팀원 | 0240d54bcd99 | 검토 항목 발견 | 2026-12-13T17:18:20+09:00 | 11 |
+| 변지현 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-13T17:18:20+09:00 | 0 |
+| 신선혜 | 팀원 | 105eb9352a0a | 검토 항목 발견 | 2026-12-13T17:18:20+09:00 | 12 |
+| 안지민 | 팀원 | 206709f2221b | 검사 대상 코드 없음 | 2026-12-13T17:18:20+09:00 | 0 |
+| 이가흔 | 팀원 | 93075ab104c1 | 검토 항목 발견 | 2026-12-13T17:18:20+09:00 | 25 |
+| 장경준선배 | 팀원 | fd76dfd800b5 | 정적 규칙 통과 | 2026-12-13T17:18:20+09:00 | 24 |
+| 조예지 | 팀원 | 81d8fc9474c2 | 정적 규칙 통과 | 2026-12-13T17:18:20+09:00 | 9 |
 
 ## main
 
@@ -33,16 +33,16 @@
 
 ## 박경은
 
-- SHA: `6354d382900e0cae58cacc009d1c7eaf56467a10`
-- 커밋: chore(control-center): reports daa4de6f0725 [skip ci]
-- 파일 272 / 코드 파일 24
-- 변경 파일: README.md, assets/dashboard/history-dark.svg, assets/dashboard/history-light.svg, assets/dashboard/progress-dark.svg, assets/dashboard/progress-light.svg, assets/dashboard/runs-dark.svg, assets/dashboard/runs-light.svg, assets/dashboard/tests-dark.svg, assets/dashboard/tests-light.svg, docs/AI_COMPACT.md, docs/BRANCH_REPORT.md, docs/ERROR_LOG.md, docs/TEST_REPORT.md, docs/TODO.md, docs/WORKING_SUMMARY.md, docs/daily/2026-12-12.md, docs/evidence/dashboard.json, docs/evidence/history/states/186aaeb5b2ade994524a41a2f72d32fc37d86c03c62160a30e3452ec8f24872a.json, docs/evidence/history/states/54c363e88daabbf6cda4ffa827254149722d1d210805562ba09d784068b6ea06.json, docs/evidence/history/states/85e0e36989d1da79cc73fa241a72e7f921d6f5a22a7518e78e7534949ffec0b7.json, docs/evidence/history/states/caecdb9c4b5c989e42899aad62f5c3fad1064f23f5ec6a0459226f1c217fdb8f.json, docs/evidence/published-runs.json, docs/evidence/state.json, docs/evidence/tests-20261212-231619.txt (이전 검사 기준; 최초 검사는 전체 목록)
+- SHA: `04c505e752aa9cba097adc80cc3d1ce602082e9a`
+- 커밋: style(ui): keep 2x2 cards at any width and show teammate conflict pairs first
+- 파일 286 / 코드 파일 24
+- 변경 파일: README.md, assets/dashboard/branches-dark.svg, assets/dashboard/branches-light.svg, assets/dashboard/findings-dark.svg, assets/dashboard/findings-light.svg, assets/dashboard/history-dark.svg, assets/dashboard/history-light.svg, assets/dashboard/progress-dark.svg, assets/dashboard/progress-light.svg, assets/dashboard/runner-dark.svg, assets/dashboard/runner-light.svg, assets/dashboard/runs-dark.svg, assets/dashboard/runs-light.svg, assets/dashboard/tests-dark.svg, assets/dashboard/tests-light.svg, docs/AI_COMPACT.md, docs/BRANCH_REPORT.md, docs/ERROR_LOG.md, docs/HANDOVER.md, docs/TEST_REPORT.md, docs/TODO.md, docs/WORKING_SUMMARY.md, docs/daily/2026-12-12.md, docs/daily/2026-12-13.md, docs/evidence/dashboard.json, docs/evidence/history/states/0cda1aad9df02b3d9f6b0a5d6a2b348aad22ce3f51d4a48d7d9f5958f773e5e7.json, docs/evidence/history/states/50fbb3c07cd390e91fdc4b943b461420d59d81fbcb754a833088b68f279b1803.json, docs/evidence/history/states/525d8321ef369970ced5b087473aff615b0f5a9a307b00112f2fa98f74c1af53.json, docs/evidence/history/states/611b9293e894335e1119d42037acf0e574def6ad318a36615e425f7d1bb5666b.json, docs/evidence/history/states/6c8af1928583b167325552b318086901c20b4da5dd30bfac3a6be23a497a4d7a.json, docs/evidence/history/states/9f3912660f33ef4cd9e0ef4abb236a0c711a27fc6c247ef40e2076c4aab7d615.json, docs/evidence/history/states/b360214a18d763daa5967da04bc3115c3d4573113d6ed5e93bed803b3c0972cd.json, docs/evidence/history/states/ceba9145ee8350bbc28f63ae8b10de8149d2e2b2cb5037d9a7281ae68981e9fb.json, docs/evidence/history/states/e7a661f544f72c940188a705611eb37f77aa0a9722edfe063ee9b19bb69f782e.json, docs/evidence/history/states/f3acc01cc2122f90728c81d9ac929913fde51463e087d2a7f3e5f9b46c44f86f.json, docs/evidence/published-runs.json, docs/evidence/state.json, docs/evidence/tests-20261212-232129.txt, docs/evidence/tests-20261213-171420.txt, docs/evidence/tests-20261213-171628.txt, scripts/dashboard.py, tests/test_v2.py (이전 검사 기준; 최초 검사는 전체 목록)
 - 실행 규칙: {&quot;python_syntax&quot;: 20, &quot;json_syntax&quot;: 4, &quot;relative_imports&quot;: 0, &quot;dependency_manifests&quot;: 1, &quot;conflict_markers&quot;: 24, &quot;security_patterns&quot;: 24, &quot;duplicate_files&quot;: 0, &quot;js_ts_syntax&quot;: 1, &quot;generated_type_imports&quot;: 0, &quot;declared_node_modules_imports&quot;: 0, &quot;dependency_policy&quot;: 1, &quot;advisory_versions&quot;: 2, &quot;bun_lockfiles&quot;: 0, &quot;lock_parser_failures&quot;: 0}
 - 제한·건너뜀: 없음
-- 격리 3-way 충돌 경로: .gitignore, AGENTS.md, README.md, assets/dashboard/branches-dark.svg, assets/dashboard/branches-light.svg, assets/dashboard/findings-dark.svg, assets/dashboard/findings-light.svg, assets/dashboard/history-dark.svg, assets/dashboard/history-light.svg, assets/dashboard/progress-dark.svg, assets/dashboard/progress-light.svg, assets/dashboard/runner-dark.svg, assets/dashboard/runner-light.svg, assets/dashboard/runs-dark.svg, assets/dashboard/runs-light.svg, assets/dashboard/tasks-dark.svg, assets/dashboard/tasks-light.svg, assets/dashboard/tests-dark.svg, assets/dashboard/tests-light.svg, scripts/dashboard.py (작업 디렉터리 merge 미실행)
+- 격리 3-way 충돌 경로: .gitignore, AGENTS.md, README.md, assets/dashboard/branches-dark.svg, assets/dashboard/branches-light.svg, assets/dashboard/history-dark.svg, assets/dashboard/history-light.svg, assets/dashboard/runner-dark.svg, assets/dashboard/runner-light.svg, assets/dashboard/tasks-dark.svg, assets/dashboard/tasks-light.svg, assets/dashboard/tests-dark.svg, assets/dashboard/tests-light.svg, scripts/dashboard.py (작업 디렉터리 merge 미실행)
 - 미검증: 팀원 코드 실행·빌드·타입 검사 / 오프라인 목록 밖 취약점 / 의미 기반 중복 / 런타임 병합 호환성
 
-증분 검사 범위: {&quot;strategy&quot;: &quot;full&quot;, &quot;analyzed_files&quot;: [&quot;scripts/advisories.json&quot;, &quot;scripts/analysis_v2.py&quot;, &quot;scripts/checkpoint_io.py&quot;, &quot;scripts/ci_failure.py&quot;, &quot;scripts/config.json&quot;, &quot;scripts/conflicts.py&quot;, &quot;scripts/control.py&quot;, &quot;scripts/controller_policy.py&quot;, &quot;scripts/controller_publish.py&quot;, &quot;scripts/dashboard.py&quot;, &quot;scripts/freshness.py&quot;, &quot;scripts/install-local-guards.ps1&quot;, &quot;scripts/js_syntax.cjs&quot;, &quot;scripts/operations.py&quot;, &quot;scripts/persistence.py&quot;, &quot;scripts/publisher.py&quot;, &quot;scripts/refresh-now.ps1&quot;, &quot;scripts/run-scheduled.ps1&quot;, &quot;scripts/schedule_v2.py&quot;, &quot;scripts/scheduled_run.py&quot;, &quot;scripts/tooling/package-lock.json&quot;, &quot;scripts/tooling/package.json&quot;, &quot;scripts/v2_engine.py&quot;, &quot;tests/test_control.py&quot;, &quot;tests/test_controller_operations.py&quot;, &quot;tests/test_operations.py&quot;, &quot;tests/test_team_inspection.py&quot;, &quot;tests/test_v2.py&quot;], &quot;reused_files&quot;: [], &quot;deleted_files&quot;: [], &quot;renamed_files&quot;: {}, &quot;generated_excluded&quot;: 209, &quot;bytes_read&quot;: 244377}
+증분 검사 범위: {&quot;strategy&quot;: &quot;full&quot;, &quot;analyzed_files&quot;: [&quot;scripts/advisories.json&quot;, &quot;scripts/analysis_v2.py&quot;, &quot;scripts/checkpoint_io.py&quot;, &quot;scripts/ci_failure.py&quot;, &quot;scripts/config.json&quot;, &quot;scripts/conflicts.py&quot;, &quot;scripts/control.py&quot;, &quot;scripts/controller_policy.py&quot;, &quot;scripts/controller_publish.py&quot;, &quot;scripts/dashboard.py&quot;, &quot;scripts/freshness.py&quot;, &quot;scripts/install-local-guards.ps1&quot;, &quot;scripts/js_syntax.cjs&quot;, &quot;scripts/operations.py&quot;, &quot;scripts/persistence.py&quot;, &quot;scripts/publisher.py&quot;, &quot;scripts/refresh-now.ps1&quot;, &quot;scripts/run-scheduled.ps1&quot;, &quot;scripts/schedule_v2.py&quot;, &quot;scripts/scheduled_run.py&quot;, &quot;scripts/tooling/package-lock.json&quot;, &quot;scripts/tooling/package.json&quot;, &quot;scripts/v2_engine.py&quot;, &quot;tests/test_control.py&quot;, &quot;tests/test_controller_operations.py&quot;, &quot;tests/test_operations.py&quot;, &quot;tests/test_team_inspection.py&quot;, &quot;tests/test_v2.py&quot;], &quot;reused_files&quot;: [], &quot;deleted_files&quot;: [], &quot;renamed_files&quot;: {}, &quot;generated_excluded&quot;: 222, &quot;bytes_read&quot;: 248913}
 
 ## 박윤우
 
@@ -148,7 +148,7 @@
 - 변경 파일: 없음 (이전 검사 기준; 최초 검사는 전체 목록)
 - 실행 규칙: {&quot;python_syntax&quot;: 20, &quot;json_syntax&quot;: 4, &quot;relative_imports&quot;: 0, &quot;dependency_manifests&quot;: 1, &quot;conflict_markers&quot;: 24, &quot;security_patterns&quot;: 24, &quot;duplicate_files&quot;: 0, &quot;js_ts_syntax&quot;: 1, &quot;generated_type_imports&quot;: 0, &quot;declared_node_modules_imports&quot;: 0, &quot;dependency_policy&quot;: 1, &quot;advisory_versions&quot;: 2, &quot;bun_lockfiles&quot;: 0, &quot;lock_parser_failures&quot;: 0}
 - 제한·건너뜀: 없음
-- 격리 3-way 충돌 경로: .gitignore, AGENTS.md, README.md, assets/dashboard/branches-dark.svg, assets/dashboard/branches-light.svg, assets/dashboard/findings-dark.svg, assets/dashboard/findings-light.svg, assets/dashboard/history-dark.svg, assets/dashboard/history-light.svg, assets/dashboard/progress-dark.svg, assets/dashboard/progress-light.svg, assets/dashboard/runner-dark.svg, assets/dashboard/runner-light.svg, assets/dashboard/runs-dark.svg, assets/dashboard/runs-light.svg, assets/dashboard/tasks-dark.svg, assets/dashboard/tasks-light.svg, assets/dashboard/tests-dark.svg, assets/dashboard/tests-light.svg, scripts/dashboard.py (작업 디렉터리 merge 미실행)
+- 격리 3-way 충돌 경로: .gitignore, AGENTS.md, README.md, assets/dashboard/branches-dark.svg, assets/dashboard/branches-light.svg, assets/dashboard/history-dark.svg, assets/dashboard/history-light.svg, assets/dashboard/runner-dark.svg, assets/dashboard/runner-light.svg, assets/dashboard/tasks-dark.svg, assets/dashboard/tasks-light.svg, assets/dashboard/tests-dark.svg, assets/dashboard/tests-light.svg, scripts/dashboard.py (작업 디렉터리 merge 미실행)
 - 미검증: 팀원 코드 실행·빌드·타입 검사 / 오프라인 목록 밖 취약점 / 의미 기반 중복 / 런타임 병합 호환성
 
 증분 검사 범위: {&quot;strategy&quot;: &quot;full&quot;, &quot;analyzed_files&quot;: [&quot;scripts/advisories.json&quot;, &quot;scripts/analysis_v2.py&quot;, &quot;scripts/checkpoint_io.py&quot;, &quot;scripts/ci_failure.py&quot;, &quot;scripts/config.json&quot;, &quot;scripts/conflicts.py&quot;, &quot;scripts/control.py&quot;, &quot;scripts/controller_policy.py&quot;, &quot;scripts/controller_publish.py&quot;, &quot;scripts/dashboard.py&quot;, &quot;scripts/freshness.py&quot;, &quot;scripts/install-local-guards.ps1&quot;, &quot;scripts/js_syntax.cjs&quot;, &quot;scripts/operations.py&quot;, &quot;scripts/persistence.py&quot;, &quot;scripts/publisher.py&quot;, &quot;scripts/refresh-now.ps1&quot;, &quot;scripts/run-scheduled.ps1&quot;, &quot;scripts/schedule_v2.py&quot;, &quot;scripts/scheduled_run.py&quot;, &quot;scripts/tooling/package-lock.json&quot;, &quot;scripts/tooling/package.json&quot;, &quot;scripts/v2_engine.py&quot;, &quot;tests/test_control.py&quot;, &quot;tests/test_controller_operations.py&quot;, &quot;tests/test_operations.py&quot;, &quot;tests/test_team_inspection.py&quot;, &quot;tests/test_v2.py&quot;], &quot;reused_files&quot;: [], &quot;deleted_files&quot;: [], &quot;renamed_files&quot;: {}, &quot;generated_excluded&quot;: 173, &quot;bytes_read&quot;: 241093}
@@ -158,7 +158,7 @@
 - SHA: `81d8fc9474c2355c7dd05607b853bfc4073148e0`
 - 커밋: Document MyStyle AI wardrobe project on 조예지
 - 파일 21 / 코드 파일 9
-- 변경 파일: .gitignore, AGENTS.md, README.md, app/api/scan/generate.js, app/api/scan/route.js, app/favicon.ico, app/globals.css, app/home/page.js, app/layout.js, app/page.js, app/page.module.css, eslint.config.mjs, jsconfig.json, next.config.mjs, package-lock.json, package.json, public/file.svg, public/globe.svg, public/next.svg, public/vercel.svg, public/window.svg (이전 검사 기준; 최초 검사는 전체 목록)
+- 변경 파일: 없음 (이전 검사 기준; 최초 검사는 전체 목록)
 - 실행 규칙: {&quot;python_syntax&quot;: 0, &quot;json_syntax&quot;: 3, &quot;relative_imports&quot;: 2, &quot;dependency_manifests&quot;: 1, &quot;conflict_markers&quot;: 9, &quot;security_patterns&quot;: 9, &quot;duplicate_files&quot;: 0, &quot;js_ts_syntax&quot;: 7, &quot;generated_type_imports&quot;: 0, &quot;declared_node_modules_imports&quot;: 0, &quot;dependency_policy&quot;: 1, &quot;advisory_versions&quot;: 434, &quot;bun_lockfiles&quot;: 0, &quot;lock_parser_failures&quot;: 0}
 - 제한·건너뜀: 없음
 - 격리 3-way 충돌 경로: .gitignore, AGENTS.md, README.md, next.config.mjs, package.json (작업 디렉터리 merge 미실행)
@@ -172,40 +172,40 @@
 
 | 브랜치 쌍 | 결과 | 충돌·이력 단절 시 겹침 경로 | 검사 시각 |
 | --- | --- | --- | --- |
-| 박경은 / 박윤우 | clean-text-merge | 없음 | 2026-12-12T23:21:32+09:00 |
-| 박경은 / 백수민 | unrelated-history | .gitignore, README.md | 2026-12-12T23:21:32+09:00 |
-| 박경은 / 변지현 | clean-text-merge | 없음 | 2026-12-12T23:21:32+09:00 |
-| 박경은 / 신선혜 | clean-text-merge | 없음 | 2026-12-12T23:21:32+09:00 |
-| 박경은 / 안지민 | clean-text-merge | 없음 | 2026-12-12T23:21:32+09:00 |
-| 박경은 / 이가흔 | conflict | README.md | 2026-12-12T23:21:32+09:00 |
-| 박경은 / 장경준선배 | conflict | README.md, assets/dashboard/branches-dark.svg, assets/dashboard/branches-light.svg, assets/dashboard/findings-dark.svg, assets/dashboard/findings-light.svg, assets/dashboard/history-dark.svg, assets/dashboard/history-light.svg, assets/dashboard/progress-dark.svg, assets/dashboard/progress-light.svg, assets/dashboard/runner-dark.svg, assets/dashboard/runner-light.svg, assets/dashboard/runs-dark.svg, assets/dashboard/runs-light.svg, assets/dashboard/tasks-dark.svg, assets/dashboard/tasks-light.svg, assets/dashboard/tests-dark.svg, assets/dashboard/tests-light.svg, scripts/dashboard.py | 2026-12-12T23:21:32+09:00 |
-| 박경은 / 조예지 | conflict | .gitignore, AGENTS.md, README.md | 2026-12-12T23:21:32+09:00 |
-| 박윤우 / 백수민 | unrelated-history | README.md | 2026-12-12T23:21:32+09:00 |
-| 박윤우 / 변지현 | identical | 없음 | 2026-12-12T23:21:32+09:00 |
-| 박윤우 / 신선혜 | clean-text-merge | 없음 | 2026-12-12T23:21:32+09:00 |
-| 박윤우 / 안지민 | identical | 없음 | 2026-12-12T23:21:32+09:00 |
-| 박윤우 / 이가흔 | clean-text-merge | 없음 | 2026-12-12T23:21:32+09:00 |
-| 박윤우 / 장경준선배 | clean-text-merge | 없음 | 2026-12-12T23:21:32+09:00 |
-| 박윤우 / 조예지 | clean-text-merge | 없음 | 2026-12-12T23:21:32+09:00 |
-| 백수민 / 변지현 | unrelated-history | README.md | 2026-12-12T23:21:32+09:00 |
-| 백수민 / 신선혜 | unrelated-history | README.md | 2026-12-12T23:21:32+09:00 |
-| 백수민 / 안지민 | unrelated-history | README.md | 2026-12-12T23:21:32+09:00 |
-| 백수민 / 이가흔 | unrelated-history | README.md, bun.lock, metadata.json, package.json, src/App.tsx, tsconfig.json | 2026-12-12T23:21:32+09:00 |
-| 백수민 / 장경준선배 | unrelated-history | .gitignore, README.md | 2026-12-12T23:21:32+09:00 |
-| 백수민 / 조예지 | unrelated-history | .gitignore, README.md, package-lock.json, package.json | 2026-12-12T23:21:32+09:00 |
-| 변지현 / 신선혜 | clean-text-merge | 없음 | 2026-12-12T23:21:32+09:00 |
-| 변지현 / 안지민 | identical | 없음 | 2026-12-12T23:21:32+09:00 |
-| 변지현 / 이가흔 | clean-text-merge | 없음 | 2026-12-12T23:21:32+09:00 |
-| 변지현 / 장경준선배 | clean-text-merge | 없음 | 2026-12-12T23:21:32+09:00 |
-| 변지현 / 조예지 | clean-text-merge | 없음 | 2026-12-12T23:21:32+09:00 |
-| 신선혜 / 안지민 | clean-text-merge | 없음 | 2026-12-12T23:21:32+09:00 |
-| 신선혜 / 이가흔 | clean-text-merge | 없음 | 2026-12-12T23:21:32+09:00 |
-| 신선혜 / 장경준선배 | clean-text-merge | 없음 | 2026-12-12T23:21:32+09:00 |
-| 신선혜 / 조예지 | clean-text-merge | 없음 | 2026-12-12T23:21:32+09:00 |
-| 안지민 / 이가흔 | clean-text-merge | 없음 | 2026-12-12T23:21:32+09:00 |
-| 안지민 / 장경준선배 | clean-text-merge | 없음 | 2026-12-12T23:21:32+09:00 |
-| 안지민 / 조예지 | clean-text-merge | 없음 | 2026-12-12T23:21:32+09:00 |
-| 이가흔 / 장경준선배 | conflict | README.md | 2026-12-12T23:21:32+09:00 |
-| 이가흔 / 조예지 | conflict | README.md, next.config.mjs, package.json | 2026-12-12T23:21:32+09:00 |
-| 장경준선배 / 조예지 | conflict | .gitignore, AGENTS.md, README.md | 2026-12-12T23:21:32+09:00 |
+| 박경은 / 박윤우 | clean-text-merge | 없음 | 2026-12-13T17:18:23+09:00 |
+| 박경은 / 백수민 | unrelated-history | .gitignore, README.md | 2026-12-13T17:18:23+09:00 |
+| 박경은 / 변지현 | clean-text-merge | 없음 | 2026-12-13T17:18:23+09:00 |
+| 박경은 / 신선혜 | clean-text-merge | 없음 | 2026-12-13T17:18:23+09:00 |
+| 박경은 / 안지민 | clean-text-merge | 없음 | 2026-12-13T17:18:23+09:00 |
+| 박경은 / 이가흔 | conflict | README.md | 2026-12-13T17:18:23+09:00 |
+| 박경은 / 장경준선배 | conflict | README.md, assets/dashboard/branches-dark.svg, assets/dashboard/branches-light.svg, assets/dashboard/history-dark.svg, assets/dashboard/history-light.svg, assets/dashboard/runner-dark.svg, assets/dashboard/runner-light.svg, assets/dashboard/tasks-dark.svg, assets/dashboard/tasks-light.svg, assets/dashboard/tests-dark.svg, assets/dashboard/tests-light.svg, scripts/dashboard.py | 2026-12-13T17:18:23+09:00 |
+| 박경은 / 조예지 | conflict | .gitignore, AGENTS.md, README.md | 2026-12-13T17:18:23+09:00 |
+| 박윤우 / 백수민 | unrelated-history | README.md | 2026-12-13T17:18:23+09:00 |
+| 박윤우 / 변지현 | identical | 없음 | 2026-12-13T17:18:23+09:00 |
+| 박윤우 / 신선혜 | clean-text-merge | 없음 | 2026-12-13T17:18:23+09:00 |
+| 박윤우 / 안지민 | identical | 없음 | 2026-12-13T17:18:23+09:00 |
+| 박윤우 / 이가흔 | clean-text-merge | 없음 | 2026-12-13T17:18:23+09:00 |
+| 박윤우 / 장경준선배 | clean-text-merge | 없음 | 2026-12-13T17:18:23+09:00 |
+| 박윤우 / 조예지 | clean-text-merge | 없음 | 2026-12-13T17:18:23+09:00 |
+| 백수민 / 변지현 | unrelated-history | README.md | 2026-12-13T17:18:23+09:00 |
+| 백수민 / 신선혜 | unrelated-history | README.md | 2026-12-13T17:18:23+09:00 |
+| 백수민 / 안지민 | unrelated-history | README.md | 2026-12-13T17:18:23+09:00 |
+| 백수민 / 이가흔 | unrelated-history | README.md, bun.lock, metadata.json, package.json, src/App.tsx, tsconfig.json | 2026-12-13T17:18:23+09:00 |
+| 백수민 / 장경준선배 | unrelated-history | .gitignore, README.md | 2026-12-13T17:18:23+09:00 |
+| 백수민 / 조예지 | unrelated-history | .gitignore, README.md, package-lock.json, package.json | 2026-12-13T17:18:23+09:00 |
+| 변지현 / 신선혜 | clean-text-merge | 없음 | 2026-12-13T17:18:23+09:00 |
+| 변지현 / 안지민 | identical | 없음 | 2026-12-13T17:18:23+09:00 |
+| 변지현 / 이가흔 | clean-text-merge | 없음 | 2026-12-13T17:18:23+09:00 |
+| 변지현 / 장경준선배 | clean-text-merge | 없음 | 2026-12-13T17:18:23+09:00 |
+| 변지현 / 조예지 | clean-text-merge | 없음 | 2026-12-13T17:18:23+09:00 |
+| 신선혜 / 안지민 | clean-text-merge | 없음 | 2026-12-13T17:18:23+09:00 |
+| 신선혜 / 이가흔 | clean-text-merge | 없음 | 2026-12-13T17:18:23+09:00 |
+| 신선혜 / 장경준선배 | clean-text-merge | 없음 | 2026-12-13T17:18:23+09:00 |
+| 신선혜 / 조예지 | clean-text-merge | 없음 | 2026-12-13T17:18:23+09:00 |
+| 안지민 / 이가흔 | clean-text-merge | 없음 | 2026-12-13T17:18:23+09:00 |
+| 안지민 / 장경준선배 | clean-text-merge | 없음 | 2026-12-13T17:18:23+09:00 |
+| 안지민 / 조예지 | clean-text-merge | 없음 | 2026-12-13T17:18:23+09:00 |
+| 이가흔 / 장경준선배 | conflict | README.md | 2026-12-13T17:18:23+09:00 |
+| 이가흔 / 조예지 | conflict | README.md, next.config.mjs, package.json | 2026-12-13T17:18:23+09:00 |
+| 장경준선배 / 조예지 | conflict | .gitignore, AGENTS.md, README.md | 2026-12-13T17:18:23+09:00 |
 <!-- CONTROL:CENTER:END -->
