@@ -1,5 +1,18 @@
-import { PlaceholderPage } from '@/components/PlaceholderPage';
+import { Suspense } from 'react';
+import { requireUser } from '@/lib/auth/session';
+import { getProfileWith } from '@/lib/profile';
+import { ProfileEditor } from './ProfileEditor';
 
-export default function Page() {
-  return <PlaceholderPage title="프로필 (사용자 정보 설정)" />;
+async function ProfileLoader() {
+  const { supabase, user } = await requireUser('/profile');
+  const profile = await getProfileWith(supabase, user.id);
+  return <ProfileEditor initial={profile} />;
+}
+
+export default function ProfilePage() {
+  return (
+    <Suspense fallback={<main className="flex-1 grid place-items-center text-sm text-slate-500">불러오는 중…</main>}>
+      <ProfileLoader />
+    </Suspense>
+  );
 }
