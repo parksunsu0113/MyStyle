@@ -1,11 +1,11 @@
 # MyStyle AI Control Center
 
 <!-- CONTROL:CENTER:START -->
-<!-- dashboard-updated-at: 2026-12-13T18:01:32+09:00 -->
+<!-- dashboard-updated-at: 2026-12-13T18:10:01+09:00 -->
 저장소 `parksunsu0113/MyStyle`<br>
 브랜치 `박경은`
 
-**검사 기록 기준:** 12/13 18:01 KST
+**검사 기록 기준:** 12/13 18:10 KST
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/progress-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/progress-light.svg"><img alt="읽기 전용 코드 검사. 팀원 코드는 실행하거나 수정하지 않습니다." src="assets/dashboard/progress-light.svg" width="430"></picture>
 
@@ -150,7 +150,7 @@ python scripts/control.py verify
 2026-12-13T18:01:29+09:00 [script] 자동화 자체 테스트 종료 코드 0
 ```
 
-최근 기준 커밋: `cf0d998643de916a15d6f07c31b033791fd8154a` — chore(control-center): reports 40825d6688eb [skip ci]
+최근 기준 커밋: `9b0d51a0091beab412a5cfd5bce43f55be74edcc` — chore(control-center): reports f1306d6c3cd9 [skip ci]
 
 ### 주요 문서·명령
 

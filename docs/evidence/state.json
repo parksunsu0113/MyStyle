@@ -10331,7 +10331,7 @@
     "evidence": "docs/evidence/tests-20261213-180129.txt",
     "scope": "격리 fixture·자동화 자체 테스트; 팀원 코드 실행 아님"
   },
-  "rendered_at": "2026-12-13T18:01:32+09:00",
+  "rendered_at": "2026-12-13T18:10:01+09:00",
   "remote_audits": [],
   "remote_heads": {
     "main": "206709f2221b00d024949db2b7a4daf9500948bb",
@@ -11926,12 +11926,12 @@
     "scheduled_run_note": "GitHub schedule itself fired only once in ~17h (2026-12-12T06:36Z); replaced by relay",
     "automatic_publish_verified": true,
     "stop_switch": "MyStyle-Clock control.json (main)",
-    "recorded_at": "2026-12-13T17:20:00+09:00",
+    "recorded_at": "2026-12-13T18:10:00+09:00",
     "automatic_publish_evidence": "clock 2026-12-11T14:02Z -> MyStyle run https://github.com/parksunsu0113/MyStyle/actions/runs/48798105918 published a7d12ea (allowlisted docs only); rerun https://github.com/parksunsu0113/MyStyle/actions/runs/48798280502 no-change, remote_write=false",
     "mode": "relay (environment relay-wait, 5-minute wait timer) + rare GitHub schedule as restarter",
     "relay_verified": true,
     "relay_evidence": "2026-12-12T12:22:35Z~2026-12-13T08:12:47Z: 224 clock runs, interval avg 5.34 min / max 5.53 min, 0 failures (1 cancelled by concurrency dedupe), 222 MyStyle dispatches all success",
-    "full_scan_slot_verified": false,
-    "full_scan_slot_note": "09:00 KST 2026-12-13 run 49043457961 finished no-change; whether it ran as full scan is not visible in output (unverified)"
+    "full_scan_slot_verified": true,
+    "full_scan_slot_note": "2026-12-13 18:00 KST: run at 18:01:03 mode=full slots=[2026-12-13T18] published 9b0d51a; next run 18:06:26 poll-only no-change; schedule.json last_success_slot=2026-12-13T18"
   }
 }

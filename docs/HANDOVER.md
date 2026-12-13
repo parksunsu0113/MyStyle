@@ -153,3 +153,15 @@ UI: `장경준선배` fd76dfd의 새 레이아웃(헤더·읽기 전용 안내·
 - 기존 테스트 유지(`test_0900_and_1800_slots_force_full_and_deduplicate`의 report_changed=False 의미 보존). 회귀 테스트 5개 추가, 전체 121개 통과.
 
 배포 후 확인할 것: 첫 실행은 검사 코드가 바뀌어 전체 검사·게시(정상), 이후 실행은 mode가 full이 아니어야 함, 18:00 KST 슬롯에서 schedule.json 커밋과 "12/13 18시 완료" 표시.
+
+### 수정 후 실제 확인 (2026-12-13)
+
+| 시각 (KST) | 실행 결과 |
+| --- | --- |
+| 17:23 | 수정 후 첫 실행: mode=full, slots=[09시], published `cf0d998` (검사 코드 변경에 따른 정상 전체 검사) |
+| 17:28 | mode=poll-only, checked=[] — 전체 검사 반복 없음 |
+| 17:55 | poll-only, no-change |
+| **18:01** | **mode=full, slots=[2026-12-13T18], published `9b0d51a`** (정시 전체 검사 1회) |
+| 18:06 | poll-only, no-change — 18시 슬롯 반복 없음 |
+
+`schedule.json` last_success_slot=2026-12-13T18, README "정시 전체 검사 (09·18시) | 12/13 18시 완료". main·장경준선배 SHA 불변. → 작업 3(09·18시 전체 검사) 검증 완료.
