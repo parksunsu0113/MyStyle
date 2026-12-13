@@ -12,6 +12,7 @@ import type { WardrobeItem } from '@/lib/wardrobe/items';
 import { ALLOWED_TYPES, MAX_UPLOAD_BYTES, type WardrobeCategory } from '@/lib/wardrobe/upload';
 import { downscaleImage } from '@/lib/wardrobe/resize';
 import { createSingleFlight } from '@/lib/single-flight';
+import { createLatestToken } from '@/lib/latest-token';
 
 const CATEGORY_OPTIONS: { value: WardrobeCategory; label: string }[] = [
   { value: '상의', label: '상의' },
@@ -42,7 +43,12 @@ export function WardrobeStudio({ items }: { items: WardrobeItem[] }) {
   // 빠른 두 번 클릭으로 같은 옷이 두 번 등록되지 않게 즉시 잠근다
   const saveLock = useRef(createSingleFlight());
 
+  // 진행 중인 사진 분석의 번호표. 사진을 다시 고르거나 취소하면 이전 분석 결과는 버린다.
+  const scanToken = useRef(createLatestToken());
+
   function resetForm() {
+    scanToken.current.cancel();
+    setScanning(false);
     setName('');
     setFeature('');
     setCategory('');
@@ -60,31 +66,42 @@ export function WardrobeStudio({ items }: { items: WardrobeItem[] }) {
     if (!picked || busy) return;
 
     resetForm();
-    setScanStatus('pending');
-    // 휴대폰 카메라 사진(4MB 초과·HEIC)은 긴 변 1600px JPG로 줄여서 보낸다
-    const file = await downscaleImage(picked);
-
-    if (!(ALLOWED_TYPES as readonly string[]).includes(file.type)) {
-      setScanStatus('invalid');
-      setScanMessage('지원하지 않는 사진 형식입니다. (JPG, PNG, WEBP)');
-      return;
-    }
-    if (file.size > MAX_UPLOAD_BYTES) {
-      setScanStatus('invalid');
-      setScanMessage('4MB 이하의 사진을 선택해주세요.');
-      return;
-    }
-
+    const token = scanToken.current.next();
+    const stale = () => !scanToken.current.isCurrent(token);
+    // 사진을 줄이는 동안에도 다른 사진 선택·중복 분석을 막는다
     setScanning(true);
-    setScanMessage('AI가 의상을 분석하고 이미지를 생성하고 있습니다...');
-    setOriginalFile(file);
-    setPreview(URL.createObjectURL(file));
+    setScanStatus('pending');
+    setScanMessage('사진을 준비하고 있습니다...');
 
     try {
+      // 4MB 넘는 휴대폰 사진은 긴 변 1600px JPG로 줄여서 보낸다 (HEIC는 사파리에서만 변환됨)
+      const file = await downscaleImage(picked);
+      if (stale()) return;
+
+      if (!(ALLOWED_TYPES as readonly string[]).includes(file.type)) {
+        setScanStatus('invalid');
+        setScanMessage(
+          /\.hei[cf]$/i.test(picked.name)
+            ? 'HEIC 사진은 JPG로 바꿔서 올려주세요.'
+            : '지원하지 않는 사진 형식입니다. (JPG, PNG, WEBP)',
+        );
+        return;
+      }
+      if (file.size > MAX_UPLOAD_BYTES) {
+        setScanStatus('invalid');
+        setScanMessage('4MB 이하의 사진을 선택해주세요.');
+        return;
+      }
+
+      setScanMessage('AI가 의상을 분석하고 이미지를 생성하고 있습니다...');
+      setOriginalFile(file);
+      setPreview(URL.createObjectURL(file));
+
       const formData = new FormData();
       formData.append('image', file);
       const response = await fetch('/api/scan', { method: 'POST', body: formData });
       const data = await response.json().catch(() => ({}));
+      if (stale()) return;
       if (!response.ok) throw new Error(data.error || '사진 분석에 실패했습니다.');
 
       if (!data.isClothing) {
@@ -108,11 +125,12 @@ export function WardrobeStudio({ items }: { items: WardrobeItem[] }) {
         setScanMessage('AI 분석 완료! 이미지 생성에 실패하여 원본 사진을 사용합니다.');
       }
     } catch (error) {
+      if (stale()) return;
       setScanStatus('invalid');
       setOriginalFile(null);
       setScanMessage(error instanceof Error ? error.message : '사진 분석에 실패했습니다.');
     } finally {
-      setScanning(false);
+      if (!stale()) setScanning(false);
     }
   };
 

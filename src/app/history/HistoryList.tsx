@@ -23,10 +23,16 @@ export function HistoryList({ items }: { items: CoordiHistoryItem[] }) {
     setError(null);
     setPendingId(item.id);
     startTransition(async () => {
-      const res = await deleteCoordi(item.id);
-      if (!res.ok) setError(res.error);
-      setPendingId(null);
-      router.refresh();
+      try {
+        const res = await deleteCoordi(item.id);
+        if (!res.ok) setError(res.error);
+      } catch {
+        // 네트워크 끊김 등으로 액션 자체가 실패해도 화면 전체 오류 대신 안내만 보여준다
+        setError('삭제하지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+      } finally {
+        setPendingId(null);
+        router.refresh();
+      }
     });
   };
 
