@@ -275,8 +275,8 @@ def simple_readme(state, config, m, team, auto, badge, stamp, latest, links):
 
 {picture('progress', '읽기 전용 코드 검사. 팀원 코드는 실행하거나 수정하지 않습니다.', 430)}
 
-{picture('findings', '확인할 문제 수와 우선순위', 400)} {picture('branches', '코드를 올린 팀원 수', 400)}<br>
-{picture('runs', '최근 검사 결과', 400)} {picture('runner', '자동화 운영 상태', 400)}
+{picture('findings', '확인할 문제 수와 우선순위', '49%')} {picture('branches', '코드를 올린 팀원 수', '49%')}<br>
+{picture('runs', '최근 검사 결과', '49%')} {picture('runner', '자동화 운영 상태', '49%')}
 
 ## 팀원 현황
 
@@ -310,15 +310,7 @@ def simple_readme(state, config, m, team, auto, badge, stamp, latest, links):
             out += "\n\n</details>\n\n"
     else:
         out += "현재 열려 있는 확인 항목이 없습니다.\n\n"
-    if conflicted:
-        paths = sorted({p for value, _ in conflicted for p in value.get("paths", [])})
-        out += f"## 통합 시 충돌 후보\n\n**{len(conflicted)}개 브랜치 조합**에서 " + (f"`{', '.join(paths)}` 경로가 겹칩니다.\n\n" if paths else "내용이 겹치는 경로가 발견됐습니다.\n\n")
-        out += "<details><summary>브랜치 조합과 위치 보기</summary>\n\n"
-        for value, _ in conflicted:
-            out += f"- **{cell(' · '.join(value['branches']))}** — {cell(', '.join(value.get('paths', [])) or '경로 미상')}\n"
-        out += "\n실제 병합은 수행하지 않았으며, 통합 전에 담당자 확인이 필요합니다.\n\n</details>\n\n"
-    else:
-        out += "## 통합 시 충돌 후보\n\n최근 정적 분석에서 확정된 텍스트 충돌이 없습니다.\n\n"
+    out += conflict_section(conflicted)
     out += f"<details>\n<summary><b>브랜치 SHA · 상세 테스트 · 기술 문서</b></summary>\n\n{badge}\n\n"
     out += f"{picture('history', '최근 7일 실제 원격 검사 실행 횟수', '100%')}\n\n"
     out += f"### 자동화·테스트 상세\n\n{picture('tests', '자동화 자체 테스트 수', 400)} {picture('tasks', '작업 진행률', 400)}\n\n"
@@ -334,6 +326,33 @@ def simple_readme(state, config, m, team, auto, badge, stamp, latest, links):
     out += f"### 브랜치 SHA와 검사 상태\n\n{_branch_details(state)}\n\n"
     out += f"### 주요 문서\n\n{links}\n\n[프로젝트 개요](docs/PROJECT_SUMMARY.md) · [변경 이력](docs/CHANGELOG.md) · [지식](docs/KNOWLEDGE.md) · [결정](docs/DECISIONS.md) · [AI 규칙](AGENTS.md) · [원장](docs/evidence/state.json) · [대시보드 데이터](docs/evidence/dashboard.json)\n\n"
     out += "```powershell\npython scripts/control.py guard\npython scripts/control.py inspect\npython scripts/control.py verify\n```\n\n</details>\n"
+    return out
+
+
+def short_paths(paths, limit=3):
+    paths = list(paths)
+    shown = ", ".join(f"`{cell(p)}`" for p in paths[:limit])
+    return shown + (f" 외 {len(paths) - limit}개" if len(paths) > limit else "") if paths else "경로 미상"
+
+
+def conflict_section(conflicted):
+    """팀원끼리 겹치는 조합을 먼저 짧게 보여주고, 작업 브랜치(자동화 결과 브랜치)와의 조합은 접는다."""
+    out = "## 통합 시 충돌 후보\n\n"
+    team_pairs = [v for v, _ in conflicted if BRANCH not in v.get("branches", [])]
+    work_pairs = [v for v, _ in conflicted if BRANCH in v.get("branches", [])]
+    if team_pairs:
+        out += f"팀원 브랜치 **{len(team_pairs)}개 조합**에서 같은 파일을 서로 다르게 고쳤습니다. 합치기 전에 담당자끼리 확인하세요.\n\n"
+        for v in sorted(team_pairs, key=lambda v: (-len(v.get("paths", [])), v["branches"])):
+            out += f"- **{cell(' · '.join(v['branches']))}** — {short_paths(v.get('paths', []))}\n"
+        out += "\n"
+    else:
+        out += "팀원 브랜치끼리 겹치는 파일은 발견되지 않았습니다.\n\n"
+    if work_pairs:
+        out += f"<details><summary>자동화 브랜치 `{cell(BRANCH)}` 관련 조합 {len(work_pairs)}개 (README·대시보드 파일, 팀원 작업과 무관)</summary>\n\n"
+        for v in work_pairs:
+            out += f"- **{cell(' · '.join(v['branches']))}** — {short_paths(v.get('paths', []))}\n"
+        out += "\n</details>\n\n"
+    out += "실제 병합은 하지 않았습니다. 정적 비교 결과라 실제 충돌 여부는 합칠 때 다시 확인해야 합니다.\n\n"
     return out
 
 

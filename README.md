@@ -1,16 +1,16 @@
 # MyStyle AI Control Center
 
 <!-- CONTROL:CENTER:START -->
-<!-- dashboard-updated-at: 2026-12-13T17:14:43+09:00 -->
+<!-- dashboard-updated-at: 2026-12-13T17:16:28+09:00 -->
 저장소 `parksunsu0113/MyStyle`<br>
 브랜치 `박경은`
 
-**검사 기록 기준:** 12/13 17:14 KST
+**검사 기록 기준:** 12/13 17:16 KST
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/progress-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/progress-light.svg"><img alt="읽기 전용 코드 검사. 팀원 코드는 실행하거나 수정하지 않습니다." src="assets/dashboard/progress-light.svg" width="430"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/findings-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/findings-light.svg"><img alt="확인할 문제 수와 우선순위" src="assets/dashboard/findings-light.svg" width="400"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/branches-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/branches-light.svg"><img alt="코드를 올린 팀원 수" src="assets/dashboard/branches-light.svg" width="400"></picture><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/runs-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/runs-light.svg"><img alt="최근 검사 결과" src="assets/dashboard/runs-light.svg" width="400"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/runner-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/runner-light.svg"><img alt="자동화 운영 상태" src="assets/dashboard/runner-light.svg" width="400"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/findings-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/findings-light.svg"><img alt="확인할 문제 수와 우선순위" src="assets/dashboard/findings-light.svg" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/branches-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/branches-light.svg"><img alt="코드를 올린 팀원 수" src="assets/dashboard/branches-light.svg" width="49%"></picture><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/runs-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/runs-light.svg"><img alt="최근 검사 결과" src="assets/dashboard/runs-light.svg" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/runner-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/runner-light.svg"><img alt="자동화 운영 상태" src="assets/dashboard/runner-light.svg" width="49%"></picture>
 
 ## 팀원 현황
 
@@ -48,20 +48,21 @@
 
 ## 통합 시 충돌 후보
 
-**6개 브랜치 조합**에서 `.gitignore, AGENTS.md, README.md, assets/dashboard/branches-dark.svg, assets/dashboard/branches-light.svg, assets/dashboard/findings-dark.svg, assets/dashboard/findings-light.svg, assets/dashboard/history-dark.svg, assets/dashboard/history-light.svg, assets/dashboard/progress-dark.svg, assets/dashboard/progress-light.svg, assets/dashboard/runner-dark.svg, assets/dashboard/runner-light.svg, assets/dashboard/runs-dark.svg, assets/dashboard/runs-light.svg, assets/dashboard/tasks-dark.svg, assets/dashboard/tasks-light.svg, assets/dashboard/tests-dark.svg, assets/dashboard/tests-light.svg, next.config.mjs, package.json, scripts/dashboard.py` 경로가 겹칩니다.
+팀원 브랜치 **3개 조합**에서 같은 파일을 서로 다르게 고쳤습니다. 합치기 전에 담당자끼리 확인하세요.
 
-<details><summary>브랜치 조합과 위치 보기</summary>
+- **이가흔 · 조예지** — `README.md`, `next.config.mjs`, `package.json`
+- **장경준선배 · 조예지** — `.gitignore`, `AGENTS.md`, `README.md`
+- **이가흔 · 장경준선배** — `README.md`
 
-- **박경은 · 이가흔** — README.md
-- **박경은 · 장경준선배** — README.md, assets/dashboard/branches-dark.svg, assets/dashboard/branches-light.svg, assets/dashboard/findings-dark.svg, assets/dashboard/findings-light.svg, assets/dashboard/history-dark.svg, assets/dashboard/history-light.svg, assets/dashboard/progress-dark.svg, assets/dashboard/progress-light.svg, assets/dashboard/runner-dark.svg, assets/dashboard/runner-light.svg, assets/dashboard/runs-dark.svg, assets/dashboard/runs-light.svg, assets/dashboard/tasks-dark.svg, assets/dashboard/tasks-light.svg, assets/dashboard/tests-dark.svg, assets/dashboard/tests-light.svg, scripts/dashboard.py
-- **박경은 · 조예지** — .gitignore, AGENTS.md, README.md
-- **이가흔 · 장경준선배** — README.md
-- **이가흔 · 조예지** — README.md, next.config.mjs, package.json
-- **장경준선배 · 조예지** — .gitignore, AGENTS.md, README.md
+<details><summary>자동화 브랜치 `박경은` 관련 조합 3개 (README·대시보드 파일, 팀원 작업과 무관)</summary>
 
-실제 병합은 수행하지 않았으며, 통합 전에 담당자 확인이 필요합니다.
+- **박경은 · 이가흔** — `README.md`
+- **박경은 · 장경준선배** — `README.md`, `assets/dashboard/branches-dark.svg`, `assets/dashboard/branches-light.svg` 외 15개
+- **박경은 · 조예지** — `.gitignore`, `AGENTS.md`, `README.md`
 
 </details>
+
+실제 병합은 하지 않았습니다. 정적 비교 결과라 실제 충돌 여부는 합칠 때 다시 확인해야 합니다.
 
 <details>
 <summary><b>브랜치 SHA · 상세 테스트 · 기술 문서</b></summary>
@@ -80,7 +81,7 @@
 | 오늘 검사 | 0 |
 | 자동화 예약 | 작동 중 · 5분마다 자동 확인 |
 | 결과 게시 | 작동 중 |
-| 테스트 | 115개 |
+| 테스트 | 116개 |
 | 작업 진행 | 45/49 · 대기 4 · 실패 0 |
 | 작업 브랜치 | `박경은` |
 
@@ -125,7 +126,7 @@ python scripts/control.py verify
 | 작업 수 | 전체 49 · 완료 45 · 진행 0 · 대기 4 · 실패 0 |
 | 팀원 브랜치 | 전체 8 · 검사 8 · 정적 정상 2 · 코드 없음 3 |
 | 오류·검토 항목 | 발견 5 · 해결 0 · 미해결 5 |
-| 실제 테스트 | 115개 / 종료 코드 0 / 2026-12-13T17:14:20+09:00 (자동화 fixture 테스트) |
+| 실제 테스트 | 116개 / 종료 코드 0 / 2026-12-13T17:16:28+09:00 (자동화 fixture 테스트) |
 | 오늘 검사 | 0 |
 | 다음 검사 | 실제 예약 없음 / 설정상 후보 2026-12-13T18:00:00+09:00 |
 | 브랜치 보호 | 로컬 안전장치 설치 / GitHub 서버 보호 설정 미검증·변경 없음 |
@@ -140,15 +141,15 @@ python scripts/control.py verify
 ### 최근 활동
 
 ```text
-2026-12-12T23:00:24+09:00 [script] V2 원격 정적 검사 10개 / SHA 재사용 0개; 팀원 코드 실행 없음
 2026-12-12T23:16:19+09:00 [script] 자동화 자체 테스트 종료 코드 0
 2026-12-12T23:16:22+09:00 [script] V2 원격 정적 검사 10개 / SHA 재사용 0개; 팀원 코드 실행 없음
 2026-12-12T23:21:29+09:00 [script] 자동화 자체 테스트 종료 코드 0
 2026-12-12T23:21:32+09:00 [script] V2 원격 정적 검사 10개 / SHA 재사용 0개; 팀원 코드 실행 없음
 2026-12-13T17:14:20+09:00 [script] 자동화 자체 테스트 종료 코드 0
+2026-12-13T17:16:28+09:00 [script] 자동화 자체 테스트 종료 코드 0
 ```
 
-최근 기준 커밋: `81cb83ddebbc1d47e4ff8a10d0fc53e71db1b290` — chore(control-center): reports be64138e13a1 [skip ci]
+최근 기준 커밋: `192448ef9552a2409786a5382b48838ada517666` — feat(ui): adopt simplified 2x2 dashboard layout from 장경준선배 fd76dfd for 박경은
 
 ### 주요 문서·명령
 

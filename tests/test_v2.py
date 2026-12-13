@@ -622,6 +622,16 @@ class BranchHandoverTests(unittest.TestCase):
         self.assertNotIn(" ", value)
         self.assertEqual(d.nowrap("백수민"), "백\u2060수\u2060민")
 
+    def test_conflict_section_puts_teammate_pairs_first_and_folds_work_branch(self):
+        conflicted = [({"branches": [HANDOVER_WORK, HANDOVER_PREVIOUS], "paths": [f"assets/{i}.svg" for i in range(18)]}, "a"),
+                      ({"branches": ["이가흔", "조예지"], "paths": ["README.md", "next.config.mjs", "package.json", "x.ts"]}, "b")]
+        out = d.conflict_section(conflicted)
+        self.assertIn("팀원 브랜치 **1개 조합**", out)
+        self.assertLess(out.index("이가흔 · 조예지"), out.index("<details>"))
+        self.assertIn("외 1개", out)
+        self.assertIn("외 15개", out)
+        self.assertNotIn("assets/3.svg", out)
+
 
 if __name__ == "__main__":
     unittest.main()
