@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { Suspense } from 'react';
 import { Navbar } from '@/components/Navbar';
+import { NavbarSlot } from '@/components/NavbarSlot';
 
 export const metadata: Metadata = {
   title: 'STYLE AI — 오늘의 스타일링',
@@ -19,7 +21,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body className="min-h-screen flex flex-col">
-        <Navbar userEmail={null} />
+        <Suspense fallback={<Navbar userEmail={null} />}>
+          <NavbarSlot />
+        </Suspense>
         {children}
       </body>
     </html>

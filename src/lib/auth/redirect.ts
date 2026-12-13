@@ -1,0 +1,25 @@
+import { PROTECTED_PATHS } from '@/lib/routes';
+
+const isUnder = (path: string, base: string) => path === base || path.startsWith(base + '/');
+
+export function isProtected(path: string): boolean {
+  return PROTECTED_PATHS.some((p) => isUnder(path, p));
+}
+
+/**
+ * 경로·로그인 여부·프로필 여부로 보낼 곳을 정한다. 이동이 필요 없으면 null.
+ * proxy는 프로필을 조회하지 않으므로 hasProfile=true로 호출한다.
+ */
+export function decideRedirect(path: string, loggedIn: boolean, hasProfile: boolean): string | null {
+  if (isUnder(path, '/auth')) return loggedIn ? '/' : null;
+  if (!isProtected(path)) return null;
+  if (!loggedIn) return `/auth?next=${encodeURIComponent(path)}`;
+  if (!hasProfile && !isUnder(path, '/profile')) return '/profile';
+  return null;
+}
+
+/** 로그인 후 돌아갈 경로: 같은 사이트 안의 경로만 허용 (외부 주소로 튕기는 것 방지) */
+export function safeNext(next: unknown): string {
+  if (typeof next !== 'string' || !next.startsWith('/') || next.startsWith('//') || next.startsWith('/\\')) return '/';
+  return next;
+}
