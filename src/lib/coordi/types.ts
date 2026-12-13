@@ -25,3 +25,17 @@ export interface CoordiResultData {
   recommendation: OutfitRecommendation;
   imageUrl: string | null;
 }
+
+/** DB·AI에서 온 추천 객체를 빈 칸 없는 문자열 6개로 정리 */
+export function normalizeRecommendation(rec: unknown): OutfitRecommendation {
+  const r = (rec && typeof rec === 'object' ? rec : {}) as Record<string, unknown>;
+  const s = (x: unknown) => (typeof x === 'string' ? x.trim() : '');
+  return {
+    top: s(r.top),
+    bottom: s(r.bottom),
+    outer: s(r.outer),
+    shoes: s(r.shoes),
+    accessories: s(r.accessories),
+    reason: s(r.reason),
+  };
+}

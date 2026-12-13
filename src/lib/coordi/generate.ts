@@ -4,7 +4,7 @@ import type { BodyInfo } from '@/lib/body/limits';
 import { fillMissing } from '@/lib/body/estimate';
 import { signedUrl, sniffImage } from '@/lib/storage';
 import { COORDI_SCHEMA, buildPrompts, fallbackImagePrompt, type CoordiAiResponse } from './prompts';
-import type { CoordiResultData, OutfitRecommendation, SelectedPlace } from './types';
+import { normalizeRecommendation, type CoordiResultData, type SelectedPlace } from './types';
 
 export interface CoordiDeps {
   supabase: SupabaseClient<Database>;
@@ -18,18 +18,6 @@ export interface CoordiDeps {
 const BUCKET = 'coordi-images';
 const IMAGE_SIZE = { width: 576, height: 1024 }; // 9:16
 
-function normalize(rec: Partial<OutfitRecommendation> | undefined): OutfitRecommendation {
-  const s = (x: unknown) => (typeof x === 'string' ? x.trim() : '');
-  return {
-    top: s(rec?.top),
-    bottom: s(rec?.bottom),
-    outer: s(rec?.outer),
-    shoes: s(rec?.shoes),
-    accessories: s(rec?.accessories),
-    reason: s(rec?.reason),
-  };
-}
-
 /**
  * 장소 + 저장된 신체 정보로 코디 글(Gemini)과 마네킹 이미지(Cloudflare)를 만들고 기록을 저장한다.
  * - 글 생성 실패(AiError)는 그대로 throw, 아무것도 저장하지 않는다.
@@ -41,7 +29,7 @@ export async function createCoordi(deps: CoordiDeps, place: SelectedPlace): Prom
   const prompts = buildPrompts(place, filled);
 
   const ai = await deps.generateJson<CoordiAiResponse>({ ...prompts, schema: COORDI_SCHEMA });
-  const recommendation = normalize(ai?.recommendation);
+  const recommendation = normalizeRecommendation(ai?.recommendation);
   const imagePrompt = (ai?.imagePromptEn?.trim() || fallbackImagePrompt(recommendation, filled)).slice(0, 1500);
 
   const id = deps.newId ? deps.newId() : crypto.randomUUID();
