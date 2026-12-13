@@ -271,7 +271,7 @@ def simple_readme(state, config, m, team, auto, badge, stamp, latest, links):
 저장소 `{REPOSITORY}`<br>
 브랜치 `{BRANCH}`
 
-**검사 기록 기준:** {short_time(stamp)} KST
+**결과 갱신:** {short_time(stamp)} KST — 결과가 바뀌거나 정시(09·18시) 검사를 마칠 때만 갱신됩니다.{live_status(auto)}
 
 {picture('progress', '읽기 전용 코드 검사. 팀원 코드는 실행하거나 수정하지 않습니다.', 430)}
 
@@ -328,6 +328,15 @@ def simple_readme(state, config, m, team, auto, badge, stamp, latest, links):
     out += f"### 주요 문서\n\n{links}\n\n[프로젝트 개요](docs/PROJECT_SUMMARY.md) · [변경 이력](docs/CHANGELOG.md) · [지식](docs/KNOWLEDGE.md) · [결정](docs/DECISIONS.md) · [AI 규칙](AGENTS.md) · [원장](docs/evidence/state.json) · [대시보드 데이터](docs/evidence/dashboard.json)\n\n"
     out += "```powershell\npython scripts/control.py guard\npython scripts/control.py inspect\npython scripts/control.py verify\n```\n\n</details>\n"
     return out
+
+
+def live_status(auto):
+    """README는 결과가 바뀔 때만 다시 만들어지므로, 자동화가 지금 살아 있는지는 GitHub가 매번 새로 그리는 배지로 보여준다."""
+    repo = auto.get("clock_repo")
+    if not repo:
+        return ""
+    return (f"<br>\n**지금 자동 검사 상태(실시간):** [![MyStyle Clock](https://github.com/{repo}/actions/workflows/clock.yml/badge.svg)]"
+            f"(https://github.com/{repo}/actions) · 문제가 생기면 [알림 이슈](https://github.com/{repo}/issues)가 자동으로 열립니다")
 
 
 def slot_label(slot):

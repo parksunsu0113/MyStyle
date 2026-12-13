@@ -699,5 +699,13 @@ class SlotPersistenceRegressions(unittest.TestCase):
         self.assertEqual(d.slot_label(None), "기록 없음 (확인 전)")
 
 
+class LiveStatusRegressions(unittest.TestCase):
+    def test_header_links_live_clock_badge_and_alert_issues(self):
+        text = d.live_status({"clock_repo": "parksunsu0113/MyStyle-Clock"})
+        self.assertIn("https://github.com/parksunsu0113/MyStyle-Clock/actions/workflows/clock.yml/badge.svg", text)
+        self.assertIn("https://github.com/parksunsu0113/MyStyle-Clock/issues", text)
+        self.assertEqual(d.live_status({"clock_repo": None}), "")
+
+
 if __name__ == "__main__":
     unittest.main()
