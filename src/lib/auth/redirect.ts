@@ -20,6 +20,15 @@ export function decideRedirect(path: string, loggedIn: boolean, hasProfile: bool
 
 /** 로그인 후 돌아갈 경로: 같은 사이트 안의 경로만 허용 (외부 주소로 튕기는 것 방지) */
 export function safeNext(next: unknown): string {
-  if (typeof next !== 'string' || !next.startsWith('/') || next.startsWith('//') || next.startsWith('/\\')) return '/';
-  return next;
+  // 제어 문자·공백·역슬래시는 URL 해석 때 지워지거나 /로 바뀌어 //evil.com이 될 수 있으므로 거부
+  if (typeof next !== 'string' || !next.startsWith('/') || /[\x00-\x20\x7f\\]/.test(next)) return '/';
+  const base = 'http://local.invalid';
+  let url: URL;
+  try {
+    url = new URL(next, base);
+  } catch {
+    return '/';
+  }
+  if (url.origin !== base) return '/';
+  return url.pathname + url.search + url.hash;
 }

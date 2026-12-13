@@ -35,3 +35,15 @@ describe('safeNext', () => {
     expect(safeNext(undefined)).toBe('/');
   });
 });
+
+describe('safeNext — 제어 문자·역슬래시로 외부 이동 차단 (최종 리뷰)', () => {
+  it('탭·줄바꿈·역슬래시가 섞인 경로는 외부 주소로 해석되지 않게 /로', () => {
+    for (const bad of ['/\t/evil.com', '/\n/evil.com', '/\r/evil.com', '/\\/evil.com', '/ /evil.com', '\t//evil.com']) {
+      const out = safeNext(bad);
+      expect(new URL(out, 'http://app.test').origin).toBe('http://app.test');
+    }
+  });
+  it('정상 경로·쿼리·해시는 유지', () => {
+    expect(safeNext('/history?x=1#a')).toBe('/history?x=1#a');
+  });
+});

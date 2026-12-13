@@ -82,15 +82,18 @@ export async function analyzeClothing(image: Buffer, mimeType: string): Promise<
   return { isClothing: true, name: name.slice(0, 100), feature: feature.slice(0, 1000), category };
 }
 
+/** 디코딩 허용 최대 픽셀 수 (작은 파일에 거대한 해상도를 넣어 메모리를 터뜨리는 것 방지) */
+export const MAX_INPUT_PIXELS = 40_000_000;
+
 /** 옷 사진 → 흰 배경 상품 이미지(JPEG data URL). 실패 시 예외 */
 export async function makeProductImage(image: Buffer): Promise<string> {
   // 원본을 방향에 맞춰 돌리고 480px 안으로 줄여 JPEG로 (조예지 generate.js)
-  const resized = await sharp(image)
+  const resized = await sharp(image, { limitInputPixels: MAX_INPUT_PIXELS })
     .rotate()
     .resize(480, 480, { fit: 'inside', withoutEnlargement: true })
     .jpeg()
     .toBuffer();
   const generated = await generateImage(PRODUCT_PROMPT, { width: 512, height: 512, inputImage: resized });
-  const jpeg = await sharp(generated).jpeg({ quality: 85 }).toBuffer();
+  const jpeg = await sharp(generated, { limitInputPixels: MAX_INPUT_PIXELS }).jpeg({ quality: 85 }).toBuffer();
   return `data:image/jpeg;base64,${jpeg.toString('base64')}`;
 }
