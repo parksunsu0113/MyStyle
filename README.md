@@ -1,11 +1,11 @@
 # MyStyle AI Control Center
 
 <!-- CONTROL:CENTER:START -->
-<!-- dashboard-updated-at: 2026-12-18T09:05:59+09:00 -->
+<!-- dashboard-updated-at: 2026-12-18T18:01:54+09:00 -->
 저장소 `parksunsu0113/MyStyle`<br>
 브랜치 `박경은`
 
-**결과 갱신:** 12/18 09:05 KST — 결과가 바뀌거나 정시(09·18시) 검사를 마칠 때만 갱신됩니다.<br>
+**결과 갱신:** 12/18 18:01 KST — 결과가 바뀌거나 정시(09·18시) 검사를 마칠 때만 갱신됩니다.<br>
 **지금 자동 검사 상태(실시간):** [![MyStyle Clock](https://github.com/parksunsu0113/MyStyle-Clock/actions/workflows/clock.yml/badge.svg)](https://github.com/parksunsu0113/MyStyle-Clock/actions) · 문제가 생기면 [알림 이슈](https://github.com/parksunsu0113/MyStyle-Clock/issues)가 자동으로 열립니다
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dashboard/progress-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/dashboard/progress-light.svg"><img alt="읽기 전용 코드 검사. 팀원 코드는 실행하거나 수정하지 않습니다." src="assets/dashboard/progress-light.svg" width="430"></picture>
@@ -81,7 +81,7 @@
 | 최근 검사 | success · 2개 브랜치 · 2026-12-13T21:25:00+09:00 |
 | 오늘 검사 | 0 |
 | 자동화 예약 | 작동 중 · 5분마다 자동 확인 |
-| 정시 전체 검사 (09·18시) | 12/18 09시 완료 |
+| 정시 전체 검사 (09·18시) | 12/18 18시 완료 |
 | 결과 게시 | 작동 중 |
 | 테스트 | 122개 |
 | 작업 진행 | 45/49 · 대기 4 · 실패 0 |
@@ -128,9 +128,9 @@ python scripts/control.py verify
 | 작업 수 | 전체 49 · 완료 45 · 진행 0 · 대기 4 · 실패 0 |
 | 팀원 브랜치 | 전체 8 · 검사 8 · 정적 정상 2 · 코드 없음 3 |
 | 오류·검토 항목 | 발견 5 · 해결 0 · 미해결 5 |
-| 실제 테스트 | 122개 / 종료 코드 0 / 2026-12-18T09:05:55+09:00 (자동화 fixture 테스트) |
+| 실제 테스트 | 122개 / 종료 코드 0 / 2026-12-18T18:01:49+09:00 (자동화 fixture 테스트) |
 | 오늘 검사 | 0 |
-| 다음 검사 | 실제 예약 없음 / 설정상 후보 2026-12-18T18:00:00+09:00 |
+| 다음 검사 | 실제 예약 없음 / 설정상 후보 2026-12-19T09:00:00+09:00 |
 | 브랜치 보호 | 로컬 안전장치 설치 / GitHub 서버 보호 설정 미검증·변경 없음 |
 | 다음 작업 | 09시·18시 KST 정시 실행 환경 연결 |
 
@@ -143,15 +143,15 @@ python scripts/control.py verify
 ### 최근 활동
 
 ```text
-2026-12-15T18:01:09+09:00 [script] 자동화 자체 테스트 종료 코드 0
 2026-12-16T09:00:33+09:00 [script] 자동화 자체 테스트 종료 코드 0
 2026-12-16T18:04:21+09:00 [script] 자동화 자체 테스트 종료 코드 0
 2026-12-17T09:04:19+09:00 [script] 자동화 자체 테스트 종료 코드 0
 2026-12-17T18:02:09+09:00 [script] 자동화 자체 테스트 종료 코드 0
 2026-12-18T09:05:55+09:00 [script] 자동화 자체 테스트 종료 코드 0
+2026-12-18T18:01:49+09:00 [script] 자동화 자체 테스트 종료 코드 0
 ```
 
-최근 기준 커밋: `c12746fd2e3db0e247a9a0d97b2a3f4668b612fc` — chore(control-center): reports 991322891670 [skip ci]
+최근 기준 커밋: `7000c66885d9dbee8a90cf330b4b27df45591935` — chore(control-center): reports 404180c06eae [skip ci]
 
 ### 주요 문서·명령
 
