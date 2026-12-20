@@ -89,8 +89,14 @@
       "attempts": 1,
       "observed_at": "2026-12-20T09:03:16+09:00",
       "coverage": "current remote snapshot, not historical execution"
+    },
+    "2026-12-20T18": {
+      "status": "done",
+      "attempts": 1,
+      "observed_at": "2026-12-20T18:04:02+09:00",
+      "coverage": "current remote snapshot, not historical execution"
     }
   },
   "initialized_at": "2026-12-13T09:00:00+09:00",
-  "last_success_slot": "2026-12-20T09"
+  "last_success_slot": "2026-12-20T18"
 }
