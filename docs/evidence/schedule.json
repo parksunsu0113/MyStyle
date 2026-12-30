@@ -1,11 +1,5 @@
 {
   "slots": {
-    "2026-12-16T09": {
-      "status": "done",
-      "attempts": 1,
-      "observed_at": "2026-12-16T09:00:37+09:00",
-      "coverage": "current remote snapshot, not historical execution"
-    },
     "2026-12-16T18": {
       "status": "done",
       "attempts": 1,
@@ -167,8 +161,14 @@
       "attempts": 1,
       "observed_at": "2026-12-29T18:00:23+09:00",
       "coverage": "current remote snapshot, not historical execution"
+    },
+    "2026-12-30T09": {
+      "status": "done",
+      "attempts": 1,
+      "observed_at": "2026-12-30T09:03:34+09:00",
+      "coverage": "current remote snapshot, not historical execution"
     }
   },
   "initialized_at": "2026-12-13T09:00:00+09:00",
-  "last_success_slot": "2026-12-29T18"
+  "last_success_slot": "2026-12-30T09"
 }
